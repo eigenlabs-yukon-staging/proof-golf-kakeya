@@ -1,0 +1,44 @@
+{
+  "initial_results": [
+    {
+      "passed": true,
+      "pages": 88,
+      "lines": 4715,
+      "parent_pages": 88,
+      "parent_lines": 4715,
+      "cut_lines": 0,
+      "min_cut_lines": 54,
+      "base_pages": 88,
+      "base_lines": 4715,
+      "depth": 0,
+      "base": "31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202",
+      "parent_state_sha256": "994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c",
+      "state_sha256": "994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c",
+      "packet_sha256": "1c0157e064dd63a2ff02f5b3563bca1d6dd9e8a4db9e104242b9b9067d872073",
+      "packet_bytes": 820,
+      "entry_sha256": "37a32250ecc310787e2e818c10cba4e111221fa3a99ed7840f540920758620dd",
+      "obligations": 0,
+      "obligation_ids": [],
+      "first_failed_check": "",
+      "failed_checks": [],
+      "errors": [],
+      "message": "structural checks pass; the obligations are decided in review"
+    }
+  ],
+  "initial_decision": {
+    "kind": "judgment",
+    "requests": [],
+    "judgment": {
+      "valid": true,
+      "scores": null,
+      "reason": "The starting submission is the paper as published: no operation. The kakeya_gate result for the declared input passed with depth 0, its packet_sha256 is the sha256 of packet.md, the claim's KAKEYA-STATE line matches the gate, and the packet lists no obligation, so nothing is left to judge. The verifier derives 88 pages. This is a model's reading, not a proof check.",
+      "evidence_refs": [
+        "source:packet.md",
+        "run:initial:0"
+      ],
+      "review_standard": "proof-golf-kakeya-review-v1"
+    }
+  },
+  "followup_results": [],
+  "final_decision": null
+}

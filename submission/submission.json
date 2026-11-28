@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "title": "Baseline: the paper as published, nothing changed",
+  "claims": [
+    "packet.md is the review packet of a VALID entry of Proof Golf Kakeya in the sense of rules.md, built on the paper as published (parent state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c). Every obligation the packet lists holds. KAKEYA-STATE 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c DEPTH 0 LINES 4715 PAGES 88"
+  ],
+  "experiments": [],
+  "checks": [
+    {
+      "check": "kakeya_gate",
+      "inputs": {
+        "entry": [
+          "eNotjkFuwyAQRa+CZu2oYI8t28teo8pigMG2TAEBlhJFuXup2t3X+2/xXqCpMKwwKDNivyw4ox2UlTzZmbRcnMZeKTSTnKxdEKUx42hGidrNjZDGyc297KEDE0PlR4X1696Bi/mb2oaTTn7SbYve3TjU/PxQzY2p/HmJcqOwhsv7Dkq8suH/qx7V/6Z9tkJ/BF5F3VkkSpwFFZEu7Y+ys+1EiHU/wibMTmFjC+8fHelEZg=="
+        ]
+      }
+    }
+  ]
+}

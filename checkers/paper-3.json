@@ -1,0 +1,1298 @@
+[
+{
+"id": "b0655",
+"unit": "findingGoodRotationManyFamilies",
+"role": "proof",
+"tex": "Hence we can apply the multiplicative Chernoff's inequality to conclude that\n\\begin{equation*}\n\t\t\\mathbb{P}(X\\geq Z_\\nu)\n\t\t\\leq \\Big( \\frac{e^{\\gamma-1}}{\\gamma^\\gamma}\\Big)^{\\mathbb{E}(X)}\n\t\t\\lesssim e^{-\\gamma \\mathbb{E}(X)} =  e^{-Z_\\nu}\n\t\t\\lesssim (2+K)^{- (\\log 1/\\delta)^{-1} K_\\eps \\delta^{-\\eps/2}}\n\t\t\\lesssim K^{-1} \\exp[-K_\\eps \\delta^{-\\eps/3}].\n\\end{equation*}\nFor the second inequality, we used the fact that $K_{\\eps}$ is sufficiently large, $ \\frac{ e^{\\gamma-1}}{\\gamma^{\\gamma} }\\leq e^{-\\gamma}$ for all $\\delta>0$ and $K\\geq 1$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 7750
+},
+{
+"id": "b0656",
+"unit": "findingGoodRotationManyFamilies",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0657",
+"unit": "findingGoodRotationManyFamilies",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 4.}\nThere are $\\log(1/\\delta)$ choices of $\\nu$; at most $a^{-3}b^{-1}\\leq\\delta^{-4}$ essentially distinct prisms $W_0$; and $\\eta^{-2}$ choices of numbers $(a,b)$. Thus the probability that there exists some prism $W\\subset N_{2\\rho}(T_\\rho)$ of dimensions $a\\times b\\times 2$ for some pair $a \\leq b$ of the form $\\delta^{\\eta \\ell}$ for which \\eqref{badW0EstimateHolds} holds is $\\lesssim \\delta^{-6} K^{-1} \\exp[-K_\\eps \\delta^{-\\eps/3}].$ We will select $K_\\eps$ sufficiently large so that this quantity is at most $(2K)^{-1}$. If no such prism exists, then provided $\\eta\\leq \\eps/4$ we have\n\\begin{equation}\\label{goodCKTBdOnTubes}\n\\CKT\\Big(\\bigsqcup_{i=1}^N A_i(\\tubes)\\Big) \\leq K_\\eps \\delta^{-\\eps}(\\log(2+K)) \\CKT(\\tubes).\n\\end{equation}\nIndeed, for every prism $W\\subset\\RR^3$ of dimensions $a\\times b\\times 2,$ we can select a prism $W'\\subset W$ of dimensions $a'\\times b'\\times 2$ with $a',b'$ of the form $\\delta^{ \\ell \\eta}$ and $|W'|\\leq\\delta^{-2\\eta}|W|\\leq \\delta^{-\\eps/2}|W|$.",
+"labels": [
+"goodCKTBdOnTubes"
+],
+"refs": [
+"badW0EstimateHolds"
+],
+"cites": [],
+"ml": 10750
+},
+{
+"id": "b0658",
+"unit": "findingGoodRotationManyFamilies",
+"role": "proof",
+"tex": "In particular, we have that \\eqref{goodCKTBdOnTubes} holds with probability at least $1-(2K)^{-1}$. Since there are $K$ sets of tubes $\\tubes_1,\\ldots,\\tubes_K$, we conclude that with probability at least $1/2$, we have that \\eqref{goodCKTBdOnTubes} is true for every set $\\tubes_1,\\ldots,\\tubes_K$. Finally, by \\eqref{probabilityA1ANLarge}, we have that the probability that $\\#\\mathcal{A}\\geq N/2$ \\emph{and} \\eqref{goodCKTBdOnTubes} is true for every set $\\tubes_1,\\ldots,\\tubes_K$ is at least $1/4$. We conclude that there exists a choice of $A_1,\\ldots,A_N$ and a set $\\mathcal{A}\\subset\\{A_1,\\ldots A_N\\}$ of cardinality $\\Big\\lceil \\frac{\\rho^2}{M\\delta^2} \\Big\\rceil$ so that \\eqref{favorableCKTBd} holds.\n\\end{proof}",
+"labels": [],
+"refs": [
+"favorableCKTBd",
+"goodCKTBdOnTubes",
+"probabilityA1ANLarge"
+],
+"cites": [],
+"ml": 5000
+},
+{
+"id": "b0659",
+"unit": "frame:10.1",
+"role": "fixed",
+"tex": "Lemma \\ref{findingGoodRotationManyFamilies} has the following consequence.",
+"labels": [],
+"refs": [
+"findingGoodRotationManyFamilies"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0660",
+"unit": "corFactoringSingleScale",
+"role": "statement",
+"tex": "\\begin{cor}\\label{corFactoringSingleScale}\nFor all $\\eps>0$, there exists $\\eta>0$ and $K_\\eps\\geq 1$ so that the following holds for all $0<\\delta\\leq\\rho\\leq 1$. Let $\\tubes$ be a set of $\\delta$-tubes, and let $\\tubes_\\rho$ be a balanced partitioning cover of $\\tubes$. Suppose that for each $T_\\rho\\in\\tubes_\\rho$, we have that $\\tubes^{T_\\rho}$ is regular with granularity $(\\delta/\\rho)^{\\eta}$.\n\nThen there exists a set of rigid transformations $\\mathcal{A}$ with $\\#\\mathcal{A} =   2\\big \\lceil \\frac{\\#\\tubes_\\rho}{\\#\\tubes\\phantom{_\\rho}} \\frac{|T_\\rho|}{|T|}\\big\\rceil$ and\n\\begin{equation}\\label{ATRhoSubset3TRho}\nA(T_\\rho)\\subset N_{3\\rho}(T_\\rho)\\quad\\textrm{for each}\\ A\\in\\mathcal{A},\\ T_\\rho\\in\\tubes_\\rho,\n\\end{equation}\nso that\n\n\\begin{equation}\\label{favorableCKTBdInsideRho}\n\\CKT\\Big(\\Big(\\bigsqcup_{A\\in\\mathcal{A}} A(\\tubes)\\Big)[N_{3\\rho}(T_\\rho)]\\Big)  \\leq K_\\eps\\delta^{-\\eps}\\CKT(\\tubes)\\quad\\textrm{for each}\\ T_\\rho\\in\\tubes_\\rho.\n\\end{equation}\n\\end{cor}",
+"labels": [
+"corFactoringSingleScale",
+"ATRhoSubset3TRho",
+"favorableCKTBdInsideRho"
+],
+"refs": [],
+"cites": [],
+"ml": 13500
+},
+{
+"id": "b0661",
+"unit": "frame:10.1",
+"role": "fixed",
+"tex": "\\begin{rem}\nAn immediate application of Lemma \\ref{findingGoodRotationManyFamilies} yields the slightly weaker statement\n\\[\n\\CKT\\Big(\\Big(\\bigsqcup_{A\\in\\mathcal{A}} A(\\tubes[T_\\rho])\\Big)\\Big)  \\leq K_\\eps\\delta^{-\\eps}\\CKT(\\tubes)\\quad\\textrm{for each}\\ T_\\rho\\in\\tubes_\\rho,\n\\]\nbut \\eqref{favorableCKTBdInsideRho} follows from the hypothesis that the tubes in $\\tubes_\\rho$ are essentially distinct, and hence there are $\\lesssim 1$ tubes $T_\\rho'\\in\\tubes_\\rho$ for which $\\big(\\bigsqcup_{\\mathcal{A}} A(\\tubes[T_\\rho'])\\big)[T_\\rho]$ is non-empty.\n\\end{rem}",
+"labels": [],
+"refs": [
+"favorableCKTBdInsideRho",
+"findingGoodRotationManyFamilies"
+],
+"cites": [],
+"ml": 7750
+},
+{
+"id": "b0662",
+"unit": "frame:10.1",
+"role": "fixed",
+"tex": "We are now ready to prove Proposition \\ref{factorizationProp}.",
+"labels": [],
+"refs": [
+"factorizationProp"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0663",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\begin{proof}[Proof of Proposition \\ref{factorizationProp}]\n{\\bf Step 1.}\nFix $\\eps>0$. Let $\\eps_1>0$ be a small quantity to be chosen below. We will choose $\\eps_1$ small compared to $\\eps$, and $\\eta$ small compared to $\\eps_1$. Let $\\tubes$ be a set of $\\delta$ tubes that satisfy the Katz-Tao Convex Wolff axioms at every scale with error $\\delta^{-\\eta}$.",
+"labels": [],
+"refs": [
+"factorizationProp"
+],
+"cites": [],
+"ml": 3500
+},
+{
+"id": "b0664",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "Provided we select $\\eta\\leq\\eps$, there exists a number $J\\sim \\eps^{-1}$ and scales $1=\\rho_0>\\rho_1>\\ldots>\\rho_J = \\delta$ with $\\delta^\\eps \\leq \\rho_{j+1}/\\rho_{j} < 1/8$ for each index $j$, so that the following holds: for each index $j=0,\\ldots,J-1$, there is a $\\delta^{-\\eta}$-balanced partitioning cover $\\tubes_{\\rho_j}$ of $\\tubes$, with $\\CKT(\\tubes_{\\rho_j})\\leq\\delta^{-\\eta}$. Define $\\tubes_{\\rho_J} = \\tubes$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0665",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "Currently, $\\tubes_{\\rho_j}$ covers $\\tubes$, but unfortunately, it might not be the case that $\\tubes_{\\rho_{j}}$ covers $\\tubes_{\\rho_{j+1}}$. We can fix this as follows. We know that for each index $j>0$, we have $\\tubes[T_{\\rho_{j+1}}]\\neq\\emptyset$ for each $T_{\\rho_{j+1}}\\in\\tubes_{\\rho_{j+1}}$. Since $\\tubes_{\\rho_j}$ covers $\\tubes$, we have that for each $T_{\\rho_{j+1}}\\in\\tubes_{\\rho_{j+1}}$, there exists $T_{\\rho_j}\\in\\tubes_{\\rho_j}$ so that $\\tubes[T_{\\rho_{j+1}}]\\cap \\tubes[T_{\\rho_j}]\\neq\\emptyset$, and hence $T_{\\rho_{j+1}}\\cap T_{\\rho_j}$ contains a unit line segment. But this implies that $T_{\\rho_{j+1}}\\subset N_{2\\rho_{j+1}}(T_{\\rho_j})$. Thus, if we replace each set $\\tubes_{\\rho_j}$ with $\\{N_{2\\rho_{j+1}}(T_{\\rho_j})\\colon T_{\\rho_j}\\in\\tubes_{\\rho_j}\\}$ for $j = 0,\\ldots,J-1$ (leaving $\\tubes_{\\rho_J}$ unchanged), then for each index $j$ we have that $\\tubes_{\\rho_j}$ covers $\\tubes_{\\rho_{j+1}}$.   It is still the case that $\\tubes_{\\rho_j}$ is a $\\lesssim\\delta^{-\\eta}$-balanced cover of $\\tubes$, and hence $\\tubes_{\\rho_j}$ is a $\\lesssim\\delta^{-2\\eta}$-balanced cover of $\\tubes_{\\rho_{j+1}}$. Abusing notation, we will continue to refer to these sets as $\\tubes_{\\rho_j}$ (even though this set is technically a collection of $(\\rho_j + 2\\rho_{j+1})$ tubes; since $\\rho_{j+1}\\leq \\rho_j/4$, this distinction will not be important). Note that it might no longer be the case that the tubes in $\\tubes_{\\rho_j}$ are essentially distinct, nor that $\\tubes_{\\rho_j}$ is a partitioning cover of $\\tubes$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 10000
+},
+{
+"id": "b0666",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0667",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 2.}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0668",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "After dyadic pigeonholing, we can replace each set $\\tubes_{\\rho_j}$ by a subset (abusing notation, we will continue to refer to this subset as $\\tubes_{\\rho_j}$) so that $\\#\\tubes_{\\rho_J}\\gtrapprox \\#\\tubes$, and the following holds for each $j=0,\\ldots,J$. (To simplify notation, we define $\\tilde T_{\\rho_j} = N_{3\\rho_j}(T_{\\rho_j})$ and $\\tilde{\\tubes}_{\\rho_{j}}=\\{\\tilde T_{\\rho_j}\\colon T_{\\rho_j}\\in\\tubes_{\\rho_j}\\}$ ).",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0669",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\begin{itemize}\n\\item[(i)] The tubes in $\\tilde \\tubes_{\\rho_{j}}$ are essentially distinct.\n\\item[(ii)] For each $T_{\\rho_{j}}\\in\\tubes_{\\rho_{j}}$, we have $\\tilde\\tubes_{\\rho_{j+1}}[\\tilde T_{\\rho_{j}}]=\\tilde\\tubes_{\\rho_{j+1}}[T_{\\rho_{j}}].$\n\\item[(iii)] $\\tubes_{\\rho_{j}}$ is a balanced partitioning cover of $\\tilde \\tubes_{\\rho_{j+1}}$.\n\\item[(iv)] for each $T_{\\rho_{j}}\\in\\tubes_{\\rho_{j}}$, we have that $({\\tilde \\tubes}_{\\rho_{j+1}})^{T_{\\rho_{j}}}$ is regular with granularity $(3\\rho_{j}/\\rho_{j+1})^{\\eta_1}$.\n\\end{itemize}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 4000
+},
+{
+"id": "b0670",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "For each index $j = 1,\\ldots,J$, apply Corollary \\ref{corFactoringSingleScale} with $\\eps_1$ in place of $\\eps$, $\\tilde \\tubes_{\\rho_j}$ in place of $\\tubes$, $\\tubes_{\\rho_{j-1}}$ in place of $\\tubes_\\rho$, $3\\rho_j$ in place of $\\delta$, and $3\\rho_j/\\rho_{j-1}$ in place of $\\rho$. Let $\\mathcal{A}_j$ be the output of Corollary \\ref{corFactoringSingleScale}.",
+"labels": [],
+"refs": [
+"corFactoringSingleScale"
+],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0671",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "By \\eqref{ATRhoSubset3TRho} plus Item (ii) above, for each $T_{\\rho_{j-1}}\\in\\tubes_{\\rho_{j-1}}$, we have\n\\begin{equation}\n\\bigsqcup_{A\\in\\mathcal{A}_j} A(\\tilde{\\tubes}_{\\rho_{j}}[\\tilde T_{\\rho_{j-1}}]) = \\bigsqcup_{A\\in\\mathcal{A}_j} A(\\tilde{\\tubes}_{\\rho_{j}}[T_{\\rho_{j-1}}]) \\subset \\tilde T_{\\rho_{j-1}},\n\\end{equation}\nand hence by Item (iii),\n\\begin{equation}\\label{tildeTubesCovers}\n\\tilde\\tubes_{\\rho_{j-1}}\\ \\textrm{covers}\\ \\bigsqcup_{A\\in\\mathcal{A}_j} A(\\tilde{\\tubes}_{\\rho_{j}}).\n\\end{equation}\nHere the disjoint union is in the sense of multi-sets.",
+"labels": [
+"tildeTubesCovers"
+],
+"refs": [
+"ATRhoSubset3TRho"
+],
+"cites": [],
+"ml": 10500
+},
+{
+"id": "b0672",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "We have\n\\begin{equation}\\label{cardEstimateOverCalAj}\n\\#\\Big( \\Big(\\bigsqcup_{A\\in\\mathcal{A}_j} A(\\tilde{\\tubes}_{\\rho_{j}})\\Big)[\\tilde T_{\\rho_{j-1}}]\\Big) \\geq  (\\#\\mathcal{A}_j)\\Big(\\frac{\\#\\tilde \\tubes_{\\rho_j}}{2\\#\\tubes_{\\rho_{j-1}}}\\Big) \\gtrsim \\frac{|T_{\\rho_{j-1}}|}{|T_{\\rho_j}|}\\quad \\textrm{for each}\\ T_{\\rho_{j-1}}\\in\\tubes_{\\rho_{j-1}}.\n\\end{equation}",
+"labels": [
+"cardEstimateOverCalAj"
+],
+"refs": [],
+"cites": [],
+"ml": 5750
+},
+{
+"id": "b0673",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "By \\eqref{favorableCKTBdInsideRho}, there exists $C_{\\eps_1}\\geq 1$ so that\n\\begin{equation}\\label{goodCKTBoundEachUnion}\n\\CKT\\Big(\\Big(\\bigsqcup_{A\\in\\mathcal{A}_j} A(\\tilde\\tubes_{\\rho_j})\\Big)[\\tilde T_{\\rho_{j-1}}]\\Big)  \\leq C_{\\eps_1}\\delta^{-\\eps_1-2\\eta}\\quad\\textrm{for each}\\ \\tilde T_{\\rho_{j-1}}\\in\\tilde\\tubes_{\\rho_{j-1}}.\n\\end{equation}",
+"labels": [
+"goodCKTBoundEachUnion"
+],
+"refs": [
+"favorableCKTBdInsideRho"
+],
+"cites": [],
+"ml": 4750
+},
+{
+"id": "b0674",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0675",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 3.} Define $\\mathcal{A}^{(0)}=\\{I\\}$ and for $j=1,\\ldots,J$, define\n\\[\n\\mathcal{A}^{(j)} = \\{A_1\\circ A_2 \\circ \\ldots \\circ A_j\\colon A_i\\in\\mathcal{A}_i\\ \\textrm{for each}\\ i=1,\\ldots j\\}.\n\\]\nDefine $\\mathcal{A} = \\mathcal{A}^{(J)}$; this set of transformations will be the output of Proposition \\ref{factorizationProp}.",
+"labels": [],
+"refs": [
+"factorizationProp"
+],
+"cites": [],
+"ml": 5750
+},
+{
+"id": "b0676",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "For each index $j=0,\\ldots,J$, define\n\\[\n\\hat\\tubes_{\\rho_j} = \\bigsqcup_{A\\in\\mathcal{A}^{(j)}}A(\\tilde\\tubes_{\\rho_j}).\n\\]\nBy \\eqref{tildeTubesCovers}, $\\hat\\tubes_{\\rho_{j-1}}$ covers $\\hat\\tubes_{\\rho_{j}}$ for each $j=1,\\ldots, J$.",
+"labels": [],
+"refs": [
+"tildeTubesCovers"
+],
+"cites": [],
+"ml": 5750
+},
+{
+"id": "b0677",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "By \\eqref{cardEstimateOverCalAj}, for each $1\\leq j\\leq J$ and each $T_{\\rho_{j-1}}\\in\\tubes_{\\rho_{j-1}}$ we have\n\\[\n\\#\\hat\\tubes_{\\rho_{j}}[\\tilde T_{\\rho_{j-1}}] \\gtrsim  \\frac{|T_{\\rho_{j-1}}|}{|T_{\\rho_{j}}|}.\n\\]",
+"labels": [],
+"refs": [
+"cardEstimateOverCalAj"
+],
+"cites": [],
+"ml": 5750
+},
+{
+"id": "b0678",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "Thus after dyadic pigeonholing, we can replace each set $\\hat\\tubes_{\\rho_j}$ by a refinement $\\hat\\tubes_{\\rho_j}'$ (in the sense of multi-sets), so that $\\hat\\tubes_{\\rho_{j-1}}'$ is a balanced partitioning cover of $\\hat\\tubes_{\\rho_{j}}'$ for each $j=1,\\ldots, J$, and for each $j=1,\\ldots,J$ and each $T_{\\rho_{j-1}}\\in\\tubes_{\\rho_{j-1}}$ we have\n\\[\n\\#\\hat\\tubes_{\\rho_{j}}'[\\tilde T_{\\rho_{j-1}}] \\gtrsim \\delta^\\eta \\frac{|T_{\\rho_{j-1}}|}{|T_{\\rho_{j}}|},\n\\]\nand hence\n\\begin{equation}\\label{tubesJBig}\n\\# \\hat\\tubes_{\\rho_{J}}'[\\tilde T_{\\rho_j}] \\gtrsim \\delta^{\\eta/\\eps} \\frac{|T_{\\rho_{j}}|}{|T|}\\quad\\textrm{for each}\\ \\tilde T_{\\rho_j}\\in \\hat\\tubes_{\\rho_{j}}'.\n\\end{equation}\n\\medskip",
+"labels": [
+"tubesJBig"
+],
+"refs": [],
+"cites": [],
+"ml": 13500
+},
+{
+"id": "b0679",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 4.} Using Lemma \\ref{KTWSubMultiplicativeTubes} and \\eqref{goodCKTBoundEachUnion}, we have\n\\[\n\\CKT(\\hat\\tubes_{\\rho_J}')\\leq \\CKT(\\hat\\tubes_{\\rho_J})\\lesssim \\prod_{j=1}^J \\big(C_{\\eps_1}\\delta^{-\\eps_1-2\\eta}\\big) \\lesssim \\delta^{-2\\eps_1 J}.\n\\]\nIn particular, for each $T\\in \\hat\\tubes_{\\rho_J}'$, there are $\\lesssim \\delta^{-2\\eps_1 J}$ tubes $T'\\in\\hat\\tubes_{\\rho_J}'$ comparable to $T$. Recall that $J\\sim\\eps^{-1}$. We will choose $\\eps_1$ sufficiently small so that $2\\eps_1 J<\\eps/4$. Thus we can select a set  $\\tubes^\\dag \\subset\\hat\\tubes_{\\rho_J}'\\subset\\bigcup_{A\\in\\mathcal{A}} A(\\tilde \\tubes_{\\rho_J})$  with\n$\n\\#\\tubes^\\dag \\gtrsim \\delta^{\\eps/4}(\\#\\hat\\tubes_{\\rho_J}') \\geq \\delta^{\\eps}|T|^{-1}\n$\nthat consists of of essentially distinct tubes. The set $\\tubes^\\dag$ will be the output of Proposition \\ref{factorizationProp}.",
+"labels": [],
+"refs": [
+"KTWSubMultiplicativeTubes",
+"factorizationProp",
+"goodCKTBoundEachUnion"
+],
+"cites": [],
+"ml": 8750
+},
+{
+"id": "b0680",
+"unit": "factorizationProp",
+"role": "proof",
+"tex": "It remains to verify that $\\tubes^\\dag$ satisfies the Frostman Convex Wolff Axioms at every scale, with error $\\delta^{-\\eps}$. To do so, it suffices to note that for each index $j = 0,\\ldots,J-1$, we have that $\\hat\\tubes_{\\rho_j}'$ is a $ \\delta^{-\\eps/4} 2^{J-j}$-balanced partitioning cover of $\\tubes^\\dag$, and thus if we choose $\\eta<\\eps^2/2$, then for each $\\tilde T_{\\rho_j}\\in  \\hat\\tubes_{\\rho_j}'$ we can use \\eqref{tubesJBig} to conclude that\n\\[\n\\CFC\\big( (\\tubes^\\dag)^{\\tilde T_{\\rho_j}}\\big)\\leq \\frac{\\CKT(\\tubes^\\dag)}{\\#\\tubes^\\dag[\\tilde T_{\\rho_j}]} \\frac{|\\tilde T_{\\rho_j}|}{|T|}\n\\lesssim \\delta^{-\\eta/\\eps}\\CKT(\\tubes^\\dag) \\leq \\delta^{-\\eta/\\eps  -\\eps/4} \\CKT(\\hat\\tubes_{\\rho_J}')\\leq  \\delta^{-\\eps}.\\qedhere\n\\]\n\\end{proof}",
+"labels": [],
+"refs": [
+"tubesJBig"
+],
+"cites": [],
+"ml": 8750
+},
+{
+"id": "b0681",
+"unit": "frame:11",
+"role": "heading",
+"tex": "\\section{Multi-scale analysis and the proof of Proposition \\ref{improvingProp}}",
+"labels": [],
+"refs": [
+"improvingProp"
+],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0682",
+"unit": "frame:11",
+"role": "fixed",
+"tex": "Our goal in this section is to prove Proposition \\ref{improvingProp} by combining Proposition \\ref{refinedInductionOnScaleProp} and Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm}.",
+"labels": [],
+"refs": [
+"improvingProp",
+"katzTaoEveryScaleStickyKakeyaThm",
+"refinedInductionOnScaleProp"
+],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0683",
+"unit": "bigVolumeOrFineDivisions",
+"role": "statement",
+"tex": "\\begin{lem}\\label{bigVolumeOrFineDivisions}\nLet $\\sigma\\in(0,2/3]$; $\\omega,\\eps>0$ and $N\\geq 1$. Suppose that $\\cE(\\sigma,\\omega)$ is true. Then there exists $\\eta,\\alpha,\\kappa>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense with $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. Then at least one of the following must hold.\n\\begin{itemize}\n\t\\item[(A)] \\itemizeEqnVSpacing\n\t\t\\[\n\t\t\t\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\geq \\kappa \\delta^{\\omega-\\alpha}(\\#\\tubes)|T|\\big((\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma}.\n\t\t\\]\n\n\n\t\\item[(B)] There is a $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ of $(\\tubes,Y)_\\delta$; a number $J\\leq 2^N$; scales $\\delta=\\rho_J<\\rho_{J-1}<\\ldots<\\rho_0 = 1$; and sets $\\tubes_{\\rho_j},\\ j=0,\\ldots,J$, so that the following holds\n\t\\begin{itemize}\n\t\t\\item[(i)] $\\rho_{i+1}/\\rho_i\\geq \\delta^{(1-\\omega/100)^N}$ for each $i = 0,\\ldots,J-1$.\n\t\t\\item[(ii)] $\\tubes' = \\tubes_{\\rho_J},$ and $\\tubes_{\\rho_0}$ consists of a single 1 tube.\n\t\t\\item[(iii)] For each $i=1,\\ldots,J-1$ and each $T_{\\rho_{i-1}}\\in\\tubes_{\\rho_{i-1}}$, we have that $\\tubes_{\\rho_i}^{T_{\\rho_{i-1}}}$ factors $\\tubes_{\\rho_{i+1}}^{T_{\\rho_{i-1}}}$ from above and below with regard to the Katz-Tao Convex Wolff Axioms and Frostman Slab Wolff Axioms, both with error $\\delta^{-\\eps}$.\n\t\\end{itemize}\n\\end{itemize}\n\\end{lem}",
+"labels": [
+"bigVolumeOrFineDivisions"
+],
+"refs": [],
+"cites": [],
+"ml": 15750
+},
+{
+"id": "b0684",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "\\begin{proof}\n$\\phantom{1}$\\\\\n{\\bf Step 1.}\nWe will prove the result by induction on $N$. When $N=0$ there is almost nothing to prove; since the tubes in $\\tubes$ are contained in the unit ball, we can select a $\\sim 1$ refinement $\\tubes'\\subset\\tubes$ that is contained in a single 1 tube. We have $J = 1$, and Conclusion (B) always holds (note that Item (iii) of Conclusion B is vacuously true when $J=1$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 4500
+},
+{
+"id": "b0685",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "Suppose now that the result has been proved for $N-1.$ Let $\\theta\\in(0,2/3]$ and let $\\eps,\\omega>0$. Let $\\eps_1,\\eps_2,\\eta,\\alpha,c>0$ be small quantities to be determined below. We will choose $\\eps_1$ depending on $\\eps,N,\\theta,\\omega$; $\\eps_2$ small compared to $\\eps_1$; and $\\eta,\\alpha,c$ small compared to $\\eps_2$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0686",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense and satisfy $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. If $\\eta$ is chosen sufficiently small depending on $\\omega,\\sigma$, and $\\eps_2$, then we can apply the induction hypothesis with $\\eps_2$ in place of $\\eps$; let $\\alpha_1=\\alpha_1(\\omega,\\sigma,\\eps_2,N-1)$ be the corresponding value of $\\alpha$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0687",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "If Conclusion (A) holds when we apply the induction hypothesis, then Conclusion (A) holds and we are done, provided we select $\\alpha\\leq\\alpha_1$. Suppose instead that Conclusion (B) holds, i.e. there is a $\\delta^{\\eps_2}$ refinement $(\\tubes',Y')_\\delta$; scales $\\delta = \\rho_{J} < \\rho_{J-1} < \\ldots < \\rho_0 = 1$ with $J\\leq 2^{N-1}$ and $\\rho_{i+1}/\\rho_i\\geq \\delta^{(1-\\omega/100)^{N-1}}$; and sets $\\tubes_{\\rho_j}$ satisfying Conclusion (B) with $\\eps_2$ in place of $\\eps$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 4000
+},
+{
+"id": "b0688",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "Replacing $(\\tubes',Y')_\\delta$ and each set $\\tubes_{\\rho_i}$ with a $(\\log 1/\\delta)^{-J}\\geq (\\log 1/\\delta)^{-2^N}$ refinement, we can construct shadings $Y_{\\rho_i}$ on $\\tubes_{\\rho_i}$ so that the following holds.\n\\begin{itemize}\n\t\\item[(a)] $|Y_{\\rho_0}(T_{\\rho_0})|\\gtrsim (\\log 1/\\delta)^{-2^N}\\delta^{\\eta}$, where $T_{\\rho_0}$ is the unique tube in $\\tubes_{\\rho_0}$.\n\t\\item[(b)] For each $T_{\\rho_i}\\in\\tubes_{\\rho_i}$, we have that $(\\tubes_{\\rho_{i+1}}^{T_{\\rho_i}}, Y_{\\rho_{i+1}}^{T_{\\rho_i}})_{\\rho_{i+1}/\\rho_i}$ is $\\gtrsim (\\log 1/\\delta)^{-2^N}\\delta^{\\eta}$ dense,  and $(Y_{\\rho_J}, \\tubes_{\\rho_J} )_{\\delta}$ is a $\\gtrsim (\\log 1/\\delta)^{-2^N}$-refinement of $(\\tubes', Y')_{\\delta}$.\n\t\\item[(c)] Item (iii) of Conclusion (B) remains true, with the error $\\delta^{-\\eps_2}$ weakened to $\\lesssim (\\log 1/\\delta)^{2^N} \\delta^{-\\eps_2}$.\n\t\\item[(d)] For each $i=1,\\ldots,J-1$ and each $T_{\\rho_{i-1}}\\in\\tubes_{\\rho_{i-1}}$, we have that $\\tubes_{\\rho_i}^{T_{\\rho_{i-1}}}$ is a balanced partitioning cover of $\\tubes_{\\rho_{i+1}}^{T_{\\rho_{i-1}}}$.\n\t\\item[(e)] For each $i = 0,\\ldots, J-1$, the quantity\n\t\\[\n\t\t\\Big|\\bigcup_{T\\in\\tubes_{\\rho_{i+1}}[T_{\\rho_i}]}Y_{\\rho_{i+1}}(T_{\\rho_{i+1}})\\Big|\n\t\\]\n\tis approximately the same (up to a multiplicative factor of 2) for each $T_{\\rho_i}\\in \\tubes_{\\rho_i}$.\n\t\\item[(f)] We have\n\t\\begin{equation}\\label{productOfShadingEqn}\n\t\t\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\gtrsim \\prod_{i=1}^{J-1}\\Big( \\sup_{T_{\\rho_i\\in\\tubes_{\\rho_i}}}\\frac{1}{|T_{\\rho_i}|}\\Big|\\bigcup_{T_{\\rho_{i+1}}\\in\\tubes_{\\rho_{i+1}}[T_{\\rho_{i}}]}Y_{\\rho_{i+1}}(T_{\\rho_{i+1}})\\Big|\\Big).\n\t\\end{equation}\n\\end{itemize}\nItem (f) is obtained by selecting each shading $Y_{\\rho_{i+1}}$ so that the union $\\bigcup_{T_{\\rho_{i+1}}\\in\\tubes_{\\rho_{i+1}}[T_{\\rho_{i}}]}Y_{\\rho_{i+1}}(T_{\\rho_{i+1}}) \\subset Y_{\\rho_i}(T_{\\rho_i})$ has approximately the same density (up to a multiplicative factor of 2) on balls of radius $\\rho_{i}$ contained in $Y_{\\rho_i}(T_{\\rho_i})$. By the previous item, the RHS of \\eqref{productOfShadingEqn} is reduced by at most a factor of $2^J$ if the supremum in \\eqref{productOfShadingEqn} is replaced by an infimum. Items (a) - (e) are obtained by dyadic pigeonholing; we omit the details.",
+"labels": [
+"productOfShadingEqn"
+],
+"refs": [
+"productOfShadingEqn"
+],
+"cites": [],
+"ml": 24500
+},
+{
+"id": "b0689",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "If $\\eps_2$ is chosen sufficiently small depending on $\\eps_1$, then for each index $i$ and each $T_{\\rho_i}\\in\\tubes_{\\rho_i}$ we have\n\\begin{equation}\\label{averageDensityRhoIRhoIp1}\n\\frac{1}{|T_{\\rho_i}|}\\Big|\\bigcup_{T_{\\rho_{i+1}}\\in\\tubes_{\\rho_{i+1}}[T_{\\rho_{i}}]}Y_{\\rho_{i+1}}(T_{\\rho_{i+1}})\\Big|\n\\gtrsim \\delta^{\\eps_1}\\big(\\frac{\\rho_{i+1}}{\\rho_i}\\big)^{\\omega}\\big(\\frac{\\#\\tubes_{\\rho_{i+1}}}{\\#\\tubes_{\\rho_i}}\\big)|T_{\\rho_{i+1}}|\\Big( \\big(\\frac{\\#\\tubes_{\\rho_{i+1}}}{\\#\\tubes_{\\rho_i}}\\big)\\big(\\frac{|T_{\\rho_{i+1}}}{|T_{\\rho_i}|}\\big)^{1/2} \\Big)^{-\\sigma}\n\\end{equation}\nIndeed, \\eqref{averageDensityRhoIRhoIp1} follows from the estimate $\\cE(\\sigma,\\omega)$; this estimate can be applied, for example, when $\\frac{\\rho_{i+1}}{\\rho_i} < \\delta^{\\eps_1}$ and $\\eps_2$ is selected sufficiently small depending on $\\omega,\\sigma$, and $\\eps_1$. If $\\frac{\\rho_{i+1}}{\\rho_i} \\geq \\delta^{\\eps_1}$, then \\eqref{averageDensityRhoIRhoIp1} follows from the elementary fact that the volume of the LHS of \\eqref{averageDensityRhoIRhoIp1} is bounded below by the volume of $Y_{\\rho_{i+1}}(T_{\\rho_{i+1}})$ for every $T_{\\rho_{i+1}}\\in\\tubes_{\\rho_{i+1}}[T_{\\rho_i}]$.",
+"labels": [
+"averageDensityRhoIRhoIp1"
+],
+"refs": [
+"averageDensityRhoIRhoIp1"
+],
+"cites": [],
+"ml": 9750
+},
+{
+"id": "b0690",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0691",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 2.}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0692",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "We say an index $i$ is of Type C if $\\rho_{i+1}/\\rho_i \\geq 2^{-N}\\delta^{(1-\\omega/100)^{N}}$; in this case no further splitting is required. If instead $\\rho_{i+1}/\\rho_i < 2^{-N}\\delta^{(1-\\omega/100)^{N}}$, then apply Proposition \\ref{refinedInductionOnScaleProp} (refined induction on scales) with $\\omega$ and $\\sigma$ as above, and $\\zeta=\\eps$ to each arrangement $(\\tubes_{\\rho_{i+1}}^{T_{\\rho_i}},Y_{\\rho_{i+1}}^{T_{\\rho_i}})_{\\rho_{i+1}/\\rho_i}$; we can do this provided $\\eps_2$ is chosen sufficiently small depending on $\\omega,\\sigma,N,$ and $\\eps$. If Conclusion (A) holds for at least one $T_{\\rho_i}\\in\\tubes_{\\rho_i}$, then we say the index $i$ is of Type A. Otherwise we say that the index $i$ is of Type B.",
+"labels": [],
+"refs": [
+"refinedInductionOnScaleProp"
+],
+"cites": [],
+"ml": 5000
+},
+{
+"id": "b0693",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "Suppose there exists at least one index of Type A; call this index $i_0$. Let $\\alpha_2 = \\alpha_2(\\omega,\\sigma,\\eps)$ be the output of Proposition \\ref{refinedInductionOnScaleProp}. Then applying \\eqref{averageDensityRhoIRhoIp1} to each index $i\\neq i_0$; using Conclusion (A) of Proposition \\ref{refinedInductionOnScaleProp} to estimate the contribution from index $i_0$; and using \\eqref{productOfShadingEqn} to combine these estimates, we have\n\\begin{equation}\n\\begin{split}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| &\n\\gtrsim \\prod_{\\substack{i=1,\\ldots,J-1 \\\\ i \\neq i_0}}\\Big(\\delta^{\\eps_1}\\big(\\frac{\\rho_{i+1}}{\\rho_i}\\big)^{\\omega}\\big(\\frac{\\#\\tubes_{\\rho_{i+1}}}{\\#\\tubes_{\\rho_i}}\\big)|T_{\\rho_{i+1}}\\Big( \\big(\\frac{\\#\\tubes_{\\rho_{i+1}}}{\\#\\tubes_{\\rho_i}}\\big)\\big(\\frac{|T_{\\rho_{i+1}}}{|T_{\\rho_i}|}\\big)^{1/2} \\Big)^{-\\sigma}\\Big)\\cdot \\\\\n& \\qquad \\cdot \\Big(\\delta^{\\eps_1}\\big(\\frac{\\rho_{i_0+1}}{\\rho_{i_0}}\\big)^{\\omega-\\alpha_2}\\big(\\frac{\\#\\tubes_{\\rho_{i_0+1}}}{\\#\\tubes_{\\rho_{i_0}}}\\big)|T_{\\rho_{i_0+1}}\\Big( \\big(\\frac{\\#\\tubes_{\\rho_{i_0+1}}}{\\#\\tubes_{\\rho_{i_0}}}\\big)\\big(\\frac{|T_{\\rho_{i_0+1}}}{|T_{\\rho_{i_0}}|}\\big)^{1/2} \\Big)^{-\\sigma}\\Big)\\\\\n& \\geq \\delta^{\\eps_1 J}\\big(\\frac{\\rho_{i_0+1}}{\\rho_{i_0}}\\big)^{-\\alpha_2}(\\#\\tubes)|T|\\big((\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma}\\\\\n& \\gtrsim \\delta^{\\eps_1 2^N -\\alpha_2 (1-\\omega/100)^{N}}(\\#\\tubes)|T|\\big((\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma}\n\\end{split}\n\\end{equation}\nThus Conclusion (A) of Lemma \\ref{bigVolumeOrFineDivisions} holds, provided we select $\\alpha \\leq \\frac{1}{2}\\alpha_2 (1-\\omega/100)^{N}$ and $\\eps_1<2^{-N-1}\\alpha_2 (1-\\omega/100)^{N}$.",
+"labels": [],
+"refs": [
+"averageDensityRhoIRhoIp1",
+"bigVolumeOrFineDivisions",
+"productOfShadingEqn",
+"refinedInductionOnScaleProp"
+],
+"cites": [],
+"ml": 16750
+},
+{
+"id": "b0694",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0695",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 3.}\nSuppose instead that every index is of Type B or Type C. We will show that Conclusion (B) of Lemma \\ref{bigVolumeOrFineDivisions} holds. For each index $i$ of Type B, starting with the lowest, we will perform the following procedure. After dyadic pigeonholing, there is a number $s\\in \\big[ \\big(\\frac{\\rho_{i+1}}{\\rho_i}\\big)^{1-\\frac{\\omega}{100}},\\ \\big(\\frac{\\rho_{i+1}}{\\rho_i}\\big)^{\\frac{\\omega}{100}}\\big]$ and a set $\\tubes_{\\rho_i}'\\subset\\tubes_{\\rho_i}$ with $\\#\\tubes_{\\rho_i}'\\gtrapprox_\\delta \\#\\tubes_{\\rho_i}$ such that the output ``$\\rho$'' from Proposition \\ref{refinedInductionOnScaleProp} is between $s$ and $2s$ for each $T_{\\rho_i}\\in\\tubes_{\\rho_i}'$. Define $\\rho_{i+1/2}=s\\rho_i$. Then\n\\begin{equation}\n\\frac{\\rho_{i+1/2}}{\\rho_i}\\geq s \\geq \\big(\\frac{\\rho_{i+1}}{\\rho_i}\\big)^{1-\\frac{\\omega}{100}}\\geq (2^{-N+1}\\delta^{(1-\\omega/100)^{N-1}})^{1-\\frac{\\omega}{100}}\\geq 2^{-N}\\delta^{(1-\\omega/100)^N}.\n\\end{equation}\nSimilarly, we have\n\\begin{equation}\n\\frac{\\rho_{i+1}}{\\rho_{i+1/2}}=\\frac{\\rho_{i+1}}{\\rho_{i}}\\frac{\\rho_i}{\\rho_{i+1/2}}\\geq \\frac{\\rho_{i+1}}{\\rho_{i}}\\frac{1}{2s}\\geq \\frac{1}{2}\\big(\\frac{\\rho_{i+1}}{\\rho_{i}}\\big)^{1-\\frac{\\omega}{100}}\\geq 2^{-N}\\delta^{(1-\\omega/100)^N}.\n\\end{equation}\nThis verifies Item (i) from Conclusion (B) of Lemma \\ref{bigVolumeOrFineDivisions}.",
+"labels": [],
+"refs": [
+"bigVolumeOrFineDivisions",
+"refinedInductionOnScaleProp"
+],
+"cites": [],
+"ml": 16500
+},
+{
+"id": "b0696",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "Let $\\tubes_{\\rho_{i+1/2}}$ be the union of the corresponding sets from  Proposition \\ref{refinedInductionOnScaleProp}, and let\n\\[\n\\tubes_{\\rho_{i+1}}'=\\bigcup_{T_{\\rho_{i+1/2}}\\in\\tubes_{\\rho_{i+1/2}}}\\tubes_{\\rho_{i+1}}[T_{\\rho_{i+1/2}}].\n\\]\nThen for each $T_{\\rho_i}\\in\\tubes_{\\rho_i}'$, we have that $\\tubes_{\\rho_{i+1/2}}^{T_{\\rho_i}}$ factors $(\\tubes'_{\\rho_{i+1}})^{T_{\\rho_i}}$ above and below with respect to the Katz-Tao Convex Wolff Axioms and Frostman Slab Wolff Axioms, both with error $\\delta^{-\\eps}$.  This verifies Item (iii) from Conclusion (B) of Lemma \\ref{bigVolumeOrFineDivisions}.",
+"labels": [],
+"refs": [
+"bigVolumeOrFineDivisions",
+"refinedInductionOnScaleProp"
+],
+"cites": [],
+"ml": 7750
+},
+{
+"id": "b0697",
+"unit": "bigVolumeOrFineDivisions",
+"role": "proof",
+"tex": "To conclude the proof, we re-index our sets $\\tubes_{\\rho_i}'$ and $\\tubes_{\\rho_{i+1/2}}$ using consecutive integers $1,2,3\\ldots$, and let $\\tubes'=\\tubes_{\\rho_{J'}}$, where $J'$ is the final index after re-indexing. Note that $J'\\leq 2J-1\\leq 2^N$. After re-indexing, we still have $\\rho_0=1$ and $\\rho_{J'}=\\delta$. This concludes the induction step.\n\\end{proof}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0698",
+"unit": "bigVolumeOrKatzTaoAllScales",
+"role": "statement",
+"tex": "\\begin{lem}\\label{bigVolumeOrKatzTaoAllScales}\nLet $\\sigma\\in(0,2/3]$ and $\\omega,\\eps>0$. Suppose that $\\cE(\\sigma,\\omega)$ is true. Then there exists $\\eta,\\alpha,\\kappa>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense with $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. Then at least one of the following must hold.\n\\begin{itemize}\n\t\\item[(A)] \\itemizeEqnVSpacing\n\t\t\\[\n\t\t\t\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\geq \\kappa \\delta^{\\omega-\\alpha}(\\#\\tubes)|T|\\big((\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma}.\n\t\t\\]\n\n\n\t\\item[(B)] There is a $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ of $(\\tubes,Y)_\\delta$ that satisfies the Katz-Tao Convex Wolff Axioms at every scale with error $\\delta^{-\\eps}$ (recall Definition \\ref{KatzTaoConvexWolffAtEveryScaleDefn}).\n\\end{itemize}\n\\end{lem}",
+"labels": [
+"bigVolumeOrKatzTaoAllScales"
+],
+"refs": [
+"KatzTaoConvexWolffAtEveryScaleDefn"
+],
+"cites": [],
+"ml": 10750
+},
+{
+"id": "b0699",
+"unit": "bigVolumeOrKatzTaoAllScales",
+"role": "proof",
+"tex": "\\begin{proof}\nLet $\\eps_1>0$ be a small quantity to be chosen below. Select $N$ sufficiently large so that $(1-\\omega/100)^N<\\eps$. Apply Lemma \\ref{bigVolumeOrFineDivisions} to $(\\tubes,Y)_\\delta$ with this choice of $N$, with $\\eps_1$ in place of $\\eps$, and with $\\omega,\\sigma$ as above. If Conclusion (A) of Lemma \\ref{bigVolumeOrFineDivisions} holds, then Conclusion (A) of Lemma \\ref{bigVolumeOrKatzTaoAllScales} holds and we are done.",
+"labels": [],
+"refs": [
+"bigVolumeOrFineDivisions",
+"bigVolumeOrKatzTaoAllScales"
+],
+"cites": [],
+"ml": 4500
+},
+{
+"id": "b0700",
+"unit": "bigVolumeOrKatzTaoAllScales",
+"role": "proof",
+"tex": "Suppose instead that Conclusion (B) of Lemma \\ref{bigVolumeOrFineDivisions} holds. After a harmless refinement we can suppose that each set $\\tubes_{\\rho_i}$ is a balanced partitioning cover of $\\tubes_{\\rho_{i+1}}$, and hence $\\tubes_{\\rho_i}$ is a $2^J\\leq\\delta^{-\\eps}$ balanced partitioning cover of $\\tubes'$.",
+"labels": [],
+"refs": [
+"bigVolumeOrFineDivisions"
+],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0701",
+"unit": "bigVolumeOrKatzTaoAllScales",
+"role": "proof",
+"tex": "We claim that if $\\eps_1$ is chosen sufficiently small (depending on $N$ and $\\eps$), then the output $(\\tubes',Y')_\\delta$ of Lemma \\ref{bigVolumeOrFineDivisions} satisfies the Katz-Tao Convex Wolff Axioms at every scale with error $\\delta^{-\\eps}$. We verify this as follows. Since $(1-\\omega/100)^N<\\eps$, for each $\\rho\\in[\\delta,1]$ the interval $[\\rho,\\delta^{-\\eps}\\rho]$ contains at least one $\\rho_i$. We have already noted that $\\tubes_{\\rho_i}$ satisfies Item (i) from Definition \\ref{KatzTaoConvexWolffAtEveryScaleDefn}. It remains to verify Item (ii). Applying Lemma \\ref{KTWSubMultiplicativeTubes}, we have that for each index $i$,\n\\[\n\\CKT(\\tubes_i)\\lesssim \\prod_{j=i+1}^J \\delta^{-2\\eps_1}\\lesssim \\delta^{-2^{N+1}\\eps_1}.\n\\]\nWe will select $\\eps_1$ sufficiently small so that $\\CKT(\\tubes_i)\\leq \\delta^{-\\eps}$ for all sufficiently small $\\delta>0$. If $\\delta>0$ is not sufficiently small, then Conclusion (A) always holds, provided we select $\\kappa>0$ sufficiently small.\n\\end{proof}",
+"labels": [],
+"refs": [
+"KTWSubMultiplicativeTubes",
+"KatzTaoConvexWolffAtEveryScaleDefn",
+"bigVolumeOrFineDivisions"
+],
+"cites": [],
+"ml": 10750
+},
+{
+"id": "b0702",
+"unit": "improvingProp",
+"role": "proof",
+"tex": "\\begin{proof}[Proof of Proposition \\ref{improvingProp}]\nFix $\\omega,\\sigma>0$ and suppose that $\\cE(\\sigma,\\omega)$ is true. Let $\\eta_1$ be the output of Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm} with $\\omega/2$ in place of $\\eps$. Let $\\alpha_2,\\eta_2,c_2$ be the output of Lemma \\ref{bigVolumeOrKatzTaoAllScales} with $\\eta_1$ in place of $\\eps$. Then for every pair $(\\tubes,Y)_\\delta$ that is $\\delta^{\\eta_2}$ dense and satisfies $\\CKT(\\tubes)\\leq\\delta^{-\\eta_2}$, $\\FS(\\tubes)\\leq\\delta^{-\\eta_2}$, we have\n\\begin{equation}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\gtrsim \\delta^{\\omega - \\min(\\alpha_2,\\omega/2)}(\\#\\tubes)|T|\\Big((\\#\\tubes)|T|\\Big)^{-\\sigma}.\n\\end{equation}\nIn particular, we have that $\\cD(\\sigma,\\omega-g(\\sigma,\\omega))$ is true, where $g(\\sigma,\\omega) = \\min(\\alpha_2,\\omega/2)$.\n\\end{proof}",
+"labels": [],
+"refs": [
+"bigVolumeOrKatzTaoAllScales",
+"improvingProp",
+"katzTaoEveryScaleStickyKakeyaThm"
+],
+"cites": [],
+"ml": 9250
+},
+{
+"id": "b0703",
+"unit": "frame:A",
+"role": "heading",
+"tex": "\\section{A grains decomposition for tubes in $\\RR^3$}\\label{guthGrainsDecompAppendix}",
+"labels": [
+"guthGrainsDecompAppendix"
+],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0704",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Our goal in this section is to prove Proposition \\ref{GuthGrainsProp}. For the reader's convenience, we reproduce it here. In what follows, recall that broadness is defined in Definition \\ref{broadnessDefnShading}. This definition assumes a small parameter $\\beta>0,$ which was defined in Section \\ref{broadnessSection}. In Section \\ref{broadnessSection}, an explicit value of $\\beta$ was chosen, which depends on $\\omega$ and $\\zeta$. In the results below, however, we will allow $\\beta$ to be any positive number (though in $\\mathbb{R}^n$, we will always have $\\beta\\in (0, n-1]$), and subsequent quantities (such as $\\eta$ and $K_1$) may depend on $\\beta$. In particular, the results proved in this section are applicable in Section \\ref{twoScaleGrainsSec}.",
+"labels": [],
+"refs": [
+"GuthGrainsProp",
+"broadnessDefnShading",
+"broadnessSection",
+"twoScaleGrainsSec"
+],
+"cites": [],
+"ml": 6000
+},
+{
+"id": "b0705",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "\\begin{GuthGrainsPropRepeat}\nLet $\\eps>0$. Then there exists $\\eta,\\kappa>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense and be broad with error $\\delta^{-\\eta}$. Suppose that the tubes in $\\tubes$ are contained in a common 1 tube $T_1$.\n\nThen there is a $\\delta^\\eps$ refinement $(\\tubes',Y')$ that is $\\delta^\\eps$ dense and is broad with error $\\leq\\kappa^{-1}\\delta^{-\\eps}$, and a number $\\mu\\geq 1$ so that $\\mu\\sum \\#\\tubes'_{Y'}(x)$ for each $x\\in \\bigcup_{\\tubes'} Y'(T)$. In addition, there is a number $c\\geq  \\kappa \\mu  \\delta^\\eps (\\delta\\#\\tubes)^{-1}$ and a pair $(\\mathcal{G},Y)_{\\delta\\times c\\times c}$, so that $(\\mathcal{G},Y)_{\\delta\\times c\\times c}$ is a robustly $\\delta^{\\eps}$-dense two-scale grains decomposition of $(\\tubes',Y')_\\delta$ wrt $\\{T_1\\}$ (the latter is a set consisting of a single 1 tube).\n\\end{GuthGrainsPropRepeat}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 7000
+},
+{
+"id": "b0706",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "To prove Proposition \\ref{GuthGrainsProp}, we shall repeatedly apply the Guth-Katz polynomial partitioning theorem \\cite{GuKa15} to decompose a (large portion of) $\\bigcup_{\\tubes} Y(T)$ into a union of thin neighbourhoods of semi-algebraic sets. This idea was first used by Guth \\cite{Gut16b, Gut18} in the context of the Fourier restriction problem, and later by Guth and the second author \\cite{GuZa18} in the context of the Kakeya problem.",
+"labels": [],
+"refs": [
+"GuthGrainsProp"
+],
+"cites": [
+"GuKa15",
+"GuZa18",
+"Gut16b",
+"Gut18"
+],
+"ml": 4000
+},
+{
+"id": "b0707",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Before stating this result precisely, we will need several definitions. First, recall that a \\emph{semi-algebraic set} is a set $S\\subset\\RR^n$ that is defined by a Boolean combination of polynomial equalities and inequalities.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0708",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "\\begin{defn}\nLet $\\rho>0$. A \\emph{semi-algebraic grain} of thickness $\\rho$ is a set of the form\n\\[\nG = N_{\\rho}(S),\n\\]\nwhere $S\\subset\\RR^3$ is a semi-algebraic set with $\\dim(S)\\leq 2$. If there exists a non-zero polynomial $Q\\colon\\RR^3\\to\\RR$ with $S\\subset Z(Q)$, then we say that $G$ is defined by a polynomial of degree at most $\\deg(Q)$.\n\\end{defn}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 7750
+},
+{
+"id": "b0709",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Next, we recall the following result of Wongkew \\cite{Won93}, which allows us to bound the volume of a semi-algebraic grain.",
+"labels": [],
+"refs": [],
+"cites": [
+"Won93"
+],
+"ml": 2000
+},
+{
+"id": "b0710",
+"unit": "WonkewThm",
+"role": "statement",
+"tex": "\\begin{thm}\\label{WonkewThm}\nLet $Z=Z(Q)\\subset\\RR^n$ be an algebraic variety of dimension $d$. Let $B\\subset\\RR^n$ be a ball of radius $r$. Then there exists a constant $K$ depending only on $n$ so that for all $0<\\rho\\leq r$,\n\\[\n|N_{\\rho}(Z\\cap B)|\\leq K (\\deg Q)^n \\rho^{n-d}r^d.\n\\]\n\\end{thm}",
+"labels": [
+"WonkewThm"
+],
+"refs": [],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0711",
+"unit": "wonkewCor",
+"role": "statement",
+"tex": "\\begin{cor}\\label{wonkewCor}\nLet $G\\subset\\RR^3$ be a semi-algebraic grain of thickness $\\rho$ that is defined by a polynomial of degree at most $D$. Then\n\\[\n|G| \\lesssim D^3\\ \\rho\\ \\operatorname{diam}(G)^2.\n\\]\n\\end{cor}",
+"labels": [
+"wonkewCor"
+],
+"refs": [],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0712",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Next, we will need the following grains decomposition result, which is similar to Proposition 3.2 from \\cite{GuZa18}.",
+"labels": [],
+"refs": [],
+"cites": [
+"GuZa18"
+],
+"ml": 1000
+},
+{
+"id": "b0713",
+"unit": "grainsDecompProp",
+"role": "statement",
+"tex": "\\begin{prop}\\label{grainsDecompProp}\nLet $\\eps>0$. Then there exists $K_\\eps>0$ so that the following holds. Let $E\\subset B(0,1)\\subset\\RR^3$ be open. Then there exists\n\\begin{itemize}\n\t\\item A set $\\mathcal{G}$ of semi-algebraic grains of thickness $100\\delta$, each of which has diameter $\\leq K_\\eps (\\#\\mathcal{G})^{-1/3}$ and is defined by a polynomial of degree at most $K_\\eps$.\n\n\t\\item For each $G \\in\\mathcal{G}$, a set $E_G \\subset E\\cap G$. The sets $\\{  E_G \\colon G\\in\\mathcal{G}\\}$ are disjoint.\n\\end{itemize}\nFurthermore, we have\n\t\\[\n\t\t\\sum_{G\\in\\mathcal{G}}|E_G| \\geq K_\\eps^{-1} \\delta^\\eps |E|,\n\t\\]\n\tand for each $G\\in\\mathcal{G}$ we have\n\t\\[\n\t\tK_\\eps^{-1} \\delta^\\eps\\frac{|E|}{\\#\\mathcal{G}}\\leq |E_G| \\leq K_\\eps \\delta^{-\\eps}\\frac{|E|}{\\#\\mathcal{G}}.\n\t\\]\nFinally, for every $\\delta$ tube $T$, we have\n\\begin{equation}\\label{countNumberOfEGintersectT}\n\\#\\{G\\in\\mathcal{G}\\colon T\\cap E_G\\neq\\emptyset\\} \\leq K_\\eps \\delta^{-\\eps}(\\#\\mathcal{G})^{1/3}.\n\\end{equation}\n\\end{prop}",
+"labels": [
+"grainsDecompProp",
+"countNumberOfEGintersectT"
+],
+"refs": [],
+"cites": [],
+"ml": 21250
+},
+{
+"id": "b0714",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "The above result is essentially Proposition 3.2 from \\cite{GuZa18}, except that the result in \\cite{GuZa18} does not require that the grains in $\\mathcal{G}$ have diameter at most $K_\\eps(\\#\\mathcal{G})^{-1/3}$. Adding this latter property is straightforward --- we simply add additional partitioning planes in the $e_1,e_2,$ and $e_3$ directions at each partitioning step.",
+"labels": [],
+"refs": [],
+"cites": [
+"GuZa18"
+],
+"ml": 3000
+},
+{
+"id": "b0715",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Using Proposition \\ref{grainsDecompProp}, we have the following structure theorem about arrangements of tubes.",
+"labels": [],
+"refs": [
+"grainsDecompProp"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0716",
+"unit": "grainsDecompBroad",
+"role": "statement",
+"tex": "\\begin{lem}\\label{grainsDecompBroad}\nLet $\\eps,\\beta>0$. Then there exists $K,\\eta>0$ so that the following holds.  Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense and broad with error $\\delta^{-\\eta}$ (and exponent $\\beta$). Suppose there is a number $\\mu$ so that $\\#\\tubes_Y(x)\\in[\\mu,2\\mu)$ for all $x\\in\\bigcup_{T\\in\\tubes}Y(T)$. Then there exists the following:\n\\begin{itemize}\n\t\\item A $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ of $(\\tubes,Y)_\\delta$.\n\t\\item A partition $E = E_1\\sqcup \\ldots E_N$ of $\\bigcup_{\\tubes}Y'(T)$.\n\\end{itemize}\nThese objects have the following properties:\n\\begin{itemize}\n\t\\item[(a)]\n\t\\begin{itemize}\n\t\t\\item[(i)]\n\t\\begin{equation}\\label{boundOnN}\n\t\t1\\leq N\\leq K\\delta^{-\\eps} \\big(\\delta \\mu^{-1}\\ \\#\\tubes\\big)^3.\n\t\\end{equation}\n\t\\item [(ii)] $r\\geq K^{-1}\\delta^{\\eps}N^{-1/3}$.\n\\end{itemize}\n\n\t\\item[(b)] Each set $E_i$ has diameter at most $2r$, and volume\n\t\\begin{equation}\\label{upperLowerBdVolumeEi}\n\t\tK^{-1} N^{-1} \\delta^{\\eps} \\Big| \\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq |E_i| \\leq K \\delta \\big(\\operatorname{diam}(E_i)\\big)^2.\n\t\\end{equation}\n\t\\item[(c)]  $(\\tubes',Y')_\\delta$ is broad with error $K\\delta^{-\\eps}$ (and exponent $\\beta$), and $\\#\\tubes'_{Y'}(x)\\geq K^{-1}\\delta^\\eps\\mu$ for each $x\\in\\bigcup_{T\\in\\tubes'}Y'(T)$.\n\t\\item[(d)] For each $T\\in\\tubes'$,  there exists a set $\\{T^{(j)}\\}$ of pairwise $100r$-separated tube segments $T^{(j)}\\subset T$, each of length $r$. This set has the following properties:\n\t\\begin{itemize}\n\n\t\\item[(i)] Each segment $T^{(j)}$ intersects $Y'(T)$, and $Y'(T)\\subset \\bigsqcup T^{(j)}$.\n\n\t\\item[(ii)] If $T^{(j)}$ is a tube-segment, then $T^{(j)}\\cap Y'(T)$ intersects exactly one set $E_i$.\n\\end{itemize}\n\n\\end{itemize}\n\\end{lem}",
+"labels": [
+"grainsDecompBroad",
+"boundOnN",
+"upperLowerBdVolumeEi"
+],
+"refs": [],
+"cites": [],
+"ml": 24500
+},
+{
+"id": "b0717",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\begin{proof}\n$\\phantom{1}$\\\\\n\\noindent {\\bf Step 1.}\nLet $\\eps_1$ be a small quantity to be chosen below.  Let $\\tubes_1 = \\{T\\in\\tubes\\colon |Y(T)|\\geq \\frac{1}{2}\\delta^{\\eta}|T|\\}$, and let $Y_1$ be the restriction of $Y$ to $\\tubes_1$. Then $(\\tubes_1,Y_1)_\\delta$ is a $(1/2)$-refinement of $(\\tubes,Y)_\\delta$. Apply Proposition \\ref{grainsDecompProp} to $E = \\bigcup_{T\\in\\tubes_1}Y_1(T)$ with $\\eps_1$ in place of $\\eps$, and let $\\mathcal{G}$ and $\\{E_G\\colon G\\in\\mathcal{G}\\}$ be the output of that Proposition.",
+"labels": [],
+"refs": [
+"grainsDecompProp"
+],
+"cites": [],
+"ml": 4500
+},
+{
+"id": "b0718",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "For each $T\\in\\tubes_1$, there are at most $K_{\\eps_1}\\delta^{-\\eps_1}(\\#\\mathcal{G})^{1/3}$ grains $G\\in\\mathcal{G}$ for which $T\\cap E_G\\neq\\emptyset$. Define the set of ``significant'' grains\n\\[\n\\mathcal{G}_{T, \\operatorname{sig}}=\\big\\{G\\in\\mathcal{G}\\colon |T\\cap E_G| \\geq (\\frac{1}{2}|Y_1(T)|)\\big(K_{\\eps_1}\\delta^{-\\eps_1}(\\#\\mathcal{G})^{1/3}\\big)^{-1}\\big\\}.\n\\]\nThen\n\\[\n\\Big| Y_1(T) \\cap \\bigsqcup_{G\\in \\mathcal{G}_{T, \\operatorname{sig}}} E_G\\Big| \\geq \\frac{1}{2}|Y_1(T)|.\n\\]",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 12500
+},
+{
+"id": "b0719",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Each set $Y_1(T)\\cap E_G$ is contained in a sub-tube of length $\\diam(T\\cap E_G)$, and we have\n\\[\n\\delta^{\\eta+\\eps_1}K_{\\eps_1}^{-1}(\\#\\mathcal{G})^{-1/3} \\lesssim \\diam(T\\cap E_G)\\leq K_{\\eps_1}(\\#\\mathcal{G})^{-1/3}.\n\\]\nThe first inequality follows from the volume bound $|T\\cap E_G|\\gtrsim \\delta^{\\eta+\\eps_1}|T|K_{\\eps_1}^{-1} (\\#\\mathcal{G})^{-1/3}$, while the second follows from the diameter bound on $G$ coming from Proposition \\ref{grainsDecompProp}.",
+"labels": [],
+"refs": [
+"grainsDecompProp"
+],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0720",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Define \\begin{equation} \\label{eq: rA5}\n\t r = \\kappa \\delta^{\\eta+\\eps_1}K_{\\eps_1}^{-1}(\\#\\mathcal{G})^{-1/3},\n\t\\end{equation}  where $\\kappa\\sim 1$ is chosen so that each set $T\\cap E_G$ has diameter at least $r$. Then for each grain $G\\in\\mathcal{G}_{T, \\operatorname{sig}}$, we can choose a sub-tube $T_G\\subset T$ of length $r$, so that\n\\begin{equation}\\label{bigVolumeBdInsideTG}\n|T_G\\cap E_G| \\gtrsim \\delta^{\\eta+\\eps_1}K_{\\eps_1}^{-2}|T\\cap E_G| \\gtrsim\n\\delta^{2\\eta+2\\eps_1}K_{\\eps_1}^{-3}|T|(\\#\\mathcal{G})^{-1/3} \\gtrsim \\delta^{\\eta + \\eps_1}K_{\\eps_1}^{-2} r|T|.\n\\end{equation}\nFurthermore, we can choose these sub-tubes so that every pair of sub-tubes in the set $\\{T_G\\colon G\\in \\mathcal{G}_{T, \\operatorname{sig}}\\}$ either coincide or are interior-disjoint.",
+"labels": [
+"eq: rA5",
+"bigVolumeBdInsideTG"
+],
+"refs": [],
+"cites": [],
+"ml": 12500
+},
+{
+"id": "b0721",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Since the sets $\\{E_G\\}$ are disjoint, the volume bound \\eqref{bigVolumeBdInsideTG} says that for each tube $T$, at most $\\delta^{-\\eta - \\eps_1}K_{\\eps_1}^{2}$ tubes from the set $\\{T_G  \\colon G\\in \\mathcal{G}_{T, \\operatorname{sig}}\\}$ can pairwise coincide (the sets $T_G$ are sub-tubes of $T$, as described previously). Thus for each $T\\in\\tubes_1$, we can select a set $Y_2(T)\\subset Y_1(T)$ with the following properties:\n\\begin{itemize}\n\t\\item\n\t\\[\n\t|Y_2(T)|\\gtrsim \\delta^{2\\eta+2\\eps_1}K_{\\eps_1}^{-4}|Y_1(T)|.\n\t\\]\n\t(This follows from the first inequality in \\eqref{bigVolumeBdInsideTG}, plus the fact that at most $\\delta^{\\eta + \\eps_1}K_{\\eps_1}^{-2}$ can coincide).\n\t\\item There is a set $\\{T^{(j)}\\}$ of sub-tubes of $T$, each of length $r$. These tubes are $100r$ separated. Each of these sub-tubes $T^{(j)}$ intersects $Y_2(T)$, and for each sub-tube $T^{(j)}$ there is exactly one $G\\in\\mathcal{G}$ for which $Y_2(T)\\cap T^{(j)}\\cap E_G\\neq\\emptyset$.\n\\end{itemize}",
+"labels": [],
+"refs": [
+"bigVolumeBdInsideTG"
+],
+"cites": [],
+"ml": 11750
+},
+{
+"id": "b0722",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0723",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 2.}\nIn Step 1 we processed the tubes. In this step, we will process the grains in $\\mathcal{G}$. Fix a grain $G$. Cover $G$ by boundedly overlapping balls $\\{B_i\\}$ of radius $2r$ (recall that $r$ was defined in Step 1).\nWe will select a $100r$-separated subset of $\\{B_i\\}$ (after re-indexing, we will denote this set by $\\{B_i\\}_{i=1}^M$ for some $M=M(G)\\geq 1$) so that\n\\begin{equation}\\label{sufficientMassPreservedInsideSmallerBalls}\n\\sum_{i=1}^M \\sum_{T\\in\\tubes_1}|Y_2(T)\\cap E_G\\cap  B_i| \\gtrsim \\sum_{T\\in\\tubes_1}|Y_2(T)\\cap E_G|.\n\\end{equation}\nSince the balls are $100r$-separated, each sub-tube $T^{(j)}$ of length $r$ intersects at most one ball. Thus for each $T\\in\\tubes_1$ and each sub-tube $T^{(j)}$, there is at most one ball $B_i$ from the above collection for which $Y_2(T)\\cap T^{(j)}\\cap E_G \\cap B_i\\neq\\emptyset$.",
+"labels": [
+"sufficientMassPreservedInsideSmallerBalls"
+],
+"refs": [],
+"cites": [],
+"ml": 10750
+},
+{
+"id": "b0724",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "We perform the above operation for each $G\\in\\mathcal{G}$. Let $\\mathcal{G}'$ be the union of sets $\\{B_i\\cap G\\colon i = 1,\\ldots, M(G)\\}$, as $G$ ranges over the grains in $\\mathcal{G}$. For each $G'\\in\\mathcal{G}'$, define $E_{G'} = G'\\cap E_G$, where $G\\in\\mathcal{G}$ is the (unique) grain that gave rise to $G'$. We have that the sets $\\{E_{G'}\\colon G'\\in\\mathcal{G}\\}$ are disjoint.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0725",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Define $Y_3(T) = Y_2(T)\\cap \\bigcup_{G'\\in\\mathcal{G}'}E_{G'}$. By \\eqref{sufficientMassPreservedInsideSmallerBalls} we have that $(\\tubes_1,Y_3)_\\delta$ is a $\\gtrsim 1$ refinement of $(\\tubes_1,Y_2)_{\\delta}$, which in turn is a $\\gtrsim  \\delta^{2\\eta+2\\eps_1}K_{\\eps_1}^{-4}$ refinement of $(\\tubes,Y)_\\delta$. Furthermore, for each $T\\in\\tubes_1$ it is still the case that there is a set of $100r$-separated sub-tubes $\\{T^{(j)}\\}$, each of which has length $r$ and intersects $Y_3(T)$  (indeed, any sub-tubes $T^{(j)}$ from the previous collection that fail to intersect $Y_3(T)$ can be discarded), so that for each sub-tube $T^{(j)}$, there is exactly one $G'\\in\\mathcal{G}'$ with $T^{(j)}\\cap E_{G'}\\neq\\emptyset$.",
+"labels": [],
+"refs": [
+"sufficientMassPreservedInsideSmallerBalls"
+],
+"cites": [],
+"ml": 5000
+},
+{
+"id": "b0726",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0727",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 3.}\nLet $\\mu'\\leq\\mu$ and let $(\\tubes_1,Y_4)_\\delta$ be a $\\gtrapprox_\\delta1$ refinement  (we use $\\gtrapprox_\\delta$ to absorb the $K_{\\eps_1}^{-4}$ factor) of $(\\tubes_1,Y_3)_\\delta$ with the property that $\\#(\\tubes_1)_{Y_4}(x)\\sim\\mu'$ for each $x\\in\\bigcup_{T\\in\\tubes_1}Y_4(T)$. Since $(\\tubes_1,Y_4)_\\delta$ is a $\\approx_\\delta \\delta^{2\\eta+2\\eps_1}$ refinement of $(\\tubes,Y)_\\delta$, we have \\begin{equation} \\label{eq: mu'A5}\n\t\\mu'\\gtrapprox_\\delta \\delta^{2\\eta+2\\eps_1} \\mu,\n\t\\end{equation}  and hence $(\\tubes_1,Y_4)_\\delta$ is broad with error $\\lessapprox_\\delta \\delta^{-3\\eta-2\\eps_1}$ and exponent $\\beta$. We will select $\\eta$ and $\\eps_1$  sufficiently small, and $K$ sufficiently large so that $(\\tubes_1,Y_4)_\\delta$ is broad with error $\\leq K\\delta^{-\\eps}$, and $\\mu' \\geq K^{-1}\\delta^{\\eps}\\mu$ (c.f.~Conclusion (c) from Proposition \\ref{grainsDecompBroad}).",
+"labels": [
+"eq: mu'A5"
+],
+"refs": [
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 9750
+},
+{
+"id": "b0728",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "For each $G'\\in\\mathcal{G}'$, define $E'_{G'}=E_{G'}\\cap\\bigcup_{T\\in\\tubes_1}Y_4(T)$. After dyadic pigeonholing, we can select a set $\\mathcal{G}''\\subset\\mathcal{G}'$ so that $|E'_{G'}|$ is the same (up to a factor of 2) for each $G'\\in\\mathcal{G}''$. For each $T\\in\\tubes_1$, define $Y_5(T) = Y_4(T)\\cap\\bigcup_{G''\\in\\mathcal{G}''}E'_{G''}$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0729",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Define $N = \\#\\mathcal{G}''$. Abusing notation, we will enumerate the elements of $\\{E'_{G''}\\colon G''\\in\\mathcal{G}''\\}$ as $E_1,\\ldots,E_N$.  Since $\\#\\tubes_Y(x)\\sim \\mu$ and   $K_{\\eps_1}^{-1} \\delta^{\\eps_1} \\frac{|E|}{\\#\\mathcal{G}} \\leq |E_G|\\leq K_{\\eps_1} \\delta^{-\\eps_1} \\frac{|E|}{\\#\\mathcal{G}}$ for each $G\\in \\mathcal{G}$ (the latter is true since $\\mathcal{G}$ was the output of Proposition~\\ref{grainsDecompProp}), we have\n\\begin{equation}\\label{eq: lowerbdN}\n\\#\\mathcal{G}\\geq \tN=\\#\\mathcal{G}''\\gtrapprox_{\\delta} \\delta^{2\\eps_1} \\#\\mathcal{G}.\n\t\\end{equation}",
+"labels": [
+"eq: lowerbdN"
+],
+"refs": [
+"grainsDecompProp"
+],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0730",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Define $\\tubes'=\\tubes_1$ and $Y'(T) = Y_5(T)$. This choice of $(\\tubes',Y')_\\delta$ satisfies Conclusion (c) from Proposition \\ref{grainsDecompBroad}.",
+"labels": [],
+"refs": [
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0731",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "We have\n\\[\n\\bigcup_{T\\in\\tubes'}Y'(T) = \\bigsqcup_{i=1}^N E_i,\n\\]\nand if the constant $K=K(\\eps_1)$ (recall that $\\eps_1$ depends on $\\eps$) is chosen sufficiently large, then for for each index $i=1,\\ldots,N$ we have\n\\[\nN^{-1}\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big|\\lessapprox_\\delta N^{-1}\\Big|\\bigcup_{T\\in\\tubes'}Y'(T)\\Big| \\lesssim |E_i| \\leq K \\delta (\\operatorname{diam}(E_i))^2,\n\\]\nwhere the final inequality is Corollary \\ref{wonkewCor}. Thus we have established Conclusion (b) from Proposition \\ref{grainsDecompBroad}. Recall that for each $T\\in\\tubes'$, we have a set $\\{T^{(j)}\\}$ of tube-segments, each of which has length $r$. These segments are $100r$-separated. Discarding segments if necessary, we may suppose that each tube segment $T^{(j)}$ intersects $Y'(T)$. It is still the case that for each surviving tube segments, there is exactly one index $i$ so that $Y'(T)\\cap T^{(j)}\\cap E_i\\neq\\emptyset$. This establishes Conclusions (d.i) and (d.ii).",
+"labels": [],
+"refs": [
+"grainsDecompBroad",
+"wonkewCor"
+],
+"cites": [],
+"ml": 15500
+},
+{
+"id": "b0732",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0733",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 4.}\nIt remains to establish Conclusion (a) from Proposition \\ref{grainsDecompBroad}. We begin with Conclusion (a.i), i.e.~we must show that $N$ satisfies Inequality \\eqref{boundOnN}.  In Step 3 we established Conclusion (d.ii). Combining this with \\eqref{eq: rA5} and  \\eqref{eq: lowerbdN}, we conclude that for each $T\\in\\tubes$, there are  $\\lessapprox_{\\delta}  \\delta^{-2\\eps_1}N^{1/3}$ indices $i$ for which $Y'(T)\\cap E_i\\neq\\emptyset$. Thus by pigeonholing, there is an index $i$ so that\n\\[\n\\{\\#T\\in\\tubes\\colon Y'(T)\\cap E_i\\neq\\emptyset\\} \\lessapprox_{\\delta}  \\delta^{-2\\eps_1}N^{-2/3}(\\#\\tubes).\n\\]\nFix this index $i$, and denote the above set by $\\tubes_i$.  We have\n\\begin{equation}\\label{estimateNuMeasure}\n\\nu\\big( \\{(x,T,T')\\in E_i \\times \\tubes_i^2\\colon x \\in Y'(T)\\cap Y'(T'),\\ \\angle(\\operatorname{dir}(T),\\operatorname{dir}(T))\\gtrapprox_\\delta \\delta^{ ( 3\\eta+2\\eps_1)/\\beta}\\big\\} \\lessapprox_{\\delta}  \\delta^{3-(3\\eta+2\\eps_1)/\\beta}(\\#\\tubes_i)^2,\n\\end{equation}\nwhere $\\nu$ denotes the product of Lebesgue measure on $E_i$ with counting measure on $\\tubes_i^2$. The above inequality is justified by the observation that for each pair $T,T'\\in\\tubes_i$ with $\\angle(\\operatorname{dir}(T),\\operatorname{dir}(T'))\\geq \\delta^{( 3\\eta+2\\eps_1)/\\beta}$, we have $|T\\cap T'|\\lesssim \\delta^{3-( 3\\eta+2\\eps_1)/\\beta}$.",
+"labels": [
+"estimateNuMeasure"
+],
+"refs": [
+"boundOnN",
+"eq: lowerbdN",
+"eq: rA5",
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 15500
+},
+{
+"id": "b0734",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "On the other hand, we have $|E_i| \\gtrapprox_\\delta  \\delta^{\\eps_1}N^{-1}\\big(\\mu^{-1}\\delta^2(\\#\\tubes)\\big)$, and since $(\\tubes',Y')_\\delta$ is broad with error $\\lessapprox_\\delta \\delta^{-( 3\\eta+2\\eps_1)}$, we have that for each $x\\in E_i$ there are $\\gtrsim (\\mu')^2$ pairs $T,T'\\in\\tubes_i$ so that $(x,T,T')$ is in the above set. We conclude that by \\eqref{eq: mu'A5},\n\\begin{equation*}\n\\begin{split}\n\\mu\\delta^{2+ 6\\eta+4\\eps_1}N^{-1}(\\#\\tubes) &\\lessapprox_\\delta  (\\mu')^2 \\cdot\\Big( \\delta^{4\\eta+2\\eps_1}N^{-1}\\mu'^{-1}\\delta^2(\\#\\tubes)\\Big) \\lesssim \\textrm{LHS}\\ \\eqref{estimateNuMeasure}\\\\\n& \\lesssim \\textrm{RHS}\\ \\eqref{estimateNuMeasure} = \\delta^{-(3\\eta+2\\eps_1)/\\beta+3} (\\#\\tubes_i)^2 \\lesssim K_{\\eps_1}^2 \\delta^{-(3\\eta+2\\eps_1)/\\beta -4\\eps_1+3}N^{-4/3}(\\#\\tubes)^2.\n\\end{split}\n\\end{equation*}\nRe-arranging, we have\n\\[\nN^{1/3} \\lessapprox_\\delta K_{\\eps_1}^2 \\mu^{-1}\\delta^{-(3\\eta+2\\eps_1)/\\beta - 6\\eta- 8\\eps_1+1}(\\#\\tubes).\n\\]\nThe claimed bound on $N$ now follows by selecting $3\\eta+2\\eps_1<\\eps \\beta/20$, and choosing $K$ appropriately.",
+"labels": [],
+"refs": [
+"eq: mu'A5",
+"estimateNuMeasure"
+],
+"cites": [],
+"ml": 13500
+},
+{
+"id": "b0735",
+"unit": "grainsDecompBroad",
+"role": "proof",
+"tex": "Finally,  Conclusion (a.ii) follows from the definition of $r$ and \\eqref{eq: lowerbdN}.\n\\end{proof}",
+"labels": [],
+"refs": [
+"eq: lowerbdN"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0736",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Lemma \\ref{grainsDecompBroad} says nothing about the shape of the sets $\\{E_i\\}$. The next result will help us show that a substantial portion of each set $E_i$ must be contained in the $\\delta$ neighbourhood of a plane.   The idea is that since the volume of $E_{i}$ is small, each point $x\\in E_i$ is broad, and $E_i\\cap T$ is dense for each tube $T\\in \\tubes_i$,  we can find many ``triangles'' formed by three tubes from $\\tubes_i$ that pairwise intersect at distinct points. Since every triple of lines that pairwise intersect at distinct points must be coplanar, this in turn forces a significant subset of  $E_i$ to be planar.",
+"labels": [],
+"refs": [
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 6000
+},
+{
+"id": "b0737",
+"unit": "EiContainedInPlane",
+"role": "statement",
+"tex": "\\begin{lem}\\label{EiContainedInPlane}\nLet $\\eps,\\beta>0$. Then there exists $\\kappa,\\eta>0$ so that the following holds.  Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense and broad with error $\\leq \\delta^{-\\eta}$ (and exponent $\\beta$). Suppose that\n\\[\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq \\delta^{1-\\eta}.\n\\]\nThen there is a plane $\\Pi$ so that if we define $\\tubes'=\\{T\\in\\tubes\\colon T\\subset N_{2\\delta}(\\Pi)\\}$, then there is a shading $\\{Y'(T)\\colon T\\in\\tubes'\\}$ and a number $\\mu$ so that\n\\begin{itemize}\n\t\\item[(a)] $\\#\\tubes'_{Y'}(x)\\sim\\mu$ for each $x\\in\\bigcup_{T\\in\\tubes'}Y'(T)$.\n\\item[(b)]\n\t\\begin{equation}\\label{mostMassInPlane}\n\t\\sum_{T\\in\\tubes'}|Y'(T)|  \\geq \\kappa \\delta^{\\eps}\\sum_{T\\in\\tubes}|Y(T)|.\n\t\\end{equation}\n\\item[(c)]\n\\begin{equation}\\label{planeMostlyFull}\n\\Big|\\bigcup_{T\\in\\tubes'}Y'(T)\\Big| \\geq \\kappa\\delta^{1+\\eps},\n\\end{equation}\n\\end{itemize}\n\\end{lem}",
+"labels": [
+"EiContainedInPlane",
+"mostMassInPlane",
+"planeMostlyFull"
+],
+"refs": [],
+"cites": [],
+"ml": 19250
+},
+{
+"id": "b0738",
+"unit": "EiContainedInPlane",
+"role": "proof",
+"tex": "\\begin{proof}\nFirst, after dyadic pigeonholing and replacing $(\\tubes,Y)_\\delta$ by a refinement, we may suppose that there is a number $\\mu$ so that $\\#\\tubes_Y(x)\\sim \\mu$ for all $x\\in\\bigcup_{T\\in\\tubes}Y(T)$; we still have that $(\\tubes,Y)_\\delta$ is $\\gtrapprox_\\delta\\delta^\\eta$ dense, and $(\\tubes,Y)_\\delta$ is broad with error $\\lessapprox_\\delta \\delta^{-\\eta}$. Observe that\n\\[\n\\delta^{2+\\eta}(\\#\\tubes) \\lessapprox_\\delta \\sum_{T\\in\\tubes}|Y(T)| \\lesssim \\mu\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq \\delta^{1-\\eta}\\mu,\n\\]\nand thus\n\\begin{equation}\\label{numberOfTubesBound}\n\\#\\tubes \\lessapprox_\\delta \\delta^{-1-2\\eta}\\mu.\n\\end{equation}\nDefine\n\\begin{equation*}\n\\begin{split}\n\\tubes'&=\\{T\\in\\tubes\\colon |Y(T)|\\geq \\delta^{2\\eta}|T|\\},\\\\\nE & = \\{x\\in\\RR^3\\colon \\#\\tubes'_Y(x) \\geq \\delta^{2\\eta}\\mu\\},\\\\\n\\tubes''&=\\{T\\in\\tubes\\colon |Y(T)\\cap E| \\geq \\delta^{4\\eta}|T|\\}.\n\\end{split}\n\\end{equation*}\nBy double-counting we have $\\#\\tubes''\\geq \\delta^{5\\eta}(\\#\\tubes)$.",
+"labels": [
+"numberOfTubesBound"
+],
+"refs": [],
+"cites": [],
+"ml": 19750
+},
+{
+"id": "b0739",
+"unit": "EiContainedInPlane",
+"role": "proof",
+"tex": "Note that for each $T_0\\in\\tubes''$ and each $x\\in Y(T_0)\\cap E$, there are $\\geq \\frac{1}{2} \\delta^{2\\eta}\\mu$ tubes $T\\in\\tubes'$ with $Y(T)\\cap Y(T_0)\\neq\\emptyset$ and $\\angle(\\dir(T),\\dir(T_0))\\geq\\delta^{3\\eta/\\beta}$; this is because there are $\\geq \\delta^{2\\eta}\\mu$ tubes $T\\in\\tubes'$ with $Y(T)\\cap Y(T_0)\\neq\\emptyset$, and by broadness at most $\\geq \\frac{1}{2} \\delta^{3\\eta}\\mu$ of the tubes passing through a point $x\\in\\RR^3$ can satisfy $\\angle(\\dir(T),v)\\leq \\delta^{3\\eta/\\beta}$ for any fixed vector $v$. In particular, for each tube $T_0$ of this type, there are at least $\\big(\\delta^{3\\eta}\\mu\\big)\\big(\\delta^{3\\eta/\\beta} \\delta^{-1}\\big)$ distinct tubes $T\\in\\tubes'$ with $T\\cap T_0\\neq\\emptyset$ and $\\angle(\\dir(T),\\dir(T_0))\\geq\\delta^{3\\eta/\\beta}$. Since each such $T\\in\\tubes'$ satisfies $Y(T)\\geq  \\delta^{2\\eta}|T|$ and $|T\\cap N_{\\delta^{10\\eta/\\beta}}(T_0)|\\leq \\frac{1}{2}\\delta^{2\\eta}|T|$, we conclude that for each tube $T_0$ of the type described above, we have\n\\[\n\\sum_{\\substack{T\\in\\tubes'\\\\ Y(T)\\cap Y(T_0)\\neq\\emptyset\\\\ \\angle(\\dir(T),\\dir(T_0))\\geq\\delta^{3\\eta/\\beta} }}|Y(T)\\backslash N_{\\delta^{10\\eta/\\beta}}(T_0)| \\gtrsim \\big(\\delta^{3\\eta+3\\eta/\\beta }\\mu\\delta^{-1}\\big)\\big( \\delta^{2\\eta}|T|\\big) \\gtrsim \\delta^{10\\eta/\\beta}\\delta\\mu.\n\\]\nOn the other hand,\n\\[\n\\Big| \\bigcup_{\\substack{T\\in\\tubes'\\\\ Y(T)\\cap Y(T_0)\\neq\\emptyset\\\\ \\angle(\\dir(T),\\dir(T_0))\\geq\\delta^{3\\eta/\\beta} }} Y(T)\\backslash N_{\\delta^{10\\eta/\\beta}}(T_0)\\Big| \\leq \\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq \\delta^{1-\\eta},\n\\]\nThus if we define $F_{T_0}$ to be the set of points $x\\in\\RR^3\\backslash N_{\\delta^{10\\eta/\\beta}}(T_0)$ satisfying\n\\[\n\\sum_{\\substack{T\\in\\tubes'\\\\ Y(T)\\cap Y(T_0)\\neq\\emptyset\\\\ \\angle(\\dir(T),\\dir(T_0))\\geq\\delta^{3\\eta/\\beta} }}\\chi_{Y(T)}(x) \\geq \\delta^{11\\eta/\\beta}\\mu,\n\\]\nthen $|F_{T_0}|\\geq\\delta^{11\\eta/\\beta+1}$ because $\\#\\tubes_Y(x)\\lesssim \\mu$. Since $(\\tubes,Y)_\\delta$ is broad with error $\\delta^{-\\eta}$, for each point $x\\in F_0$, there are $\\gtrsim (\\delta^{11\\eta/\\beta}\\mu)^2$ pairs $T,T'\\in\\tubes'$ satisfying\n\\begin{equation}\\label{goodPairTTPrime}\n\\begin{split}\n& Y(T)\\cap Y(T_0)\\neq\\emptyset,\\ Y(T')\\cap Y(T_0)\\neq\\emptyset,\\ Y(T)\\cap Y(T')\\neq\\emptyset, \\\\\n& \\angle(\\dir(T_0),\\dir(T))\\geq \\delta^{3\\eta/\\beta},\\  \\angle(\\dir(T_0),\\dir(T'))\\geq \\delta^{3\\eta/\\beta},\\ \\angle(\\dir(T),\\dir(T'))\\geq \\delta^{12\\eta/\\beta^2},\\\\\n& (T\\cap T') \\backslash N_{\\delta^{10\\eta/\\beta}}(T_0)\\neq\\emptyset.\n\\end{split}\n\\end{equation}",
+"labels": [
+"goodPairTTPrime"
+],
+"refs": [],
+"cites": [],
+"ml": 33000
+},
+{
+"id": "b0740",
+"unit": "EiContainedInPlane",
+"role": "proof",
+"tex": "For each such pair, we have $|Y(T)\\cap Y(T')|\\leq |T\\cap T'|\\lesssim \\delta^{3-12\\eta/\\beta^2}$. We conclude that for $T_0$ fixed, there are $\\gtrsim (\\delta^{11\\eta/\\beta}\\mu)^2(|F_{T_0}| / \\delta^{3-12\\eta/\\beta^2}) \\gtrsim \\delta^{23\\eta/\\beta^2}\\mu^2\\delta^{-2}$ distinct pairs $(T,T')$ satisfying \\eqref{goodPairTTPrime}. Thus  by \\eqref{numberOfTubesBound} there are $\\gtrsim \\delta^{23\\eta/\\beta^2}\\mu^2\\delta^{-2}(\\#\\tubes'')\\gtrapprox_\\delta \\delta^{24\\eta/\\beta^2}(\\#\\tubes')^2(\\#\\tubes)$ triples $(T_0,T_1,T_2)\\in \\tubes''\\times \\tubes'\\times \\tubes'$ that satisfy \\eqref{goodPairTTPrime}.",
+"labels": [],
+"refs": [
+"goodPairTTPrime",
+"numberOfTubesBound"
+],
+"cites": [],
+"ml": 4000
+},
+{
+"id": "b0741",
+"unit": "EiContainedInPlane",
+"role": "proof",
+"tex": "By pigeonholing, we can select a pair $(T,T')$ which is a member of $\\gtrapprox_\\delta \\delta^{24\\eta/\\beta^2}(\\#\\tubes)$ such triples. Fix this pair $T,T'$, and let $\\tubes_0$ denote the set of tubes $T_0$ so that $(T_0,T',T'')$ satisfies \\eqref{goodPairTTPrime}. We have the following:\n\\begin{itemize}\n\\item $T$ and $T'$ intersect, and make angle $\\gtrsim \\delta^{12\\eta/\\beta^2}$.\n\\item For each $T_0\\in\\tubes_0,$ we have that $Y(T_0)$ intersects both $T$ and $T'$, and makes angle $\\geq \\delta^{3\\eta/\\beta}$ with $T$ and $T'$.\n\\item $(T\\cap T') \\backslash N_{\\delta^{10\\eta/\\beta}}(T_0)\\neq\\emptyset$.\n\\end{itemize}\nThe above items imply that each $T_0\\in\\tubes_0$ is contained in the $\\delta^{1-100\\eta/\\beta^2}$ neighbourhood of a plane --- this is the plane spanned by the tubes $T$ and $T$ (the latter plane is technically not well defined, but is instead defined up to uncertainty $\\frac{\\delta}{\\angle(\\dir(T),\\dir(T'))}\\leq \\delta^{1-11\\eta/\\beta^2}$). In particular, there is a set of $\\lesssim \\delta^{200\\eta/\\beta^2}$ planes $\\{\\Pi_i\\}$ so that each $T_0\\in\\tubes_0$ is contained in the $2\\delta$ neighbourhood of some plane from this collection. By pigeonholing, we can select a plane $\\Pi$ so that\n\\[\n\\sum_{\\substack{T\\in\\tubes_0 \\\\ T \\subset N_{2\\delta}(\\Pi)}}|Y(T)|  \\gtrapprox_\\delta \\big(\\delta^{200\\eta/\\beta^2}\\big) \\big(\\delta^{2+2\\eta}\\big)\\big(\\delta^{24\\eta/\\beta^2}(\\#\\tubes)\\big) \\gtrapprox_\\delta \\delta^{300\\eta/\\beta^2}\\sum_{T\\in\\tubes}|Y(T)|.\n\\]",
+"labels": [],
+"refs": [
+"goodPairTTPrime"
+],
+"cites": [],
+"ml": 14750
+},
+{
+"id": "b0742",
+"unit": "EiContainedInPlane",
+"role": "proof",
+"tex": "Define $\\tubes'=\\{T\\in\\tubes\\colon T\\subset N_{2\\delta}(\\Pi)\\}$. By pigeonholing, we can select a number $\\mu'$ so that if we define the shading $Y'(T)=\\{x\\in Y(T)\\colon \\#\\tubes'_Y(x)\\sim\\mu'\\}$, then $(\\tubes',Y')_\\delta$ is an $\\approx_\\delta 1$ refinement of $(\\tubes',Y)_\\delta$. This gives Conclusions (a) with $\\mu'$ in place of $\\mu$ and (b). Finally, Conclusion (c) follows by a standard Cordoba-type $L^2$ argument (making use of the fact that $(\\tubes',Y')_\\delta$ is broad with error $\\delta^{-400\\eta/\\beta^2}$ and exponent $\\beta$).\n\\end{proof}",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 4000
+},
+{
+"id": "b0743",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "Next, we record the following re-scaled variant of Lemma \\ref{EiContainedInPlane}",
+"labels": [],
+"refs": [
+"EiContainedInPlane"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0744",
+"unit": "LemEiContainedInPlaneRescaled",
+"role": "statement",
+"tex": "\\begin{cor}\\label{LemEiContainedInPlaneRescaled}\nLet $\\eps,\\beta>0$. Then there exists $\\kappa,\\eta>0$ so that the following holds. Let $0<\\delta<r\\leq 1$ and let $B\\subset \\RR^3$ be a ball of radius $r$.  Let $(\\tubes,Y)_\\delta$ be broad with error $\\delta^{-\\eta}$  (and exponent $\\beta$). Suppose that $Y(T)\\subset B$ for each $T\\in\\tubes$, and $\\sum_{T\\in\\tubes}|Y(T)|\\geq\\delta^\\eta \\delta^2 r(\\#\\tubes)$. Suppose furthermore that the tubes in $\\tubes$ are contained in a 1 tube $T_1$, and that\n\\[\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq r^2 \\delta^{1-\\eta}.\n\\]\nThen there is a set $\\tubes'\\subset\\tubes$; a number $\\mu$; a shading $Y'(T)\\subset Y(T)$, $T\\in\\tubes'$; a prism $P$ of dimensions comparable to $\\delta\\times r\\times r$ so that each $T\\in\\tubes'$ satisfies $T\\cap P\\neq\\emptyset$, and $T$ exists $P$ through its long sides, in the sense of Remark \\ref{remarkLongEndsExitSquareGrain}. Furthermore, we have\n\\begin{itemize}\n\t\\item[(a)] $\\#\\tubes'_{Y'}(x)\\sim\\mu$ for each $x\\in\\bigcup_{T\\in\\tubes'}Y'(T)$.\n\\item[(b)]\n\\begin{equation}\\label{mostMassInPlaneInsideGrain}\n\\sum_{T\\in\\tubes'}|Y'(T)|\\geq \\kappa \\delta^\\eps\\sum_{T\\in\\tubes}|Y(T)|.\n\\end{equation}\n\\item[(c)]\n\\begin{equation}\\label{planeMostlyFullInsideGrain}\n\\Big|\\bigcup_{T\\in\\tubes'}Y'(T)\\Big|\\geq \\kappa \\delta^{1+\\eps}r^2.\n\\end{equation}\n\\end{itemize}\n\\end{cor}",
+"labels": [
+"LemEiContainedInPlaneRescaled",
+"mostMassInPlaneInsideGrain",
+"planeMostlyFullInsideGrain"
+],
+"refs": [
+"remarkLongEndsExitSquareGrain"
+],
+"cites": [],
+"ml": 22250
+},
+{
+"id": "b0745",
+"unit": "frame:A",
+"role": "fixed",
+"tex": "We are now ready to prove Proposition \\ref{GuthGrainsProp}. In brief, we use Lemma \\ref{grainsDecompBroad} to cover a substantial portion of $(\\tubes,Y)_\\delta$ by a union of disjoint sets $\\{E_i\\}$, and then we use Corollary \\ref{LemEiContainedInPlaneRescaled} to trap a substantial portion of each set $E_i$ in a prism $P_i$ of dimensions  comparable to $\\delta\\times r\\times r$, for an appropriately chosen diameter $r$.",
+"labels": [],
+"refs": [
+"GuthGrainsProp",
+"LemEiContainedInPlaneRescaled",
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 4000
+},
+{
+"id": "b0746",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "\\begin{proof}[Proof of Proposition \\ref{GuthGrainsProp}]\n$\\phantom{1}$\\\\\n{\\bf Step 1}.\nLet $\\delta_0, \\eps_1,\\eps_2$ be small numbers to be chosen below. We will select $\\delta_0$ very small compared to $\\eps_1$, $\\eps_1$ very small compared to $\\eps_{2}$, and $\\eta,\\kappa$ very small compared to $\\eps_1$. These numbers depend on $\\eps$ and $\\beta$. We may suppose that $\\delta\\leq\\delta_0$, or else the result is immediate provided we choose $\\kappa$ sufficiently small so that $\\kappa\\delta^\\eps(\\delta\\tubes)^{-1}\\leq\\delta$. In this case the set $\\mathcal{G}$ consists of $\\delta\\times\\delta\\times\\delta$ balls, and there is nothing to prove. Henceforth we shall assume that $\\delta\\leq\\delta_0$.",
+"labels": [],
+"refs": [
+"GuthGrainsProp"
+],
+"cites": [],
+"ml": 5500
+},
+{
+"id": "b0747",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "After dyadic pigeonholing and replacing $(\\tubes,Y)_\\delta$ by a $\\sim(\\log 1/\\delta)^{-1}$ refinement, we may suppose there exists a number $\\mu\\geq 1$ so that $\\#\\tubes_Y(x)\\in[\\mu,2\\mu)$ for every $x\\in\\bigcup_{T\\in\\tubes}Y(T)$; we still have that $(\\tubes,Y)_\\delta$ is broad with error $\\delta^{-\\eta}$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0748",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "Apply Lemma \\ref{grainsDecompBroad} to $(\\tubes,Y)_\\delta$ with $\\eps_1$ in place of $\\eps$ and $\\beta$ as above; we can do this, provided we select $\\eta>0$ sufficiently small depending on $\\eps_1$ and $\\beta$. Let $K_1, N$, $(\\tubes_1,Y_1)_\\delta$, and $E_1,\\ldots,E_N$ be the output of that lemma. In particular, $(\\tubes_1,Y_1)$ is broad with error $K_1 \\delta^{-\\eps_1}$. Note that by Item (a), we have\n\\begin{equation}\\label{lowerBdOnR}\nr \\geq K_1^{-2}\\delta^{2\\eps_1}(\\delta \\#\\tubes)^{-1}  \\mu.\n\\end{equation}",
+"labels": [
+"lowerBdOnR"
+],
+"refs": [
+"grainsDecompBroad"
+],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0749",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "Let $I_1$ denote the set of indices in $\\{1,\\ldots,N\\}$ for which\n\\[\n\\#\\{T\\in\\tubes_1 \\colon Y_1(T)\\cap E_i\\neq\\emptyset\\} \\leq 2  N^{-1}r^{-1}(\\#\\tubes),\n\\]\nand let $I_2$ denote the remaining indices. For each $T\\in\\tubes_1$, there are at most $(100 r)^{-1}$ sets $E_i$ for which $Y_1(T)\\cap E_i\\neq\\emptyset$. Thus",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0750",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "\\[\n\\#I_2 \\leq \\Big(  2N^{-1}r^{-1}(\\#\\tubes)\\Big)^{-1}\\sum_{T\\in\\tubes}\\#\\big(i\\colon Y_1(T)\\cap E_i\\neq\\emptyset \\big)\\leq N/2.\n\\]\nWe conclude that $\\#I_1\\geq N/2$. For each $i\\in I_1$, define\n\\[\n\\tubes^{(i)} = \\{T\\in\\tubes\\colon Y_1(T)\\cap E_i\\neq\\emptyset\\}.\n\\]\nWe have\n\\begin{equation*}\n\\begin{split}\n\\sum_{T\\in\\tubes^{(i)}}|Y_1(T)\\cap E_i|\n& \\geq K_1^{-1}\\delta^{\\eps_1} \\mu|E_i|\\\\\n&\\geq \\mu K_1^{-2}\\delta^{2\\eps_1} N^{-1} \\Big| \\bigcup_{T\\in\\tubes}Y(T)\\Big|\\\\\n&\\geq K_1^{-1}N^{-1}\\delta^{2\\eps_1+\\eta} (|T| \\#\\tubes)\\\\\n&\\geq K_1^{-2}\\delta^{2\\eps_1+\\eta}N^{-1}(N  r/2)(|T| \\# \\tubes^{(i)})\\\\\n& \\geq K_1^{-3}\\delta^{3\\eps_1+\\eta}(\\delta^2 r)(\\#\\tubes^{(i)}).\n\\end{split}\n\\end{equation*}\nIn the above, the first inequality used  Conclusion (c) of Lemma \\ref{grainsDecompBroad}; the second inequality used \\eqref{upperLowerBdVolumeEi}; the third inequality used the fact that $(\\tubes,Y)_\\delta$ is $\\delta^\\eta$ dense, and $\\#\\tubes_Y(x)\\sim\\mu$ for each $x\\in\\bigcup Y(T)$; and the fourth inequality used the fact that $i\\in I_1$.",
+"labels": [],
+"refs": [
+"grainsDecompBroad",
+"upperLowerBdVolumeEi"
+],
+"cites": [],
+"ml": 20250
+},
+{
+"id": "b0751",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "\\medskip",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 0
+},
+{
+"id": "b0752",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "\\noindent {\\bf Step 2}.\nBy \\eqref{upperLowerBdVolumeEi} we have $|E_i|\\leq K \\delta \\big(\\operatorname{diam}(E_i)\\big)^2$, and by Conclusion (b) of Lemma \\ref{grainsDecompBroad}, $\\diam(E_i)\\leq 2r$. Let $B_i$ be a ball of radius $r$ that contains $E_i$. For each $T\\in\\tubes^{(i)}$ define $Y^{(i)}(T) = Y_1(T) \\cap E_i \\subset B_i$. If $\\delta_0$ and $\\eps_1$ are chosen sufficiently small depending on $\\eps_2$ and $\\beta$, then   by Step 1,  $(\\tubes^{(i)},Y^{(i)})_\\delta$ satisfies the hypotheses of Corollary~\\ref{LemEiContainedInPlaneRescaled}. Applying this Corollary, we obtain a set $G_i$ comparable to a $\\delta\\times r\\times r$ prism; a number $\\mu_i$; a set $\\tubes^{(i)\\prime}\\subset\\tubes^{(i)}$; and a sub-shading $Y^{(i)\\prime}(T)\\subset Y^{(i)}(T),\\ T\\in\\tubes^{(i)\\prime}$, so that the following holds:\n\\begin{itemize}\n\t\\item Each $T\\in\\tubes^{(i)\\prime}$ intersects $G_i$ and exits $G_i$ through its long ends, in the sense of Remark \\ref{remarkLongEndsExitSquareGrain}.\n\t\\item\n\\[\n\\sum_{T\\in \\tubes^{(i)\\prime}}|Y^{(i)\\prime}(T)| \\geq \\kappa_2 \\delta^{\\eps_2}\\sum_{T\\in\\tubes^{(i)}}|Y^{(i)}(T)|.\n\\]\n\\item\n\\[\n\\Big| \\bigcup_{T\\in \\tubes^{(i)\\prime}}Y^{(i)\\prime}(T)\\Big| \\geq \\kappa_2 \\delta^{1+\\eps_2}r^2\\gtrsim \\kappa_2\\delta^{\\eps_2}|G_i|.\n\\]\n\\item For each $x\\in \\bigcup_{T\\in \\tubes^{(i)\\prime}}Y^{(i)\\prime}(T)$ we have $\\#\\tubes^{(i)\\prime}_{Y^{(i)\\prime}}(x)\\sim\\mu_i.$\n\\end{itemize}",
+"labels": [],
+"refs": [
+"LemEiContainedInPlaneRescaled",
+"grainsDecompBroad",
+"remarkLongEndsExitSquareGrain",
+"upperLowerBdVolumeEi"
+],
+"cites": [],
+"ml": 15500
+},
+{
+"id": "b0753",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "After dyadic pigeonholing, we can select a number $\\mu'$ and a set of indices $I_1'\\subset I_1$ so that $\\mu_i\\sim\\mu'$ for each $i\\in I_1'$. We will choose $\\mu'$ in such a way that if we define  $\\mathcal{G} = \\{G_i\\colon i\\in I_1'\\}$, define the shading\n\\[\nY(G_i) = \\bigcup_{T\\in \\tubes^{(i)\\prime}} Y^{(i)\\prime}(T),\n\\]\nand define the shading\n\\[\nY_2(T)=Y_1(T) \\cap \\bigcup_G Y(G),\n\\]\nwhere the union is taken over those $G\\in\\mathcal{G}$ for which $T\\in \\tubes^{(i)\\prime}$, then $(\\tubes_1,Y_2)_\\delta$ is a $\\gtrapprox_\\delta\\delta^{\\eps_2}$ refinement of $(\\tubes_1,Y_1)_\\delta$, and thus a $\\gtrapprox_{\\delta}\\delta^{\\eps_1+\\eps_2}$ refinement of $(\\tubes,Y)_\\delta$.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 12500
+},
+{
+"id": "b0754",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "Note that for each $G_i\\in\\mathcal{G}$, we have $Y(G_i)\\subset G_i\\cap E_i$, and thus the sets $\\{Y(G)\\colon G\\in\\mathcal{G}\\}$ are disjoint. Furthermore, $|Y_1(G)|\\geq\\kappa_2\\delta^{\\eps_2}|G_i|$, and thus $(\\mathcal{G},Y)_{\\delta\\times r\\times r}$ is $\\kappa_2\\delta^{\\eps_2}$ dense.",
+"labels": [],
+"refs": [],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0755",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "We have the following:\n\\begin{itemize}\n\\item[(i)] $\\bigcup_{\\tubes}Y_2(T) = \\bigsqcup_{G\\in\\mathcal{G}}Y(G)$.\n\\item[(ii)] If $Y_2(T)\\cap Y(G)\\neq\\emptyset$, then $T$ exits $G$ through its long ends, in the sense of in the sense of Remark \\ref{remarkLongEndsExitSquareGrain}.\n\\item[(iii)] If $Y_2(T)\\cap Y(G)\\neq\\emptyset$, then $Y_2(T)\\cap G \\subset Y(G)$.\n\\end{itemize}\nItem (iii) follows from the fact that if  $Y_2(T)\\cap Y(G_i)\\neq\\emptyset$  for some $G_i\\in\\mathcal{G}$ (recall that $G_i$ is a prism associated to a set $E_i$), then there is a length-$r$ sub-tube $T^{(j)}\\subset T$ so that $Y_2(T)\\cap T^{(j)}\\subset E_i\\subset Y(G_i)$. Since the sub-tubes $\\{T^{(j)}\\}$ associated to $T$ are $100r$ separated, and $\\operatorname{diam}(G)\\leq 10r$, we conclude that $T^{(j)}$ is the only sub-tube from the above collection that intersects $G$.",
+"labels": [],
+"refs": [
+"remarkLongEndsExitSquareGrain"
+],
+"cites": [],
+"ml": 9000
+},
+{
+"id": "b0756",
+"unit": "GuthGrainsProp",
+"role": "proof",
+"tex": "We conclude that $(\\mathcal{G}, Y)_{\\delta\\times r\\times r}$ is a robustly $\\kappa_2\\delta^{\\eps_2}$-dense two-scale grains decomposition of $(\\tubes_1,Y_2)_\\delta$ wrt the single 1-tube $\\{T_1\\}$. Finally, the desired bound on $r$ is given by \\eqref{lowerBdOnR}.\n\\end{proof}",
+"labels": [],
+"refs": [
+"lowerBdOnR"
+],
+"cites": [],
+"ml": 2000
+},
+{
+"id": "b0757",
+"unit": "frame:B",
+"role": "heading",
+"tex": "\\section{Wolff's hairbrush argument and the proof of Proposition \\ref{WolffHairbrush}}\\label{WolffHairbrushSec}",
+"labels": [
+"WolffHairbrushSec"
+],
+"refs": [
+"WolffHairbrush"
+],
+"cites": [],
+"ml": 3000
+},
+{
+"id": "b0758",
+"unit": "frame:B",
+"role": "fixed",
+"tex": "The goal of this section is to prove Proposition \\ref{WolffHairbrush}. We will restate it here in an expanded form.",
+"labels": [],
+"refs": [
+"WolffHairbrush"
+],
+"cites": [],
+"ml": 1000
+},
+{
+"id": "b0759",
+"unit": "frame:B",
+"role": "fixed",
+"tex": "\\begin{PropWolffHairbrushExpanded}\nFor all $\\eps>0$, there exists $\\kappa,\\eta>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^{\\eta}$ dense, with $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. Then\n\\begin{equation}\\label{desiredTubesBd}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big|\\geq \\kappa \\delta^{3/2+\\eps}(\\#\\tubes)^{1/2}.\n\\end{equation}\n\\end{PropWolffHairbrushExpanded}",
+"labels": [
+"desiredTubesBd"
+],
+"refs": [],
+"cites": [],
+"ml": 6750
+},
+{
+"id": "b0760",
+"unit": "WolffHairbrush",
+"role": "proof",
+"tex": "\\begin{proof}\nThe proof uses a standard ``bilinear'' or ``robust transversality'' argument to reduce to the case where a typical pair of intersecting tubes make large angle (i.e.~the unit vectors $\\operatorname{dir}(T)$ and $\\operatorname{dir}(T')$ are far from parallel), followed by Wolff's hairbrush argument. Since these arguments are covered in detail elsewhere (see e.g.~\\cite[\\S 2.4]{KaZa21}), we will just provide a brief sketch.",
+"labels": [],
+"refs": [],
+"cites": [
+"KaZa21"
+],
+"ml": 4500
+},
+{
+"id": "b0761",
+"unit": "WolffHairbrush",
+"role": "proof",
+"tex": "Fix $\\eps>0$ and let $\\eta>0$ be a small quantity to be chosen below. Let $(\\tubes,Y)_\\delta$ be $\\delta^{\\eta}$ dense, with $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. Applying standard reductions, we may replace $(\\tubes,Y)_\\delta$ by a $\\geq\\delta^{\\eta}$ dense refinement so that the following holds: There exists a number $\\theta\\in[\\delta,1]$ so that for each $x\\in \\bigcup_{T\\in\\tubes}Y(T)$, there is a vector $v = v(x)$ so that $\\angle(v, \\operatorname{dir}(T))\\leq\\theta$ for each $T\\in\\tubes$ with $x\\in Y(T)$, and for each unit vector $w\\in\\RR^3$ and each $r\\in[\\delta,\\theta]$, we have\n\\[\n\\#\\{T\\in\\tubes_Y(x),\\ \\angle(w, \\operatorname{dir}(T))\\leq r \\} \\leq (r/\\theta)^\\eta \\#\\tubes_Y(x).\n\\]\nFurthermore, there exists a balanced partitioning cover $\\tubes_\\theta$ of $\\tubes$, so that\n\\begin{equation}\\label{broadAtScaleTheta}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| = \\sum_{T_\\theta\\in\\tubes_\\theta}\\Big|\\bigcup_{T\\in\\tubes[T_\\theta]}Y(T)\\Big|.\n\\end{equation}\nAfter a further refinement, we may suppose that each set $\\tubes^{T_\\theta}$ is $\\delta^{3\\eta}$-dense. Note that $\\tubes^{T_\\theta}$ is a set of $\\delta/\\theta$ tubes that satisfies the broadness condition\n\\[\n\\#\\{T^{T_\\theta}\\in\\tubes^{T_\\theta}_{Y^{T_\\theta}}(x),\\ \\angle(w, \\operatorname{dir}(T^{T_\\theta}))\\leq r \\} \\leq r^\\eta \\big(\\#\\tubes^{T_\\theta}_{Y^{T_\\theta}}(x)\\big),\n\\]\nfor all unit vectors $w$ and all $r\\in[\\delta/\\theta,1]$. Thus a standard application of Wolff's hairbrush argument \\cite{Wol95} for 2-broad tubes shows that\n\\[\n\\Big|\\bigcup_{T^\\theta\\in\\tubes^{T_\\theta}}Y^{T_\\theta}(T^{T_\\theta})\\Big| \\gtrsim \\delta^{(5/3)(3\\eta)}(\\delta/\\theta)^{1/2}\\Big((\\delta/\\theta)(\\#\\tubes^{T_\\theta})\\Big)^{1/2}.\n\\]\nBy \\eqref{broadAtScaleTheta}, we conclude that\n\\[\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\gtrsim \\delta^{5\\eta}\\delta^{3/2}\\theta^{1/2}\\sum_{T_\\theta\\in\\tubes_\\theta}(\\#\\tubes^{T_\\theta})^{1/2}\\gtrsim \\delta^{5\\eta}\\delta^{3/2}\\theta^{1/2}(\\#\\tubes_\\theta)^{1/2}(\\#\\tubes^{1/2}).\n\\]\n\\eqref{desiredTubesBd} now follows from the observation that $\\#\\tubes[T_\\theta]\\leq \\theta \\FS(\\tubes)(\\#\\tubes)\\lessapprox_\\delta \\delta^{-2\\eta}\\theta (\\#\\tubes)$, and thus $\\#\\tubes_\\theta\\gtrapprox_\\delta \\delta^{2\\eta}\\theta^{-1}$.\n\\end{proof}",
+"labels": [
+"broadAtScaleTheta"
+],
+"refs": [
+"broadAtScaleTheta",
+"desiredTubesBd"
+],
+"cites": [
+"Wol95"
+],
+"ml": 31750
+}
+]

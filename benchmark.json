@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "name": "proof-golf-kakeya",
+  "tracks": [
+    {
+      "name": "pages",
+      "description": "Shorten the proof that every Kakeya set in R^3 has Minkowski and Hausdorff dimension 3 (Wang and Zahl, arXiv 2502.17655), one page at a time. An entry patches, removes or adds results of the protected paper and must print at least one page (54 lines at a standard 10 pt format) less than the accepted entry it builds on; a reviewer judges only the change. The score is the page count of the proof; the paper as published prints 4715 lines, 88 pages. Lower is better.",
+      "category": "math",
+      "mode": "pareto",
+      "promotionMode": "automatic",
+      "direction": "-",
+      "objectives": [
+        {
+          "name": "pages",
+          "direction": "-"
+        }
+      ],
+      "paretoPolicies": {
+        "scoring": {
+          "version": "kakeya-pages-v1"
+        },
+        "validity": {
+          "version": "kakeya-entry-v1"
+        }
+      },
+      "editablePaths": [
+        "submission"
+      ],
+      "submissionAdmission": {
+        "version": 1,
+        "submissionReferencesEnabled": true
+      },
+      "setupCommand": [
+        "llm-verifier",
+        "intake",
+        "--root",
+        ".",
+        "--out",
+        ".yukon/work/intake.json"
+      ],
+      "benchmarkCommand": [
+        "llm-verifier",
+        "finalize",
+        "--intake",
+        ".yukon/work/intake.json",
+        "--initial",
+        ".yukon/work/initial.json",
+        "--initial-review",
+        ".yukon/work/review.json",
+        "--score",
+        ".yukon/score.json",
+        "--dossier",
+        ".yukon/dossier.json"
+      ],
+      "scorePath": ".yukon/score.json",
+      "maxSubmissionBytes": 1048576,
+      "runner": {
+        "provider": "github-actions",
+        "workflow": "benchmark.yml",
+        "scoreArtifactName": "benchmark-score",
+        "maxConcurrentWorkflows": 2
+      }
+    }
+  ]
+}

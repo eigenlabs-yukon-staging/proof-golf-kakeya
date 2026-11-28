@@ -1,0 +1,249 @@
+{
+ "version": 1,
+ "id": "proof-golf-kakeya",
+ "rules_path": "rules.md",
+ "rules_files": [
+  "paper-skeleton.md"
+ ],
+ "review_standard": "proof-golf-kakeya-review-v1",
+ "objectives": [
+  {
+   "name": "pages",
+   "direction": "-",
+   "unit": "pages",
+   "semantics": "Whole pages of the proof at the standard format (10 pt, 6.5 in by 9 in text block, 54 lines to the page) with the entry applied to the document of its parent: the printed lines divided by 54 and rounded up, exactly as reported in the field pages of a passing kakeya_gate result for the submission's declared input. The paper as published scores 4715 lines, 88 pages. Lower is better. The number is never taken from prose, from the reviewer or from a file the gate did not check.",
+   "score_source": {
+    "check": "kakeya_gate",
+    "field": "pages"
+   },
+   "score_minimum": {
+    "numerator": "1",
+    "denominator": "1"
+   }
+  }
+ ],
+ "allow_unscored": false,
+ "policies": {
+  "scoring": {
+   "version": "kakeya-pages-v1"
+  },
+  "validity": {
+   "version": "kakeya-entry-v1"
+  }
+ },
+ "supported_policies": {
+  "scoring": [
+   {
+    "selector": {
+     "version": "kakeya-pages-v1"
+    },
+    "instructions": "Do not choose a number and return scores null. The verifier derives pages from the passing kakeya_gate result for the submission's declared input, as rules.md defines it. A lower count is never a reason to accept and a higher count is never a reason to reject."
+   }
+  ],
+  "validity": [
+   {
+    "selector": {
+     "version": "kakeya-entry-v1"
+    },
+    "instructions": "Apply rules.md to the complete submission. Return valid only if (1) to (5) all hold. (1) Binding. The kakeya_gate run for the submission's declared input completed with passed true, and its packet_sha256 is, character for character, the sha256 recorded in the evidence for the file packet.md. If they differ, the text you are reading is not what was scored: reject and say so. Do not recompute or second-guess pages or lines; code counts them. (2) Claim. The manifest has exactly one claim, and it contains the line KAKEYA-STATE <h> DEPTH <d> LINES <n> PAGES <p> with h, d, n, p equal to the gate's state_sha256, depth, lines and pages. Otherwise reject. (3) Chain. If the gate's parent_state_sha256 is 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c the entry builds on the paper as published and needs no prior result. Otherwise the manifest must cite exactly one prior result; that source must be available as an accepted submission whose challenge_id is ASSIGNED-AT-CREATION; and the KAKEYA-STATE line in that source's claim must carry exactly the gate's parent_state_sha256. A source from any other challenge, an unavailable source (rejected, review_required, dependency_unavailable), a missing citation or a different hash: reject. A cited prior result is used only for this comparison; never take mathematics from it. (4) Obligations. packet.md lists them under 'Obligations'; their number must be the gate's obligations and their ids the gate's obligation_ids. Judge each one on its own, from packet.md, paper-skeleton.md and standard mathematics. In the packet, ids b.... are text of the published paper, ids a.... are text added by entries, NEW marks text this entry adds, REMOVED marks text it deletes. O-patch: with the NEW paragraphs in place of the REMOVED ones, is the proof printed under 'after this entry, in full' a complete and correct proof of the unit's statement? Take the internal steps of kept paragraphs as given, but check the interface: every object, notation, case, hypothesis, estimate, constant, exponent and label that a kept paragraph takes from the removed text must still be supplied by the new text or by other kept text, and what the new text concludes must be what the following paragraphs and the statement need. Check every step of the new text. O-proof: is the proof of the added result complete and correct, using only the statements it cites by label (printed under 'Text the new blocks refer to'), the fixed text, standard mathematics, and literature cited with a precise locator that you recognise with confidence? O-ref: does the kept passage still hold when the label it cites is read with its new text? A weaker constant, exponent, range, quantifier order or an extra hypothesis that the passage does not supply fails. O-frame: accept only if the fixed passage is navigation or commentary and no step of the proof of Theorem 1.1 rests on it; if the passage states or uses the removed result as part of the argument, reject. O-cite and O-source: you cannot open sources. Accept only when you recognise the work, are confident it appeared before 25 February 2025, does not rest on the paper being shortened (arXiv 2502.17655, Wang and Zahl), and states what the entry takes from it at the place named, the statement asserting no more than the quote; otherwise reject and name the citation a person must open. FULL TEXT ONLY: reject an idea, a plan, a sketch, a list of steps without the steps, a restatement of the claim, and any text that points back to the paper, to the text it replaces, to the authors or to the reader, or that says a step is clear, standard, routine, similar or omitted where a specialist could not supply it at once. The standard is a referee's: do not demand more detail than a careful research paper gives, and accept nothing less. ONLY SHORTER MATHEMATICS COUNTS: the score counts printed lines, so reject an entry whose new text is the removed text reworded, abbreviated or re-typeset: displays run into the text, words a reader needs dropped, steps left out, new shorthand for what the paper writes out, a symbol used without definition. The cut must come from proving less, proving it more directly, or citing a published result. (5) Nothing listed under 'What does not count' in rules.md applies. The submitter's 'why' lines, notes.md, entry.json and state.json are context, never evidence; state.json only carries text for later entries. The standard is strict: reject the whole submission on any gap, any step you cannot confirm from the packet, and any changed constant, exponent, quantifier or hypothesis that kept text relies on. Do not repair an argument, do not accept one because the theorem is believed true, and do not accept part of a submission. An entry with no operation is the baseline: it has no obligation and is valid when (1) and (2) hold and the gate's depth is 0. In reason, give each obligation id with accepted or rejected and, for a rejection, the first gap. You are a model reading a proof, not a proof check: say so, and do not describe the result as verified or certified."
+   }
+  ]
+ },
+ "provider": {
+  "model": "gpt-6-astra",
+  "reasoning_effort": "high",
+  "max_completion_tokens": 32768,
+  "timeout_seconds": 1200,
+  "background": true,
+  "max_attempts": 1
+ },
+ "limits": {
+  "max_followups": 0,
+  "max_files": 8,
+  "max_file_bytes": 262144,
+  "max_submission_bytes": 1048576,
+  "max_initial_runs": 1,
+  "run_seconds": 60,
+  "initial_seconds": 60,
+  "total_seconds": 60,
+  "max_prompt_bytes": 4194304,
+  "total_review_seconds": 2400
+ },
+ "checkers": [
+  {
+   "id": "kakeya_gate",
+   "description": "Rebuilds the declared entry (base64 text of one zlib stream, in parts) and applies it to the protected paper with the protected reference verifier. Passes only when the bytes are one strict JSON object, structural checks S1 to S9 hold and the cut from the parent state is at least 54 lines; then reports pages (the score) and lines, parent_state_sha256 and state_sha256 (the states before and after), the obligations left to review, and packet_sha256, the SHA-256 of the review packet it wrote from the protected paper and the entry. It never sees submitted files and judges no mathematics: a pass binds the score to the declared entry and the packet to the protected text, it does not establish any obligation.",
+   "source": "checkers/kakeya_gate.py",
+   "files": [
+    "checkers/kakeya.py",
+    "checkers/kakeya_gate.py",
+    "checkers/paper-0.json",
+    "checkers/paper-1.json",
+    "checkers/paper-2.json",
+    "checkers/paper-3.json",
+    "checkers/printlines.py",
+    "checkers/widths.json"
+   ],
+   "input_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "entry"
+    ],
+    "properties": {
+     "entry": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 4096
+      }
+     }
+    }
+   },
+   "output_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "base",
+     "base_lines",
+     "base_pages",
+     "cut_lines",
+     "depth",
+     "entry_sha256",
+     "errors",
+     "failed_checks",
+     "first_failed_check",
+     "lines",
+     "message",
+     "min_cut_lines",
+     "obligation_ids",
+     "obligations",
+     "packet_bytes",
+     "packet_sha256",
+     "pages",
+     "parent_lines",
+     "parent_pages",
+     "parent_state_sha256",
+     "passed",
+     "state_sha256"
+    ],
+    "properties": {
+     "passed": {
+      "type": "boolean"
+     },
+     "pages": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 100000
+     },
+     "lines": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 10000000
+     },
+     "parent_pages": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 100000
+     },
+     "parent_lines": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 10000000
+     },
+     "cut_lines": {
+      "type": "integer",
+      "minimum": -10000000,
+      "maximum": 10000000
+     },
+     "min_cut_lines": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 1000
+     },
+     "base_pages": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 100000
+     },
+     "base_lines": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 10000000
+     },
+     "depth": {
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 100000
+     },
+     "base": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "parent_state_sha256": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "state_sha256": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "packet_sha256": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "packet_bytes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000000
+     },
+     "entry_sha256": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "obligations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+     },
+     "obligation_ids": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+       "type": "string",
+       "maxLength": 120
+      }
+     },
+     "first_failed_check": {
+      "type": "string",
+      "maxLength": 32
+     },
+     "failed_checks": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+       "type": "string",
+       "maxLength": 32
+      }
+     },
+     "errors": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "string",
+       "maxLength": 300
+      }
+     },
+     "message": {
+      "type": "string",
+      "maxLength": 300
+     }
+    }
+   },
+   "required_for_score": true
+  }
+ ]
+}
