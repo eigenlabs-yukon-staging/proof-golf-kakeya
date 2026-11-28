@@ -1,4 +1,49 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "A single density mesh for the wider-grains argument",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0505",
+      "to": "b0507",
+      "why": "Use a separate fine logarithmic mesh and integrate the density lower bound.",
+      "with": [
+        "Choose $\\gamma=1/J$ small compared to $\\eps_1\\min(1,\\boldsymbol{\\omega}+\\boldsymbol{\\sigma})$ and use $\\tau_i=\\delta^{i\\gamma}$ for $1\\leq i\\leq J$. At all these radii, dyadically select the densities of $U=\\bigcup_TY(T)$ in balls centered at shaded points, retaining a subpower refinement $(\\tubes_1,Y_1)_\\delta$ on which each density is comparable to a constant $\\lambda_i$. There are $O(\\log(1/\\delta))$ relevant levels per radius: cubes of diameter $\\tau_i$ meeting points of density below $\\delta^C$ carry $O(\\delta^C)$ total union volume, and tube multiplicity is $O(\\delta^{-4})$.",
+        "Independently at each radius, contract the fine configuration by $1/100$ for the auxiliary coarse estimate only. Use unit segments centered at the nearest points to the origin on their axes, with a direction net and transverse lattices of mesh $\\tau_i/100$, to cover the contracted fine tubes by actual $\\tau_i$-tubes in the unit ball. The contracted axes have length $1/100$ and stay near the origin, so there is room at both ends. Assign each fine tube to one parent, and color the parents by overlap greater than half their volume. This relation forces axes and transverse positions within $O(\\tau_i)$ and has bounded degree. Keep a color and then a dyadic assigned population class by shaded mass. These selections retain subpower mass for that radius without changing $(\\tubes_1,Y_1)$.",
+        "Shade each parent by its intersections with radius-$\\tau_i$ balls at retained points, one from each occupied cube of diameter $\\tau_i$. They have bounded overlap and intersection volume $\\gtrsim\\tau_i^3$ in the parent. Each assigned fine tube contributes at most $O(\\tau_i|T|)$ per cube, so balance and the retained incidence mass give average coarse density $\\gtrapprox_\\delta\\delta^\\eta$. At each coarse shaded point the contracted original union has density $\\gtrsim\\lambda_i$ in a ball of radius $O(\\tau_i)$, by the fine point that generated it. Integrating gives $|U|\\gtrsim\\lambda_i|\\bigcup Y_{\\tau_i}|$.",
+        "If $n=\\#\\tubes$, $N=\\#\\tubes_{\\tau_i}$, $u=|T|$ and $v=|T_{\\tau_i}|$, balance and the fine tests give $\\CKT(\\tubes_{\\tau_i})\\lessapprox_\\delta\\delta^{-O(\\eta)}Nv/(nu)$ and $\\FS(\\tubes_{\\tau_i})\\lessapprox_\\delta\\delta^{-O(\\eta)}$. The retained population is $\\gtrapprox_\\delta\\delta^\\eta n$ by shaded mass. Count assigned fine tubes in the inverse images of convex and slab tests. A slab containing a coarse tube has volume comparable to its thickness capped at one, since the tube midpoint is near zero. The inverse strip in the original ball has volume bounded by a constant times the same quantity. Apply $\\cE$ with loss $\\gamma$ and $\\eta$ sufficiently small, since $\\tau_i\\leq\\delta^\\gamma$, and insert these upper bounds. The coarse population factor is then $\\gtrapprox_\\delta\\delta^{O(\\eta)}(nu)^{1-3\\boldsymbol\\sigma/2}(\\sqrt N\\,v)^{\\boldsymbol\\sigma}$. Testing individual parents gives $Nv\\gtrapprox_\\delta\\delta^{O(\\eta)}nu$, so the volume comparison yields\n\\begin{equation}\\label{tubesVolumeBdDensity}\n|U|\\gtrapprox_\\delta\\delta^{2\\gamma}\\lambda_i(\\tau_i/\\delta)^{\\boldsymbol{\\omega}+\\boldsymbol{\\sigma}}\\delta^{\\boldsymbol{\\omega}}nu(n\\sqrt u)^{-\\boldsymbol{\\sigma}}.\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0512",
+      "to": "b0516",
+      "why": "Seek one dense cell centered on the retained union instead of refining all the original centers.",
+      "with": [
+        "If $\\theta_0\\geq\\delta^{-\\eps_1}a/b$, choose $P_0$ with $|Y_3(P_0)|\\gtrapprox_\\delta\\delta^{2\\eta}|P_0|$, which exists by the retained mass. At every point of $Y_3(P_0)$, one of the two prisms realizing the angular diameter has angle $\\gtrsim\\theta_0$ to $P_0$. Apply Lemma \\ref{OnePrismWithTangentPlanes} with base shading $Y_3(P_0)$ and the regular shadings $Y_2$ to get density $\\gtrapprox_\\delta\\delta^{8\\eta}$ of $\\bigcup_PY_2(P)$ in $N_R(P_0)$ at $R\\sim b\\theta_0$. Choose the mesh radius $\\tau_i\\leq R$ immediately below $R$. A grid of cubes of diameter $\\tau_i$ covers this neighborhood with total volume $O(|N_R(P_0)|)$, since all principal dimensions are at least $\\tau_i$. One cube therefore has the indicated density. A point of the retained union in that cube centers a ball of radius $\\tau_i$ containing the cube. Since $\\bigcup_PY_2(P)\\subset\\bigcup_TY_1(T)$, this gives $\\lambda_i\\gtrapprox_\\delta\\delta^{8\\eta}$ by the mesh regularization. Now $\\tau_i\\gtrsim\\delta^\\gamma R\\gtrsim\\delta^{1-\\eps_1+\\gamma}$, so \\eqref{tubesVolumeBdDensity} proves (A) for the chosen $\\gamma$ and sufficiently small $\\eta,\\alpha$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0551",
+      "to": "b0554",
+      "why": "Measure the density after affine pullback by one mesh test over the containing prism.",
+      "with": [
+        "{\\bf Step 8.} We use one pullback comparison in both almost-round estimates. Suppose $S\\subset W$ has preimage under $\\phi_Z$ contained in $\\bigcup_TY_1(T)$, and $|S|\\gtrapprox_\\delta\\delta^{-\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/5}(\\rho/q)^{\\boldsymbol{\\omega}+\\boldsymbol{\\sigma}}|W|$ for $\\rho\\leq q\\leq s$. Take the mesh radius $\\tau_i\\leq qa/\\rho$ immediately below $qa/\\rho$. The shortest John axis of $\\phi_Z^{-1}W$ is $\\gtrsim sa/\\rho\\gtrsim\\tau_i$. Cover that body by cubes of diameter $\\tau_i$ in its John coordinates of total volume $O(|\\phi_Z^{-1}W|)$. Every cube meeting the preimage of $S$ lies in a radius-$\\tau_i$ ball centered on the retained union, hence contains at most $O(\\lambda_i\\tau_i^3)$ of it. Canceling the Jacobian gives $\\lambda_i\\gtrsim |S|/|W|$. Since $\\tau_i\\gtrsim\\delta^\\gamma qa/\\rho$ and $a\\geq\\delta$, the bracket in \\eqref{tubesVolumeBdDensity} is at least $\\gtrapprox_\\delta\\delta^{-\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/5+\\gamma(\\boldsymbol{\\omega}+\\boldsymbol{\\sigma})}$, proving (A) when $\\gamma,\\alpha$ are sufficiently small.",
+        "Apply the comparison to \\eqref{volumeBdTildeTubesMore} with $q=\\theta$. Here $\\rho\\leq\\theta\\leq s$, and the inverse images of the shadings are retained grain shadings and hence lie in $\\bigcup_TY_1(T)$. The losses $2\\eps_3+\\boldsymbol{\\beta}$ fit within the margin between $\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/4$ and $\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/5$. This completes the case of \\eqref{thetaBig}."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0575",
+      "to": "b0575",
+      "why": "Apply the same pullback comparison to the low-overlap estimate.",
+      "with": [
+        "{\\bf Step 11.} Apply the pullback comparison of Step 8 to the union in \\eqref{tildeTubesLargeVolume}, again with $q=\\theta$. Containment in $W$ gives $\\rho\\leq\\theta\\leq s$, and the inverse image consists of retained grain shadings in $\\bigcup_TY_1(T)$. Thus Conclusion (A) holds in the case of \\eqref{notTooMuchOverlap}."
+      ]
+    }
+  ]
 }

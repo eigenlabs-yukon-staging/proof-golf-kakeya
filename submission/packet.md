@@ -2,17 +2,736 @@
 
 Written by the protected gate from the protected paper and the declared entry. Block ids `b....` are text of the paper as published; ids `a....` are text added by entries; NEW marks text this entry adds.
 
-- entry: Baseline: the paper as published, nothing changed
+- entry: A single density mesh for the wider-grains argument
 - paper (base): 31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202
-- builds on: the paper as published (state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c), 4715 lines, 88 pages
-- resulting state: 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c (depth 0), 4715 lines, 88 pages
-- cut: 0 lines (an entry must cut at least 54, one page)
-- obligations: 0
+- builds on: accepted state b991e8457983e884e9c2694f6be31a04495147e696442e99f6f4e68c4ad3dc86 (depth 4), 4048 lines, 75 pages
+- resulting state: a4e03b841d2f536ab293b908cf2cd0912a8a1fa59c6733f5c581832f2382141e (depth 5), 3992 lines, 74 pages
+- cut: 56 lines (an entry must cut at least 54, one page)
+- obligations: 1
 
 ## Operations
 
+### Operation 1: patch `WiderGrainsSmallCKT` (Lemma 8.3)
+
+Submitter's reason (a hint, never evidence): Use a separate fine logarithmic mesh and integrate the density lower bound.
+
+Removed by this operation (3 blocks):
+
+[REMOVED b0505]
+Next we will regularize the set $\tubes$. By dyadic pigeonholing and replacing $(\tubes,Y)_\delta$ by a $\gtrsim(\log 1/\delta)^{-1/\eps_1}$ refinement $(\tubes_1,Y_1)_\delta$, we can suppose that
+
+[REMOVED b0506]
+\begin{itemize}
+	\item[(a)]
+		For each scale of the form $\tau_i=\delta^{\eps_1 i}$, $i=1,\ldots,\eps_1^{-1}$, there exists a ``density'' $\lambda_i$ so that
+		\begin{equation}
+		\Big| B(x,\tau_i)\cap\bigcup_{T\in\tubes}Y(T)\Big| \sim \lambda_i |B(x,\tau_i)|\quad\textrm{for every}\ x\in\bigcup_{T\in\tubes_1}Y_1(T).
+		\end{equation}
+	\item[(b)] For each $i=1,\ldots,\eps_1^{-1}$, there is a pair $(\tubes_{\tau_i},Y_{\tau_i})_{\tau_i}$ that is $\gtrapprox_\delta \delta^{\eta}$ dense. Furthermore, $\tubes_{\tau_i}$ is a balanced partitioning cover of $\tubes_1$; and for each $T_{\tau_i}$ we have
+	\[
+		Y_{\tau_i}(T_{\tau_i})\subset T_{\tau_i}\cap \bigcup_{T\in\tubes_1}N_{\tau_i}(Y_1(T)).
+	\]
+\end{itemize}
+
+[REMOVED b0507]
+From the above items, we have that $\FS(\tubes_{\tau_i})\lesssim\FS(\tubes_1)\lesssim (\log 1/\delta)^{-1/\eps_1}\delta^{-\eta}$, and
+\[
+\CKT(\tubes_{\tau_i})\lesssim \CKT(\tubes_1)\frac{\#\tubes_{\tau_i}}{\#\tubes_1}\frac{|T_{\tau_i}|}{|T|}.
+\]
+If $\eta>0$ is selected sufficiently small depending on $\eps_1$, then we can apply the estimate $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ (with $\eps_1$ in place of $\eps$) to conclude that
+\begin{equation}\label{tubesVolumeBdDensity}
+\begin{split}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| & \gtrsim \delta^{2\eps_1} \lambda_i \tau_i^{\boldsymbol{\omega}} \CKT(\tubes_{\tau_i})^{-1}(\#\tubes_{\tau_i})|T_{\tau_i}|\Big(\CKT(\tubes_{\tau_i})^{-3/2}\FS(\tubes_{\tau_i}) (\#\tubes_{\tau_i})|T_{\tau_i}|^{1/2} \Big)^{-\boldsymbol{\sigma}}\\
+& \gtrapprox_{\delta} \delta^{2\eps_1+ O(\eta)}   \Big[\lambda_i\Big(\frac{\tau_i}{\delta}\Big)^{\boldsymbol{\omega}}  \Big(\frac{|T_{\tau_i}|  (\#\tubes_{\tau_i})^{1/2}}{|T| (\#\tubes)^{1/2}} \Big)^{\boldsymbol{\sigma}} \Big]
+\delta^{\boldsymbol{\omega}}(\#\tubes)|T| \Big((\#\tubes)|T|^{1/2}\Big)^{-\boldsymbol{\sigma}}\\
+& \gtrapprox \delta^{3\eps_1}  \Big[\lambda_i\Big(\frac{\tau_i}{\delta}\Big)^{\boldsymbol{\omega}} \frac{|T_{\tau_i}|^{\boldsymbol{\sigma}/2}}{|T|^{\boldsymbol{\sigma}/2}}\Big]
+\delta^{\boldsymbol{\omega}}(\#\tubes)|T| \Big((\#\tubes)|T|^{1/2}\Big)^{-\boldsymbol{\sigma}}.
+\end{split}
+\end{equation}
+For the last inequality, we used the fact that $\CKT(\tubes_1)\lessapprox_{\delta} \delta^{-\eta}$, and so $(\#\tubes)/(\#\tubes_{\tau_i}) \lessapprox_{\delta} \delta^{-\eta} |T_{\tau_i}|/|T|$.
+In particular, if there is an index $i$ for which  $\lambda_i\Big(\frac{\tau_i}{\delta}\Big)^{\boldsymbol{\omega}} \frac{|T_{\tau_i}|^{\boldsymbol{\sigma}/2}}{|T|^{\boldsymbol{\sigma}/2}}$
+is substantially larger than 1, then we will obtain Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT}.
+
+
+### Operation 2: patch `WiderGrainsSmallCKT` (Lemma 8.3)
+
+Submitter's reason (a hint, never evidence): Seek one dense cell centered on the retained union instead of refining all the original centers.
+
+Removed by this operation (5 blocks):
+
+[REMOVED b0512]
+We first consider the case where $\theta_0\geq \delta^{-\eps_1}(a/b)$. Our goal is to show that Conclusion (A) holds. Let $\mathcal{P}_3'\subset\mathcal{P}_3$ be the set of those prisms for which $|Y_3(P_0)|\geq \frac{1}{100}\delta^{2\eta}|P_0|$. Then for each $x\in Y_3(P_0)$, we have
+
+[REMOVED b0513]
+\[
+\frac{a}{b} + \sup_{P\in\mathcal{P}_2}\angle(\Pi(P_0),\Pi(P))\gtrsim \theta_0.
+\]
+We have $|Y_3(P_0)|\geq \frac{1}{100}\delta^{2\eta}|P_0|$; each $P\in\mathcal{P}_2$ satisfies $|Y_2(P)|\geq \frac{1}{100}\delta^{2\eta}|P_0|$; and $Y_2(P)$ is regular. Thus we can apply Lemma \ref{OnePrismWithTangentPlanes} (with $Y_3(P_0)$ in place of $Y_0(P_0)$ and $(\mathcal{P}_2,Y_2)_{a\times b\times c}$ in place of $(\mathcal{P},Y)_{a\times b\times c}$) to conclude that
+\begin{equation}\label{thickenedNeighbourhoodDense}
+\Big|N_{b \theta_0}(P_0) \cap \bigcup_{P\in\mathcal{P}}Y(P)\Big| \gtrapprox_\delta \delta^{8\eta} |N_{b \theta}(P_0)|.
+\end{equation}
+
+[REMOVED b0514]
+Recall that \eqref{thickenedNeighbourhoodDense} holds for each $P_0\in\mathcal{P}_3'$, and $(\mathcal{P}_3', Y_3)_{a\times b\times c}$ is a $\gtrapprox_\delta 1$ refinement of $(\mathcal{P},Y)_{a\times b\times c}$. After replacing $(\mathcal{P}_3', Y_3)_{a\times b\times c}$ by a further $\sim 1$ refinement $(\mathcal{P}_3', Y_3')_{a\times b\times c}$, we can suppose that for each $x\in \bigcup_{P\in\mathcal{P}_3'}Y'_3$, we have
+\[
+\Big|N_{b \theta_0}(x) \cap \bigcup_{P\in\mathcal{P}}Y(P)\Big| \gtrapprox_\delta \delta^{8\eta} |N_{b \theta_0}(x)|.
+\]
+
+[REMOVED b0515]
+Finally, if $(\tubes_1,Y_1')_\delta$ is the refinement of $(\tubes_1,Y_1)_\delta$ induced by $(\mathcal{P}_3',Y_3')_{a\times b\times c}$, then by Definition~\ref{twoScaleGrainsDecomp}, Item (ii), $(\tubes_1,Y_1')_\delta$ is a  $\approx_\delta 1$-refinement of $(\tubes_1,Y_1)_\delta$, and  for each $x\in\bigcup_{T\in\tubes_1'}Y_1'(T)$ we have
+\begin{equation}\label{thickenedNeighbourhoodDenseBall}
+\Big|N_{b \theta_0}(x) \cap \bigcup_{T\in\tubes_1'}Y(T)\Big| \gtrapprox_\delta \delta^{8\eta} |N_{b \theta_0}(x)|.
+\end{equation}
+
+[REMOVED b0516]
+Since $b\theta_0\geq \delta^{-\eps_1}a$, by Corollary \ref{corOfInflateTubesToSlabsLem} we see that Conclusion (A) holds, provided we select $\eta>0$ sufficiently small depending on $\eps_1$, and select  $\alpha\leq \eps_1 \boldsymbol{\omega}/2$.
+
+
+### Operation 3: patch `WiderGrainsSmallCKT` (Lemma 8.3)
+
+Submitter's reason (a hint, never evidence): Measure the density after affine pullback by one mesh test over the containing prism.
+
+Removed by this operation (4 blocks):
+
+[REMOVED b0551]
+\noindent{\bf Step 8.}
+Let us analyze \eqref{volumeBdTildeTubesMore}. First, the set on the LHS of \eqref{volumeBdTildeTubesMore} is contained in $W$, which is a prism of dimensions $s\times t\times 1$. Second, the quantities $\eps_3$ and $\boldsymbol{\beta}$ are chosen after $\boldsymbol{\zeta}$ and $\boldsymbol{\sigma}$, so we can select the former quantities to ensure that $\delta^{-2\eps_3+\boldsymbol{\beta}-\boldsymbol{\zeta}\boldsymbol{\sigma}/4}\geq \delta^{-\boldsymbol{\zeta}\boldsymbol{\sigma}/5}$.
+
+[REMOVED b0552]
+Thus by pigeonholing, we can select a ball $B$ of radius $\theta$ (recall that $\rho\leq \theta\leq s$) with the property that
+\begin{equation}\label{bigBallIntersection}
+\Big| B \cap \bigcup_{\tilde T\in\tilde\tubes}\tilde Y(T)\Big| \gtrapprox \delta^{-\boldsymbol{\zeta}\boldsymbol{\sigma}/5}\Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}+\boldsymbol{\sigma}} |B|.
+\end{equation}
+
+[REMOVED b0553]
+Recall that at the beginning of Step 4 we fixed a prism $Z\in\mathcal{Z}$. The set of $\rho$ tubes $\tilde \tubes$ are the images of prisms from $\mathcal{P}_3\langle Z\rangle$ under the linear map $\phi_Z$. Let $B^\dag = \phi_Z^{-1}(B)$, where $B$ is the ball described above. Then $B^\dag$ is an ellipsoid of dimensions $\theta \frac{a}{\rho}\times \theta  c\times \theta  c$. By \eqref{bigBallIntersection}, we have
+\begin{equation}\label{bigBDagBallEstimate}
+\Big| B^\dag \cap \bigcup_{P \in \mathcal{P}_1}Y_1(P)\Big| \gtrapprox \delta^{-\boldsymbol{\zeta}\boldsymbol{\sigma}/5}\Big(\frac{\rho}{\theta }\Big)^{\boldsymbol{\omega}+\boldsymbol{\sigma}} |B^\dag|.
+\end{equation}
+Let $1\leq i\leq \eps_1^{-1}$ be the index so that $\delta^{i\eps_1}\leq \theta  \frac{a}{\rho}<\delta^{(i-1)\eps_1}$. Such an index exists since $\theta \in [\rho,1]$ and $\delta\leq \frac{a}{\rho}  = \frac{ac}{b}\leq c \leq 1$.   Recall that we defined $\tau_i = \delta^{i\eps_1}$,  so $ \theta  a /\rho \leq \tau_i \delta^{-\eps_1}$ implies  $\rho/\theta \geq  \delta^{\eps_1}  a /\tau_i\geq \delta^{1+\eps_1}/\tau_i $.   Then there exists a ball $B_{\tau_i}$ of radius $\tau_i$,  so that
+\begin{equation}\label{lambdaILowerBd}
+\lambda_i  \geq \Big|B_{\tau_i}\cap\bigcup_{T\in\tubes_1} Y_1(T)\Big| |B_{\tau_i}|^{-1}
+\geq \delta^{3\eps_1-\boldsymbol{\zeta}\boldsymbol{\sigma}/5}\Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}+\boldsymbol{\sigma}}
+\geq\delta^{4\eps_1-\boldsymbol{\zeta}\boldsymbol{\sigma}/5} \Big(\frac{\delta}{\tau_i}\Big)^{\boldsymbol{\omega}}\frac{|T|^{\boldsymbol{\sigma}/2}}{|T_{\tau_i}|^{\boldsymbol{\sigma}/2}}.
+\end{equation}
+Combining \eqref{tubesVolumeBdDensity} and \eqref{lambdaILowerBd}, we conclude that Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds, provided we select $\eps_1 \leq  \frac{1}{100}\boldsymbol{\zeta}\boldsymbol{\sigma}$ and select $\alpha$ sufficiently small.
+
+[REMOVED b0554]
+This concludes our analysis of the case where \eqref{thetaBig} holds (the analysis of this case began at the start of Step 7). Henceforth we shall suppose that \eqref{thetaBig} fails.
+
+
+### Operation 4: patch `WiderGrainsSmallCKT` (Lemma 8.3)
+
+Submitter's reason (a hint, never evidence): Apply the same pullback comparison to the low-overlap estimate.
+
+Removed by this operation (1 blocks):
+
+[REMOVED b0575]
+\noindent{\bf Step 11.}
+We can now argue similarly to our reasoning in Step 8. The set on the LHS of \eqref{tildeTubesLargeVolume} is contained in $W$, which is a prism of dimensions $s\times t\times 1$, with $\delta\leq \rho\leq\theta\leq s\leq 1$. Thus there exists a ball $B_\theta$ of radius $\theta$ so that
+\begin{equation*}
+\Big|B_\theta  \cap \bigcup_{\tilde T\in\tilde\tubes}Y(\tilde T)\Big|\gtrapprox_\delta \delta^{-\boldsymbol{\sigma}\boldsymbol{\zeta}/4} \Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}+\boldsymbol{\sigma}} |B_\theta|.
+\end{equation*}
+Recall that at the beginning of Step 4 we fixed a prism $Z\in\mathcal{Z}$. The set of $\rho$ tubes $\tilde \tubes$ are the images of prisms from $\mathcal{P}_3\langle Z\rangle$ under the linear map $\phi_Z$. Let $B^\dag = \phi_Z^{-1}(B_\theta)$; $B^\dag$ is an ellipsoid of dimensions $\theta \frac{a}{\rho}\times \theta c\times\theta c$, which satisfies
+\[
+\Big|B^\dag \cap \bigcup_{T_1\in\tubes_1}Y_1(T)\Big| \gtrapprox_\delta \delta^{-\boldsymbol{\sigma}\boldsymbol{\zeta}/4} \Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}+\boldsymbol{\sigma}} |B^\dag|.
+\]
+This is the analogue of \eqref{bigBDagBallEstimate}. An identical argument (in particular, note that
+$a\in [\delta, 1]$) shows that Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds, provided we select $\alpha<\boldsymbol{\sigma}\boldsymbol{\zeta}/10$. This concludes our analysis of the case where \eqref{notTooMuchOverlap} holds.
+
+
+### `WiderGrainsSmallCKT` (Lemma 8.3) after this entry, in full
+
+[b0502]
+\begin{lem}\label{WiderGrainsSmallCKT}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true and let $\eps>0$. Then there exists $\alpha,\eta,c>0$ so that the following holds for all $0<\delta\leq \rho\leq 1$, and all $\delta\leq a\leq b\leq c$ with $b/c=\rho$.
+
+Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced partitioning cover of $\tubes$, and suppose that $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to $\tubes_\rho$. Let $(\mathcal{P},Y)_{a \times b\times c}$ be a robustly $\delta^\eta$-dense two-scale grains decomposition of $(\tubes,Y)_\delta$ wrt $\tubes_\rho$.
+
+Then at least one of the following must hold.
+
+\begin{itemize}
+
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+
+
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$.
+		\end{itemize}
+
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq c$, $\delta^{-\boldsymbol{\zeta}/400}\rho\leq \tilde\rho\leq 1$.
+	\end{itemize}
+
+\end{itemize}
+\end{lem}
+
+[b0503]
+\begin{proof}
+\noindent{\bf Step 1.}
+Let $0<\eps_1<\cdots <\eps_4$ be small quantities to be chosen below. We will choose $\eps_i$ very small compared to $\eps_{i+1}$ for each $i=1,\ldots, 3$; we will choose $\eps_4$ very small compared to $\eps$; we will choose $\alpha,\eta$ very small compared to $\eps_1$.
+
+[b0504]
+First, we may suppose that
+\begin{equation}\label{aAlmostDeltaStep3}
+a\leq \delta^{1-\eps_1},
+\end{equation}
+or else Conclusion (A) immediately holds, provided we choose $\alpha$ and $\eta$ sufficiently small depending on $\eps_1$. The argument is identical to the argument in Step 1 of the proof of Lemma \ref{squareGrainsGetLonger}.
+
+[NEW a956d983b88277014]
+Choose $\gamma=1/J$ small compared to $\eps_1\min(1,\boldsymbol{\omega}+\boldsymbol{\sigma})$ and use $\tau_i=\delta^{i\gamma}$ for $1\leq i\leq J$. At all these radii, dyadically select the densities of $U=\bigcup_TY(T)$ in balls centered at shaded points, retaining a subpower refinement $(\tubes_1,Y_1)_\delta$ on which each density is comparable to a constant $\lambda_i$. There are $O(\log(1/\delta))$ relevant levels per radius: cubes of diameter $\tau_i$ meeting points of density below $\delta^C$ carry $O(\delta^C)$ total union volume, and tube multiplicity is $O(\delta^{-4})$.
+
+[NEW ad059483aee939b8b]
+Independently at each radius, contract the fine configuration by $1/100$ for the auxiliary coarse estimate only. Use unit segments centered at the nearest points to the origin on their axes, with a direction net and transverse lattices of mesh $\tau_i/100$, to cover the contracted fine tubes by actual $\tau_i$-tubes in the unit ball. The contracted axes have length $1/100$ and stay near the origin, so there is room at both ends. Assign each fine tube to one parent, and color the parents by overlap greater than half their volume. This relation forces axes and transverse positions within $O(\tau_i)$ and has bounded degree. Keep a color and then a dyadic assigned population class by shaded mass. These selections retain subpower mass for that radius without changing $(\tubes_1,Y_1)$.
+
+[NEW a0d67d61bbecb3174]
+Shade each parent by its intersections with radius-$\tau_i$ balls at retained points, one from each occupied cube of diameter $\tau_i$. They have bounded overlap and intersection volume $\gtrsim\tau_i^3$ in the parent. Each assigned fine tube contributes at most $O(\tau_i|T|)$ per cube, so balance and the retained incidence mass give average coarse density $\gtrapprox_\delta\delta^\eta$. At each coarse shaded point the contracted original union has density $\gtrsim\lambda_i$ in a ball of radius $O(\tau_i)$, by the fine point that generated it. Integrating gives $|U|\gtrsim\lambda_i|\bigcup Y_{\tau_i}|$.
+
+[NEW a48e956ec7750b237]
+If $n=\#\tubes$, $N=\#\tubes_{\tau_i}$, $u=|T|$ and $v=|T_{\tau_i}|$, balance and the fine tests give $\CKT(\tubes_{\tau_i})\lessapprox_\delta\delta^{-O(\eta)}Nv/(nu)$ and $\FS(\tubes_{\tau_i})\lessapprox_\delta\delta^{-O(\eta)}$. The retained population is $\gtrapprox_\delta\delta^\eta n$ by shaded mass. Count assigned fine tubes in the inverse images of convex and slab tests. A slab containing a coarse tube has volume comparable to its thickness capped at one, since the tube midpoint is near zero. The inverse strip in the original ball has volume bounded by a constant times the same quantity. Apply $\cE$ with loss $\gamma$ and $\eta$ sufficiently small, since $\tau_i\leq\delta^\gamma$, and insert these upper bounds. The coarse population factor is then $\gtrapprox_\delta\delta^{O(\eta)}(nu)^{1-3\boldsymbol\sigma/2}(\sqrt N\,v)^{\boldsymbol\sigma}$. Testing individual parents gives $Nv\gtrapprox_\delta\delta^{O(\eta)}nu$, so the volume comparison yields
+\begin{equation}\label{tubesVolumeBdDensity}
+|U|\gtrapprox_\delta\delta^{2\gamma}\lambda_i(\tau_i/\delta)^{\boldsymbol{\omega}+\boldsymbol{\sigma}}\delta^{\boldsymbol{\omega}}nu(n\sqrt u)^{-\boldsymbol{\sigma}}.
+\end{equation}
+
+[b0508]
+\medskip
+
+[b0509]
+\noindent \noindent{\bf Step 2.}
+Let $\mathcal{P}_1=\mathcal{P}$. For each $P\in\mathcal{P}_1$, define $Y_1(P) = Y(P)\cap\bigcup_{T\in\tubes_1[T_\rho]}Y_1(T)$, where $T_\rho\in\tubes_\rho$ is the unique $\rho$ tube with $P\in T_\rho$ and $\angle(\dir(P),\dir(T_\rho))\leq 2\rho$. Since $(\tubes_1,Y_1)_\delta$ is an $\approx_\delta 1$ refinement of $(\tubes,Y)_\delta$, by Definition \ref{twoScaleGrainsDecomp} Items  (ii) and (iii) we have that $(\mathcal{P}_1,Y_1)_{a\times b\times c}$ is a $\approx_\delta 1$ refinement of $(\mathcal{P},Y)_{a\times b\times c}$.
+
+[b0510]
+Apply Lemma \ref{everySetHasARegularShadingLem} (every shading has a regular sub-shading) to each shading $Y_1(P),\ P\in\mathcal{P}_1$. This gives us a regular sub-shading $Y_2(P)\subset Y_1(P)$. Let $\mathcal{P}_2\subset\mathcal{P}_1$ be those prisms for which $|Y_2(P)|\geq\delta^{2\eta}|P|$; we have that $(\mathcal{P}_2,Y_2)_{a\times b\times c}$ is a $\gtrsim 1$ refinement of $(\mathcal{P}_1,Y_1)_{a\times b\times c}$.
+
+[b0511]
+Let $\mathcal{P}_3=\mathcal{P}_2$. By dyadic pigeonholing, we can select a number $\theta_0\in [\frac{a}{b},1]$ and a $(\log 1/\delta)^{-1}$ refinement $(\mathcal{P}_3,Y_3)_{a\times b\times c}$ of $(\mathcal{P}_2,Y_2)_{a\times b\times c}$ so that for each $x\in\bigcup_{P\in\mathcal{P}_3}Y_3(P)$, we have $\theta(x)\sim\theta_0$, where $\theta(x)$ is as defined in Definition \ref{thetaMinDefn}.
+
+[NEW a663f592cc37ca293]
+If $\theta_0\geq\delta^{-\eps_1}a/b$, choose $P_0$ with $|Y_3(P_0)|\gtrapprox_\delta\delta^{2\eta}|P_0|$, which exists by the retained mass. At every point of $Y_3(P_0)$, one of the two prisms realizing the angular diameter has angle $\gtrsim\theta_0$ to $P_0$. Apply Lemma \ref{OnePrismWithTangentPlanes} with base shading $Y_3(P_0)$ and the regular shadings $Y_2$ to get density $\gtrapprox_\delta\delta^{8\eta}$ of $\bigcup_PY_2(P)$ in $N_R(P_0)$ at $R\sim b\theta_0$. Choose the mesh radius $\tau_i\leq R$ immediately below $R$. A grid of cubes of diameter $\tau_i$ covers this neighborhood with total volume $O(|N_R(P_0)|)$, since all principal dimensions are at least $\tau_i$. One cube therefore has the indicated density. A point of the retained union in that cube centers a ball of radius $\tau_i$ containing the cube. Since $\bigcup_PY_2(P)\subset\bigcup_TY_1(T)$, this gives $\lambda_i\gtrapprox_\delta\delta^{8\eta}$ by the mesh regularization. Now $\tau_i\gtrsim\delta^\gamma R\gtrsim\delta^{1-\eps_1+\gamma}$, so \eqref{tubesVolumeBdDensity} proves (A) for the chosen $\gamma$ and sufficiently small $\eta,\alpha$.
+
+[b0517]
+Henceforth we shall suppose that $\theta_0\leq \delta^{-\eps_1}(a/b)$, i.e.
+\begin{equation}
+\sup_x \sup_{P,P'\in (\mathcal{P}_3)_{Y_3}(x)}\angle\big(\Pi(P),\ \Pi(P')\big) \leq \delta^{-\eps_1}(a/b).
+\end{equation}
+
+[b0518]
+\medskip
+
+[b0519]
+\noindent{\bf Step 3.}
+Recall the discussion following Definition \ref{defnPSquare} (the quantity ``$K$'' in that discussion is $\delta^{-\eps_1}$ in this context); after replacing $(\mathcal{P}_3,Y_3)_{a\times b\times c}$ by a $\sim 1$ refinement, which we will denote by $(\mathcal{P}_4,Y_4)_{a\times b\times c}$ (which in turn induces a $\sim 1$ refinement $(\tubes_4,Y_4)_\delta$ of $(\tubes_1,Y_1)_\delta)$, we can find a set $\mathcal{U}$ of pairwise distinct prisms of dimensions $\delta^{-\eps_1}\frac{ac}{b} \times c\times c$ so that the following holds.
+\begin{itemize}
+	\item[(a)] The sets $\{\mathcal{P}_4\langle U\rangle\colon U\in \mathcal{U}\}$ are a partition  of $\mathcal{P}_4$.
+	\item[(b)] The sets $\big\{\bigcup_{P\in\mathcal{P}_4\langle U\rangle }Y_4(P)\colon  U\in\mathcal{U}\big\}$ are disjoint.
+\end{itemize}
+
+[b0520]
+Each $U\in\mathcal{U}$ is a prism of dimensions $\delta^{-\eps_1}\frac{ac}{b} \times c\times c=\delta^{-\eps_1}\frac{a}{\rho} \times c\times c$. Thus for each $U\in\mathcal{U}$, there is a set $\{Z\}$ of $\lesssim\delta^{-3\eps_1}$ prisms of dimensions comparable to $\frac{a}{\rho}\times c\times c$ with the property that for each $P\in\mathcal{P}_4\langle U\rangle$, there is a prism $Z$ from this collection with $\square(P)\subset Z$ (recall that $\rho = b/c$, and thus $\square(P)$ is a prism of dimensions comparable to $\frac{a}{\rho}\times c\times c$).
+
+[b0521]
+Let $Z_U$ be a prism of dimensions comparable to $\frac{a}{\rho}\times c\times c$ that maximizes
+\[
+\#\{ P\in \mathcal{P}_4\colon \square(P)\subset Z\},
+\]
+so in particular $\#\mathcal{P}_4\langle Z_U\rangle \gtrsim\delta^{3\eps_1}(\#\mathcal{P}_4\langle U\rangle )$. Let $\mathcal{Z} = \{Z_U\colon U\in\mathcal{U}\}$; let $\mathcal{P}_5=\bigcup_{U\in\mathcal{U}}\mathcal{P}_4\langle Z_U\rangle $; and let $Y_5$ be the restriction of $Y_4$ to $\mathcal{P}_5$. Then $(\mathcal{P}_5,Y_5)_{a\times b\times c}$ is a $\gtrsim\delta^{3\eps_1}$ refinement of $(\mathcal{P}_4,Y_4)_{a\times b\times c}$, and we have the following analogue of Items (a) and (b).
+
+[b0522]
+\begin{itemize}
+	\item[(a$'$)] The sets $\{\mathcal{P}_4\langle Z\rangle\colon Z\in \mathcal{Z}\}$ become a partition  of $\mathcal{P}_5$.
+	\item[(b$'$)] The sets $\big\{\bigcup_{P\in\mathcal{P}_5\langle Z\rangle }Y_5(P)\colon Z\in\mathcal{Z}\big\}$ are disjoint.
+\end{itemize}
+
+[b0523]
+For each $Z\in\mathcal{Z}$, the sets in $(\mathcal{P}_5\langle Z\rangle)^Z$ are convex sets of dimensions comparable to $\rho\times\rho\times 1$, i.e. the sets are comparable to $\rho$ tubes. To record this useful fact, we will define $(\tilde\tubes_Z, \tilde Y_5)_{\rho} = ((\mathcal{P}_5\langle Z\rangle)^Z,Y_5^Z)_{\rho\times\rho\times 1}$.
+
+[b0524]
+After replacing $(\mathcal{P}_5,Y_5)_{a\times b\times c}$ and $\mathcal{Z}$ with $\approx_\delta 1$ refinements, we may suppose that each set $\tilde\tubes_Z$ has approximately the same size (up to a factor of 2) for each $Z\in\mathcal{Z}$, and similarly each set $|\tilde Y_5(\tilde T)|$ has approximately the same size for each $\tilde T\in\tilde\tubes_Z$. Furthermore, we can suppose that each pair  $(\tilde\tubes_Z, \tilde Y_5)_{\rho}$ is $\gtrapprox_\delta \delta^{\eta}$ dense (indeed, recall that $(\mathcal{P},Y)_{a\times b\times c}$ is $\delta^\eta$ dense;  $(\mathcal{P}_4,Y_4)_{a\times b\times c}$  is a $\gtrapprox_{\delta}1$-refinement of $(\mathcal{P},Y)_{a\times b\times c}$; and $(\mathcal{P}_5\langle Z\rangle,Y_5)_{a\times b\times c}$ is a $\approx_\delta 1$ refinement of $(\mathcal{P}_4  \langle Z\rangle,Y_4)_{a\times b\times c}$).
+
+[b0525]
+\medskip
+
+[b0526]
+\noindent{\bf Step 4.}
+For notational convenience, we will fix a prism $Z\in\mathcal{Z}$. In what follows, we will find certain quantities (for example certain scales, multiplicities, etc.), and navigate between different cases depending on the specifics of the arrangement $\tilde\tubes_Z$. However, by pigeonholing the set $\mathcal{Z}$, we may suppose that all quantities described below are the same (up to a factor of 2) for each $Z\in\mathcal{Z}$, and thus the same cases occur for each $Z\in\mathcal{Z}$.
+
+[b0527]
+Apply Proposition \ref{factoringConvexSetsProp} (factoring convex sets) to $\tilde\tubes_Z$. We obtain a number $m\geq 1$; a $\approx_\delta 1$ refinement $\tilde\tubes_Z'$ of $\tilde\tubes_Z$, and a partitioning cover $\mathcal{W}_Z$ of $\tilde\tubes_Z'$ consisting of congruent prisms; we shall denote the dimensions of these prisms by $s\times t\times 1$ (since each prism contains at least one tube, we know that the longest dimension is $\sim 1$). We have that $\mathcal{W}_Z$ factors $\tilde\tubes_Z'$ from below with respect to the Frostman Convex Wolff Axioms, and from above with respect to the Katz-Tao Convex Wolff Axioms, both with error $\lessapprox_\delta 1$. Finally,
+
+[b0528]
+\begin{equation}\label{tubesInW}
+\CKT(\tilde\tubes'_Z)\leq m,\quad\textrm{and}\quad \#\tilde\tubes_Z'[W]\approx_\delta m \frac{|W|}{|\tilde T|}\quad\ \textrm{for each}\ W\in\mathcal{W}_Z.
+\end{equation}
+
+[b0529]
+We first consider the case where
+\begin{equation}\label{mSmall}
+m\leq\delta^{-\boldsymbol{\zeta}}.
+\end{equation}
+Our goal is to show that Conclusion (B) of Lemma \ref{WiderGrainsSmallCKT} holds.
+
+[b0530]
+As described at the beginning of Step 4, we can suppose that \eqref{mSmall} is true for at least half the prisms $Z\in\mathcal{Z}$. Let $\mathcal{P}_6\subset\mathcal{P}_5$ be given by $\mathcal{P}_6=\bigcup_Z \phi_Z^{-1}(\tilde\tubes_Z')$, where the union is taken over those prisms in $\mathcal{Z}$ for which \eqref{mSmall} holds (note that $\mathcal{P}_6\subset\mathcal{P}_5$, since each tube in $\tilde \tubes_Z'\subset \tilde \tubes_Z$ is the image of a prism from $\mathcal{P}_5$ under the map $\phi_Z$). Let $Y_6$ be the restriction of $Y_5$ to $\mathcal{P}_6$.
+
+[b0531]
+We have that $(\mathcal{P}_6,Y_6)_{a\times b\times c}$ is a $\gtrapprox_\delta 1$ refinement of $(\mathcal{P}_5,Y_5)$. Undoing the scaling $\phi_Z$,
+ we have that for each $P\in\mathcal{P}_6$,
+\[
+\CKT\big(\mathcal{P}_6\langle 2\square(P)\rangle \big) \lesssim \sup_{Z\in\mathcal{Z}}\CKT(\mathcal{P}_6\langle Z\rangle)\leq m.
+\]
+We conclude that
+\[
+\CKT^{\operatorname{loc}}(\mathcal{P}_6)\lesssim m.
+\]
+
+[b0532]
+Applying a final dyadic pigeonholing, we can select a $\approx_\delta 1$ refinement $(\mathcal{P}',Y')_{a\times b\times c}$ of $(\mathcal{P}_6,Y_6)_{a\times b\times c}$ (this in turn induces a   $\gtrapprox_{\delta} \delta^{3\eps_1}$ refinement $(\tubes',Y')_\delta$ of $(\tubes_4,Y_4)_\delta$) and a set $\tubes_\rho'\subset\tubes_\rho$ so that the following holds: $\tubes_\rho'$ is a balanced partitioning cover of $(\tubes',Y')_\delta$, and $(\mathcal{P}',Y')_{a\times b\times c}$ is a robustly $\approx_\delta \delta^{3\eps_1}$-dense two-scale grains decomposition of $(\tubes',Y')_\delta$ wrt $\tubes'_\rho$.
+
+[b0533]
+Since $\CKT^{\operatorname{loc}}(\mathcal{P}')\lesssim m$, Conclusion (B), Item (iv) of Lemma \ref{WiderGrainsSmallCKT} is satisfied. $(\mathcal{P}',Y')_{a\times b\times c}$ satisfies Conclusion (B), Item (iii) by construction. $(\tubes',Y')_\delta$ satisfies Conclusion (B), Item (i), provided $\eps_1$ is chosen sufficiently small depending on $\eps$.  Finally, since
+\[
+\#\big(\tubes'[T_\rho]_{Y'}(x)\big)\gtrapprox_\delta\delta^{3\eps_1} \#(\tubes[T_\rho])_Y(x)\quad\textrm{for every}\ T_\rho\in\tubes_\rho'\ \textrm{and every}\ x\in\bigcup_{T\in\tubes'[T_\rho]}Y'(T),
+\]
+and since (by hypothesis) $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to $\tubes_\rho$, we conclude that $(\tubes',Y')_\delta$ is broad with error $\lessapprox_\delta\delta^{-\eta-3 \eps_1}$ relative to $\tubes_\rho'$. We will select $\eta$ and $\eps_1$ sufficiently small so that this quantity is $\leq\delta^{-\eps}$. This verifies Conclusion (B), Item (ii) \footnote{To be precise, we can only ensure that the error is $\leq\delta^{-\eps}$ provided $\delta>0$ is sufficiently small, depending on the implicit constant in the above $\gtrapprox$ notation. However if this fails then Conclusion (A) holds, provided we select $\kappa>0$ sufficiently small.}.
+
+[b0534]
+In summary, if \eqref{mSmall} holds, then Conclusion (B) of Lemma \ref{WiderGrainsSmallCKT} is satisfied. Henceforth we will suppose that \eqref{mSmall} fails, i.e.
+\begin{equation}\label{mLarge}
+m > \delta^{-\boldsymbol{\zeta}}.
+\end{equation}
+
+[b0535]
+\medskip
+
+[b0536]
+\noindent{\bf Step 5.}
+In Step 4, we fixed a choice of prism $Z\in\mathcal{Z}$. We will continue to fix this choice of $Z$, and in additional we will fix a choice of $W\in\mathcal{W}_Z$. As in Step 4, we can assume (by dyadic pigeonholing) that all relevant scales, multiplicities, etc.~are approximately the same (up to a factor of 2) for each $Z\in\mathcal{Z}$ and each $W\in\mathcal{W}_Z$).
+
+[b0537]
+In the arguments that follow, we will analyze the pairs $(\tilde\tubes'_Z[W],\tilde Y_5)_\rho$ constructed in Step 4. For notational convenience, we will refer to such a pair as $(\tilde\tubes,\tilde Y)_\rho$. Recall that this pair is $\gtrapprox_\delta \delta^{\eta}$ dense; the cardinality of $\tilde\tubes$ is given by \eqref{tubesInW}; and $m$ satisfies \eqref{mLarge}. In particular, we have
+\begin{equation}\label{CFCTildeTubes}
+\CFC(\tilde\tubes^W)\lessapprox_\delta 1.
+\end{equation}
+
+[a5317e47acf1f6278]
+Apply Corollary \ref{coveringTubesBroadCor} to $(\tilde\tubes,\tilde Y)_\rho$ with an auxiliary $\zeta_*\leq\boldsymbol{\zeta}$ so that its broadness exponent $\boldsymbol{\beta}=\boldsymbol{\omega}\zeta_*/100<\min(\boldsymbol{\zeta}\boldsymbol{\sigma},\boldsymbol{\omega})/100$. Use this exponent in Steps 5--11 and keep $\boldsymbol{\zeta}$ in the geometric thresholds. Denote the refined pair by the same notation, and the output scale and balanced partitioning cover by $\tau,\tubes_\tau$. The output is broad with subpower error relative to this cover, and
+\begin{equation}\label{boundedOverlapSets}
+\sup_x\#\{T_\tau\in\tubes_\tau:x\in\bigcup_{\tilde T\in\tilde\tubes[T_\tau]}\tilde Y(\tilde T)\}
+\lessapprox_\delta \tau^{-\boldsymbol{\beta}}.
+\end{equation}
+Under \eqref{tauNotTooSmall} this is at most $\delta^{-\boldsymbol{\beta}}$ for small $\delta$; in the opposite case the subpower factor is absorbed by the margin in $\delta^{-\boldsymbol{\omega}/2}$.
+
+[b0539]
+We claim that
+\begin{equation}\label{tauNotTooSmall}
+\tau\geq \rho^{1-\boldsymbol{\omega}/8},
+\end{equation}
+or else Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds, and we are done. To verify this claim, note that if \eqref{tauNotTooSmall} failed, then the sets $\{\tilde Y(\tilde T)\colon \tilde T\in\tilde\tubes\}$ are $\lesssim \rho^{-\boldsymbol{\omega}/4}\tau^{-\boldsymbol{\beta}}\leq\delta^{-\boldsymbol{\omega}/2}$ overlapping; but this fact, combined with Item (b$'$) from Step 3, gives Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT}.
+
+[b0540]
+\medskip
+
+[b0541]
+\noindent{\bf Step 6.}
+We would like to apply the estimate $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$  to each set $(\tilde\tubes^{T_\tau},\tilde Y^{T_\tau})_{\rho/\tau}$. However, we do not currently have a good estimate for $\FS(\tilde\tubes^{T_\tau})$. To fix this problem, apply Proposition \ref{slabWolffFactoring} (factoring convex sets with respect to the Frostman Slab Wolff Axioms) to each set $(\tilde\tubes[T_\tau],\tilde Y)_\rho$, with $\eps_2$ in place of $\eps$. We can do so, provided $\eps_1$ and $\eta$ is selected sufficiently small compared to $\eps_2$. This gives us a $\gtrapprox_\delta \delta^{\eps_2}$ refinement $(\tilde\tubes'[T_\tau], \tilde Y')_\rho$ of $(\tilde\tubes[T_\tau],\tilde Y)_\rho$, and a family of convex subsets of $T_\tau$, which we denote by $\mathcal{V}_{T_\tau}$, that factors $\tilde\tubes'[T_\tau]$ from below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\eps_2}$. In addition,
+\begin{equation}\label{disjointSetsV}
+\textrm{the sets}\ \bigcup_{\tilde T\in\tilde\tubes'[V]}\tilde Y'(\tilde T), \quad V \in\mathcal{V}_{T_\tau}\quad \textrm{are disjoint}.
+\end{equation}
+
+[b0542]
+After pigeonholing, we may suppose that the sets in $\mathcal{V}_{T_\tau}$ have the same dimensions, and furthermore these dimensions are common across all $T_\tau\in\tubes_\tau$. Denote these dimensions $\theta\times\tau'\times 1$. Since $V\subset T_\tau$, we must have $\tau'\leq\tau$. We claim that this inequality is almost tight, in the sense that
+\begin{equation}\label{tauPrimeSize}
+\delta^{\eps_2/\boldsymbol{\beta}}\tau\lessapprox_\delta \tau' \leq\tau.
+\end{equation}
+To verify this claim, note that $(\tilde \tubes,\tilde Y)_\rho$ is broad with error $\lessapprox_\delta 1$ relative to the cover $\tubes_\tau$. Since  $(\tilde\tubes'[T_\tau], \tilde Y')_\rho$ is a $\gtrapprox_\delta \delta^{\eps_2}$ refinement of $(\tilde\tubes[T_\tau], \tilde Y)_\rho$, by pigeonholing there is at least one point $x$ for which the tubes in $\tilde\tubes'_{Y'}(x)$ point in directions that are broad with error $\lessapprox_\delta \delta^{-\eps_2}$ inside a cap of radius $\tau$. This means that there are at least two tubes from this set that make an angle $\gtrapprox_\delta \delta^{\eps_2/\boldsymbol{\beta}}\tau$. On the other hand, by \eqref{disjointSetsV} we have that the pair of tubes described above must be contained in a common $\theta\times\tau'\times 1$ prism. This establishes \eqref{tauPrimeSize}.
+
+[b0543]
+Let $\tilde\tubes'$ be the union of the sets $\tilde\tubes'[T_\tau]$, as $T_\tau$ ranges over the elements of $\tubes_\tau$. Let $\tilde Y'$ be the associated shading on $\tilde\tubes'$ coming from the pairs $(\tilde\tubes'[T_\tau], \tilde Y')_\rho$. Abusing notation, we will rename this pair $(\tilde\tubes,\tilde Y)_\rho$. At this point in the argument, this pair is $\gtrapprox_\delta \delta^{\eta+ \eps_2}\geq \delta^{2\eps_2}$ dense.
+
+[b0544]
+\medskip
+
+[b0545]
+\noindent{\bf Step 7.}
+We first consider the case where the prisms $\mathcal{V}_{T_\tau}$ from Step 6 are almost tubes, in the sense that
+\begin{equation}\label{thetaBig}
+\theta\geq \delta^{\boldsymbol{\zeta}/10} \tau'.
+\end{equation}
+If \eqref{thetaBig} is true, then each set $\tilde\tubes^V$ consists of prisms of dimensions $\frac{\rho}{\tau'}\times\frac{\rho}{\theta}\times 1$. The pair $(\tilde\tubes^V,\tilde Y^V)_{\rho/\tau'\times  \rho/\theta \times 1}$ is $\gtrapprox_\delta\delta^{2\eps_2}$ dense. Let us suppose for the moment that
+\begin{equation}\label{rhoSmallDeltaSqrtEps2}
+\rho\leq\delta^{\sqrt \eps_2}.
+\end{equation}
+If we select $\eps_2$ sufficiently small so that $\eps_2 \leq \frac{1}{2}\sqrt\eps_2 \boldsymbol{\beta}\boldsymbol{\omega}$, and hence $\frac{8\eps_2\boldsymbol{\beta}}{\sqrt\eps_2 \boldsymbol{\beta}\boldsymbol{\omega}-8\eps_2}\leq \frac{16\sqrt\eps_2}{\boldsymbol{\omega}}$, then by \eqref{tauNotTooSmall} and \eqref{tauPrimeSize}, we have $\delta^{2\eps_2}\geq \big(\frac{\rho}{\tau'}\big)^{\frac{32\sqrt{\eps_2}}{\boldsymbol{\omega}}}$.
+
+[b0546]
+Thus if $\eps_2$ is chosen sufficiently small compared to $\eps_3$ and $\boldsymbol{\omega}$, and if \eqref{rhoSmallDeltaSqrtEps2} is true, then we can apply the estimate $\cF(\boldsymbol{\sigma},\boldsymbol{\omega})$ (recall Definition \ref{defnF} and Remark \ref{discussionOfDRemark}, Situation 3) to estimate the volume of each (rescaled) set $(\tilde\tubes^V,\tilde Y^V)_{\rho/\tau'\times \rho/\theta \times 1}$, with $\eps_3$ in place of $\eps$ and $32\sqrt{\eps_2}/\boldsymbol{\omega}$ in place of $\eta$. This gives the estimate
+\begin{equation}\label{volumeBoundTV}
+\Big| \bigcup_{\tilde T\in\tilde\tubes[V]}\tilde Y^V(\tilde T^V)\Big| \gtrsim \delta^{\eps_3}\Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}} \tilde m^{-1} (\#\tilde\tubes[V])|\tilde T^V|\Big(\tilde m^{-3/2} \tilde \ell (\#\tilde\tubes[V])|\tilde T^V|^{1/2}\Big)^{-\boldsymbol{\sigma}},
+\end{equation}
+where we define
+\begin{equation}\label{tildeMTildeLDefn}
+\tilde m = \CKT(\tilde\tubes[V])\leq \CKT(\tilde\tubes) \leq  m\quad\textrm{and}\quad \tilde\ell = \FS(\tilde\tubes[V])\lesssim \delta^{-\eps_2}.
+\end{equation}
+(for the first inequality, we used \eqref{tubesInW}). On the other hand, if \eqref{rhoSmallDeltaSqrtEps2} is false, then \eqref{volumeBoundTV} follows from the fact that the LHS of \eqref{volumeBoundTV} is bounded below by the volume of a single shading $|\tilde Y^V(T^V)|$, and we can select a tube with volume
+\begin{equation}\label{volumeOfASingleShading}
+|\tilde Y^V(T^V)| \gtrapprox \delta^{2\eps_2}|T^V| = \delta^{2\eps_2}\frac{\rho^2}{\tau'\theta} \geq \delta^{2\eps_2}\rho^2\geq \delta^{3\eps_2}\geq\delta^{\eps_3} .
+\end{equation}
+Since $\sigma \in (0, 2/3]$, by Remark~\ref{rmk: RHSF} and Remark \ref{discussionOfDRemark}, Situation 3,
+\begin{equation}\label{complicatedBdBy1}
+\tilde m^{-1}(\#\tilde\tubes[V])|\tilde T^V|\Big(\tilde m^{-3/2} \tilde \ell (\#\tilde\tubes[V])|\tilde T^V|^{1/2}\Big)^{-\boldsymbol{\sigma}}
+ \lesssim 1.
+\end{equation}
+
+[b0547]
+Combining \eqref{volumeOfASingleShading} and \eqref{complicatedBdBy1} establishes \eqref{volumeBoundTV} in the case where \eqref{rhoSmallDeltaSqrtEps2} is false. We conclude that \eqref{volumeBoundTV} holds, independently of whether \eqref{rhoSmallDeltaSqrtEps2} is true or false.
+
+[b0548]
+Undoing the scaling $\phi_V$ and substituting the values of $\tilde m$ and $\tilde \ell$ from \eqref{tildeMTildeLDefn}, we have
+\begin{equation}\label{boundForTildeTInsideV}
+\Big| \bigcup_{\tilde T\in\tilde\tubes[V]}\tilde Y(\tilde T)\Big|
+\gtrsim \delta^{2\eps_3} \Big(\frac{\rho}{\theta}\Big)^{\boldsymbol{\omega}} m^{-1}(\#\tilde\tubes[V])|\tilde T|\Big( m^{-3/2} (\#\tilde\tubes[V])\frac{|\tilde T|^{1/2}}{|V|^{1/2}}\Big)^{-\boldsymbol{\sigma}}.
+\end{equation}
+
+[a4d377f59997def1c]
+Put $p=|\tilde T|$ and $n_V=\#\tilde\tubes[V]$. Testing $V$ in the convex Katz--Tao axiom gives $n_Vp\lesssim m|V|$. Thus the bracket in \eqref{boundForTildeTInsideV} is at most $O(m^{-1/2}\sqrt{|V|/p})$. Since $m>\delta^{-\boldsymbol\zeta}$ and $|V|\lesssim\delta^{-\boldsymbol\zeta/10}\theta^2$ by \eqref{thetaBig}, its negative power contributes at least $\gtrsim\delta^{-9\boldsymbol\zeta\boldsymbol\sigma/20}(\rho/\theta)^{\boldsymbol\sigma}$. Sum \eqref{boundForTildeTInsideV} using disjointness within each $T_\tau$ and overlap at most $\delta^{-\boldsymbol\beta}$ across $T_\tau$. The retained mass in Step 6 and \eqref{tubesInW} give $\sum_V n_Vp\gtrapprox_\delta\delta^{2\eps_2}m|W|$. With $\eps_2$ sufficiently small, the result is
+\begin{equation}\label{volumeBdTildeTubesMore}
+\Big|\bigcup_{\tilde T\in\tilde\tubes}\tilde Y(\tilde T)\Big|\gtrapprox_\delta \delta^{2\eps_3+\boldsymbol\beta-\boldsymbol\zeta\boldsymbol\sigma/4}(\rho/\theta)^{\boldsymbol\omega+\boldsymbol\sigma}|W|.
+\end{equation}
+
+[b0550]
+\medskip
+
+[NEW a4fe0cbb2d8aeb089]
+{\bf Step 8.} We use one pullback comparison in both almost-round estimates. Suppose $S\subset W$ has preimage under $\phi_Z$ contained in $\bigcup_TY_1(T)$, and $|S|\gtrapprox_\delta\delta^{-\boldsymbol{\zeta}\boldsymbol{\sigma}/5}(\rho/q)^{\boldsymbol{\omega}+\boldsymbol{\sigma}}|W|$ for $\rho\leq q\leq s$. Take the mesh radius $\tau_i\leq qa/\rho$ immediately below $qa/\rho$. The shortest John axis of $\phi_Z^{-1}W$ is $\gtrsim sa/\rho\gtrsim\tau_i$. Cover that body by cubes of diameter $\tau_i$ in its John coordinates of total volume $O(|\phi_Z^{-1}W|)$. Every cube meeting the preimage of $S$ lies in a radius-$\tau_i$ ball centered on the retained union, hence contains at most $O(\lambda_i\tau_i^3)$ of it. Canceling the Jacobian gives $\lambda_i\gtrsim |S|/|W|$. Since $\tau_i\gtrsim\delta^\gamma qa/\rho$ and $a\geq\delta$, the bracket in \eqref{tubesVolumeBdDensity} is at least $\gtrapprox_\delta\delta^{-\boldsymbol{\zeta}\boldsymbol{\sigma}/5+\gamma(\boldsymbol{\omega}+\boldsymbol{\sigma})}$, proving (A) when $\gamma,\alpha$ are sufficiently small.
+
+[NEW a43f3a2a616341750]
+Apply the comparison to \eqref{volumeBdTildeTubesMore} with $q=\theta$. Here $\rho\leq\theta\leq s$, and the inverse images of the shadings are retained grain shadings and hence lie in $\bigcup_TY_1(T)$. The losses $2\eps_3+\boldsymbol{\beta}$ fit within the margin between $\boldsymbol{\zeta}\boldsymbol{\sigma}/4$ and $\boldsymbol{\zeta}\boldsymbol{\sigma}/5$. This completes the case of \eqref{thetaBig}.
+
+[b0555]
+\medskip
+
+[b0556]
+\noindent{\bf Step 9.}
+We shall now return to the start of Step 7, except, instead of assuming \eqref{thetaBig}, we will instead suppose that
+\begin{equation}\label{thetaSmall}
+\theta< \delta^{\boldsymbol{\zeta}/10} \tau'.
+\end{equation}
+Informally, \eqref{thetaSmall} says that the prisms $V\in\mathcal{V}_{T_\tau}$ are flat.
+
+[b0557]
+Recall that in Steps 4 and 5, we fixed a prism $Z\in\mathcal{Z}$ and a prism $W\in\mathcal{W}_Z$.  In this step, we will fix a $\tau$ tube $T_{\tau}\in \tubes_{\tau}$ and a $\theta\times\tau'\times 1$ prism $V\in\mathcal{V}_{T_{\tau}}$. Define $\tubes^\dag = \tilde\tubes[V]$ and let $Y^\dag$ be the restriction of $\tilde Y$ to $\tubes^\dag$. Thus $(\tubes^\dag,Y^\dag)_{\rho}$ is a set of $\rho$ tubes contained in $V$, and
+\begin{equation}\label{goodFSConstant}
+\FS( (\tubes^\dag)^V)\lessapprox_\delta \delta^{-\eps_2}.
+\end{equation}
+After pigeonholing, we may suppose that $(\tubes^\dag,Y^\dag)_{\rho}$ is $\gtrapprox_\delta\delta^{2\eps_2}$ dense.
+For each ``stem'' $T^\dag_0 \in \tubes^\dag$, define the ``hairbrush''
+\[
+\mathcal{H}(T^\dag_0)=\{T^\dag\in\tubes^\dag\colon Y^\dag(T_0^{\dag} )\cap Y^\dag(T^{\dag})\neq\emptyset\}.
+\]
+We claim that for each tube $T^\dag_0\in\tubes^\dag$, the set
+\begin{equation}\label{shadingOfX}
+N_{(\tau'/\theta)\rho }(T^\dag_0) \cap \bigcup_{T^{\dag} \in\mathcal{H}(T^\dag_0)}Y^\dag(T^\dag)
+\end{equation}
+is contained in a rectangular prism of dimensions comparable to $\rho\times (\tau' /\theta)\rho \times 1$; we will call this rectangular prism $X=X(T^{\dag}_0)$. This claim follows from straightforward geometric considerations --- See Figure \ref{boxControllsHairbrushFigure}. Define $Y(X)$ to be the set \eqref{shadingOfX}, so $Y(X)\subset X$.
+
+[b0558]
+\begin{figure}[h!]
+\centering
+\begin{overpic}[scale=0.5]{box_controlls_hairbrush}
+ \put (3,72) {$X(T^{\dag}_0)$}
+ \put (12,54) {$T^{\dag}_0$}
+ \put (73,53) {$V$}
+\end{overpic}
+\caption{All tubes (red) in this figure intersect the stem tube $T^\dag_0$ (black). Since each tube is contained in the $\theta\times\tau'\times 1$ prism $V$, each tube makes angle $\lesssim \theta/\tau'$ with the plane $\Pi(V)$. Since each red tube intersect $T^\dag_0$, the union of these tubes, intersected with the $(\tau'/\theta)\rho$ neighbourhood of $T^\dag_0$, are contained in the prism $X=X(T^{\dag}_0)$ (green) of dimensions $\frac{\theta}{\tau'}\cdot (\frac{\tau'}{\theta})\rho \times   (\frac{\tau'}{\theta})\rho \times 1=\rho\times  (\frac{\tau'}{\theta})\rho \times 1$.
+}
+\label{boxControllsHairbrushFigure}
+\end{figure}
+
+[b0559]
+Next, we claim that if $\eps_2$ is chosen sufficiently small compared to $\eps_3$, then for a $\gtrapprox_\delta 1$ fraction of the tubes $T^\dag_0\in \tubes^{\dag}$ we have
+\begin{equation}\label{YXBigShading}
+| Y(X)| \gtrapprox_\delta \delta^{\eps_3}|X|,\quad \textrm{where}\ X = X(T^\dag_0).
+\end{equation}
+The estimate \eqref{YXBigShading} says that the shading $Y(X)$ is $\gtrapprox_\delta \delta^{\eps_3}$ dense. This is a standard Cordoba-type $L^2$ argument. In brief, let $Y^\ddag(T^\dag)\subset Y^\dag(T^\dag),\  T^\dag\in\tubes^\dag$ be a regular shading, in the sense of Definition \ref{regularShading}, with $|Y^\ddag(T^\dag)|\geq \frac{1}{2}|Y^\dag(T^\dag)|$. By pigeonholing, a $\gtrapprox_\delta 1$ fraction of the tubes $T^\dag_0\in \tubes^{\dag}$ satisfy
+\begin{equation}\label{stillHighMult}
+|\{x\in Y^\dag(T^\dag_0)\colon \# \tubes^\dag_{Y^\ddag}(x) \geq \frac{1}{4} \#\tubes^\dag_{Y^\dag}(x)\}| \gtrapprox_\delta\delta^{2\eps_1}|T^\dag_0|.
+\end{equation}
+For each point $x$ in the set on the LHS of \eqref{stillHighMult}, we can select a tube $T^\dag\in\tubes^\dag$ with $x\in Y^{\ddag}(T)$ and $\angle(\dir(T^\dag_0),\dir(T^\dag))\gtrapprox_\delta \tau$ (recall that in Step 5, we refined our pair $(\tilde\tubes,\tilde Y)_\rho$ to be broad with error $\lessapprox_\delta 1$ relative to $\tubes_\tau$). We now choose a $\delta/\tau$-separated set of points from the LHS of \eqref{stillHighMult}, and consider the corresponding tubes $\{T^\dag\}$. Since each shading $Y^{\ddag}(T^\dag)$ is regular, we have  that the sum of the volumes of these shadings, restricted to $X$, has volume $\gtrapprox_\delta \delta^{2\eps_1}|X|$:
+\[
+\sum_{\{T^{\dag}\} } |Y^{\ddag}(T^{\dag})\cap X| \gtrapprox_\delta \delta^{2\eps_1}|X|.
+\]
+Finally, we use a Cordoba-style $L^2$ argument to show that the corresponding shadings $\{Y^{\ddag}(T)\}$ are almost disjoint inside $X$; this gives \eqref{YXBigShading}.
+
+[b0560]
+Abusing notation, we will refine $\tubes^{\dag}$ so that each $T^\dag\in\tubes^\dag$ satisfies \eqref{YXBigShading}. By dyadic pigeonholing and replacing $\tubes^\dag$ by a $\approx_\delta 1$ refinement (abusing notation, we will continue to refer to this set as $\tubes^\dag$), we can select a number $M$ and a set $\mathcal{X}$ of essentially distinct $\rho\times\frac{\tau' \rho}{\theta}\times 1$ prisms of cardinality $\#\mathcal{X}=M^{-1}(\#\tubes^\dag)$, so that
+\begin{itemize}
+	\item[(a)] For each $X\in\mathcal{X}$, there are $\sim M$ tubes $T^\dag\in\tubes^\dag$ with $T^\dag\subset X$ and $X(T^\dag)$ comparable to $X$. Denote this latter set by $\tubes^\dag_X$.
+	\item[(b)] Each set $\tubes^\dag[X],\ X\in\mathcal{X}$ has the same cardinality (up to a factor of 2).
+\end{itemize}
+Note that $\tubes^\dag_X\subset\tubes^\dag[X]$, but the two sets need not be equal; it could be the case that $\#\tubes^\dag[X]$ is much larger than $\#\mathcal{X}$. In particular, $\tubes^\dag = \bigsqcup_{X\in\mathcal{X}}\tubes^\dag_X$, but $\mathcal{X}$ might not be a partitioning cover of $\tubes^\dag$. For example, there could exist a tube in $\mathbb{T}^{\dag}[X]$ that is contained in a different prism $V'$; such a tube will be also be contained in the set $\mathbb{T}^{\dag}_{X'},$ where $X'$ a prism with orientation compatible with $V'$ (recall Figure \ref{boxControllsHairbrushFigure}). In particular, it is possible that $X$ and $X'$ intersect transversely.
+
+[b0561]
+\medskip
+
+[b0562]
+\noindent{\bf Step 10.}
+In Step 9 we fixed a choice of $\tau$ tube $T_{\tau}\in \tubes_{\tau}$ and a $\theta\times\tau'\times 1$ prism $V\in\mathcal{V}_{T_{\tau}}$. We then constructed a pair $(\mathcal{X},Y)_{\rho\times\frac{\tau'}{\theta}\rho\times 1}$. The set $\mathcal{X}$ depended on the choice of prism $V\in\mathcal{V}_{T_{\tau}}$; we will highlight this dependence by writing $\mathcal{X}_V$. In this step we will analyze the interaction between different collections $\mathcal{X}_V$.
+
+[b0563]
+Define $\mathcal{V} = \bigcup_{T_\tau\in\tubes_\tau}\mathcal{V}_{T_\tau}$. Note that $\mathcal{V}$ is a set of $\theta\times\tau'\times 1$ prisms contained in $W$ (the set $W$ was fixed at Step 5). The quantity $M$ from Step 9 depends on the choice of $V$, but after pigeonholing and refining $\mathcal{V}$ we may suppose that this number is the same (up to a factor of 2) for every $V\in\mathcal{V}$.
+
+[b0564]
+We will first  consider the case where
+\begin{equation}\label{notTooMuchOverlap}
+\# \mathbb{T}^{\dag}_X \sim M \leq \delta^{-\boldsymbol{\zeta}/100}\frac{|X|}{|T^\dag|}.
+\end{equation}
+We will show that Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds.
+
+[b0565]
+Recall from Figure \ref{boxControllsHairbrushFigure} that the prisms $X\in\mathcal{X}_V$ and $V$ have compatible orientations, in the sense that $X^V$ is a prism of dimensions comparable to $\frac{\rho}{\theta}\times \frac{\rho}{\theta}\times 1$. Thus we will refer to the set $(\mathcal{X}_V^V,Y^V)_{\frac{\rho}{\theta}\times \frac{\rho}{\theta}\times 1})$ as $(\tubes_{\frac{\rho}{\theta},V},Y_V)_{\frac{\rho}{\theta}}$.
+
+[b0566]
+We claim that
+\begin{equation}\label{minOverlappingVs}
+		\textrm{the sets}\ \Big\{\ \bigcup_{ X\in \mathcal{X}_V} Y(  X),\ V\in\mathcal{V}\Big\}\quad\textrm{are}\ \leq\delta^{-\boldsymbol{\beta}}\ \textrm{overlapping}.
+	\end{equation}
+This claim follows from combining \eqref{boundedOverlapSets} and \eqref{disjointSetsV} (and noting that $\tau^{-\boldsymbol{\beta}}\leq \delta^{-\boldsymbol{\beta}}$).
+
+[a2471176ae4fe81cc]
+Set $r=\rho/\theta$, $v=|X|\sim\rho^2\tau'/\theta$, $p=|\tilde T|\sim\rho^2$, and $k=mv/(Mp)$. Write $n_V=\#\mathcal X_V$. A convex body containing a subcollection of the $X$'s in $\mathcal X_V$ contains $\gtrsim M$ assigned tubes per $X$, with no repetitions by Step 9. The Katz--Tao test on those tubes, followed by affine normalization, gives $\CKT(\tubes_{r,V})\lesssim k$. Testing $V$ itself gives $Mn_Vp\lesssim m|V|$. Also $\sum_V n_V\gtrapprox_\delta \delta^{2\eps_2}m|W|/(Mp)$, since the assignments retain a subpower fraction of the tubes after Step 6, whose mass and the initial count in \eqref{tubesInW} give the factor $\delta^{2\eps_2}$. Finally, \eqref{notTooMuchOverlap} and \eqref{mLarge} give $k\gtrsim \delta^{-99\boldsymbol{\zeta}/100}$. The same assignment bounds the Frostman slab constant: each normalized slab containing an $X^V$ also contains its $\gtrsim M$ assigned tubes in the normalization of $V$. The original slab bound in \eqref{goodFSConstant} and the subpower refinement in Step 9 give $\FS(\tubes_{r,V})\lessapprox_\delta\delta^{-2\eps_2}$, since the number of assigned tubes is comparable to $Mn_V$.
+
+[a1fd421bcf4e07f73]
+Since $\theta\leq1$, we have $r\geq\delta$. For $r\leq\delta^{\eps_4/4}$ apply $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ with loss $\eps_4$, using the density from \eqref{YXBigShading} and taking $\eps_3$ sufficiently small. For $r>\delta^{\eps_4/4}$, one normalized shading has volume $\gtrapprox_\delta\delta^{\eps_3}r^2\gtrsim\delta^{\eps_4}$. This gives the same estimate with loss $\delta^{\eps_4}$, as Remark \ref{rmk: RHSF} bounds the dimensionless expression in $\cE$ for tubes, where $D\sim1$. In either case insert the bound on the Katz--Tao constant using $-1+3\boldsymbol{\sigma}/2\leq 0$. By the slab bound and $v/|V|\sim r^2$, the resulting bracket is bounded above by
+\[
+k^{-3/2}\FS(\tubes_{r,V})n_V r
+\lessapprox_\delta \delta^{-2\eps_2} k^{-1/2} (|V|/v)r
+\sim \delta^{-2\eps_2} k^{-1/2}r^{-1}.
+\]
+Undoing the normalization gives a local union volume $\gtrapprox_\delta \delta^{\eps_4+2\eps_2\boldsymbol{\sigma}}r^{\boldsymbol{\omega}+\boldsymbol{\sigma}} k^{\boldsymbol{\sigma}/2}(n_Vv/k)$. Sum over $V$ using \eqref{minOverlappingVs}. The sum of $n_Vv/k$ is $\gtrapprox_\delta\delta^{2\eps_2}|W|$. The power gain from $k$ absorbs these losses, since $\boldsymbol{\beta}<\boldsymbol{\sigma}\boldsymbol{\zeta}/100$ and $\eps_4$ can be chosen sufficiently small. Hence
+\begin{equation}\label{tildeTubesLargeVolume}
+\Big|\bigcup_{\tilde T\in\tilde\tubes}\tilde Y(\tilde T)\Big|
+\gtrapprox_\delta \delta^{-\boldsymbol{\sigma}\boldsymbol{\zeta}/4} r^{\boldsymbol{\omega}+\boldsymbol{\sigma}}|W|.
+\end{equation}
+
+[b0574]
+\medskip
+
+[NEW a0f338a8c82987e7a]
+{\bf Step 11.} Apply the pullback comparison of Step 8 to the union in \eqref{tildeTubesLargeVolume}, again with $q=\theta$. Containment in $W$ gives $\rho\leq\theta\leq s$, and the inverse image consists of retained grain shadings in $\bigcup_TY_1(T)$. Thus Conclusion (A) holds in the case of \eqref{notTooMuchOverlap}.
+
+[b0576]
+\medskip
+
+[b0577]
+\noindent{\bf Step 12}.
+We shall now return to the start of Step 10, except, instead of assuming \eqref{notTooMuchOverlap}, we will instead suppose that
+\begin{equation}\label{TooMuchOverlap}
+M > \delta^{-\boldsymbol{\zeta}/100}\frac{|X|}{|\tilde T|}.
+\end{equation}
+We summarize the situation thus far:
+\begin{itemize}
+	\item We have fixed a choice of $Z\in\mathcal{Z}$ (these are prisms of dimensions $\frac{a}{\rho}\times c\times c$) and $W\in\mathcal{W}_Z$.
+	\item We have a set $\tilde\tubes$ of $\rho$ tubes contained in $W$.
+	\item We have a set $\mathcal{V}$ of $\theta\times\tau'\times 1$ prisms contained in $W$.
+	\item For each $V\in\mathcal{V}$, we have a set $\mathcal{X}_V$ of $\rho\times\frac{\tau'}{\theta}\rho\times 1$ prisms, and a partition $\tilde\tubes[V]=\bigsqcup_{X\in\mathcal{X}_V}(\tilde\tubes[V])_X$.
+	\item Each set $(\tilde\tubes[V])_X$ has cardinality roughly $M$, where $M$ satisfies \eqref{TooMuchOverlap}.
+	\item We have a shading $\tilde Y$ on $\tilde \tubes$ so that $(\tilde \tubes, \tilde Y)_\rho$ is $\gtrapprox_\delta \delta^{2\eps_2}$ dense.
+\end{itemize}
+
+[b0578]
+Let $\mathcal{X} = \bigcup_{V\in\mathcal{V}}\mathcal{X}_V$ (this is a slight abuse of notation, since in Step 9 we defined $\mathcal{X}$ to be a set of the form $\mathcal{X}_V$, where the prism $V$ was fixed in advance). To simplify notation, define $\tilde\tubes_X = (\tilde\tubes[V])_X$, where $V$ is the (unique) prism for which $X\in\mathcal{X}_V$. Since $(\tilde\tubes, \tilde Y)_\rho$ is $\gtrapprox_\delta \delta^{2\eps_2}$ dense, after a harmless refinement of $\mathcal{X}$ we may suppose that each pair $(\tilde\tubes_X,\tilde Y)_\rho$ is $\gtrapprox_\delta \delta^{2\eps_2}$ dense, where $\tilde Y$ is the restriction of the shading on $\tilde\tubes$ to the set $\tilde\tubes_X$.
+
+[b0579]
+Apply Corollary \ref{coveringTubesBroadCor} (finding a broad scale) to each pair $(\tilde\tubes_X,\tilde Y)_\rho$, for each $X\in\mathcal{X}$. This yields a scale $\tilde\rho$ and a $\gtrapprox_\delta 1$ refinement $(\tilde\tubes_X',\tilde Y')_\rho$ that is broad with error $\lessapprox_\delta 1$ with regard to a balanced partitioning cover of $\tilde\rho$ tubes.
+
+[b0580]
+After dyadic pigeonholing and refining the set $\mathcal{X}$, we can suppose that the scale $\tilde\rho$ from Corollary \ref{coveringTubesBroadCor} is the same for each prism $X$. We claim that
+\begin{equation}\label{tildeRhoBig}
+\tilde\rho\gtrapprox_\delta \delta^{-\boldsymbol{\zeta}/200}\rho.
+\end{equation}
+To verify this claim, observe that for each $X\in\mathcal{X}$, the sets $\{\tilde Y'(\tilde T)\colon \tilde T\in\tilde\tubes_X'\}$ are $\lessapprox_\delta (\tau'/\tilde\rho)^{\boldsymbol{\beta}}(\tilde\rho/\rho)$ overlapping. This is because the tubes from $\tilde\tubes'_X$ whose shadings pass through a common point $x$ must point in directions confined to a $\rho\times \tau'$ region in the unit sphere $S^2\subset \RR^3$ (we identify $S^2$ with the set of directions of tubes in $\RR^3$). Since these tubes are essentially distinct and pass through a common point, they must point in $\rho$ separated directions. Thus at most $\rho/\tilde\rho$ tubes can point in directions confined to a $\rho\times \tilde\rho$ region in $S^2$ (this corresponds to those $\rho$ tubes contained in a single $\tilde\rho$ tube), and at most $(\tau'/\tilde\rho)^{\boldsymbol{\beta}}$ distinct $\tilde\rho$ tubes can contribute to the count. This implies that
+\[
+\Big|\bigcup_{\tilde T\in\tilde\tubes'_X}\tilde Y'(\tilde T)\Big|
+\gtrapprox_\delta
+\Big(\frac{\tilde\rho}{\tau'}\Big)^{\boldsymbol{\beta}}\Big(\frac{\rho}{\tilde\rho}\Big)\sum_{\tilde T\in\tilde\tubes'_X}|\tilde Y'(\tilde T)|
+\geq \delta^{-\boldsymbol{\zeta}/200}\Big(\frac{\rho}{\tilde\rho}\Big)|X|,
+\]
+where the second inequality used \eqref{TooMuchOverlap} and $\boldsymbol{\beta}< \boldsymbol{\zeta}/200$. Since the set on the LHS is contained in $X$, we obtain \eqref{tildeRhoBig}, as claimed.
+
+[b0581]
+Next, for each prism $X\in\mathcal{X}$ there exists a set $\{U\}$ of essentially distinct $\rho\times\tilde\rho\times 1$ prisms, each of which are contained in $X$, so that these sets form a partitioning cover of $\tilde\tubes_X'$, and for each such $U$, the pair $(\tilde\tubes_X'[U],\tilde Y')_{\rho}$ is broad with error $\lessapprox_\delta 1$ relative to the cap of diameter $\tilde\rho$ centered at the point $\dir(U)$. See Figure \ref{breakXIntoUFig}.
+
+[b0582]
+\begin{figure}[h!]
+\centering
+\begin{overpic}[ scale=0.5]{breakXIntroU}
+ \put (35,3) {$\delta^{-\frac{\zeta}{20}}\rho$}
+ \put (55,10) {$\tilde\rho$}
+ \put (73,12) {$\rho$}
+ \put (47,96) {$\rho$}
+ \put (81,53) {$1$}
+\end{overpic}
+\caption{We find a set of $\rho\times\tilde\rho\times 1$ prisms (blue) inside $X$ (black prism), which forms a partitioning cover of  $\tilde\tubes_X'$
+ (red lines). A typical pair of tubes from  $\tilde\tubes_X'$ inside a common (blue) $\rho\times\tilde\rho\times 1$ prism intersect at angle roughly $\tilde\rho$.}
+\label{breakXIntoUFig}
+\end{figure}
+
+[b0583]
+For each such prism $U$, define
+\[
+Y(U) = \bigcup_{\tilde T\in\tilde\tubes_X'[U]}\tilde Y'(\tilde T).
+\]
+Then a Cordoba-style $L^2$ argument shows that for each prism $U$ for which $(\tilde\tubes_X'[U],\tilde Y')_\rho$ is $\gtrapprox_\delta \delta^{2\eps_2}$ dense (here $\tilde Y'$ denotes the restriction of the shading on $\tilde\tubes_X'$ to $\tilde\tubes_X'[U]$), we have $|Y(U)|\gtrapprox_\delta \delta^{8\eps_2}|U|$. Let $\mathcal{U}$ denote the set of all prisms $U$ for which this holds, as $X$ ranges over the elements of $\mathcal{X}$. Note, however, that the prisms in $\mathcal{U}$ need not be essentially distinct.
+
+[b0584]
+\medskip
+
+[b0585]
+\noindent{\bf Step 13}.
+Our task in this step is to unwind the various transformations and rescalings from the previous step, and to understand what the prisms $U$ (and their associated shadings $Y(U)$) correspond to in the original space in which the tubes $\tubes$ and prisms $\mathcal{P}$ reside.
+
+[b0586]
+In Step 12, we fixed a choice of $Z\in\mathcal{Z}$ and $W\in\mathcal{W}_Z$.  Recall that $\tilde \tubes$ comes from $(\mathcal{P}_5\langle Z \rangle )^Z$, and is a set of $\rho \times \rho \times 1$-tubes. We obtained a set $\mathcal{U}=\mathcal{U}_{W,Z}$ of $\rho\times\tilde{\rho}\times 1$ prisms (this $\mathcal{U}$ is different from the set $\mathcal{U}$ in Step 3, the latter $\mathcal{U}$ was defined to introduce $\mathcal{Z}$ and only appeared within Step 3),  and a shading $Y(U)$ on these prisms. These prisms are contained inside $W$. Undoing the linear transformation $\phi_Z$, we have a set $\phi_Z^{-1}(\mathcal{U}_{W,Z})$ of prisms.  After pigeonholing, we may assume that these prisms are of dimensions $\tilde a\times \tilde b\times c$, for some $\tilde a\geq a$ and $\tilde b\geq b$. Since the linear transformation $\phi_Z$ distorts volume by a factor of  $(a/\rho) c^2$, we have that  $(\tilde a \tilde b) = a c \tilde{\rho}$. The dimensions $\tilde a, \tilde b$ depend on the choice of $W$ and $Z$, but after pigeonholing, we may suppose that these values are the same (up to a factor of 2) for all $Z\in\mathcal{Z}$ and all $W\in\mathcal{W}_Z$. We claim (provided $\eps_2$ is chosen sufficiently small compared to $\eps_3$)  that either
+\begin{equation}\label{aPrimeSmall}
+\tilde a\leq \delta^{-\eps_3}a,
+\end{equation}
+or else Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds (provided $\alpha$ is chosen sufficiently small, depending on $\eps_3$). The argument is identical to the argument in Step 1 of Lemma \ref{squareGrainsGetLonger}; we refer the reader there for details.
+
+[b0587]
+Henceforth we shall assume that \eqref{aPrimeSmall} holds. Abusing notation, we will re-define $\tilde\rho = \tilde b/c$; this re-definition might decrease the value of $\tilde\rho$ by as much as $\delta^{\eps_3}$, and \eqref{tildeRhoBig} might be weakened to $\tilde\rho\geq \delta^{-\boldsymbol{\zeta}/400}\rho$. With this re-definition of $\tilde\rho$, we clearly have $\tilde b=\tilde\rho c$.
+
+[b0588]
+Let
+\[
+\mathcal{Q} = \bigcup_{Z\in\mathcal{Z}}\bigcup_{W\in\mathcal{W}_Z}\phi_Z^{-1}(\mathcal{U}_{Z,W}).
+\]
+For each $Q\in\mathcal{Q}$ of the form $Q =\phi_Z^{-1}(U)$, define the shading $Y(Q)=\phi_Z^{-1}(Y(U))$  and define the set $\mathcal{P}_Q\subset \mathcal{P}[Q]$ as $\phi_Z^{-1} (\tilde\tubes_X'[U])$, where $X$ is the $\rho \times \frac{\tau'}{\theta}\rho \times 1$-prism associated to $U$ (see Step 12). Summarizing our conclusions thus far, we have the following.
+\begin{itemize}
+	\item Each $Q\in\mathcal{Q}$ is a prism of dimensions $\tilde a\times \tilde b\times c$, with $\tilde b =\tilde\rho c$.
+	\item For each $Q\in\mathcal{Q}$, there is a set $\mathcal{P}_Q\subset\mathcal{P}[Q]$. Define $\mathcal{P}'=\bigcup_{Q\in\mathcal{Q}}\mathcal{P}_Q$. There is a shading $Y'(P)\subset Y(P)$, so that $(\mathcal{P}',Y')_{a\times b\times c}$ is a $\gtrapprox_\delta \delta^{2\eps_2}$ refinement of $(\mathcal{P},Y)_{a\times b\times c}$.
+	\item Each $Q\in\mathcal{Q}$ has a shading $Y(Q)$ given by
+	\[
+		Y(Q) = \bigcup_{P\in\mathcal{P}_Q}Y'(P).
+	\]
+	We have $|Y(Q)|\gtrapprox_\delta\delta^{8\eps_2}|Q|$ for each $Q\in\mathcal{Q}$.
+	\item For each $Q\in\mathcal{Q}$ and each $x\in Y(Q)$, the prisms $P\in \mathcal{P}_Q$ with $x\in Y'(P)$ point in directions that are broad with error $\lessapprox_\delta 1$ inside a cap of radius $\tilde b/c$ centered at $\operatorname{dir}(Q)$ (these correspond to the tubes $\tilde\tubes'_X[U]$ and their associated shading, which are broad with error $\lessapprox_\delta 1$ inside the $\rho\times\tilde\rho\times 1$ prism $U$).
+	\item The refinement of $(\tubes,Y)_\delta$ induced by the refinement $(\mathcal{P}',Y')_{a\times b\times c}$ of $(\mathcal{P},Y)_{a\times b\times c}$ is $\gtrapprox_\delta \delta^{2\eps_2}$ dense. If we denote this refinement by $(\tubes',Y')_\delta$, then (by the definition of being an induced refinement) we have
+	\[
+		\bigcup_{T\in\tubes'}Y'(T)= \bigcup_{Q\in\mathcal{Q}}Y(Q).
+	\]
+\end{itemize}
+
+[b0589]
+The pair $(\mathcal{Q},Y)_{\tilde a\times \tilde b\times c}$ has some of the desired properties from Conclusion (C) of Lemma \ref{WiderGrainsSmallCKT}. Observe that for each $Q\in\mathcal{Q},$ $\dir(Q)$ is defined up to uncertainty $\tilde\rho$. Thus after a refinement of $\mathcal{Q}$ and $\tubes'$, we can find a set of $\tilde\rho$ tubes $\tubes_{\tilde\rho}$ and a partition $\mathcal{Q}=\bigsqcup_{T_{\tilde\rho}\in\tubes_{\tilde\rho}}\mathcal{Q}_{T_{\tilde\rho}}$, so that each $Q\in\mathcal{Q}_{T_{\tilde\rho}}$ is contained in $T_{\tilde\rho}$ and satisfies $\angle(\dir(Q),\dir(T_{\tilde\rho}))\leq\tilde\rho$.
+
+[b0590]
+Fix a prism $Q\in\mathcal{Q}_{T_{\tilde\rho}}$ and a point $x\in Y(Q)$. The set of prisms $P\in\mathcal{P}_Q$ with $x\in Y'(P)$ point in directions that satisfy $\angle(\dir(P),\dir(Q))\leq\tilde\rho$, and this set of directions is $\rho$-separated and broad with error $\lessapprox_\delta 1$ at scales $\geq\rho$ inside a cap of diameter $\tilde\rho$ centered at $\dir(Q)$. For each such $P$ (contained in a $\rho$ tube $T_{\rho}$), the set of tubes $T\in\tubes[T_\rho]$ with $x\in Y'(T)$ are broad with error $\lessapprox_\delta \delta^{-2\eps_2}$ at scales $\geq\delta$, inside a cap of diameter $\rho$ centered at $\dir(P)$. Thus by Lemma \ref{broadnessAcrossScales} (broadness combines across scales) and Items (ii) and (iii) of Definition~\ref{twoScaleGrainsDecomp}, we have that the set of tubes $T\in\tubes'$ associated to the point $x\in Y(Q)$ point in directions that are broad with error $\lessapprox_{\delta}\delta^{-2\eps_2}$ at scales $\geq\delta$ inside a cap of diameter $\tilde\rho$ centered at $\dir(Q)$.
+
+[b0591]
+Note that even though the conclusion of Lemma~\ref{broadnessAcrossScales} is a statement about multi-sets, here it is also true in the sense of sets.  Indeed,  Item (ii) of Definition~\ref{twoScaleGrainsDecomp} says that for each point $x\in \bigcup_{Q\in \mathcal{Q}_{T_{\tilde \rho}}}Y(Q)$, we have that the sets
+$\{ \dir (T):  T\in \tubes[T_\rho] \text{ and } x\in Y'(T)\cap Y'(P)\}$ are disjoint, as $P$ ranges over the elements of $\bigcup_{Q\in \mathcal{Q}_{T_{\tilde \rho}} } \mathcal{P}_Q$ that are contained in $T_\rho$.
+ In particular, we can construct a set $\tubes_{\tilde\rho}$ of $\tilde\rho$ tubes that covers $\tubes'$, so that $(\tubes',Y')_\delta$ is broad with error $\lessapprox_\delta \delta^{-2\eps_2}$ relative to  $\tubes_{\tilde{\rho}}$.
+
+[b0592]
+\medskip
+
+[b0593]
+\noindent{\bf Step 14}.
+
+[b0594]
+We would like to show that $(\tubes',Y')_\delta$, $\mathcal{Q}$ and its associated shading $Y$, and $\tilde\tubes$ satisfy Conclusion (C) from Lemma \ref{WiderGrainsSmallCKT}. First, the prisms in $\mathcal{Q}$ might not be essentially distinct. This can be fixed, however, using the same argument as was employed in Step 5 from the proof of Lemma \ref{squareGrainsGetLonger}. In brief, we merge comparable prisms from $\mathcal{Q}$ into a single prism. Denote the resulting set of prisms by $\tilde{\mathcal P}$; these are essentially distinct prisms of dimensions comparable to $\tilde a\times\tilde b\times c$. Let $\tilde Y$ be the shading on the prisms of $\tilde{\mathcal{P}}$ obtained by taking the union of the shadings $Y(Q),\ Q\subset \tilde P$. We define
+\[
+\mathcal{P}_{\tilde P}=\bigcup_{\substack{Q\in\mathcal{Q}\\ Q\subset\tilde P}}\mathcal{P}_Q.
+\]
+ Note that if $P\in\mathcal{P}_{\tilde P}$, then $\angle(\dir(P),\dir(\tilde P))\lesssim \tilde b/c =\tilde\rho$. Thus after enlarging $\tilde a$ and $\tilde b$ by a constant factor if needed, we can ensure that if (i): $T\cap P\neq\emptyset$, (ii): $T$ exists $P$ through its long ends, and (iii): $P\in\mathcal{P}_{\tilde P}$, then $T\cap\tilde P\neq\emptyset$ and $T$ exists $\tilde P$ through its long ends.
+At this point, the pair $(\tubes',Y')_\delta$ and $(\tilde{\mathcal{P}},\tilde Y)_{\tilde a\times\tilde b\times c}$ satisfy some of the requirements of Conclusion (C) from Lemma \ref{WiderGrainsSmallCKT}. The situation matches the setup at the end of Step 5 in the proof of Lemma \ref{squareGrainsGetLonger}.
+
+[b0595]
+We now proceed with the same argument that was used in Steps 6 -- 8 from the proof of Lemma \ref{squareGrainsGetLonger}. We conclude that either Conclusion (A) of Lemma \ref{WiderGrainsSmallCKT} holds (this is the same as Conclusion (A) of Lemma \ref{squareGrainsGetLonger}), or else there is a set $\tubes_{\tilde\rho}$ and a further refinement of $(\tubes',Y')_\delta$ and $(\tilde P,\tilde Y)_{\tilde a\times\tilde b\times c}$ that satisfies Items (i), (ii), and (iii) of Conclusion (C) from Lemma \ref{WiderGrainsSmallCKT} (Items (i), (ii), and (iii) of Conclusion (C) from Lemma \ref{squareGrainsGetLonger}). Note that Item (iv) Conclusion (C) is also satisfied, since $\tilde\rho\geq\delta^{-\boldsymbol{\zeta}/400}\rho$. We conclude that Conclusion (C) from Lemma \ref{WiderGrainsSmallCKT} holds.
+\end{proof}
+
+
 ## Obligations
+
+### O-patch:WiderGrainsSmallCKT
+
+Is the proof of `WiderGrainsSmallCKT` printed above under "after this entry, in full" a complete and correct proof of its statement?
 
 ## Text the new blocks refer to
 
-The new text refers to nothing outside its own unit.
+`OnePrismWithTangentPlanes` is defined in block b0166 of `OnePrismWithTangentPlanes` (Lemma 5.10), statement:
+
+[b0166]
+\begin{lem}\label{OnePrismWithTangentPlanes}
+Let $0<a\leq b\leq c$ and let $\lambda>0$. Let $P_0$ be a $a\times b\times c$ prism with shading $Y_0(P_0)$. Let $(\mathcal{P},Y)_{a\times b\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\geq\lambda|P_0|$; $|Y(P)|\geq\lambda|P|$ for each $P\in\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \ref{regularShading}.
+
+Let $\theta\in[\frac{a}{b}, 1]$, and suppose that
+\[
+\theta \leq \theta_{\operatorname{min}}:= \frac{a}{b} + \inf_{x\in Y_0(P_0)} \sup_{P\in \mathcal{P}_Y(x)} \angle\big(\Pi(P_0),\Pi(P)\big).
+\]
+Then
+\begin{equation}\label{nbhdMostlyFullOnePrism}
+\Big|N_{b \theta}(P_0) \cap \bigcup_{P\in\mathcal{P}}Y(P)\Big| \gtrapprox_a \lambda^4|N_{b \theta}(P_0)|.
+\end{equation}
+\end{lem}
+
+## Statements the kept paragraphs of the patched proofs cite
+
+`squareGrainsGetLonger`, block b0437 of `squareGrainsGetLonger` (Lemma 8.2):
+
+[b0437]
+\begin{lem}\label{squareGrainsGetLonger}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+
+
+\begin{itemize}
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\rho\leq \delta^{\boldsymbol{\omega}/100}$.
+		\end{itemize}
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c$.
+	\end{itemize}
+
+
+\end{itemize}
+\end{lem}
+
+`everySetHasARegularShadingLem`, block b0164 of `everySetHasARegularShadingLem` (Lemma 5.9):
+
+[b0164]
+\begin{lem}\label{everySetHasARegularShadingLem}
+Let $W\subset\RR^n$ and let $Y(W)$ be a shading. Then there is a regular shading $Y'(W)\subset Y(W)$ with $|Y'(W)|\geq\frac{1}{2}|Y(W)|$.
+\end{lem}
+
+`coveringTubesBroadCor`, block b0347 of `coveringTubesBroadCor` (Corollary 7.10):
+
+[b0347]
+\begin{cor}\label{coveringTubesBroadCor}
+Let $(\tubes,Y)_\delta$ be a set of $\delta$ tubes and their corresponding shading. Then there exists a $\gtrapprox_\delta 1$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$; a scale $\rho\in[\delta,1]$; and a balanced partitioning cover $\tubes_\rho$ of $(\tubes',Y')$, so that the following holds:
+\begin{itemize}
+	\item[(i)] Each point $x\in\RR^3$ is contained $\lessapprox_\delta \rho^{-\boldsymbol{\beta}}$ sets of the form $\bigcup_{\tubes'[T_\rho]}Y'(T)$, $T_\rho\in\tubes_\rho$.
+	\item[(ii)] $\tubes'$ is broad with error $\approx_\delta 1$ relative to the cover $\tubes_\rho$.
+\end{itemize}
+\end{cor}
+
+`broadnessAcrossScales`, block b0362 of `broadnessAcrossScales` (Lemma 7.13):
+
+[b0362]
+\begin{lem}\label{broadnessAcrossScales}
+Let $0<\delta<\rho\leq 1$. Let $\mathcal{U}$ be a set of unit vectors in $\RR^n$. For each $u\in\mathcal{U}$, let $\mathcal{V}_u\subset B(u,\rho)\subset S^{n-1}$ be contained in the disk of radius $\rho$ centered at $u$.
+Suppose that $\mathcal{U}$ is broad with error $K_1$ at scales $\geq\rho$, and that each set $\mathcal{V}_u$ is broad with error $K_2$ at scales $\geq\delta$ inside $B(u,\rho)$.
+Suppose furthermore that each set $\mathcal{V}_u$ has comparable cardinality (up to a factor of 2).
+Then the multi-set $\bigsqcup_{u\in\mathcal{U}}\mathcal{V}_u$ is broad with error $O(K_1K_2)$ at scales $\geq\delta$.
+\end{lem}
