@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Keep the normalized strip count during slab selection, then derive local Frostman bounds only at the terminal factors.
