@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Prove both prism aspect-ratio cases with one volume product, remove two now-unused results, and compose angular tests at one radius.
