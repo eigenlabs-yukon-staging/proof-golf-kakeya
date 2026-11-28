@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use a weighted strip census and literal partitions, with canonical phase grids for the trichotomy.
