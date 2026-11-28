@@ -1,4 +1,54 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "One spatial grid for broad grains and a bootstrap at fixed positive exponent",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "grainsDecompBroad",
+      "from": "b0717",
+      "to": "b0735",
+      "with": [
+        "Put $U=\\bigcup_T Y(T)$, $n=\\#\\tubes$ and $M=\\sum_T|Y(T)|$, so $\\mu|U|\\leq M\\leq 2\\mu|U|$ and $M\\gtrsim\\delta^{2+\\eta}n$. Choose an auxiliary exponent $0<p<1/10$ with $3(25+8/\\beta)p<\\eps$ and $8p<\\beta$, and take $\\eta\\leq p$. Constants below may depend on $p,\\beta$. For $\\delta$ bounded below take $N=r=1$, $E_1=U$, and keep all original shadings, discarding empty-shaded tubes: the unit tube itself is its one segment, and the diameter and volume conclusions follow from $U\\subset B(0,1)$ and the isodiametric bound. We work at sufficiently small $\\delta$.",
+        "Apply Proposition \\ref{grainsDecompProp} with exponent $p$ to an open superset of $U$ in the unit ball having excess volume less than $(4K_p)^{-1}\\delta^p|U|$, ignoring the boundary of the ball in the shadings. The pieces $E_G$ then cover a subset of $U$ of volume $\\gtrsim\\delta^p|U|$, each has volume $\\lesssim\\delta^{-p}|U|/H$, and each tube meets at most $K_p\\delta^{-p}H^{1/3}$ pieces, where $H=\\#\\mathcal G$. Put $R=H^{-1/3}$ and $r=\\max(100\\delta,\\delta^pR)$. Since every nonempty grain contains a ball of radius $100\\delta$ and has diameter at most $K_pR$, we have $r\\lesssim R$. Discard tube-piece incidences with volume $|Y(T)\\cap E_G|<c\\delta^{2+\\eta+2p}R$; the tube-piece count bounds the total loss by $cK_p\\delta^{2+\\eta+p}n$, less than half the captured mass for small $c$.",
+        "Partition space into cubes of side $r/100$. For each surviving tube-piece incidence keep its portion in the cube where it has largest volume. The tube meets only $O(1+R/r)$ cubes on a piece of diameter $O(R)$: its axis there runs through an interval of length $O(R)$ and the axis neighborhood has radius $\\delta\\leq r/100$. Each chosen portion thus has volume at least $c'\\delta^{2+\\eta+2p}r$, and this step retains a fraction $\\gtrsim r/R\\geq\\delta^p$ up to a constant. For each tube and cube retain only the largest of these portions. At most $O(\\delta^{-\\eta-2p})$ compete, by disjointness of the pieces and the bound $O(\\delta^2r)$ on the tube volume in the cube. In total this retains mass $\\gtrsim\\delta^{5p}M$. Color the cubes by coordinate residue classes so that cubes in one class are at distance greater than $200r$, and keep the class with greatest shaded mass. For each tube the remaining occupied cubes meet disjoint length-$r$ sub-tubes of that tube, separated by $100r$: the axial projections of points in a cube have length at most $\\sqrt{3}r/100$, and the covering axial interval of length $r$ may be taken inside the original axis segment, using the sub-tube end caps at the endpoints. Each such cube carries just one grain label on that tube.",
+        "Discard points at which the new multiplicity is less than $c''\\delta^{5p}\\mu$. This costs at most half the mass for small $c''$, and the remaining union has volume $\\gtrsim\\delta^{5p}|U|$. Partition that union by cube and original piece $E_G$. There are $O(Hr^{-3})=O(\\delta^{-6})$ parts. Discard parts of volume below $\\delta^{12}|U|$ and restrict to one dyadic range of part volumes retaining at least a reciprocal logarithmic fraction of the remaining measure. Label the nonempty parts $E_1,\\ldots,E_N$ and keep all surviving incidences there. Their total volume is $\\gtrsim\\delta^{6p}|U|$, each has volume $\\gtrsim\\delta^{6p}|U|/N$, and the final mass is $\\gtrsim\\delta^{11p}M$. The pointwise multiplicity lower bound implies broadness with error $O(\\delta^{-6p})$ by comparison with the input multiplicity. The cube and label choices give (d), after discarding empty segments.",
+        "For the upper bound in (b), each part has diameter $D\\leq 2r$ and lies within $100\\delta$ of the zero set of a polynomial of degree at most $K_p$. The relevant zero-set points lie in a ball of radius $D+101\\delta$ centered at any point of the part. Theorem \\ref{WonkewThm} gives volume $O(\\delta D^2)$ if $D\\geq\\delta$, and the isodiametric bound suffices if $D<\\delta$. Also every part has volume $\\lesssim\\delta^{-p}|U|/H$, so $N\\gtrsim\\delta^{7p}H$ and $r\\gtrsim\\delta^{4p}N^{-1/3}$.",
+        "Each tube meets at most $O(r^{-1})$ parts in its surviving shading. Hence some part $E_i$ receives incidences from at most $O(n/(rN))$ tubes. At every point in that part the angular cap estimate, applied to the two antipodal caps of radius $\\delta^{8p/\\beta}$, guarantees $\\gtrsim\\delta^{10p}\\mu^2$ ordered pairs at acute axis angle at least $\\delta^{8p/\\beta}$. Each such pair overlaps in volume $O(\\delta^{3-8p/\\beta})$. Integrating over $E_i$ and using $|U|\\gtrsim\\delta^{2+p}n/\\mu$ yields\n\\[\n\\delta^{17p+2}\\mu n/N\\lesssim \\delta^{3-8p/\\beta}(n/(rN))^2.\n\\]\nWith the lower bound on $r$, this implies $N^{1/3}\\lesssim\\delta^{1-(25+8/\\beta)p}n/\\mu$. The choice of $p$ gives all the desired exponents, after increasing $K$ and taking $\\delta$ sufficiently small for the mass refinement."
+      ],
+      "why": "A colored spatial grid simultaneously supplies separated tube segments and small-diameter pieces. Keeping winning labels in each tube-cube replaces independent tube segment and grain ball selections; a single multiplicity cutoff suffices for the final transverse count."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "For nonempty families let $n=\\#\\tubes$. Essential distinctness gives $n\\lesssim\\delta^{-4}$, and $\\FS(\\tubes)\\lesssim\\delta^{-2}$ since a slab containing any tube has volume at least $|T|$. Also $\\CKT(\\tubes)\\geq1$ by the test on an individual tube. Thus the factor raised to $-\\sigma$ in either assertion has base $O(\\delta^{-5})$. By Lemma \\ref{positiveScaleBootstrap}, both assertions hold at every positive $\\sigma$ with $\\omega=0$. For any $\\eps>0$ choose $0<\\sigma\\leq\\min(2/3,\\eps/10)$ and apply both positive-$\\sigma$ estimates with loss $\\eps/2$. This gives $\\cD(0,0)$ and $\\cE(0,0)$."
+      ],
+      "why": "Start with an elementary overlap estimate at scale exponent one, run the improvement at fixed positive multiplicity exponent, and then pass to zero multiplicity exponent using crude uniform bounds."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Apply Lemma \\ref{positiveScaleBootstrap} with $\\sigma=1/2$."
+      ],
+      "why": "The named estimate is the corresponding positive-exponent instance of the scale bootstrap, eliminating the separate hairbrush proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-scale-bootstrap",
+        "kind": "lemma",
+        "label": "positiveScaleBootstrap",
+        "statement": "For every $0<\\sigma\\leq 2/3$, the assertions $\\cD(\\sigma,0)$ and $\\cE(\\sigma,0)$ hold.",
+        "proof": [
+          "Fix $0<\\sigma\\leq 2/3$. We first prove $\\cD(\\sigma,1)$. For an input with density $\\delta^\\eta$ and both constants at most $\\delta^{-\\eta}$, put $n=\\#\\tubes$ and $m=\\CKT(\\tubes)$. Fix $T\\in\\tubes$. Tubes meeting $T$ at acute axis angle at most $s$, for $s\\geq\\delta$, lie in a single cylinder of length $O(1)$ and radius $O(s)$ around its axis, so their number is $O(ms^2/\\delta^2)$. At dyadic angles comparable to $s$ each overlap has volume $O(\\delta^3/s)$, and the innermost bin $s=\\delta$ has the same bound by tube volume. Summing gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Cauchy--Schwarz applied to the shaded multiplicity gives union volume $\\gtrsim \\delta^{3+2\\eta}n/m\\gtrsim\\delta^{3+3\\eta}n$. A slab of volume $O(\\delta)$ containing one tube gives $n\\delta\\gtrsim\\delta^\\eta$. Hence the preceding union bound proves $\\cD(\\sigma,1)$ by taking $(3+\\sigma)\\eta\\leq\\eps$.",
+          "Let $w$ be the infimum of $\\omega\\in[0,1]$ for which $\\cD(\\sigma,\\omega)$ holds. Then $\\cD(\\sigma,w)$ holds: for each $\\eps>0$ use an exponent within $\\eps/2$ of the infimum and apply its estimate with loss $\\eps/2$. If $w>0$, Proposition \\ref{equivDE} gives $\\cE(\\sigma,w)$, and Proposition \\ref{improvingProp} gives $\\cD(\\sigma,w')$ for some $0\\leq w'<w$, decreasing the positive improvement if necessary. This contradicts the infimum. Thus $\\cD(\\sigma,0)$ and, by Proposition \\ref{equivDE}, $\\cE(\\sigma,0)$ hold for every positive $\\sigma\\leq2/3$."
+        ]
+      },
+      "why": "One scale bootstrap at positive multiplicity exponent supplies both the named starting estimate and the endpoint theorem, while the improvement itself is invoked only at positive exponents."
+    }
+  ]
 }
