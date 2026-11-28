@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Local prism volume bounds
+
+Pay the slab and geometric losses within each parent, then sum the disjoint volumes by assigned population.
