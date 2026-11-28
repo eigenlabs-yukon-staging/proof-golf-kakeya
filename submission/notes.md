@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Local volume estimates and planar incidence counts
+
+Combine the accepted local E-to-F argument, weak equivalence, planar hair count, and colored grid on the shorter slab branch.
