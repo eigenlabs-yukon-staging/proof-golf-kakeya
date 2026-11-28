@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use true tube proxies, restore the original incidences on each output grain mask, and improve the least admissible rate.
