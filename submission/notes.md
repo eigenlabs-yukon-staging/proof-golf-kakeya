@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use assigned fine incidences for the sticky tree, raw pairs for the grain radius, and one cap radius and integral slab count.
