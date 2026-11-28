@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Build the sticky input tree through shared fine incidences and use a weighted transverse overlap bound.
