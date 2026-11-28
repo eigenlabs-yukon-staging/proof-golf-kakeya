@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Name the retained tube family and assemble its exact planar incidence shadings.
