@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 82-page state is shortened to 77 pages by integrating plane concentration and flatness estimates, choosing broad grains on one spatial grid, bootstrapping at positive multiplicity exponent, and counting the normalized widening populations directly.
