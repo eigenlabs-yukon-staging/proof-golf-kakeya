@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+A direct incidence count in the original grains and a second count after disjoint selection in the enlarged grains.
