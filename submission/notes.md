@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry adds isolated slab factoring and an overlap integral, and uses a convex convolution estimate for tube packing. It builds on the accepted 84-page convex-factoring state.
