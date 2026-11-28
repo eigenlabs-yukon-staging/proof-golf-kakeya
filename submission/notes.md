@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry shortens the accepted 82-page proof to 75 pages. It combines the earlier planar and bootstrap reductions with a common volume comparison, assigned prism and tube counts, and a local density test for the planar grains step.
