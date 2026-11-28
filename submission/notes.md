@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 81-page proof is shortened by using one spatial grid for broad grains and replacing the separate Wolff initialization with a fixed positive-exponent bootstrap.
