@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The 79-page proof is shortened by integrating an angular cap estimate and comparing the affine pullback of an entire parent prism with the regularized original shaded density.

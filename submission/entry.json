@@ -1,4 +1,50 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Shared density obstruction from affine pullbacks",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0538",
+      "to": "b0538",
+      "with": [
+        "Apply Corollary \\ref{coveringTubesBroadCor} to $(\\tilde\\tubes,\\tilde Y)_\\rho$ with an auxiliary value $\\zeta_*\\in(0,\\boldsymbol{\\zeta}]$ in its broadness definition. In Steps 5 through 11, write $\\boldsymbol{\\beta}$ for the exponent $\\boldsymbol{\\omega}\\zeta_*/100$ of this call, chosen less than $\\min(\\boldsymbol{\\zeta}\\boldsymbol{\\sigma},\\boldsymbol{\\omega})/100$. The geometric thresholds still use the lemma's $\\boldsymbol{\\zeta}$.",
+        "Write $\\tau$ for the output scale and $(\\tilde\\tubes,\\tilde Y)_\\rho$ for the refinement, broad with subpower error relative to the balanced partitioning cover $\\tubes_\\tau$. The corollary gives\n\\begin{equation}\\label{boundedOverlapSets}\n\\sup_x\\#\\{T_\\tau\\in\\tubes_\\tau:x\\in\\bigcup_{\\tilde T\\in\\tilde\\tubes[T_\\tau]}\\tilde Y(\\tilde T)\\}\n\\lessapprox_\\delta\\tau^{-\\boldsymbol{\\beta}}.\n\\end{equation}\nAfter \\eqref{tauNotTooSmall}, the overlap is at most $\\delta^{-\\boldsymbol{\\beta}}$ for small $\\delta$, since $\\tau\\geq\\delta^{1-\\min(\\boldsymbol{\\omega}/8,1/2)}$. In the other alternative the subpower factor in the overlap estimate is absorbed by the margin in $\\delta^{-\\boldsymbol{\\omega}/2}$, since $\\rho,\\tau\\geq\\delta$."
+      ],
+      "why": "Select the broadness exponent for the auxiliary scaled-grain cover after fixing sigma, so the overlap loss has the quantitative margin used in both density estimates."
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0542",
+      "to": "b0542",
+      "with": [
+        "Before pigeonholing the factors in Step 6, intersect them with $W$. Every tube under consideration lies in $W$, so intersecting keeps the same tubes and shadings in each factor. The linear part of the affine map from the normalization of $V\\cap W$ to the normalization of $V$ has bounded operator norm by containment and John comparability, so a strip maps into one of at most a constant times its width. A normalized test strip containing a tube has volume comparable to its width because the tube has diameter bounded below. Thus the Frostman slab constants increase by at most a fixed factor.",
+        "Choose a common pair of dimensions $\\theta\\times\\tau'\\times1$ for the factors, by dyadic pigeonholing at subpower cost. For a fixed parent $T_\\tau$, disjointness in \\eqref{disjointSetsV} places all retained tubes shaded at a point in one prism. Its axes therefore place the tube directions in a cap of radius $O(\\tau')$. In the normalization of $T_\\tau$ the radius is $O(\\tau'/\\tau)$, at least the minimum scale $\\rho/\\tau$ upon enlarging by a fixed factor. Broadness bounds the retained multiplicity by $\\lessapprox_\\delta(\\tau'/\\tau)^{\\boldsymbol{\\beta}}$ times the input multiplicity. Integrating and summing over the parents, the retained mass fraction is $\\gtrapprox_\\delta\\delta^{\\eps_2}$ by Step 6. Together with containment in $T_\\tau$ this gives\n\\begin{equation}\\label{tauPrimeSize}\n\\delta^{\\eps_2/\\boldsymbol{\\beta}}\\tau\\lessapprox_\\delta\\tau'\\leq\\tau.\n\\end{equation}"
+      ],
+      "why": "Clip the factors to the ambient prism without losing the normalized slab estimate, then integrate the angular cap bound over the retained incidences."
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0546",
+      "to": "b0554",
+      "with": [
+        "Write $u=\\rho/\\tau'$ for the smaller cross-sectional dimension after normalizing $V$. We use the density of the normalized family from Step 7 without imposing \\eqref{rhoSmallDeltaSqrtEps2}. If $u\\leq\\delta^{\\eps_3/4}$, its density $\\gtrapprox_\\delta\\delta^{2\\eps_2}$ meets the hypothesis of $\\cF(\\boldsymbol{\\sigma},\\boldsymbol{\\omega})$ at thickness $u$ when $\\eps_2$ is sufficiently small. Proposition \\ref{EiffF} supplies this estimate from the assumed $\\cE(\\boldsymbol{\\sigma},\\boldsymbol{\\omega})$. Apply it with loss $\\eps_3$, noting $u\\geq\\delta$. If $u>\\delta^{\\eps_3/4}$, the normalized union contains a shading of volume $\\gtrapprox_\\delta\\delta^{2\\eps_2}u^2\\gtrsim\\delta^{\\eps_3}$, so the same bound with loss $\\delta^{\\eps_3}$ follows from Remark \\ref{rmk: RHSF}. In both cases $D=O(1)$ by Situation 3 of Remark \\ref{discussionOfDRemark}.",
+        "Let $n_V=\\#\\tilde\\tubes[V]$ and $p=|\\tilde T|\\sim\\rho^2$. The normalized family has Frostman slab constant $O(\\delta^{-\\eps_2})$ by the factoring in Step 6 and Katz--Tao constant at most $m$ by affine invariance and restriction. Since $-1+3\\boldsymbol{\\sigma}/2\\leq 0$, we may insert these upper bounds in the lower estimate. Moreover $n_V p\\lesssim m|V|$ by testing $V$ in the convex axiom. Thus the bracket in the lower estimate with $m$ inserted is $O(\\delta^{-\\eps_2}m^{-1/2}\\sqrt{|V|/p})$. On returning to the original coordinates in $W$ we obtain\n\\[\n\\Big|\\bigcup_{\\tilde T\\in\\tilde\\tubes[V]}\\tilde Y(\\tilde T)\\Big|\n\\gtrsim\\delta^{\\eps_3+\\eps_2\\boldsymbol{\\sigma}}\\Big(\\frac{\\rho}{\\theta}\\Big)^{\\boldsymbol{\\omega}}\n\\frac{n_V p}{m}\\Big(\\frac{mp}{|V|}\\Big)^{\\boldsymbol{\\sigma}/2}.\n\\]\nHere $|V|\\lesssim\\theta^2\\delta^{-\\boldsymbol{\\zeta}/10}$ by \\eqref{thetaBig}. The retained count is $\\gtrapprox_\\delta\\delta^{2\\eps_2}m|W|/p$ by \\eqref{tubesInW} and the shaded mass retained at Step 6. Within each $T_\\tau$ the unions indexed by $V$ are disjoint, and the unions over $T_\\tau$ overlap by at most $\\delta^{-\\boldsymbol{\\beta}}$ by \\eqref{boundedOverlapSets}. Sum the local bounds using $m>\\delta^{-\\boldsymbol{\\zeta}}$ to find\n\\[\n\\Big|\\bigcup_{\\tilde T\\in\\tilde\\tubes}\\tilde Y(\\tilde T)\\Big|\n\\gtrapprox_\\delta \\delta^{-\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/4}\n\\Big(\\frac{\\rho}{\\theta}\\Big)^{\\boldsymbol{\\omega}+\\boldsymbol{\\sigma}} |W|,\n\\]\non taking $\\eps_2,\\eps_3,\\boldsymbol{\\beta}$ sufficiently small relative to $\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}$.",
+        "{\\bf Step 8.} We record a direct comparison for this density bound that will also be used in Step 11. Suppose that $\\rho\\leq q\\leq s$ and $S\\subset W$ has inverse image under $\\phi_Z$ lying in the original union for $(\\tubes_1,Y_1)$, with $|S|\\gtrapprox_\\delta \\delta^{-\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/4}(\\rho/q)^{\\boldsymbol{\\omega}+\\boldsymbol{\\sigma}}|W|$. Choose $\\tau_i$ between $\\delta^{\\eps_1}qa/\\rho$ and $qa/\\rho$. The inverse image of $W$ contains an ellipsoid centered at its John center whose shortest axis has length $\\gtrsim sa/\\rho\\gtrsim\\tau_i$. Thus it is covered by $O(|\\phi_Z^{-1}W|/\\tau_i^3)$ cubes of diameter $\\tau_i$, using a grid in John coordinates. Every cube meeting $\\phi_Z^{-1}S$ is contained in the radius-$\\tau_i$ ball about a point of that set. Item (a) of Step 1 bounds the shaded volume in that cube by $O(\\lambda_i\\tau_i^3)$. The determinant cancels, giving $|S|\\lesssim\\lambda_i|W|$. Consequently\n\\begin{equation}\\label{densePullbackComparison}\n\\lambda_i(\\tau_i/\\delta)^{\\boldsymbol{\\omega}+\\boldsymbol{\\sigma}}\n\\gtrapprox_\\delta \\delta^{-\\boldsymbol{\\zeta}\\boldsymbol{\\sigma}/4+\\eps_1(\\boldsymbol{\\omega}+\\boldsymbol{\\sigma})}.\n\\end{equation}\nWe used $a\\geq\\delta$. Inserting this into \\eqref{tubesVolumeBdDensity} gives Conclusion (A) for small enough $\\eps_1$ and $\\alpha$, since $|T_{\\tau_i}|/|T|\\sim(\\tau_i/\\delta)^2$.",
+        "For the almost-tube case take $q=\\theta$ and take $S$ to be the union just estimated. Its inverse image consists of retained grain shadings lying in the union for $(\\tubes_1,Y_1)$. Here $\\rho\\leq\\theta\\leq s$ since each $V$ contains a $\\rho$-tube and lies in $W$. The hypotheses of the comparison hold, proving Conclusion (A) in this case."
+      ],
+      "why": "Apply the prism assertion using a cutoff at actual normalized thickness and use the convex axiom directly to bound each population bracket. Estimate the pulled-back density by covering the whole testing body at one mesh instead of first extracting an intermediate ball."
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0575",
+      "to": "b0575",
+      "with": [
+        "{\\bf Step 11.} Apply the density comparison \\eqref{densePullbackComparison} with $q=\\theta$ and with $S$ the union in \\eqref{tildeTubesLargeVolume}. Here $\\rho\\leq\\theta\\leq s$, and the inverse image again consists of retained grain shadings in the union for $(\\tubes_1,Y_1)$. Thus Conclusion (A) holds in the case \\eqref{notTooMuchOverlap}."
+      ],
+      "why": "Apply the same pullback comparison to the low-overlap case and eliminate the second ball selection."
+    }
+  ]
 }
