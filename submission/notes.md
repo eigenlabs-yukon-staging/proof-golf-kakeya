@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry combines the wider-grains density mesh with locally thinned assigned trees for the sticky case.
