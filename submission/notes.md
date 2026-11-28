@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Proposition 4.6 uses random isolation of assigned incidences to obtain a partitioning cover. This entry builds on the accepted Lemma 10.6 translation entry. The packet gives the complete proof and gate count.
