@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use one dense mesh cell at large angle, retaining the centered widening and original general broad cover.
