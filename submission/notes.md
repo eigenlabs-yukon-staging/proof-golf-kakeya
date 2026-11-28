@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Quantify the angular selection exponent and keep geometric separation in the shared widening argument.
