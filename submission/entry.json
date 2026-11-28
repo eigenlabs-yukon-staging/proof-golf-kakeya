@@ -1,4 +1,80 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Disjoint grain density",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "why": "Count grain volumes after the disjoint refinement.",
+      "from": "b0480",
+      "to": "b0480",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "why": "Use the original mesh census on parent unions.",
+      "from": "b0487",
+      "to": "b0491",
+      "with": [
+        "At each stage 5 grain point compare its fine multiplicity to the $Y_2$ count in its original grain bundle. An original tube can enter only $O(1)$ comparisons at a point: by long-end exit, the candidate parent tubes pass through the point in an $O(\\tilde\\rho)$ cap about its direction, and each parent has only one stage 5 grain there. The reference counts thus integrate to $O(\\sum_T|Y_2(T)|)$. Discard points where the new count is below $\\delta^{2\\eps_2}$ times the reference count, losing negligible mass by stage 5 retention. Item (c) of Step 5 gives broadness for the resulting incidences with error $\\lessapprox_\\delta\\delta^{-2\\eps_2}$.",
+        "Choose one dyadic fine multiplicity class by incidence mass across the surviving parent unions. Restrict the shadings there, then choose a dyadic level of parent populations by mass, discarding empty tubes. Call the resulting balanced cover $\\tubes_{\\tilde\\rho}'$ and pair $(\\tubes_6,Y_6)_\\delta$. Intersect each stage 5 grain shading with the retained fine union in its parent and discard empty grains to obtain $(\\tilde{\\mathcal P}_6,Y_6)$. The disjoint union in \\eqref{unionShadingY4EqualsY5} persists, and the new multiplicity $\\mu$ is common up to a factor of two.",
+        "Choose the mesh scale $\\tau_i$ immediately below $\\tilde\\rho$, allowing equality. If an old mesh parent $R$ and a new parent $Q$ share a fine tube, their equal-length axis comparison puts $R\\subset N_{100\\tilde\\rho}(Q)$ since $\\tau_i\\leq\\tilde\\rho$. Thus each mesh parent serves at most one new parent by the strong separation. The disjoint grain shades at stage 5 have union in each new parent covered by the old mesh unions serving it. Summing and using the original mesh multiplicity $\\mu_i$ bounds their total mass by $\\lesssim \\mu_i^{-1}\\sum_T|Y_1(T)|$.",
+        "At a stage 6 shaded point in one new parent, at most $O((\\tilde\\rho/\\tau_i)^2)$ old mesh parents can contain one of its tubes, by directional packing through that point. Hence $\\mu\\lesssim\\delta^{-2\\eps_1}\\mu_i$. The stage 6 union in each parent has volume comparable to its incidence mass divided by $\\mu$. The mass retention from stages 4 to 6 thus gives total grain shading $\\gtrapprox_\\delta\\delta^{\\eps_2+2\\eps_1}\\mu_i^{-1}\\sum_T|Y_1(T)|$, at least this power fraction of the stage 5 grain shading by the preceding upper bound. Stage 5 was $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1+\\eps_2}$ dense by the inherited stage 3 density and the two grain refinements. As the final grains are a subset, the total loss $4\\eta+6\\eps_1+2\\eps_2<\\eps$ gives Item (iii). The pointwise restrictions preserve the broadness just obtained and the other items, giving (C)."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "The active proof uses its quantitative replacement directly."
+    },
+    {
+      "op": "remove",
+      "unit": "corFactoringSingleScale",
+      "why": "The active proof uses its quantitative replacement directly."
+    },
+    {
+      "op": "add",
+      "why": "Extract the angular selection independently of spatial tube assignment.",
+      "unit": {
+        "id": "new:angular-cap-selection",
+        "label": "findingGoodBroadness",
+        "kind": "lemma",
+        "statement": "Use the dyadic cube-face grids radially projected to $S^2$. For $0<\\delta\\leq1$ and finite $\\mathcal V\\subset S^2$, some scale $r\\in[\\delta,1]$ has disjoint selected cells retaining $\\gtrsim(1+\\log(1/\\delta))^{-1}\\#\\mathcal V$ directions. Each cell contributes $\\gtrsim r^{\\boldsymbol\\beta}\\#\\mathcal V$ directions, broad at radii in $[\\delta,r]$.",
+        "proof": [
+          "During extraction maximize the remaining population of a cell divided by $r^{\\boldsymbol\\beta}$, taking the entire remaining population of that cell. Stop after removing half the directions. The top cells give the population lower bound for every chosen cell. A test cap at radius $s\\in[\\delta,r]$ meets boundedly many cells of comparable scale across the charts, so maximality bounds its count by $O((s/r)^{\\boldsymbol\\beta})$ times the chosen population. Among the $O(1+\\log(1/\\delta))$ scales choose one retaining its average share of the extracted directions."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "afb936bc620020e63",
+      "to": "aa9f93a3a10f6427d",
+      "why": "Use the angular cap lemma for the direction choice.",
+      "with": [
+        "At each point keep one tube per direction at bounded cost by packing centers, then apply Lemma \\ref{findingGoodBroadness} with fixed tie orders. Pigeonhole by mass a common radius $\\rho\\sim r$ of caps containing the chosen cells and a dyadic count, then keep exactly $\\nu$ directions per cell at constant cost. At a fixed scale these cap centers pack at spacing comparable to $\\rho$ in each chart. Color their conflicts within $300\\rho$ and retain the greatest mass color to give $\\mathcal B$ and $Y_2$. At each point there are $O(\\rho^{-\\boldsymbol\\beta})$ surviving caps, each with $\\nu$ broad directions."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Restart directly from the grain corollary when the length fails.",
+      "from": "b0424",
+      "to": "a0f07eb15efbf7780",
+      "with": [
+        "Set $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\zeta/2)$. Packing gives (A) at bounded-below $\\delta$. Otherwise assume (A) fails and initialize by Lemma \\ref{existsTwoScaleGrainsLem}. The single-tube slab test and the cumulative population loss bound the original union by $\\delta^{\\omega/2}$ times the current tube volume. When $c<\\delta^{\\zeta/2}(\\rho/\\delta)\\#\\tubes_\\rho/\\#\\tubes_{\\rm current}$, use Corollary \\ref{grainsDecompFromBroadCor} with a small fraction of the next tolerance. Its length is at least $\\delta^{-\\zeta/3}c$ at the same $\\rho$. Balance the inherited partition by whole-parent dyadic selection and restart. Density and broadness come from the corollary, and the slab error grows at most inversely with the retained population.",
+        "Apply Lemma \\ref{squareGrainsGetLonger}, then Lemma \\ref{WiderGrainsSmallCKT}. Restart on a (C). An (A) contradicts the assumed volume bound after the earlier losses. Two (B) outputs preserve the dimensions, give the scale and local count bounds, and cost at most the $\\zeta/2$ length slack.",
+        "For $s=\\min(\\zeta/3,\\omega/100)$ the potential $\\rho c^{2/s}\\in[\\delta^{1+2/s},1]$ gains at least $\\delta^{-1}$ on a length reset or Move 2 restart, and $\\delta^{-\\boldsymbol\\zeta/1000}$ on a Move 3 restart. Choose more tolerances than this bounds the applications, and choose them backwards for the next hypotheses and volume gains with sum below $\\zeta/2$, reserving the last for slab factoring. Take the input exponent smaller than the initial tolerance requires, and use $(\\tubes',Y')_\\delta$, $\\tubes_\\rho$, $(\\mathcal G,Y)_{a\\times b\\times c}$ for the final triple."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "The length reset is already proved in the iteration.",
+      "from": "b0429",
+      "to": "b0429",
+      "with": []
+    }
+  ],
+  "sources": []
 }
