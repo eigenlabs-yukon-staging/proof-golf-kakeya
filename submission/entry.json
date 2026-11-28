@@ -1,4 +1,170 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Local volume estimates",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Remove unused corollary"
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "b0749",
+      "to": "b0750",
+      "with": [
+        "For each $i$ put $\\tubes^{(i)}=\\{T\\in\\tubes_1:Y_1(T)\\cap E_i\\ne\\emptyset\\}$. Keep the indices $I_1$ for which the local incidence mass is at least $\\delta^{2\\eps_1}\\delta^2 r\\,\\#\\tubes^{(i)}$. By the separated segments in Item (d) of Lemma \\ref{grainsDecompBroad}, $\\sum_i\\#\\tubes^{(i)}\\lesssim r^{-1}\\#\\tubes$. Hence the discarded mass is $\\lesssim\\delta^{2\\eps_1}\\delta^2\\#\\tubes$, which is less than half the $Y_1$ mass when $\\eta<\\eps_1/2$ and $\\delta_0$ is small. The restriction to a retained $E_i$ preserves the broadness bound at each of its points, since it retains all incidences there."
+      ],
+      "why": "Prune low density"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecompBroad",
+      "from": "b0717",
+      "to": "b0735",
+      "with": [
+        "Put $U=\\bigcup_T Y(T)$, $n=\\#\\tubes$ and $M=\\sum_T|Y(T)|$, so $\\mu|U|\\leq M\\leq 2\\mu|U|$ and $M\\gtrsim\\delta^{2+\\eta}n$. Choose an auxiliary exponent $0<p<1/10$ with $3(25+8/\\beta)p<\\eps$ and $8p<\\beta$, and take $\\eta\\leq p$. Constants below may depend on $p,\\beta$. For $\\delta$ bounded below take $N=r=1$, $E_1=U$, and keep all original shadings, discarding empty-shaded tubes: the unit tube itself is its one segment, and the diameter and volume conclusions follow from $U\\subset B(0,1)$ and the isodiametric bound. We work at sufficiently small $\\delta$.",
+        "Apply Proposition \\ref{grainsDecompProp} with exponent $p$ to an open superset of $U$ in the unit ball having excess volume less than $(4K_p)^{-1}\\delta^p|U|$, ignoring the boundary of the ball in the shadings. The pieces $E_G$ then cover a subset of $U$ of volume $\\gtrsim\\delta^p|U|$, each has volume $\\lesssim\\delta^{-p}|U|/H$, and each tube meets at most $K_p\\delta^{-p}H^{1/3}$ pieces, where $H=\\#\\mathcal G$. Put $R=H^{-1/3}$ and $r=\\max(100\\delta,\\delta^pR)$. Since every nonempty grain contains a ball of radius $100\\delta$ and has diameter at most $K_pR$, we have $r\\lesssim R$. Discard tube-piece incidences with volume $|Y(T)\\cap E_G|<c\\delta^{2+\\eta+2p}R$; the tube-piece count bounds the total loss by $cK_p\\delta^{2+\\eta+p}n$, less than half the captured mass for small $c$.",
+        "Partition space into cubes of side $r/100$. For each surviving tube-piece incidence keep its portion in the cube where it has largest volume. The tube meets only $O(1+R/r)$ cubes on a piece of diameter $O(R)$: its axis there runs through an interval of length $O(R)$ and the axis neighborhood has radius $\\delta\\leq r/100$. Each chosen portion thus has volume at least $c'\\delta^{2+\\eta+2p}r$, and this step retains a fraction $\\gtrsim r/R\\geq\\delta^p$ up to a constant. For each tube and cube retain only the largest of these portions. At most $O(\\delta^{-\\eta-2p})$ compete, by disjointness of the pieces and the bound $O(\\delta^2r)$ on the tube volume in the cube. In total this retains mass $\\gtrsim\\delta^{5p}M$. Color the cubes by coordinate residue classes so that cubes in one class are at distance greater than $200r$, and keep the class with greatest shaded mass. For each tube the remaining occupied cubes meet disjoint length-$r$ sub-tubes of that tube, separated by $100r$: the axial projections of points in a cube have length at most $\\sqrt{3}r/100$, and the covering axial interval of length $r$ may be taken inside the original axis segment, using the sub-tube end caps at the endpoints. Each such cube carries just one grain label on that tube.",
+        "Discard points at which the new multiplicity is less than $c''\\delta^{5p}\\mu$. This costs at most half the mass for small $c''$, and the remaining union has volume $\\gtrsim\\delta^{5p}|U|$. Partition that union by cube and original piece $E_G$. There are $O(Hr^{-3})=O(\\delta^{-6})$ parts. Discard parts of volume below $\\delta^{12}|U|$ and restrict to one dyadic range of part volumes retaining at least a reciprocal logarithmic fraction of the remaining measure. Label the nonempty parts $E_1,\\ldots,E_N$ and keep all surviving incidences there. Their total volume is $\\gtrsim\\delta^{6p}|U|$, each has volume $\\gtrsim\\delta^{6p}|U|/N$, and the final mass is $\\gtrsim\\delta^{11p}M$. The pointwise multiplicity lower bound implies broadness with error $O(\\delta^{-6p})$ by comparison with the input multiplicity. The cube and label choices give (d), after discarding empty segments.",
+        "For the upper bound in (b), each part has diameter $D\\leq 2r$ and lies within $100\\delta$ of the zero set of a polynomial of degree at most $K_p$. The relevant zero-set points lie in a ball of radius $D+101\\delta$ centered at any point of the part. Theorem \\ref{WonkewThm} gives volume $O(\\delta D^2)$ if $D\\geq\\delta$, and the isodiametric bound suffices if $D<\\delta$. Also every part has volume $\\lesssim\\delta^{-p}|U|/H$, so $N\\gtrsim\\delta^{7p}H$ and $r\\gtrsim\\delta^{4p}N^{-1/3}$.",
+        "Each tube meets at most $O(r^{-1})$ parts in its surviving shading. Hence some part $E_i$ receives incidences from at most $O(n/(rN))$ tubes. At every point in that part the angular cap estimate, applied to the two antipodal caps of radius $\\delta^{8p/\\beta}$, guarantees $\\gtrsim\\delta^{10p}\\mu^2$ ordered pairs at acute axis angle at least $\\delta^{8p/\\beta}$. Each such pair overlaps in volume $O(\\delta^{3-8p/\\beta})$. Integrating over $E_i$ and using $|U|\\gtrsim\\delta^{2+p}n/\\mu$ yields\n\\[\n\\delta^{17p+2}\\mu n/N\\lesssim \\delta^{3-8p/\\beta}(n/(rN))^2.\n\\]\nWith the lower bound on $r$, this implies $N^{1/3}\\lesssim\\delta^{1-(25+8/\\beta)p}n/\\mu$. The choice of $p$ gives all the desired exponents, after increasing $K$ and taking $\\delta$ sufficiently small for the mass refinement."
+      ],
+      "why": "Use colored grids"
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0263",
+      "to": "b0266",
+      "with": [
+        "By monotonicity and the arbitrary-loss convention, it suffices to consider the least $\\omega'\\geq\\omega+t$ for which $\\cE(\\sigma,\\omega')$ holds. This exponent is determined by $\\sigma,\\omega,t$, and the same improvement then applies at any larger rate. Fix a nonempty $\\delta^\\eta$ dense input with slab constant at most $\\delta^{-\\eta}$. Put $N=\\#\\tubes$ and $m=\\CKT(\\tubes)$ for this input. It suffices to prove\n\\begin{equation}\\label{desiredOmegaOmegaPrimeVolumeBd}\n\\Big|\\bigcup_T Y(T)\\Big|\\gtrsim\\delta^{\\omega'-\\alpha} m^{-1}N|T|(m^{-3/2}N|T|^{1/2})^{-\\sigma}.\n\\end{equation}\nThe factor apart from the scale power is $(m^{-1}N|T|)^{1-3\\sigma/2}(\\sqrt N|T|)^\\sigma$. The first base is $O(1)$ by the unit-ball test and the second is $O(1)$ by essential distinctness. Thus an available lower bound in terms of $(\\sqrt n|T|)^\\sigma$ dominates this factor up to the loss from replacing $N$ by a comparable or refined population $n$. Keep the tubes with shading density at least $\\delta^\\eta/2$, a family of size $\\gtrsim\\delta^\\eta N$. Choose successive small exponents $\\zeta_1,\\ldots,\\zeta_5$ and then $\\eta$. If a subset of relative size at least $\\delta^\\eta$ has Frostman convex constant at most $\\delta^{-\\zeta_4}$, restrict to it for the trichotomy."
+      ],
+      "why": "Use rate closure"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0202",
+      "to": "b0207",
+      "why": "Use local counts",
+      "with": [
+        "In each normalized $W$, take a maximal separated tube net from \\eqref{densityOfTildeBNbhd}, enlarge it by a fixed factor, and assign each prism to a containing tube. Contract by a fixed factor and extend each contracted axis about its nearest point to the origin to a unit segment, giving tubes of radius comparable to $\\tilde b$ in the unit ball. Each tube still contains its contracted assigned prisms and shading. Color conflicting extended tubes by packing the original net at angular and transverse spacing $\\tilde b$ and longitudinal spacing one. One color retains a constant share by population. Keep a dyadic level of assigned populations in this parent, at subpower cost. Write $\\tubes_W$ for these tubes, $h_W$ for the population of each up to a factor of two, and $n_W\\sim h_W\\#\\tubes_W$ for their total assigned population. Shade the tubes by intersection with the contracted local shaded union. Equation \\eqref{densityOfTildeBNbhd} gives density $\\gtrsim a^{\\eta_1}$.",
+        "Pulling back slab tests, whose capped widths are $O(|S|)$ when a unit tube is counted, and using assigned balance gives $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Similarly every convex test, pulled back from the normalization of $W$, counts disjoint assigned prisms, giving $\\CKT(\\tubes_W)\\lesssim m |W||T|/(h_W|P|)$ for a coarse tube $T\\in\\tubes_W$. If $\\tilde b\\leq a^{\\eps/5}$, the density and slab bounds meet the hypotheses of $\\TcE(\\sigma,\\omega)$ with loss $\\eps/2$ by taking $\\eta_1$ sufficiently small. Its dimensionless factor $\\CKT(\\tubes_W)^{3\\sigma/2-1}(\\#\\tubes_W)^{1-\\sigma}|T|^{1-\\sigma/2}$ is bounded above by a constant: use $\\CKT(\\tubes_W)\\gtrsim\\max(1,(\\#\\tubes_W)|T|)$ and $\\#\\tubes_W\\lesssim |T|^{-2}$. Hence for $\\tilde b>a^{\\eps/5}$ one tube's shading gives the same lower bound with loss $a^{\\eps/2+O(\\eta_1)}$ and scale factor $b^\\omega$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0209",
+      "to": "b0213",
+      "why": "Use local counts",
+      "with": [
+        "Undo both normalizations and take John boxes $\\hat{\\mathcal P}$ of longest side $\\sim1$ by the preceding dimensions. Each box contains its assigned prisms, so its shorter dimensions $a',b'$ satisfy $a'\\gtrsim a$ and $b'\\gtrsim b$. Also $|\\hat P|\\sim |W||T|$. Put $N=\\#\\mathcal P$, $J=\\#\\mathcal W$ and $L=\\min_{W,\\hat P}|\\hat P|/(|P|\\sqrt{h_W})$, with the minimum over boxes in their assigned parent.",
+        "Substituting the convex bound with $3\\sigma/2-1\\leq0$ and undoing both normalizations, the contribution of $W$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}|P|^{1-\\sigma/2}n_W(|W|^{1/2}L/n_W)^\\sigma$. Here $n_W\\leq\\#\\mathcal P_1[W]\\lessapprox_a N/J$ by the original balance. Summing the disjoint contributions, with $\\sum_W n_W\\gtrapprox_a a^{\\eta_1}N$, gives\n\\begin{equation}\\label{secondEstimateBigcupCalP}\n\\Big|\\bigcup_PY(P)\\Big|\\gtrapprox_a\na^{\\eps/2+O(\\eta_1)} b^\\omega m^{-1}N|P|(m^{-3/2}N|P|^{1/2})^{-\\sigma}\n[J|W|^{1/2}]^\\sigma L^\\sigma .\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "broadnessAcrossScales",
+      "from": "b0363",
+      "to": "b0365",
+      "with": [
+        "Put $\\mathcal V=\\bigsqcup_u\\mathcal V_u$. If a ball of angular radius $r\\geq\\delta$ centered at $v$ meets a child family, its center $u$ is within distance $r+\\rho$ of $v$. By parent broadness and comparability of the child cardinalities, the total child population belonging to such centers is $\\lesssim K_1\\max(r,\\rho)^{\\boldsymbol\\beta}\\#\\mathcal V$. Here the doubled radii are harmless by the triangle inequality and the broadness bound; if the radius exceeds one, the trivial cardinality bound suffices. Within each of those child families, the proportion in the ball is $\\lesssim K_2\\min(1,r/\\rho)^{\\boldsymbol\\beta}$: use the child broadness for $r\\leq\\rho$, and the trivial bound otherwise. Multiplying gives the conclusion because $\\max(r,\\rho)\\min(1,r/\\rho)=r$."
+      ],
+      "why": "Use direct incidence estimates"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0215",
+      "to": "b0216",
+      "why": "Use local counts",
+      "with": [
+        "The contained population calculation below proves\n\\begin{equation}\\label{needToControlPInsideHatP}\nh_W\\lesssim (D|\\hat P|/|P|)^2\n\\end{equation}\nfor every box in $W$. Thus $L\\gtrsim D^{-1}$, and the preceding slab estimate gives \\eqref{desiredIneqForPropEiffF} for sufficiently small $\\eta_1$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0279",
+      "to": "b0279",
+      "with": [
+        "If the factors are flat, with dimensions comparable to $a\\times b\\times1$ and $a\\leq\\delta^{\\zeta_5}b$, use the subpower-balanced partitioning cover, subpower axiom bounds and incidence inequality from Proposition \\ref{factoringConvexSetsProp}. Apply Proposition \\ref{aLLbProp}(A) with loss $\\zeta_5\\omega/2$. The aspect ratio gains a factor at least $\\delta^{-\\zeta_5\\omega}$ since $\\omega'\\geq\\omega$. For the retained family the population is $\\gtrapprox_\\delta\\delta^{O(\\eta)}N$, its slab constant is $\\lessapprox_\\delta\\delta^{-O(\\eta)}$, and its Katz--Tao constant is at most $m$. Substituting these in the estimate is permitted because $1-\\sigma>0$ and $-1+3\\sigma/2\\leq0$. This proves \\eqref{desiredOmegaOmegaPrimeVolumeBd} in this case for $\\alpha<\\zeta_5\\omega/4$ and small $\\eta$."
+      ],
+      "why": "Use convex factors"
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0275",
+      "to": "b0276",
+      "with": [
+        "In case (C) apply Proposition \\ref{aLLbProp}(B) with loss $\\zeta_2\\omega/200$, taking $\\zeta_3$ and $\\eta$ sufficiently small. The aspect condition gives an improvement in the scale exponent of at least $\\zeta_2\\omega/200$. Its population factor is $((\\#\\tubes)^{1/2}|T|)^\\sigma$ for the retained family. The comparison with \\eqref{desiredOmegaOmegaPrimeVolumeBd} in the preceding case applies here with the same $\\delta^{O(\\eta)}$ population loss."
+      ],
+      "why": "Use aspect gain"
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0269",
+      "to": "b0273",
+      "with": [
+        "We use the following volume comparison in the two cases involving tube covers. Take equal-radius parent tubes $P$, each with a local shaded family of thinner tubes contained in it and of density at least $\\delta^{O(\\eta)}$ on average. Tile space by cubes of side the parent radius $r$. For each parent take a dyadic level of the density of its child union on these cubes that preserves a reciprocal logarithmic fraction of its incidence mass, and restrict its child shadings to that level. There are polynomially many cubes and child tubes, so levels below $\\delta^C$ contribute negligible mass for large fixed $C$. If the selected density is $\\lambda_P$, the local retained union has volume $\\lesssim\\lambda_P|P|$ because $O(r^{-1})$ cubes meet $P$. Shade $P$ by its intersections with radius-$r$ balls centered at one retained point of each selected cube. This is $\\gtrapprox_\\delta\\delta^{O(\\eta)}$ dense: each selected cube contains at most $O(r|T|)$ shading per child, so the retained mass requires $\\gtrapprox_\\delta\\delta^{O(\\eta)}r^{-1}$ cubes, whose balls have bounded overlap and intersect $P$ in volume $\\gtrsim r^3$ each. At each point in the parent shading the full child union has density $\\gtrsim\\lambda_P$ in a ball of radius $O(r)$. Integrating and using Fubini gives a lower bound for the child union by the parent shading union volume times $\\inf_P\\lambda_P$. Thus at each transition we may multiply by the least local retained child union volume in parent coordinates. Applying this from fine to coarse allows later restrictions of parent shadings without changing the previous comparison.",
+        "For a normalized family of $d$ tubes of $\\gtrapprox_\\delta\\delta^{O(\\eta)}$ dense shading and $\\CFC\\lessapprox_\\delta\\delta^{-a}$, write $n$ for its population and $v$ for its tube volume. Both $\\CKT\\lessapprox_\\delta\\delta^{-a}nv$ and $\\FS\\lessapprox_\\delta\\delta^{-a}$. The former may be substituted into $\\cE$ since $-1+3\\sigma/2\\leq0$. For any fixed loss $L>0$, this gives a normalized union lower bound $\\gtrapprox_\\delta\\delta^{L+a}d^{\\omega'}(\\sqrt n\\,v)^\\sigma$. Apply $\\cE$ with loss $L$ for $d\\leq\\delta^{L/4}$ and $\\eta$ sufficiently small. For larger $d$ the same estimate follows from one shading, since $d^2>\\delta^{L/2}$ and $\\sqrt n\\,v\\lesssim1$ by tube packing.",
+        "In trichotomy case (B) perform the volume comparison at the scales $\\tau$ and $\\rho$. At the outer and inner transitions use the preceding estimate with $\\omega'$ and $a=\\zeta_2$ at both transitions. At the middle ratio $d=\\tau/\\rho\\leq\\delta^{\\zeta_1/5}$ the population satisfies $nv\\gtrsim\\delta^{\\zeta_2}$ and the convex Katz--Tao constant is $\\lesssim\\delta^{-\\zeta_2}$, giving a Frostman slab constant $\\lesssim\\delta^{-2\\zeta_2}$. Apply $\\cD(\\sigma,\\omega)$ with loss $L$ and $\\zeta_2$ sufficiently small. Its resulting factor $nv(n\\sqrt v)^{-\\sigma}$ is $(\\sqrt n\\,v)^\\sigma(nv)^{1-3\\sigma/2}$, so this middle baseline costs at most a further $\\delta^{\\zeta_2}$.",
+        "Balance makes the product of the three populations comparable up to subpower factors to $\\#\\tubes$ after refinement; the three normalized tube volumes multiply to $|T|$ up to constants. The scale factors multiply to $\\delta^{\\omega'}(\\rho/\\tau)^{\\omega'-\\omega}\\geq\\delta^{\\omega'-\\zeta_1 t/5}$. Thus the union is $\\gtrapprox_\\delta\\delta^{\\omega'-\\zeta_1t/5+3L+3\\zeta_2}((\\#\\tubes)^{1/2}|T|)^\\sigma$. Population refinements here cost at most $\\delta^{O(\\eta)}$ beyond subpower factors. The strict gain persists when $L,\\zeta_2$ are small compared to $\\zeta_1t$."
+      ],
+      "why": "Integrate densities"
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0281",
+      "to": "b0284",
+      "with": [
+        "For the almost-round factors choose a fresh loss $L>0$ small compared to $\\zeta_4t$, then perform the volume comparison above at radius $b$, using the fine families of the retained factors assigned to the parents. Select a dyadic population level of parents by the mass of their assigned families. The shadings on retained fine tubes are still individually dense, so the comparison gives dense shadings on the parents. The bounds of Step 4, together with $b\\leq\\delta^{\\zeta_4/3}$, allow $\\cD(\\sigma,\\omega)$ on the parent family with loss $L$ when $\\zeta_5,\\eta$ are sufficiently small. Apply the local estimate from the preceding comparison to the fine families at $d=\\delta/b$ and $a=O(\\zeta_5)$.",
+        "Write $n_P$ for the fine population in one parent and $v=|T|/|T_b|$ for the normalized volume. The original convex Katz--Tao test gives $n_Pv\\leq m$. Therefore $(\\sqrt{n_P}\\,v)^\\sigma$ dominates $m^{-1}n_Pv(m^{-3/2}n_P\\sqrt v)^{-\\sigma}$, since their ratio in the reverse order is $(n_Pv/m)^{1-3\\sigma/2}$. Multiply by the parent estimate. The retained assigned populations give $n_P\\#\\tubes_b\\gtrapprox_\\delta\\delta^{O(\\zeta_5+\\eta)}N$, and the volume ratios cancel. The scale factor is $\\delta^{\\omega'}b^{\\omega-\\omega'}\\geq\\delta^{\\omega'-\\zeta_4t/3}$. Losses in this case are at most $\\delta^{2L+O(\\zeta_5+\\eta)}$ up to subpower factors, including the population discarded at Step 4. Taking $L,\\zeta_5,\\eta$ sufficiently small relative to $\\zeta_4t$ gives \\eqref{desiredOmegaOmegaPrimeVolumeBd} with positive $\\alpha$. For $delta$ bounded below one average shading suffices on decreasing the constant, since the dimensionless right-hand factor is bounded by the tube count estimate and the unit-ball test."
+      ],
+      "why": "Use balance"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-prism-family",
+        "kind": "corollary",
+        "label": "prismsWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$, $\\lambda>0$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}, and satisfies $|Y(P)|\\geq\\lambda|P|$.\nThen for each $P_0\\in\\mathcal{P}$, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "For each shaded point of $P_0$, one member of the pair attaining the angular diameter makes angle at least half that diameter with $P_0$. Thus Lemma \\ref{OnePrismWithTangentPlanes} applies with $\\theta=\\max(a/b,\\min(1,\\theta_{\\operatorname{min}}/3))$. Its neighborhood is contained in the one in the claim and has comparable volume."
+        ]
+      },
+      "why": "Count overlaps"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-transverse-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nLet $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "Let $H=1+\\max(0,\\log(1/a))$, put $h=c_0\\lambda b\\theta/H$ for a small absolute $c_0$, and write $E_0=Y_0(P_0)$. The angle hypothesis gives $E_0\\subset\\bigcup_PY(P)$. If $h\\leq Ca$ for a fixed large $C$, then $|E_0|\\geq\\lambda abc\\gtrapprox_a\\lambda^4 b\\theta bc$, proving the result. Otherwise the angle supremum is at least $\\theta/2$. Select a dyadic level $\\theta_1$ of it retaining mass $\\gtrsim |E_0|/H$ and set $r=h/\\theta_1$. Then $a\\leq r\\leq \\min(1,b/100)$ for small $c_0$. Discard the strips within $3r$ of the four tangential faces of the base prism. They have volume $O(ra(b+c))\\lesssim c_0\\lambda abc/H$, so the remaining base set has volume $\\gtrsim\\lambda abc/H$.",
+          "Tile the base set by cubes of side $r/100$. For each point $y$ in a cube choose an incident prism of angle comparable to $\\theta_1$ and take its shading in $B(y,r)$. Regularity gives shaded volume $\\gtrapprox_a\\lambda ar^2$. These portions lie in $N_{b\\theta}(P_0)$: the tangential coordinates stay inside the base faces, and the normal displacement is $O(a+r\\theta_1)\\leq b\\theta$. For each occupied cube, normalize by scaling its normal coordinate by $h^{-1}$ and the two others by $r^{-1}$. In a bounded box the base anchors then have thickness $t=a/h$ and the incident pieces lie in slabs of thickness $O(t)$ with normal tangential projections bounded below. Indeed the scaled normal coefficients are $h$ times the original normal component and $r$ times the tangent components, of magnitude comparable to $\\theta_1 r=h$. Each incident piece has normalized shading volume $\\gtrapprox_a\\lambda t$.",
+          "For a cube with anchor mass $M$, keep one fixed small cap of the incident normals retaining a constant fraction of $M$. In the direction of the cap center's tangential projection, Fubini finds a line with normalized anchor length $\\gtrsim M/(ar^2)$, because the transverse area of the base is $O(t)$. Pick $J\\gtrsim M/(tr^2a)$ anchors spaced by $t$ on this line and index them in order. If slabs $i,j$ meet, a common point in the bounded box gives $t|i-j|\\lesssim t+|v_i-v_j|$ by the two slab equations and the transverse projection bound, where $v_i,v_j$ are the normals. Thus for $|i-j|$ above a constant the overlap volume is $O(t/|i-j|)$ by projection onto the plane of the normals; for closer indices it is $O(t)$. The squared $L^2$ norm of the sum of shadings is $O(Jt\\log(2J))$.",
+          "Cauchy--Schwarz gives normalized union size $\\gtrapprox_a\\lambda^2 Jt\\gtrapprox_a\\lambda^2 M/(ar^2)$, using $J=O(1/t)$ by taking a maximal separated set. Undo the scaling to get $\\gtrapprox_a\\lambda^2(h/a)M$. The physical neighborhoods for distinct cubes overlap only a bounded number of times. Summing over cubes gives $\\gtrapprox_a\\lambda^2(h/a)\\lambda abc/H\\gtrapprox_a\\lambda^4 b\\theta bc$, which is the claimed bound because $b\\theta\\geq a$ and $\\theta\\leq1$."
+        ]
+      },
+      "why": "Count overlaps"
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Count overlaps"
+    },
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Count overlaps"
+    }
+  ]
 }

@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry uses a cube selection for the broad grains appendix, local estimates before summing prism incidences, and a weighted overlap estimate for transverse prisms.
