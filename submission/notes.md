@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The entry uses shared estimates at the relative resolution of each normalized prism, and counts the tube directions in the thin band for the high-overlap case. It also builds the local sticky hierarchy.
