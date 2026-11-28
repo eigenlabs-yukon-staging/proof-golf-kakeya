@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Convex factoring and direct slab selection
+
+Use descending maximal-test densities for convex factoring and apply isolated slab selection directly in the broad factor reduction.
