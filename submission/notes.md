@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Keep the planar containment proof and choose exact local grain shadings. Build the sticky tree from assigned incidences.
