@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry also uses phase separation for the local grain counts and one potential to bound the grain iterations.
