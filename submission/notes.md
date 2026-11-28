@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use a common rectangular prism product, prove the corresponding diameter-bound slab transfer, and refine the coarse volume estimate with actual occupied cells.
