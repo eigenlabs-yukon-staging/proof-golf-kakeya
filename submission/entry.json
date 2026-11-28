@@ -1,4 +1,231 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Grain radius",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "katzTaoEveryScaleStickyKakeyaThm",
+      "from": "b0632",
+      "to": "b0634",
+      "with": [
+        "Take $e<\\eps/4$ below half the tolerance of Theorem \\ref{WZThm52} at loss $\\eps/2$. Apply Proposition \\ref{factorizationProp} at loss $e$ with $\\tubes_*$ of shading density $\\ge\\delta^\\eta/2$; its size is $\\ge\\delta^\\eta\\#\\tubes/2$. The contracted images give output density $\\gtrsim\\delta^\\eta$. For small $\\eta,\\delta$ the theorem gives union $\\gtrsim\\delta^{\\eps/2}$. Undo the contraction and divide by the translation count to obtain \\eqref{katzTaoEveryScaleStickyKakeyaIneq}. For bounded $\\delta^{-1}$ one shading and packing suffice."
+      ],
+      "why": "Assign incidences"
+    },
+    {
+      "op": "remove",
+      "unit": "factorizationProp",
+      "why": "Assign incidences"
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodRotationManyFamilies",
+      "why": "Assign incidences"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:locally-thinned-factorization",
+        "kind": "proposition",
+        "label": "factorizationProp",
+        "statement": "For every $\\eps>0$ there are $\\eta,K>0$ such that the following holds. Suppose that a nonempty collection $\\tubes$ of $\\delta$ tubes satisfies the Katz--Tao Convex Wolff axioms at every scale with error $\\delta^{-\\eta}$, and let $\\tubes_*\\subset\\tubes$ have size at least $\\frac12\\delta^\\eta\\#\\tubes$. There are at most $K\\delta^{-\\eps}/((\\#\\tubes)|T|)$ translations and a nonempty collection of $\\delta/10$ tubes in the unit ball satisfying the Frostman Convex Wolff axioms at every scale with error $K\\delta^{-\\eps}$. Each output tube contains the image under the homothety of ratio $1/10$ about the origin of one of the translated tubes from $\\tubes_*$.",
+        "proof": [
+          "Choose $J$ with $2/J<\\eps/2$. Write $\\eta_0$ for the input exponent and put $\\eta=6\\eta_0$, with $\\eta_0$ sufficiently small depending on $\\eps,J$. The fine collection has $\\CKT(\\tubes)\\lesssim\\delta^{-5\\eta_0}\\leq\\delta^{-\\eta}$ for small $\\delta$. Indeed the cover given at $\\delta$ has radius at most $\\delta^{1-\\eta_0}$. Each parent contains $O((\\rho/\\delta)^4)$ essentially distinct fine tubes by packing two angle and two transverse position coordinates at mesh $c\\delta$, with a bounded number of longitudinal intervals. Its local Katz--Tao constant is at most this population. Lemma \\ref{KTWSubMultiplicativeTubes} gives the stated bound.",
+          "Use the given covers at scales $\\delta^{j/J}$, $1\\leq j<J$, and write $\\rho_j$ for their actual radii. Put $\\rho_0=1$, $\\rho_J=\\delta$, with a unit tube containing the unit ball as sole root and the input tubes as leaves. The ratios $\\rho_j/\\rho_{j-1}$ tend to zero for $\\eta<1/(2J)$, and their reciprocals are at most $\\delta^{-2/J}$.",
+          "Keep all of $\\tubes_*$ as leaves, and keep at each earlier level the tubes containing at least one of these leaves. Link each node to any parent containing one fine leaf that the node contains. Discard nodes with no leaf descendant in the resulting tree. A child of radius $\\rho_j$ sharing a fine tube with its parent lies in an $O(\\rho_j)$ neighborhood of that fine tube, since both unit axes have endpoints within $O(\\rho_j)$ and the child radius is $\\rho_j$. Thus the child fits in the parent enlarged in radius by $O(\\rho_j)$. From the bottom up select a dyadic level of branching at each depth by the number of retained leaves. The surviving branching at level $j$ is comparable to $k_j$, with $\\prod_j k_j\\gtrapprox_\\delta\\#\\tubes_*\\gtrsim\\delta^\\eta\\#\\tubes$. Testing the enlarged parent by the original convex bound gives $k_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "Apply Lemma \\ref{findingGoodRotationManyFamilies} simultaneously to the child families of each level. Use translation radius parameter $R_j=\\rho_{j-1}$. Take $M_j$ to be the largest branching at that level. The lemma gives a common set of $A_j=\\lceil R_j^2/(M_j\\rho_j^2)\\rceil$ translations of length at most $R_j/4$. Within each original parent the translated multiset has $\\sim A_jk_j$ children and Katz--Tao constant at most $\\delta^{-2\\eta}$ times a subpower factor, since there are polynomially many parents and the loss in the lemma is $\\eta$. For each translated tube define its image to have the same unit direction and length, midpoint divided by $10$, and radius $\\delta/10$ at the leaves or $C_0\\rho_j$ otherwise, for a sufficiently large fixed $C_0$. Thin each multiset greedily so these images have pairwise intersections of diameter less than $1/2$. A larger intersection requires the original axes and transverse offsets to be $O(\\rho_j)$ apart because the midpoint change is a fixed homothety and the directions are preserved. Thus all neighbors of a child lie in one test box of volume $O(\\rho_j^2)$ and each choice deletes at most $\\lessapprox_\\delta \\delta^{-2\\eta}$ children. The remaining branching lies between $\\gtrapprox_\\delta \\delta^{2\\eta}(\\rho_{j-1}/\\rho_j)^2$ and $\\lessapprox_\\delta\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "For each retained translated child use the preselected descendants of its original tube with the accumulated shifts. Take the images just defined at every level. The original nesting gives transverse offsets and angles $O(\\rho_{j-1})$ and longitudinal endpoint displacement $O(\\rho_{j-1})$ between a parent and child after the added shift. Dividing midpoints by $10$ and keeping both unit lengths preserve these bounds. The child image therefore fits in the parent image for large $C_0$, using $\\rho_j/\\rho_{j-1}=o(1)$. All shifts have total length less than one. Thus the images lie in the unit ball for small $\\delta$, and the root may be taken to be a single unit tube covering that ball. Within siblings the images meet pairwise in diameter less than $1/2$, a property preserved by the common accumulated translation divided by $10$. Across branches it follows by containment in the separated ancestors. This makes each level a partitioning cover and the leaves essentially distinct.",
+          "If a convex test body contains an image, its tenfold dilate about the origin contains the original translated tube, because the image contains the contracted original tube. The local Katz--Tao bounds therefore transfer with absolute factors. From level one down, Lemma \\ref{KTWSubMultiplicativeTubes} bounds the global constant of the leaves by $\\lessapprox_\\delta\\delta^{-2J\\eta}$. Every parent has at least $\\gtrapprox_\\delta\\delta^{2J\\eta}(\\rho_j/\\delta)^2$ leaf descendants, and their counts differ by at most $\\lessapprox_\\delta\\delta^{-3J\\eta}$. Dividing the global Katz--Tao bound by the minimum volume-normalized population gives the local Frostman convex bounds with error $\\lessapprox_\\delta\\delta^{-4J\\eta}$, including at the root. Consecutive image radii differ by at most a constant times $\\delta^{-2/J}$.",
+          "All output tubes contain the fixed contraction of their shifted originals in $\\tubes_*$. The total number of translations is at most $\\prod_j A_j$. The bound on $k_j$ gives $A_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2/k_j$, so their product is $\\lessapprox_\\delta\\delta^{-(J+1)\\eta}/((\\#\\tubes)|T|)$. The previous descendant and mesh bounds prove the stated every-scale property when $\\eta_0$ is sufficiently small. For $\\delta$ bounded below, use the identity and the contracted and extended image of a single tube of $\\tubes_*$, enlarging $K$ by a constant depending on the lower bound."
+        ]
+      },
+      "why": "Assign incidences"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:local-translation-averaging",
+        "kind": "lemma",
+        "label": "findingGoodRotationManyFamilies",
+        "statement": "For all $\\eps>0$, there exists $K_\\eps\\geq 1$ so that the following holds for all $0<\\delta\\leq\\rho\\leq 1$. Let $K,M\\geq 1$ and let $\\tubes_1,\\ldots,\\tubes_K$ be sets of $\\delta$ tubes in $B(0,4)\\subset\\RR^3$, each of cardinality at most $M$.\nThen there exists a set of rigid transformations $\\mathcal{A}\\subset\\mathfrak{A}_{\\rho/4}$ consisting of translations, with $\\#\\mathcal{A} = \\big\\lceil \\frac{\\rho^2}{M \\delta^2}\\big\\rceil$, so that\n\\begin{equation}\\label{favorableCKTBd}\n\\CKT\\Big(\\bigsqcup_{A\\in\\mathcal{A}} A(\\tubes_j)\\Big) \\leq K_\\eps\\delta^{-\\eps}(\\log(2+K))\\CKT(\\tubes_j),\\quad j = 1,\\ldots,K.\n\\end{equation}",
+        "proof": [
+          "Let $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$. For $N=1$ take the identity. Otherwise sample $N$ independent uniform translations in $B(0,\\rho/4)$, almost surely distinct, with $NM\\le2\\rho^2/\\delta^2$. For a box $Q$ of dimensions $a\\le b\\le c$ that can contain a tube, $c\\gtrsim1$. Write $H=\\CKT(\\tubes_j)|Q|/|T|$ for nonempty $\\tubes_j$ and $Z_i$ for its translated count in $Q$. Each $Z_i\\le H$. The translated midpoint must lie in both narrow strips, whose joint coordinate density is $O(\\rho^{-2})$, so $\\sum_i\\mathbb EZ_i\\lesssim NMab/\\rho^2\\lesssim H$. The chord bound $e^x\\le1+(e-1)x$ on $[0,1]$ gives $\\mathbb E\\exp(\\sum_i Z_i/H)\\lesssim1$. Hence the probability of exceeding $LH$ is $O(e^{-L})$.",
+          "Intersect convex tests with the fixed ball containing all translates and enclose the intersections in John boxes. Tests counting tubes have all sides $\\gtrsim\\delta$. Round the frame on a $\\delta$-net of $SO(3)$ and the center and enlarged side lengths on $\\delta$-grids. This keeps containment and comparable volume; there are $\\delta^{-O(1)}$ boxes. A union bound over them and the $K$ families with $L=C(1+\\log(1/\\delta)+\\log(2+K))$ gives \\eqref{favorableCKTBd}, since $L\\lesssim_\\eps\\delta^{-\\eps}\\log(2+K)$."
+        ]
+      },
+      "why": "Assign incidences"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-transverse-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nLet $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "Put $H=1+\\max(0,\\log(1/a))$, $h=c_0\\lambda b\\theta/H$ and $E_0=Y_0(P_0)$, with $c_0$ small. The angle condition puts $E_0$ in the shaded union. If $h\\le Ca$ for large fixed $C$, then $|E_0|\\ge\\lambda abc\\gtrapprox_a\\lambda^4 b\\theta bc$. Otherwise the supremum angle is at least $\\theta/2$. Keep a dyadic level $\\theta_1$ of shaded mass $\\gtrsim|E_0|/H$. With $r=h/\\theta_1$ we have $a\\le r\\le\\min(1,b/100)$. Strips within $3r$ of the four tangential faces have volume $O(ra(b+c))\\lesssim c_0\\lambda abc/H$. Discarding them leaves $\\gtrsim\\lambda abc/H$.",
+          "Tile the base set by cubes of side $r/100$. For each point $y$ in a cube choose an incident prism of angle comparable to $\\theta_1$ and take its shading in $B(y,r)$. Regularity gives shaded volume $\\gtrapprox_a\\lambda ar^2$. These portions lie in $N_{b\\theta}(P_0)$: the tangential coordinates stay inside the base faces, and the normal displacement is $O(a+r\\theta_1)\\leq b\\theta$. For each occupied cube, normalize by scaling its normal coordinate by $h^{-1}$ and the two others by $r^{-1}$. In a bounded box the base anchors then have thickness $t=a/h$ and the incident pieces lie in slabs of thickness $O(t)$ with normal tangential projections bounded below. Indeed the scaled normal coefficients are $h$ times the original normal component and $r$ times the tangent components, of magnitude comparable to $\\theta_1 r=h$. Each incident piece has normalized shading volume $\\gtrapprox_a\\lambda t$.",
+          "For a cube with anchor mass $M$, keep one fixed small cap of the incident normals retaining a constant fraction of $M$. In the direction of the cap center's tangential projection, Fubini finds a line with normalized anchor length $\\gtrsim M/(ar^2)$, because the transverse area of the base is $O(t)$. Pick $J\\gtrsim M/(tr^2a)$ anchors spaced by $t$ on this line and index them in order. If slabs $i,j$ meet, a common point in the bounded box gives $t|i-j|\\lesssim t+|v_i-v_j|$ by the two slab equations and the transverse projection bound, where $v_i,v_j$ are the normals. Thus for $|i-j|$ above a constant the overlap volume is $O(t/|i-j|)$ by projection onto the plane of the normals; for closer indices it is $O(t)$. The squared $L^2$ norm of the sum of shadings is $O(Jt\\log(2J))$.",
+          "Cauchy--Schwarz gives normalized union size $\\gtrapprox_a\\lambda^2 Jt\\gtrapprox_a\\lambda^2 M/(ar^2)$, using $J=O(1/t)$ by taking a maximal separated set. Undo the scaling to get $\\gtrapprox_a\\lambda^2(h/a)M$. The physical neighborhoods for distinct cubes overlap only a bounded number of times. Summing over cubes gives $\\gtrapprox_a\\lambda^2(h/a)\\lambda abc/H\\gtrapprox_a\\lambda^4 b\\theta bc$, which is the claimed bound because $b\\theta\\geq a$ and $\\theta\\leq1$."
+        ]
+      },
+      "why": "Count overlaps"
+    },
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Count overlaps"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-prism-family",
+        "kind": "corollary",
+        "label": "prismsWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$, $\\lambda>0$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}, and satisfies $|Y(P)|\\geq\\lambda|P|$.\nThen for each $P_0\\in\\mathcal{P}$, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "For each shaded point of $P_0$, one member of the pair attaining the angular diameter makes angle at least half that diameter with $P_0$. Thus Lemma \\ref{OnePrismWithTangentPlanes} applies with $\\theta=\\max(a/b,\\min(1,\\theta_{\\operatorname{min}}/3))$. Its neighborhood is contained in the one in the claim and has comparable volume."
+        ]
+      },
+      "why": "Count overlaps"
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Count overlaps"
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Unused result"
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "b0748",
+      "to": "b0753",
+      "with": [
+        "Take $(\\tubes_1,Y_1)_\\delta,r,E_i$ from Lemma \\ref{grainsDecompBroad} at loss $\\eps_1$ and large $A$. Each retained part has volume $O(\\delta r^2)$ and segment density $\\gtrsim\\delta^{\\eps_1}$. For small $\\eps_1$ apply Corollary \\ref{LemEiContainedInPlaneRescaled} in its ball with loss $\\eps_2$, giving $G_i,Y^{(i)\\prime},\\mu_i$ and $\\kappa_2$.",
+        "Select $\\mathcal G$ with $\\mu_i\\sim\\mu'$ by mass. Set $Y_2(T)=\\bigcup_iY^{(i)\\prime}(T)$ and $Y_1(G_i)=Y(G_i)=\\bigcup_TY^{(i)\\prime}(T)$, with unselected local shadings empty."
+      ],
+      "why": "Keep the assigned incidences."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Direct radius"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:direct-grain-radius",
+        "label": "grainsDecompBroad",
+        "kind": "lemma",
+        "statement": "For $\\eps,\\beta>0$ and $A\\ge100$ there are $K,\\eta,\\delta_0>0$ as follows for $0<\\delta\\leq\\delta_0$. Let $(\\tubes,Y)_\\delta$ be nonempty, $\\delta^\\eta$ dense and broad with error $\\delta^{-\\eta}$ and exponent $\\beta$, with pointwise multiplicity in $[\\mu,2\\mu)$ on its union. There is a $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ and a partition $E_1,\\ldots,E_N$ of its shaded union, with a radius $\\delta<r\\leq1$. The radius satisfies $r\\geq K^{-1}\\delta^\\eps\\mu/(\\delta\\#\\tubes)$.\n(b) Each $E_i$ lies in a ball of radius $r$ and\n \\begin{equation}\\label{upperLowerBdVolumeEi}\n |E_i|\\leq K\\delta(\\operatorname{diam}E_i)^2 .\n \\end{equation}\n (c) The refinement is broad with error $K\\delta^{-\\eps}$ and exponent $\\beta$.\n (d) Each tube's retained shading lies in length-$r$ sub-tubes of that tube separated by $Ar$, with exactly one part label on the nonempty retained shading of each segment. Each retained tube-part incidence has shading volume at least $K^{-1}\\delta^\\eps\\delta^2r$.",
+        "proof": [
+          "Put $U=\\bigcup_T Y(T)$, $n=\\#\\tubes$ and $M=\\sum_T|Y(T)|$, so $M\\sim\\mu|U|$. Choose an auxiliary exponent $0<p<1/10$ with $(6+2/\\beta)p<\\eps$ and $2p<\\beta$, and set $\\eta=p$. Then $M\\gtrsim\\delta^{2+p}n$.",
+          "Apply Proposition \\ref{grainsDecompProp} at loss $p$ to an open enlargement within the ball of excess $<(4K_p)^{-1}\\delta^p|U|$, dropping the null boundary. With $H=\\#\\mathcal G$ and $r=\\max(2\\delta,H^{-1/3})$, the lower bounds on $|E_G|$ and the excess volume give $|E_G\\cap U|\\gtrsim\\delta^p|U|/H$ for at least half the pieces. The grain thickness gives $\\delta\\lesssim H^{-1/3}$. Thus $r\\sim H^{-1/3}$ and $\\delta<r\\leq1$ for small $\\delta$.",
+          "For each original piece put $v_G=|U\\cap E_G|$ and let $n_G$ count its incident tubes. At angle $\\delta^{2p/\\beta}$ the input cap bound is $O(\\delta^p\\mu)$, so each point of $U\\cap E_G$ contributes $\\gtrsim\\mu^2$ separated pairs, each with overlap $O(\\delta^{3-2p/\\beta})$. Hence $n_G\\gtrsim\\mu\\delta^{-3/2+p/\\beta}\\sqrt{v_G}$. Thus $\\sum_G\\sqrt{v_G}\\gtrsim\\delta^{p/2}\\sqrt{H|U|}$, whereas $\\sum_G n_G\\lesssim\\delta^{-p}n H^{1/3}$. Using $|U|\\gtrsim\\delta^{2+p}n/\\mu$ yields $H^{1/3}\\lesssim\\delta^{1-(4+2/\\beta)p}n/\\mu$, proving the radius bound.",
+          "Split the pieces by cubes of side $r/100$; each piece meets $O(1)$ cubes. For each tube and cube let $m$ be its total shaded mass in the pieces and $k$ its number of incident parts. Thus $\\sum m\\gtrsim\\delta^p M$, $\\sum k\\lesssim\\delta^{-p}n/r$, and $m\\lesssim\\delta^2r$. Keep the largest part per tube and cube. Cauchy--Schwarz gives retained mass at least $(\\sum m)^2/(\\sum km)\\gtrsim\\delta^{4p}M$. Retain one cube color by mass, with same-color cubes at distance at least $(2A+1)r+4\\delta$ using boundedly many colors. The axial projection of the points in any cube fits in a length-$r$ interval inside the unit segment, with its end caps if needed. These sub-tubes are $Ar$-separated and each has one part label.",
+          "Alternately remove points of multiplicity below $c_1\\delta^{4p}\\mu$ and tube-part incidences below $\\delta^{6p}\\delta^2r$ by mass until stable. The latter removals are finite, among $O(n/r)$ incidences, and cost $O(\\delta^{6p}\\delta^2n)$. The removed points are disjoint, so their total cost is at most $c_1\\delta^{4p}\\mu|U|$. Thus small $c_1$ preserves $\\gtrsim\\delta^{4p}M$. The surviving point threshold transfers the input broadness, and the incidence threshold gives (d).",
+          "For the upper bound in (b), each part has diameter $D\\leq 2r$ and lies within $100\\delta$ of the zero set of a polynomial of degree at most $K_p$. The relevant zero-set points lie in a ball of radius $D+101\\delta$ centered at any point of the part. Theorem \\ref{WonkewThm} gives volume $O(\\delta D^2)$ if $D\\geq\\delta$, and the isodiametric bound suffices if $D<\\delta$."
+        ]
+      },
+      "why": "Count all pairs"
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use one broad cover"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-broad-scale",
+        "label": "findingBroadScale",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$, a shaded $\\delta$-tube family either has union $\\gtrapprox_\\delta\\delta^{\\boldsymbol\\omega/2}$ times its shaded mass, or has a subpower refinement with a balanced partitioning $\\rho$-cover relative to which it is broad with subpower error, for $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},1]$.",
+        "proof": [
+          "For $\\boldsymbol\\omega\\geq8$, packing gives $\\#\\tubes\\lesssim\\delta^{-4}$ and the volume bound. Otherwise Corollary \\ref{coveringTubesBroadCor} gives $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}$ active parents per point. In one parent their tubes through a point pack in $O((\\rho/\\delta)^2)$ directional cells with bounded repetition. For $\\rho<\\delta^{1-\\boldsymbol\\omega/100}$ integrate this multiplicity bound, using $\\boldsymbol\\beta\\leq\\boldsymbol\\omega/100$ and subpower mass retention."
+        ]
+      },
+      "why": "Use one broad cover"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-data",
+        "label": "existsTwoScaleGrainsLem",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$ assume $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$. For every $\\eps>0$ there are $\\alpha,\\eta,\\kappa>0$ so that, for a $\\delta^\\eta$-dense input $(\\tubes,Y)_\\delta$ with $\\CKT,\\FS\\leq\\delta^{-\\eta}$, either (A) the volume bound \\eqref{volumeLowerBoundConclusionA} holds, or (C) a $\\delta^\\eps$ refinement, a cover and grains meet the input conditions of the three moves in Section \\ref{movesParallelStructureSec}, with tolerance $\\eps$ and $a=\\delta$.",
+        "proof": [
+          "The slab test on one tube gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$, so the volume alternative in Lemma \\ref{findingBroadScale} gives (A) for small $\\alpha,\\eta$. Otherwise failure of (A) gives volume at most $O(\\kappa)\\delta^{\\boldsymbol\\omega-\\alpha-\\boldsymbol\\sigma\\eta}(\\#\\tubes)|T|$. Broad extraction retains $\\gtrapprox_\\delta\\delta^\\eta$ of the population by mass. Apply Corollary \\ref{grainsDecompFromBroadCor} with tolerance $\\eps'<\\min(\\eps/3,\\boldsymbol\\omega/4)$, taking $\\eta$ smaller than its density and broadness tolerance. Its output is (C): convex constants decrease and the slab constant costs at most the inverse population fraction. At bounded-below scales one average shading and packing give (A)."
+        ]
+      },
+      "why": "Use one broad cover"
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "why": "Use the part assignments.",
+      "from": "b0755",
+      "to": "b0755",
+      "with": [
+        "If $Y_2(T)$ meets $Y(G_i)$, the tube belongs to part $i$ and exits $G_i$ by the corollary. Their other segments miss $G_i$ by $Ar$ separation, giving $Y_2(T)\\cap G_i\\subset Y(G_i)$. Half-volume conflict puts comparable grains in a fixed dilate, so disjoint dense shadings bound the degree by $O(\\delta^{-\\eps_2})$. Keep one color by mass.",
+        "Mass retention and the shrinking union give $\\delta^{O(\\eps_1+\\eps_2)}\\mu\\lessapprox_\\delta\\mu'\\lesssim\\mu$. The lower bound transfers the input broadness. The radius estimate from Lemma \\ref{grainsDecompBroad} is therefore\n\\begin{equation}\\label{lowerBdOnR}\nr\\gtrapprox_\\delta\\delta^{\\eps_1}\\mu'/(\\delta\\#\\tubes).\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Direct reset",
+      "from": "b0429",
+      "to": "b0429",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Direct reset",
+      "from": "b0424",
+      "to": "b0427",
+      "with": [
+        "Set $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\min(\\zeta/2,1))$. Packing gives (A) at bounded-below $\\delta$. Otherwise assume (A) fails and initialize by Lemma \\ref{existsTwoScaleGrainsLem}. The single-tube slab test and the cumulative population loss bound the original union by $\\delta^{\\omega/2}$ times the current tube volume. When $c<\\delta^{\\zeta/2}(\\rho/\\delta)\\#\\tubes_\\rho/\\#\\tubes_{\\rm current}$, use Corollary \\ref{grainsDecompFromBroadCor} with a small fraction of the next tolerance. Its length is at least $\\delta^{-\\zeta/3}c$ at the same $\\rho$. Balance the inherited partition by whole-parent dyadic selection and restart. Density and broadness come from the corollary, and the slab error grows at most inversely with the retained population.",
+        "Apply Lemmas \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order. Restart on (C). An (A) contradicts the assumed bound after prior losses. Two (B) outputs preserve dimensions and give the scale and local count bounds within the $\\zeta/2$ length slack.",
+        "For $s=\\min(\\zeta/3,\\omega/100)$ the potential $\\rho c^{2/s}\\in[\\delta^{1+2/s},1]$ gains at least $\\delta^{-1}$ on a length reset or Move 2 restart, and $\\delta^{-\\boldsymbol\\zeta/1000}$ on a Move 3 restart. Choose more tolerances than this bounds the applications, and choose them backwards for the next hypotheses and volume gains with sum below $\\zeta/2$, reserving the last for slab factoring. Take the input exponent smaller than the initial tolerance requires, and use $(\\tubes',Y')_\\delta$, $\\tubes_\\rho$, $(\\mathcal G,Y)_{a\\times b\\times c}$ for the final triple."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use one broad cover"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cordoba-slab-overlap",
+        "kind": "lemma",
+        "label": "cordobaLem",
+        "statement": "Let $0<\\delta\\leq1$ and $\\lambda>0$. Let $\\mathcal S$ be a nonempty collection of convex bodies in $\\RR^n$ comparable to $\\delta\\times 1\\times\\cdots\\times 1$ slabs, allowing repetitions. If $Y$ is a $\\lambda$-dense shading on $\\mathcal S$ and $m=\\CKT(\\mathcal S)$, then\n\\begin{equation}\\label{cordobaEstimate}\n\\Big|\\bigcup_{S\\in\\mathcal S}Y(S)\\Big|\\gtrsim (1+|\\log\\delta|)^{-1}m^{-1}\\lambda^2\\sum_{S\\in\\mathcal S}|S|.\n\\end{equation}",
+        "proof": [
+          "Fix $S\\subset N_{C\\delta}(H)$. The slabs $V$ meeting $S$ lie in a ball $B$ of bounded radius. Those with $|V\\cap S|/|V|\\geq t>0$ are in $B\\cap N_{C_nC\\delta/t}(H)$ by Lemma \\ref{ellipsoidLem}. The convex test gives total volume $O(m\\min(1,\\delta/t))$. Integrate in $t\\in(0,1]$ to obtain $\\sum_V|V\\cap S|\\lesssim m|S|(1+|\\log\\delta|)$. Summing this controls the squared $L^2$ norm of $\\sum_S1_{Y(S)}$. Cauchy--Schwarz on its support gives \\eqref{cordobaEstimate}, since its integral is at least $\\lambda\\sum_S|S|$."
+        ]
+      },
+      "why": "Count incidences."
+    },
+    {
+      "op": "remove",
+      "unit": "cordobaLem",
+      "why": "Count incidences."
+    },
+    {
+      "op": "patch",
+      "unit": "broadnessAcrossScales",
+      "from": "b0363",
+      "to": "b0365",
+      "why": "Test one radius.",
+      "with": [
+        "For a radius-$r$ test put $h=\\max(r,\\rho)$. Eligible centers lie in the concentric $2h$ cap, covered by boundedly many $h$-caps, so their fraction is $O(K_1h^{\\boldsymbol\\beta})$. Each contributes fraction at most $K_2(r/h)^{\\boldsymbol\\beta}$ by relative broadness or the full count. Comparable populations allow multiplication, giving fraction $O(K_1K_2r^{\\boldsymbol\\beta})$."
+      ]
+    }
+  ]
 }

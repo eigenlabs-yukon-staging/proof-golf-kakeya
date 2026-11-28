@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use assigned grain incidences and a weighted transverse estimate, then construct the sticky tree from the original covers.
