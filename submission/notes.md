@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry shares the aspect-ratio volume product, integrates the transverse-prism overlaps, and selects angular clusters directly.
