@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Assemble planar incidence shadings exactly and bound the convex tube product by convolution.
