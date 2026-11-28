@@ -2,17 +2,1336 @@
 
 Written by the protected gate from the protected paper and the declared entry. Block ids `b....` are text of the paper as published; ids `a....` are text added by entries; NEW marks text this entry adds.
 
-- entry: Baseline: the paper as published, nothing changed
+- entry: Coarse occupancy
 - paper (base): 31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202
-- builds on: the paper as published (state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c), 4715 lines, 88 pages
-- resulting state: 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c (depth 0), 4715 lines, 88 pages
-- cut: 0 lines (an entry must cut at least 54, one page)
-- obligations: 0
+- builds on: accepted state fc4947a07e821064c807f6b50161983c8d3afe2522a47fc6a2992458a3f209c9 (depth 3), 3482 lines, 65 pages
+- resulting state: b56db9c51c6728e378c101ddde775467a2362ef0c3305f59e6dcd76608ed2d95 (depth 4), 3239 lines, 60 pages
+- cut: 243 lines (an entry must cut at least 54, one page)
+- obligations: 27
 
 ## Operations
 
+### Operation 1: remove `aLLbProp` (Proposition 5.1)
+
+Submitter's reason (a hint, never evidence): One prism product
+
+Removed: the statement below and its 18 proof blocks (140 lines).
+
+[REMOVED b0138]
+\begin{prop}\label{aLLbProp}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense. Let $\delta\leq a\leq b\leq 1$, and let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+\medskip
+
+\noindent (A)
+Suppose that $\mathcal{W}$ factors $\tubes$ from below with respect to the Frostman Convex Wolff axioms and from above with respect to the Katz-Tao Convex Wolff axioms, both with with error $\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ is a $\delta^{-\eta}$-balanced, $\delta^{-\eta}$-almost partitioning  cover of $\tubes$, and that
+$\#\tubes[W] \geq  \delta^{\eta}\CKT(\tubes)\frac{|W|}{|T|}$  for each $W\in \mathcal{W}$ (this condition is satisfied, for example, if $\mathcal{W}$ is the output when Proposition \ref{factoringConvexSetsProp} is applied to $\tubes$). Then
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\medskip
+
+\noindent (B)
+Suppose that $\mathcal{W}$ factors $\tubes$ from above and below with respect to the Frostman Convex Wolff Axioms, both with error $\leq\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ satisfies the Katz-Tao Convex Wolff axioms at scale $b$ in the following sense: for all $W\in\mathcal{W}$ we have $\CKT(\mathcal{W}[N_b(W)])\leq\delta^{-\eta}$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega}\big((\#\tubes)^{1/2}|T|\big)^{\sigma}.
+\end{equation}
+ \end{prop}
+
+
+### Operation 2: remove `PropALLbPropGen` (Proposition 5.2)
+
+Submitter's reason (a hint, never evidence): One prism product
+
+Removed: the statement below and its 5 proof blocks (46 lines).
+
+[REMOVED b0141]
+\begin{prop}\label{PropALLbPropGen}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $0<\delta\leq\rho\leq a\leq b\leq 1$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense and let $\tubes_\rho$ be a $\delta^{-\eta}$ balanced cover of $\tubes$. Let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes_\rho$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+Suppose that $\tubes_\rho$ factors $\tubes$ from below with respect to the Frostman Slab Wolff Axioms with error $\ell'$. Suppose that $\mathcal{W}$ factors $\tubes_\rho$ from above with respect to the Katz-Tao Convex Wolff axioms and from below with respect to the Frostman Convex Wolff axioms, both with error $\delta^{-\eta}$. Then
+\begin{equation}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell \ell' (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\end{prop}
+
+
+### Operation 3: add `new:aspect-ratio-propositions` (Proposition N4.1)
+
+Submitter's reason (a hint, never evidence): One prism product
+
+New proposition, label `PropALLbPropGen`, printed as Proposition N4.1.
+
+[NEW a7bdc27a11932f6ab]
+\label{PropALLbPropGen}
+Assume $\cE(\sigma,\omega)$ with $0<\sigma\leq 2/3$ and $\omega>0$. Given $\eps>0$, take $\eta>0$ sufficiently small and put $K=\delta^{-\eta}$. Let $(\tubes,Y)_\delta$ be $K^{-1}$ dense and $\delta\leq\rho\leq a\leq b\leq1$. Let $\tubes_\rho$ cover $\tubes$ and $\mathcal W$ cover $\tubes_\rho$, both $K$-balanced and $K$-almost partitioning. Let $\mathcal W$ consist of parallelepipeds of John dimensions comparable to $a,b,1$, congruent $a\times b\times2$ prisms if $\rho>\delta$.
+(A) Suppose that the first cover factors from below for the Frostman slab axioms with error $\ell^\prime$, and $\mathcal W$ factors from above for the Katz--Tao convex axioms and from below for the Frostman convex axioms with error $K$. Then for $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$, we have
+\begin{equation}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell\ell^\prime(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+(B) Suppose $\rho=\delta$, $\tubes_\rho=\tubes$, and $\mathcal W$ is essentially distinct. Suppose it factors $\tubes$ above and below for the Frostman convex axioms with error $K$, and each $\CKT(\mathcal W[N_b(W)])\leq K$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega((\#\tubes)^{1/2}|T|)^\sigma.
+\end{equation}
+
+[NEW aef995736bd302819]
+At $\rho=\delta$ equal-radius containment gives identity, so the local convex Frostman test gives $L_I\leq K$. Otherwise $\diam W\leq\sqrt6$, and the local intermediate cover has balanced fine populations relative to their union. Lemma \ref{frostmanSlabTransitiveUnderCovers} gives $L_I\lessapprox_\delta K^{O(1)}\ell'$, since $\FS(\tubes_\rho^W)\leq K$. Affine invariance and restriction give $M_I\leq m$. The outer hypotheses give $M_O\leq K$ and $D\lesssim K$ by Situation 2 of Remark \ref{discussionOfDRemark}, and $L_O\lesssim K^{O(1)}\ell$ by counting the fine incidences in the inverse strips of coarse slab tests through both covers, using their balance and multiplicity bounds. Use Lemma \ref{prismDensityTransfer} with loss $\eps/2$ and the $\cF$ supplied by Proposition \ref{EiffF}.
+
+[NEW a9a1aa56a1c78b68a]
+For (B), use Lemma \ref{prismDensityTransfer} at the same identity cover. Put $K=\delta^{-\eta}$, $N=\#\tubes$, $J=\#\mathcal W$, $u=|T|$ and $w\sim|W|$. Then $M_I\lesssim K^{O(1)}Nu/(Jw)$ and $L_I\le K$ by the local convex Frostman tests and balance. The outer Frostman convex test gives $M_O\lesssim KJw$ and $L_O\lesssim K$. The local tests, supplied in Proposition \ref{tubeTricotProp}(C) in that application, bound $D$ by Remark \ref{discussionOfDRemark}, Situation 2, and Proposition \ref{EiffF} supplies $\cF$. Use loss $\eps/2$ in the lemma. The product $M_I M_O$ is at most $K^{O(1)}Nu$, and $(Nu)^{3\sigma/2-1}Nu(N\sqrt u)^{-\sigma}=(\sqrt N\,u)^\sigma$. All remaining powers of $K$ fit $\delta^{\eps/2}$ for small $\eta$.
+
+
+### Operation 4: add `new:prism-density-transfer` (Lemma N4.2)
+
+Submitter's reason (a hint, never evidence): One prism product
+
+New lemma, label `prismDensityTransfer`, printed as Lemma N4.2.
+
+[NEW a718ebacbda475abb]
+\label{prismDensityTransfer}
+Assume $\cF(\sigma,\omega)$, with $0<\sigma\leq2/3$ and $\omega>0$. Given $\eps>0$ and fixed $C_0\geq1$, take $\eta>0$ sufficiently small and put $K=\delta^{-\eta}$. Let $(\tubes,Y)_\delta$ be $K^{-1}$ dense. Suppose $\tubes_\rho$ covers $\tubes$ and $\mathcal W$ covers $\tubes_\rho$, both $K$-balanced and $K$-almost partitioning, where $\delta\leq\rho\leq a\leq b\leq1$ and $\mathcal W$ consists of parallelepipeds of John dimensions $a,b,1$ within factors $C_0$, rectangular if $\rho>\delta$. Suppose $\CFC(\tubes_\rho^W)\leq K$ for each $W$. Put $\mathcal T_W=\bigcup_{R\in\tubes_\rho[W]}\tubes[R]$. Let $M_I,L_I$ be uniform upper bounds for $\CKT(\mathcal T_W^W),\FS(\mathcal T_W^W)$, and $M_O,L_O$ upper bounds for the corresponding constants of the coarse prisms contracted by $1/(100C_0)$ about the origin. If $D(\mathcal W)\leq C_0 K^{C_0}$ and either $\mathcal W$ is essentially distinct or $M_O\leq C_0 K^{C_0}$, then, with $N=\#\tubes$ and $u=|T|$,
+\[
+\Big|\bigcup_TY(T)\Big|\gtrsim \delta^{\omega+\eps}(b/a)^\omega
+(M_I M_O)^{3\sigma/2-1}(L_I L_O)^{-\sigma}Nu(N\sqrt{u})^{-\sigma}.
+\]
+
+[NEW a5024b3f6c4ff3d90]
+Write $U=\bigcup_TY(T)$, $J=\#\mathcal W$, $w=ab\sim |W|$, and $n_W=\#\mathcal T_W$. If $\delta$ is bounded below, all populations are bounded and one shading suffices. The two balance bounds and multiplicity at most $K$ per level give $n_W\sim_{K^{O(1)}}N/J$. Select a dyadic level $\lambda$ of $a$-ball densities of $U$ by shaded mass, writing $Y_1$ for the restriction. The number of levels is logarithmic after discarding densities below $\delta^C$: cubes of diameter $a$ meeting those points carry $O(\delta^C)$ union mass and the tube multiplicity is polynomial. Discard prisms with retained incidence mass below $\delta^{4\eta}n_Wu$. Each tube occurs at most $K^2$ times, so the discarded mass is $O(\delta^{2\eta}Nu)$; $\gtrapprox_\delta K^{-O(1)}J$ prisms remain.
+
+[NEW a8f1762c92f622309]
+The local retained union in $W$ has volume $O(\lambda w)$, counting $a$-cubes and testing each occupied cube by a ball centered at a retained point. Shade $W$ within $2a$ of that union. At each coarse shaded point, $U$ has density $\gtrsim\lambda$ in a $3a$-ball; Fubini gives $|U|\gtrsim\lambda|\bigcup_W Y(W)|$ for these shadings. If the prisms are not essentially distinct, join pairs overlapping in more than half the larger volume. The coordinate strips of the John box of $W$ force each neighbor into $CW$, since a convex slice of relative width $t$ contains at most $O(t)$ of its volume. The convex test bounds the degree by $O(M_O)$, so one color retains $\gtrapprox_\delta K^{-O(1)}J$ prisms.
+
+[NEW a6aebc1644233cfcc]
+For $\rho=\delta$, in affine cube coordinates an $s^2$-strip at a face carries at most $O(Ks\,n_Wu)$ incidence volume. Tubes of width at most $s$ meeting it lie in the $2s$-strip and are counted by the local Frostman test. Wider tubes spend at most an $O(s)$ fraction of their volume there by convex slicing. Take $s=K^{-10}$ and discard the face strips, preserving the mass threshold up to constants. Remaining points admit internal balls of radius $h\sim as^2$. For $\rho>\delta$ use $h\sim a$ and clip to the rectangular prism.
+
+[NEW a1e92f8d305258d36]
+For $R\in\tubes_\rho[W]$ let $U_R$ be its retained child union, with fine incidence mass $I_R$ and count $n_R$. Use $S_R=N_{2a}(R)$ shaded by $W\cap N_a(U_R)$. Each cube of diameter $h$ contains $O(hu)$ shading per tube, so balls at occupied points give at least $\gtrsim h^2 I_R/(n_Ru)$ shaded volume, with bounded overlap. Since $|S_R|\sim a^2$, balance and the mass threshold give multiset density $K^{-O(1)}$.
+
+[NEW a9407c4c46ec08443]
+In John coordinates of $W$, the sets $S_R$ have volume $\sim a/b$ and lie in bounded slabs of width $O(a/b)$: take a normal in the two wider coordinate directions perpendicular to the normalized axis. Their John dimensions are therefore comparable to $a/b\times1\times1$. A convex test on the multiset counts its intermediate tubes by containment, so $\CFC(\tubes_\rho^W)\leq K$ gives Katz--Tao constant $\lesssim K(\#\tubes_\rho[W])(a/b)$. Lemma \ref{cordobaLem} supplies normalized shaded volume $\gtrapprox_\delta K^{-O(1)}$, all within the coarse shading.
+
+[NEW af066e79b9725c94d]
+Put $e=\min(\eps,1)/4$ and $q=3\sigma/2-1\leq0$. With $n=\#\mathcal T_W$ and $v\sim u/w$, use Lemma \ref{ambientRelativeVolume} with loss $e$ on the normalized fine family, with $D\lesssim1$ by Situation 3 of Remark \ref{discussionOfDRemark}. Substitute $M_I,L_I$ by monotonicity to bound $\lambda$ below by $\gtrapprox_\delta\delta^e(\delta/a)^\omega M_I^qL_I^{-\sigma}n^{1-\sigma}v^{1-\sigma/2}$.
+
+[NEW ada83e0969ced102d]
+All coarse prisms meet the original ball and are in a fixed enlargement, so the fixed contraction puts them in $B(0,1/2)$. Restriction maintains the convex and $D$ upper bounds, and increases the slab bound by at most the ratio of the original and retained cardinalities. Apply Lemma \ref{ambientRelativeVolume} with loss $e$ to the contracted coarse family. Thus the coarse union is at least $\gtrapprox_\delta\delta^e b^\omega M_O^qL_O^{-\sigma}J^{1-\sigma}w^{1-\sigma/2}$. Multiply by the lower bound for $\lambda$ using the Fubini comparison, $nJ$ comparable to $N$ within $K^{O(1)}$, and $vw\sim u$. The losses fit $\delta^\eps$ for sufficiently small $\eta$.
+
+
+### Operation 5: add `new:positive-scale-bootstrap` (Lemma N4.3)
+
+Submitter's reason (a hint, never evidence): Improve the rate
+
+New lemma, label `positiveScaleBootstrap`, printed as Lemma N4.3.
+
+[NEW a49a336dbefa59cc5]
+\label{positiveScaleBootstrap}
+For every $0<\sigma\leq 2/3$, the assertions $\cD(\sigma,0)$ and $\cE(\sigma,0)$ hold.
+
+[NEW ab4f126fc66bada66]
+Fix $0<\sigma\leq2/3$ and write $n=\#\tubes$, $m=\CKT(\tubes)$. Tubes meeting $T$ at acute angle at most $s\geq\delta$ lie in a cylinder of volume $O(s^2)$ and number $O(ms^2/\delta^2)$. Dyadic angle $s$ contributes overlap $O(\delta^3/s)$ per pair, including the innermost bin. Summing gives $\sum_{T'}|T\cap T'|\lesssim m\delta$. Cauchy--Schwarz gives shaded union $\gtrsim\delta^{3+2\eta}n/m\gtrsim\delta^{3+3\eta}n$. The one-tube slab test gives $n\delta\gtrsim\delta^\eta$, so $(3+\sigma)\eta\leq\eps$ proves $\cD(\sigma,1)$.
+
+[NEW a58445e397016a028]
+Let $w$ be the infimum of $\omega\in[0,1]$ for which $\cD(\sigma,\omega)$ holds. Then $\cD(\sigma,w)$ holds: for each $\eps>0$ use an exponent within $\eps/2$ of the infimum and apply its estimate with loss $\eps/2$. If $w>0$, Proposition \ref{equivDE} gives $\cE(\sigma,w)$, and Proposition \ref{improvingProp} gives $\cD(\sigma,w')$ for some $0\leq w'<w$, decreasing the positive improvement if necessary. This contradicts the infimum. Thus $\cD(\sigma,0)$ and, by Proposition \ref{equivDE}, $\cE(\sigma,0)$ hold for every positive $\sigma\leq2/3$.
+
+
+### Operation 6: remove `findingGoodBroadness` (Lemma 7.8)
+
+Submitter's reason (a hint, never evidence): Select caps
+
+Removed: the statement below and its 4 proof blocks (30 lines).
+
+[REMOVED b0341]
+\begin{lem}\label{findingGoodBroadness}
+Let $\delta>0$ and let $\mathcal{V}$ be a set of vectors in $\RR^n$ pointing in $\delta$-separated directions. Then there exists a scale $\rho\in[\delta,1]$; a set $\mathcal{B}$ of disjoint balls $B\subset S^{n-1}$ of radius $\rho$; and sets $\mathcal{V}_B\subset\mathcal{V}\cap B$ so that the following holds.
+\begin{itemize}
+\item[(i)] Each set $\mathcal{V}_B$ has cardinality $\gtrsim \rho^{\boldsymbol{\beta}}(\#\mathcal{V})$.
+\item[(ii)] $\mathcal{V}_B$ is broad with error $100$ at scales $\geq\delta$ inside $B$.
+\item[(iii)] $\bigcup_{\mathcal{B}} \mathcal{V}_B \gtrsim (\log 1/\delta)^{-1}(\#\mathcal{V})$.
+\end{itemize}
+\end{lem}
+
+
+### Operation 7: patch `cDAndcEAreTrue` (Theorem 1.9)
+
+Submitter's reason (a hint, never evidence): Take the limit
+
+Removed by this operation (2 blocks):
+
+[REMOVED b0038]
+\begin{proof}
+Fix $\omega>0$. By Proposition \ref{WolffHairbrush}, we have that $\cD(1/2,0)$ and hence $\cD(1/2,\omega)$ is true. If $\cD(\sigma,\omega)$ is true for some $\sigma\in[0,2/3]$, then so is $\cD(\sigma',\omega)$ for all $\sigma'\in[\sigma,2/3]$. Using Propositions \ref{equivDE} and \ref{improvingProp}, we conclude that the set $\{\sigma\in[0,2/3]\colon \cD(\sigma,\omega)\ \textrm{is true}\}$ is relatively open in the metric space $[0,2/3]$. On the other hand, it is straightforward to verify from Definition \ref{defnCDE} that this set is also relatively closed in $[0,2/3]$. We conclude that $\cD(\sigma,\omega)$ is true for all $\sigma\in[0,2/3]$, so in particular $\cD(0,\omega)$ is true.
+
+[REMOVED b0039]
+A similar argument shows that $\cD(0,0)$ is true; we have shown that $\cD(0,\omega)$ is true for every $\omega>0$. On the other hand, the set $\{\omega\geq 0\colon \cD(0,\omega)\ \textrm{is true}\}$ is relatively closed in the metric space $[0,\infty)$. We conclude that $\cD(0,0)$ is true. By Proposition \ref{equivDE} we have that $\cE(0,0)$ is true.
+\end{proof}
+
+
+### Operation 8: patch `coveringTubesBroadCor` (Corollary 7.10)
+
+Submitter's reason (a hint, never evidence): Select caps with one count.
+
+Removed by this operation (1 blocks):
+
+[REMOVED b0348]
+\begin{proof}
+Using dyadic pigeonholing, we can select a number $\mu\geq 1$ and a $(\log 1/\delta)^{-1}$ refinement $(\tubes,Y_1)_\delta$ of $(\tubes,Y)$ with the property that $\#\{T\in\tubes\colon x\in Y_1(T)\}\sim\mu$ for each $x\in\bigcup_{T\in\tubes}Y_1(T)$. Apply Lemma \ref{findingGoodBroadness} to each point $x\in \bigcup Y_1(T)$. We obtain a scale $\rho_x\in[\delta,1]$, and a set of disjoint $\rho_x$ balls $\mathcal{B}_x$ (each ball in $\mathcal{B}_x$ is a subset of $S^2$). After further dyadic pigeonholing we can select the following:
+\begin{itemize}
+	\item A common scale $\rho$;
+	\item Multiplicities $\nu \geq 1$ and $N\lesssim\rho^{-\boldsymbol{\beta}}$;
+	\item A set $\mathcal{B}$ of $\rho$ balls (each ball in $\mathcal{B}$ is a subset of $S^2$), whose $100\rho$ neighbourhoods are disjoint;
+	\item A $\gtrsim (\log 1/\delta)^{-1}$ refinement $(\tubes,Y_2)_\delta$ of $(\tubes,Y_1)_\delta$.
+\end{itemize}
+We can select the above numbers and sets so that the following property holds: for each $x\in \bigcup_{\tubes} Y_2(T)$, the set of unit vectors $\{\dir(T)\colon x\in Y_2(T)\}\subset S^2$ can be covered by a union of $N$ balls from $\mathcal{B}$, and for each such ball, we have that the set $B\cap \{\dir(T)\colon x\in Y_2(T)\}$ has cardinality $\nu$ and is broad with error $O(1)$ inside $B$.
+
+
+### Operation 9: patch `coveringTubesBroadCor` (Corollary 7.10)
+
+Submitter's reason (a hint, never evidence): Charge the spatial discard by cap.
+
+Removed by this operation (1 blocks):
+
+[REMOVED b0350]
+For each $T\in\tubes_2$ with $T\subset T_\rho\in\tubes_\rho$, define
+\[
+Y_3(T) = \{x\in Y_2(T)\colon \#\{ T'\in\tubes_2[T_\rho]\colon x\in Y_2(T')\} \geq \kappa_0 \nu\}.
+\]
+Since $(\tubes_2,Y_2)_\delta$ is a $\approx_{\delta} 1$ refinement of $(\tubes,Y_2)_\delta$, if $\kappa_0>0$ is chosen sufficiently small (depending on the implicit constant mentioned previously), then $(\tubes_2,Y_3)_\delta$ is a $\approx_{\delta} 1$ refinement of $(\tubes_2,Y_2)_\delta$. Furthermore, for each point $x\in\bigcup_{T\in\tubes[3T_\rho]}Y_3(T) = \bigcup_{T\in\tubes[T_\rho]}Y_3(T)$, we have that the set of unit vectors $\{\dir(T)\colon T\in\tubes_2[3T_\rho]=\tubes_2[T_\rho],\ x\in Y_3(T)\}$ is broad inside $B(\dir(T_\rho), 2\rho)$ with error $O(1)$, in the sense of Definition \ref{broadnessDefn}.
+We conclude that the pair $(\tubes_2,Y_3)_\delta$ and $\{3T_\rho, T_\rho\in\tubes_\rho\}$ satisfy the conclusions of Corollary \ref{coveringTubesBroadCor} (with $3\rho$ in place of $\rho$).
+\end{proof}
+
+
+### Operation 10: patch `KTWSubMultiplicativeTubes` (Lemma 4.12)
+
+Submitter's reason (a hint, never evidence): Convolve convex tests
+
+Removed by this operation (2 blocks):
+
+[REMOVED b0134]
+\begin{proof}
+Let $W\subset\RR^3$ be a convex set with $\tubes[W]\neq\emptyset$. Replacing $W$ by $W\cap B(0,1)$ and then enlarging $W$ by a constant factor, we may assume that $W$ is a prism of dimensions $a\times b\times 2$. Since $\tubes_\rho$ covers $\tubes$, we have
+\begin{equation}\label{decomposeTubesW}
+\tubes[W]=\bigcup_{T_\rho\in\tubes_\rho}(\tubes[T_\rho])[W]=\bigcup_{T_\rho\in\tubes_\rho}\tubes[T_\rho\cap W].
+\end{equation}
+Observe that if $\tubes[T_\rho\cap W]\neq\emptyset$, then $T_\rho\cap W$ must contain a unit line segment, and thus $T_\rho\subset N_{3\rho}(W)$.
+
+[REMOVED b0135]
+Let $\tilde a =\min(a,\rho)$ and $\tilde b = \min(b,\rho)$. Observe that
+\[
+|N_{3\rho}(W)|\sim \big(\frac{\rho}{\tilde a}\big)\big(\frac{\rho}{\tilde b}\big) |W|,
+\]
+and thus
+\begin{equation}\label{numberTubesN3rhoW}
+\#\tubes_\rho[N_{3\rho}(W)]  \leq  \CKT(\tubes_\rho) \frac{|N_{3\rho}W|}{|T_\rho|} \lesssim \CKT(\tubes_\rho) \frac{|W|}{\tilde a \tilde b}.
+\end{equation}
+On the other hand, if $\tubes[T_\rho\cap W]$ is non-empty, then $T_\rho\cap W$ is a convex set of dimensions bounded by  $2\tilde a \times2 \tilde b \times 1$, and thus
+\begin{equation}\label{numerRescaledTubesInRhoW}
+\#\tubes[T_\rho\cap W] \lesssim \CKT(\tubes[T_\rho])\frac{|T_\rho\cap W|}{|T|}\lesssim \CKT(\tubes^{T_\rho})\frac{\tilde a\tilde b}{|T|}.
+\end{equation}
+\eqref{CKTTubesBd} now follows by combining \eqref{decomposeTubesW}, \eqref{numberTubesN3rhoW}, and \eqref{numerRescaledTubesInRhoW}.
+\end{proof}
+
+
+### Operation 11: patch `refinedInductionOnScaleProp` (Proposition 9.1)
+
+Submitter's reason (a hint, never evidence): Threshold coarse incidence mass.
+
+Removed by this operation (4 blocks):
+
+[REMOVED b0622]
+\noindent{\bf Step 6.}
+At this point, we have estimated the quantities $\mu_{\operatorname{fine}}$ and $\mu_{\operatorname{medium}}$. The former allows us to control the number of $\delta$ tubes that contribute to (a specific point in) a grain, while the latter allows us to control the number of grains that contribute to (a specific point in) a $\theta$ tube.
+
+[REMOVED b0623]
+It remains to place a dense shading on $\tubes_\theta$ and obtain a corresponding multiplicity estimate for the number of $\theta$ tubes that contribute to (a specific point in) $\RR^3$.  After dyadic pigeonholing, we can refine $(\tubes_1,Y_1)_\delta$ and $\tubes_\rho$ so that for each $T_\theta\in\tubes_\theta$ and each $x\in\bigcup_{T\in\tubes_1[T_\theta]}Y_1(T)$, we have that $|B(x,\theta)\cap\bigcup_{T\in\tubes_1[T_\theta]}Y(T)|$ has roughly the same volume. Let $Y(T_\theta)=T_\theta\cap N_\theta\big(\bigcup_{T\in\tubes_1[T_\theta]}Y_1(T)\big);$ then $(\tubes_\theta,Y)_\theta$ is $\gtrapprox_\delta \delta^{\eps_1}$ dense. After further pigeonholing we can find a number $\mu_{\operatorname{coarse}}$ so that
+\[
+\# (\tubes_\theta)_Y(x) \sim\mu_{\operatorname{coarse}}\quad\textrm{for each}\ x\in\bigcup_{T_\theta\in\tubes_\theta}Y(T_\theta).
+\]
+
+[REMOVED b0624]
+By Remark \ref{FrostmanWolffInheritedUpwardsDownwards}(A), we have $\FS(\tubes_\theta)\lesssim\FS(\tubes)\lessapprox_\delta\delta^{-\eps_1}$, and $\CKT(\tubes_\theta)\lesssim \delta^{-\eps_3}\CKT(\mathcal{Z})\lessapprox_\delta \delta^{-\eps_3}$. Thus if $\eps_1$ is chosen sufficiently small compared to $\eps_2$, then we can apply $\cE(\sigma,\omega)$ to conclude that
+\begin{equation*}
+\begin{split}
+\Big|\bigcup_{T_\theta\in\tubes_\theta}Y(T_\theta)\Big|& \gtrsim \theta^{\omega+\eps_2 +\eps_3}(\#\tubes_\theta)|T_\theta|\Big((\#\tubes_\theta)|T_\theta|^{1/2}\Big)^{-\sigma},
+\end{split}
+\end{equation*}
+and hence
+\begin{equation}\label{upperBdMuCoarse}
+\mu_{\operatorname{coarse}}\lesssim \theta^{-\omega-\eps_2-\eps_3}\Big((\#\tubes_\theta)\theta\Big)^{\sigma}.
+\end{equation}
+
+[REMOVED b0625]
+Combining \eqref{upperBdMuFine}, \eqref{upperBdMuMedium}, and \eqref{upperBdMuCoarse}, we conclude that for each $x\in\RR^3$ we have
+\begin{equation}
+\begin{split}
+\#\{T\in\tubes_1\colon x\in Y_1(T)\} & \leq \mu_{\operatorname{fine}}\ \mu_{\operatorname{medium}}\ \mu_{\operatorname{coarse}}\\
+& \lessapprox
+\delta^{-4\eps_3+\sigma\zeta} \delta^{-\omega}\Big((\#\tubes)\delta\Big)^{\sigma}.
+\end{split}
+\end{equation}
+We conclude that
+\[
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \gtrapprox_\delta \delta^{\omega + 4\eps_3 - \sigma\zeta}(\#\tubes_1)|T|\Big((\#\tubes)|T|^{1/2}\Big)^{-\sigma}.
+\]
+Since $\#\tubes_1\gtrapprox_\delta \delta^{\eps_1}(\#\tubes)$, we have that Conclusion (A) holds, provided we select $\eps_3 < \sigma\zeta/10$ and $\alpha<\sigma\zeta/10$.
+\end{proof}
+
+
+### Operation 12: patch `bigVolumeOrKatzTaoAllScales` (Lemma 11.2)
+
+Submitter's reason (a hint, never evidence): Propagate local convex tests.
+
+Removed by this operation (1 blocks):
+
+[REMOVED b0701]
+We claim that if $\eps_1$ is chosen sufficiently small (depending on $N$ and $\eps$), then the output $(\tubes',Y')_\delta$ of Lemma \ref{bigVolumeOrFineDivisions} satisfies the Katz-Tao Convex Wolff Axioms at every scale with error $\delta^{-\eps}$. We verify this as follows. Since $(1-\omega/100)^N<\eps$, for each $\rho\in[\delta,1]$ the interval $[\rho,\delta^{-\eps}\rho]$ contains at least one $\rho_i$. We have already noted that $\tubes_{\rho_i}$ satisfies Item (i) from Definition \ref{KatzTaoConvexWolffAtEveryScaleDefn}. It remains to verify Item (ii). Applying Lemma \ref{KTWSubMultiplicativeTubes}, we have that for each index $i$,
+\[
+\CKT(\tubes_i)\lesssim \prod_{j=i+1}^J \delta^{-2\eps_1}\lesssim \delta^{-2^{N+1}\eps_1}.
+\]
+We will select $\eps_1$ sufficiently small so that $\CKT(\tubes_i)\leq \delta^{-\eps}$ for all sufficiently small $\delta>0$. If $\delta>0$ is not sufficiently small, then Conclusion (A) always holds, provided we select $\kappa>0$ sufficiently small.
+\end{proof}
+
+
+### Operation 13: patch `bigVolOrFactorFrostmanSlabLem` (Lemma 7.14)
+
+Submitter's reason (a hint, never evidence): Integrate the angular cap test.
+
+Removed by this operation (3 blocks):
+
+[REMOVED b0382]
+Each prism in $\mathcal{W}$ has dimensions $s\times t\times 1$, with $t\leq\rho$. We claim the reverse inequality is almost true. Specifically, we have
+\begin{equation}\label{tAlmostAsBigRho}
+t\gtrapprox_\delta \delta^{\frac{2\eps_1}{{\boldsymbol{\beta}}}}\rho.
+\end{equation}
+Recall from Definition \ref{broadnessDefnShading} that for each $T_\rho\in\tubes_{\rho,2}$ and each $x\in\bigcup_{T\in\tubes[T_\rho]}Y(T)$, we have
+\begin{equation}\label{angularNonConcentration}
+\#\{ T\in\tubes[T_\rho] \colon x\in Y(T),\ \angle(v,\dir(T))\leq r\}\leq \delta^{-\eta} (\frac{r}{\rho})^{\boldsymbol{\beta}} \#\{ T\in\tubes[T_\rho] \colon x\in Y(T)\},\quad v\in S^2,\ r\geq\delta.
+\end{equation}
+By Item (i) above, there exists at least one point $x\in\RR^3$ for which
+\begin{equation}
+\label{pointNotMuchLost}
+\#\{T\in\tubes_2[T_\rho]\colon x\in Y_2(T)\}\gtrapprox_\delta \delta^{\eps_1} \#\{T\in\tubes[T_\rho]\colon x\in Y(T)\}>0,
+\end{equation}
+and hence for this choice of $x$ we have
+\begin{equation}\label{angularNonConcentrationInsideT2}
+\#\{ T\in\tubes_2[T_\rho] \colon x\in Y_2(T),\ \angle(v,\dir(T))\leq r\}\leq \delta^{-\eta-\eps_1} (\frac{r}{\rho})^{\boldsymbol{\beta}} \#\{ T\in\tubes_2[T_\rho] \colon x\in Y_2(T)\},\quad v\in S^2,\ r\geq\delta.
+\end{equation}
+
+[REMOVED b0383]
+On the other hand, by Item (iii) above, the tubes $\{T\in\tubes_2[T_\rho]\colon x\in Y_2(T)\}$ are all contained in a common prism $W\in \mathcal{W}$, and thus must all make angle $\leq 2t$ with the direction $v$ of this prism. Selecting $r=2t$ in \eqref{angularNonConcentrationInsideT2} and comparing with  (iii),
+ we obtain \eqref{tAlmostAsBigRho} (provided we select $\eta\leq\eps_1$).
+
+[REMOVED b0384]
+Comparing \eqref{WSignificantlySmallerTRho} and \eqref{tAlmostAsBigRho}, we see that the prisms in $\mathcal{W}$ must be flat, i.e.
+\begin{equation}\label{boundSvsT}
+s \sim t^{-1}|W| \lesssim t^{-1} \delta^{\eps/200}\rho^2 \lessapprox_\delta \delta^{\frac{\eps}{200}-\frac{4\eps_1}{\boldsymbol{\beta}}}t \leq \delta^{\frac{\eps}{400}}t.
+\end{equation}
+
+
+### Operation 14: patch `refinedInductionOnScaleProp` (Proposition 9.1)
+
+Submitter's reason (a hint, never evidence): Proceed in the geometric case
+
+Removed by this operation (1 blocks):
+
+[REMOVED b0611]
+We shall suppose henceforth that for each $T_\theta\in\tubes_\theta$ and each $G\in\mathcal{G}_{T_\theta}$, the set of grains $G'\in\mathcal{G}_{T_\theta}$ with $Y(G)\cap Y(G')\neq\emptyset$ is contained in a prism of dimensions comparable to $\frac{\theta \delta^{1-\eps_2}}{\rho}\times \theta c \times c$.
+
+
+### Operation 15: patch `WolffHairbrush` (Proposition 1.8)
+
+Submitter's reason (a hint, never evidence): Use rate closure
+
+Removed by this operation (2 blocks):
+
+[REMOVED b0760]
+\begin{proof}
+The proof uses a standard ``bilinear'' or ``robust transversality'' argument to reduce to the case where a typical pair of intersecting tubes make large angle (i.e.~the unit vectors $\operatorname{dir}(T)$ and $\operatorname{dir}(T')$ are far from parallel), followed by Wolff's hairbrush argument. Since these arguments are covered in detail elsewhere (see e.g.~\cite[\S 2.4]{KaZa21}), we will just provide a brief sketch.
+
+[REMOVED b0761]
+Fix $\eps>0$ and let $\eta>0$ be a small quantity to be chosen below. Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Applying standard reductions, we may replace $(\tubes,Y)_\delta$ by a $\geq\delta^{\eta}$ dense refinement so that the following holds: There exists a number $\theta\in[\delta,1]$ so that for each $x\in \bigcup_{T\in\tubes}Y(T)$, there is a vector $v = v(x)$ so that $\angle(v, \operatorname{dir}(T))\leq\theta$ for each $T\in\tubes$ with $x\in Y(T)$, and for each unit vector $w\in\RR^3$ and each $r\in[\delta,\theta]$, we have
+\[
+\#\{T\in\tubes_Y(x),\ \angle(w, \operatorname{dir}(T))\leq r \} \leq (r/\theta)^\eta \#\tubes_Y(x).
+\]
+Furthermore, there exists a balanced partitioning cover $\tubes_\theta$ of $\tubes$, so that
+\begin{equation}\label{broadAtScaleTheta}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| = \sum_{T_\theta\in\tubes_\theta}\Big|\bigcup_{T\in\tubes[T_\theta]}Y(T)\Big|.
+\end{equation}
+After a further refinement, we may suppose that each set $\tubes^{T_\theta}$ is $\delta^{3\eta}$-dense. Note that $\tubes^{T_\theta}$ is a set of $\delta/\theta$ tubes that satisfies the broadness condition
+\[
+\#\{T^{T_\theta}\in\tubes^{T_\theta}_{Y^{T_\theta}}(x),\ \angle(w, \operatorname{dir}(T^{T_\theta}))\leq r \} \leq r^\eta \big(\#\tubes^{T_\theta}_{Y^{T_\theta}}(x)\big),
+\]
+for all unit vectors $w$ and all $r\in[\delta/\theta,1]$. Thus a standard application of Wolff's hairbrush argument \cite{Wol95} for 2-broad tubes shows that
+\[
+\Big|\bigcup_{T^\theta\in\tubes^{T_\theta}}Y^{T_\theta}(T^{T_\theta})\Big| \gtrsim \delta^{(5/3)(3\eta)}(\delta/\theta)^{1/2}\Big((\delta/\theta)(\#\tubes^{T_\theta})\Big)^{1/2}.
+\]
+By \eqref{broadAtScaleTheta}, we conclude that
+\[
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \gtrsim \delta^{5\eta}\delta^{3/2}\theta^{1/2}\sum_{T_\theta\in\tubes_\theta}(\#\tubes^{T_\theta})^{1/2}\gtrsim \delta^{5\eta}\delta^{3/2}\theta^{1/2}(\#\tubes_\theta)^{1/2}(\#\tubes^{1/2}).
+\]
+\eqref{desiredTubesBd} now follows from the observation that $\#\tubes[T_\theta]\leq \theta \FS(\tubes)(\#\tubes)\lessapprox_\delta \delta^{-2\eta}\theta (\#\tubes)$, and thus $\#\tubes_\theta\gtrapprox_\delta \delta^{2\eta}\theta^{-1}$.
+\end{proof}
+
+
+### Operation 16: add `new:identity-aspect-ratio` (Corollary N4.4)
+
+Submitter's reason (a hint, never evidence): Record the identity-cover specialization.
+
+New corollary, label `aLLbProp`, printed as Corollary N4.4.
+
+[NEW aace6a1417e001ad7]
+\label{aLLbProp}
+In Proposition \ref{PropALLbPropGen} at $\rho=\delta$, $\tubes_\rho=\tubes$, (B) holds as stated and (A) gives
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+
+[NEW ac443fb6e45a9dc87]
+In each identity parent the normalized singleton has $\FS\lesssim1$. Apply Proposition \ref{PropALLbPropGen}.
+
+
+### `cDAndcEAreTrue` (Theorem 1.9) after this entry, in full
+
+[b0037]
+\begin{thm}\label{cDAndcEAreTrue}
+The statements $\cD(0,0)$ and $\cE(0,0)$ are true.
+\end{thm}
+
+[NEW ab01811f27f925ffb]
+Use Lemma \ref{positiveScaleBootstrap} at loss $\eps/3$ with $0<\sigma\le\min(2/3,\eps/3)$. The slab test $\ell(\#\tubes)|T|\lesssim m$ bounds the penalty base by $m^{-1/2}|T|^{-1/2}\lesssim\delta^{-1}$. This gives both zero-exponent assertions since $m\le\delta^{-\eps/3}$ in $\cD$ after reducing $\eta$.
+
+
+### `coveringTubesBroadCor` (Corollary 7.10) after this entry, in full
+
+[b0347]
+\begin{cor}\label{coveringTubesBroadCor}
+Let $(\tubes,Y)_\delta$ be a set of $\delta$ tubes and their corresponding shading. Then there exists a $\gtrapprox_\delta 1$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$; a scale $\rho\in[\delta,1]$; and a balanced partitioning cover $\tubes_\rho$ of $(\tubes',Y')$, so that the following holds:
+\begin{itemize}
+	\item[(i)] Each point $x\in\RR^3$ is contained $\lessapprox_\delta \rho^{-\boldsymbol{\beta}}$ sets of the form $\bigcup_{\tubes'[T_\rho]}Y'(T)$, $T_\rho\in\tubes_\rho$.
+	\item[(ii)] $\tubes'$ is broad with error $\approx_\delta 1$ relative to the cover $\tubes_\rho$.
+\end{itemize}
+\end{cor}
+
+[NEW afb6955f9527f163e]
+At each point keep one tube per direction at bounded packing cost. For dyadic $r\in[\delta,1]$ and the endpoints, use radius-$r$ caps from an $r/10$-net. Maximize the remaining cap count weighted by $r^{-\boldsymbol\beta}$, keep that cap's directions, and remove all those within $1000r$. Iterate until half the directions are removed. Each removed region is covered by $O(1)$ net caps at scale $r$, so a fixed fraction survives. The radius-one test gives count $\gtrsim r^{\boldsymbol\beta}$ times the original count. Covering each smaller test cap by $O(1)$ net caps at a comparable radius gives broadness by maximality.
+
+[NEW a6686e7a19e039edb]
+Fix tie orders and pigeonhole the radius $\rho$ and dyadic count by incidence mass. Trim every selected cap to a common count $\nu$, preserving broadness. Color the $\rho$-net by conflicts within $300\rho$ and keep the largest color by incidence mass. Its $\mathcal B$ has disjoint $100\rho$ neighborhoods. Retain these incidences as $Y_2$. The initial cap counts give $O(\rho^{-\boldsymbol\beta})$ caps per point.
+
+[b0349]
+After refining $\tubes$ by a factor of $\approx_{\delta} 1$, we obtain a new pair $(\tubes_2,Y_2)_\delta$ that is a $\approx_{\delta} 1$ refinement of $(\tubes,Y_2)_\delta$, and a set $\tubes_\rho$ of $\rho$ tubes with the property that $\tubes_\rho$ is a balanced partitioning cover of $\tubes_2$, and furthermore the family of convex sets $\{3T_\rho\colon T_\rho\in\tubes_\rho\}$ is a partitioning cover of $\tubes_2$. This means that for each $T_\rho\in\tubes_\rho$, $\tubes_2[T_\rho]=\tubes_2[3T_\rho]$.
+
+[NEW a4e5b1d08f62307a1]
+Angular separation gives $O(1)$ caps per parent-point group. Tube packing gives $O(1)$ such groups per active cap, proving (i). If the cover preserves mass fraction $f$, discard groups of multiplicity below $cf\nu$. These lose $O(cf)$ times the pre-cover mass, so half the covered mass survives for small absolute $c$. In each remaining group the cap bounds give relative broadness with error $O(f^{-1})\approx_\delta1$, also after normalization. Delete empty tubes, then dyadically balance whole parent populations by mass. The tripled parents have the same groups.
+
+
+### `KTWSubMultiplicativeTubes` (Lemma 4.12) after this entry, in full
+
+[b0133]
+\begin{lem}\label{KTWSubMultiplicativeTubes}
+Let $0<\delta\leq \rho \leq 1$. Let $\tubes$ be a multiset of $\delta$-tubes and let $\tubes_\rho$ be a cover of $\tubes$. Then
+\begin{equation}\label{CKTTubesBd}
+\CKT(\tubes)\lesssim  \Big(\sup_{T_\rho\in\tubes_\rho}\CKT(\tubes^{T_\rho})\Big)\Big(\CKT(\tubes_\rho)\Big).
+\end{equation}
+\end{lem}
+
+[NEW a4b5fd045950bba64]
+For bounded convex $W$ put $B=B(0,C\rho)$. By Brunn--Minkowski, $(1_W*1_B)^{1/3}$ is concave on $W+B$. Integrate on a half homothety about a maximum to get $\sup(1_W*1_B)\lesssim |W||B|/|W+B|$. A parent $R$ of any fine tube in $W$ lies in $W+B$ by endpoint comparison. Cover $R$ by $O(\rho^{-1})$ translates of $B$, giving $|R\cap W||W+B|\lesssim\rho^2|W|$. Sum the local convex tests on $R\cap W$ over parents counted in $W+B$.
+
+
+### `refinedInductionOnScaleProp` (Proposition 9.1) after this entry, in full
+
+[b0598]
+\begin{prop}\label{refinedInductionOnScaleProp}
+Let $\omega,\zeta>0$ and $\sigma\in(0,2/3]$, and suppose that $\cE(\sigma,\omega)$ is true. Then there exists
+$\alpha,\eta,\kappa>0$
+so that the following holds for all $\delta>0$.
+Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, and suppose that $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionArefinedInductionOnScaleProp}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+\end{equation}
+\item[(B)] There exists a refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$ that is $\delta^{\zeta}$ dense, a number $\rho\in [\delta^{1-\omega/100},\delta^{\omega/100}]$, and a set $\tubes_\rho$ that factors $\tubes'$ above and below with respect to both the Katz-Tao Convex Wolff Axioms and the Frostman Slab Wolff Axioms, both with error $\leq\delta^{-\zeta}$.
+\end{itemize}
+\end{prop}
+
+[b0599]
+\begin{proof}
+\noindent{\bf Step 1.}
+Let $\eps_1,\eps_2,\eps_3$ be small numbers to be chosen below. We will select $\eps_1$ very small compared to $\eps_{2}$ and $\eps_2$ very small compared to $\eps_3$. These numbers depend on $\omega,\sigma,$ and $\zeta$. We will select $\eta$ and $\alpha$ very small compared to $\eps_1$.
+
+[b0600]
+Apply Proposition \ref{grainsDecomposition} (two scale grains decomposition) to $(\tubes,Y)$ with $\eps_1$ in place of $\zeta$, and let $\alpha_1 = \alpha_1(\omega,\sigma,\eps_1)$ be the output of that proposition. If Conclusion (A) of Proposition \ref{grainsDecomposition} holds, then \eqref{conclusionArefinedInductionOnScaleProp} is true (provided we select $\alpha\leq\alpha_1$), and we are done.
+
+[b0601]
+Next, suppose Conclusion (B) of Proposition \ref{grainsDecomposition} holds. Let $\rho, c$, $(\tubes_1,Y_1)_\delta,$ $\tubes_\rho,$ and $(\mathcal{G},Y)_{  a \times \rho c \times c}$ be the output from Proposition \ref{grainsDecomposition}, Conclusion (B).
+
+[b0602]
+Apply Proposition \ref{factoringConvexSetsProp} (factoring convex sets) to $\tubes_\rho$. We obtain a $\approx_\rho 1$ refinement of $\tubes_\rho$, which in turn induces a $\approx_\rho 1$ refinement of $(\tubes_1,Y_1)_\delta$ (abusing notation, we will continue to refer to these objects as $\tubes_\rho$ and $(\tubes_1,Y_1)_\delta$) and a collection $\mathcal{Z}$ of congruent convex sets that factors $\tubes_\rho$ from above with respect to the Katz-Tao Convex Wolff Axioms and from below with respect to the Frostman Convex Wolff Axioms, both with error $\lessapprox_\rho 1$. Furthermore,
+	\begin{equation}\label{lotsOfUinWAppliedToTRho}
+		\#\tubes_\rho[Z]\gtrapprox_\rho \CKT(\tubes_\rho)|Z||T_\rho|^{-1}\quad\textrm{for each}\ Z\in\mathcal{Z}.
+	\end{equation}
+
+[b0603]
+If $\CKT(\tubes_\rho)\leq\delta^{-\zeta},$ then provided we select $\eps_1\leq\zeta/2$, we have that $(\tubes_1,Y_1)$ and $\tubes_\rho$ satisfy Conclusion (B) of Proposition \ref{refinedInductionOnScaleProp}, and we are done. Indeed; by Remark \ref{FrostmanWolffInheritedUpwardsDownwards}(A) we have $\FS(\tubes_\rho)\lesssim\FS(\tubes_1)\lessapprox_\delta \delta^{-\eta_1-\eps_1}\leq\delta^{-\zeta}$, while by Remark \ref{FrostmanWolffInheritedUpwardsDownwards}(B) we have $\CKT(\tubes_1^{T_\rho})\lesssim \CKT(\tubes)\leq\delta^{-\eta}$ for each $T_\rho\in\tubes_\rho$.
+
+[b0604]
+\medskip
+
+[b0605]
+\noindent{\bf Step 2.}
+We now consider the case where $\CKT(\tubes_\rho) > \delta^{-\zeta}$, and hence
+\begin{equation}\label{lotsOfRhoTubesInsideEachZ}
+\#\tubes_\rho[Z]\gtrsim \delta^{-\zeta}\frac{|Z|}{|T_\rho|}\quad\textrm{for each}\ Z\in\mathcal{Z}.
+\end{equation}
+
+[b0606]
+Our goal is to show that Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} holds, provided $\alpha>0$ is chosen appropriately.
+
+[b0607]
+First, we claim that either Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} holds, or else the prisms in $\mathcal{Z}$ are almost tubes. Indeed, let $t\times\theta\times 2$ be the dimensions of the prisms in $\mathcal{Z}$. If $\eps_1$ is chosen sufficiently small depending on $\eps_2, \omega,$ and $\sigma$, then by applying Proposition \ref{PropALLbPropGen} with $\eps_2$ in place of $\eps$, we have
+\begin{equation}
+\Big|\bigcup_{T\in\tubes_1}Y_1(T)\Big| \gtrsim   \delta^{\omega+\eps_2}\Big(\frac{\theta}{t}\Big)^{\omega} (\#\tubes)|T|\big( (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where the implicit constant depends on $\eps_2$. In particular, we may suppose that
+\begin{equation}\label{tAlmostTheta}
+t \geq \delta^{\eps_3}\theta,
+\end{equation}
+or else Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} holds, provided $\eps_2\leq \eps_3\omega/2$ and $\alpha\leq\eps_3\omega/2$. Replace each $t\times\theta\times 2$ prism $Z\in\mathcal{Z}$ with its coaxial $\theta$-tube. After dyadic pigeonholing and replacing $(\tubes_1,Y_1)_\delta$ and $\tubes_\rho$ with a $\approx_\delta 1$ refinement, we can find a balanced cover $\tubes_\theta$ of $\tubes_\rho$ that factors $\tubes_\theta$ from below with respect to the Frostman Convex Wolff Axioms and from above with respect to the Katz-Tao Wolff Axioms, both with error $\lessapprox_\delta \delta^{-\eps_3}$.
+
+[b0608]
+\eqref{lotsOfRhoTubesInsideEachZ} implies that for each $T_\theta\in\tubes_\theta$ we have $\#\tubes_\rho[T_\theta]\gtrapprox_\delta \delta^{\eps_3-\zeta}(\theta/\rho)^2$, and hence
+\begin{equation}\label{manyTubesRho}
+\#\tubes_\rho\gtrapprox_\delta \delta^{\eps_3-\zeta}(\theta/\rho)^2(\#\tubes_\theta).
+\end{equation}
+
+[b0609]
+\medskip
+
+[b0610]
+\noindent{\bf Step 3.}
+For each $T_\theta\in\tubes_\theta$, define
+\[
+\mathcal{G}_{T_\theta}=\bigcup_{T_\rho\in\tubes_\rho[T_\theta]}\mathcal{G}_{T_\rho}.
+\]
+We claim that either Conclusion (A) holds (for a suitably chosen value of $\alpha$), or else there is a $\approx_\delta 1$ refinement of $(\mathcal{G},Y)_{a\times\rho c\times c}$ so that the following holds: $a\in [\delta, \delta^{1-\eps_1}]$ and for each $T_\theta\in\tubes_\theta$ and each $G\in\mathcal{G}_{T_\theta}$, the set of grains $G'\in\mathcal{G}_{T_\theta}$ with $Y(G)\cap Y(G')\neq\emptyset$ is contained in a prism of dimensions comparable to $\frac{\theta \delta^{1-\eps_2}}{\rho}\times \theta c \times c$ (compare this with the dimensions of $G$, which are $a\times \rho c \times c$). The argument is identical to the argument in Steps 1 and 2 from Lemma \ref{WiderGrainsSmallCKT}; we refer the reader to those Steps for details.
+
+[b0612]
+\medskip
+
+[b0613]
+\noindent{\bf Step 4.}
+By dyadic pigeonholing we can find a number $\mu_{\operatorname{fine}}$ and a $\approx_\delta 1$ refinement of $(\tubes_1,Y_1)_\delta$ and $\tubes_\rho$ so that for each $T_\rho\in\tubes_\rho$ and each $x\in\bigcup_{T\in\tubes_1[T_\rho]}Y_1(T)$, we have
+\[
+\#\big((\tubes_1[T_\rho])_{Y_1}(x)\big) \sim \mu_{\operatorname{fine}}.
+\]
+We can choose these refinements so it continues to be the case that $(\tubes_1^{T_\rho}, Y_1^{T_\rho})_{\delta/\rho}$ is $\gtrapprox_\delta \delta^{\eps_1}$ dense and $\FS(\tubes_1^{T_\rho})\lessapprox_\delta\delta^{-\eps_1}$ for each $T_\rho\in\tubes_\rho$ (recall that we still have $\CKT(\tubes_1^{T_\rho})\leq\delta^{-\eta}$).
+
+[b0614]
+If $\eps_1$ is chosen sufficiently small depending on $\eps_2$, then we can apply the estimate $\cE(\sigma,\omega)$ to conclude that for each $T_\rho\in\tubes_\rho$, we have
+\[
+\Big|\bigcup_{T\in\tubes_1[T_\rho]}Y_1(T)\Big| \gtrsim   \big(\frac{\delta}{\rho}\big)^{\omega+\eps_2}(\#\tubes_1[T_\rho])  |T| \Big((\#\tubes_1[T_\rho])\big(\frac{|T|}{|T_\rho|}\big)^{1/2}\Big)^{-\sigma},
+\]
+where the implicit constant depends on $\eps_2$, and hence by \eqref{manyTubesRho},
+\begin{equation}\label{upperBdMuFine}
+\mu_{\operatorname{fine}}
+\lesssim   \Big(\frac{\delta}{\rho}\Big)^{-\omega-\eps_2}\Big(\frac{\#\tubes_1}{\#\tubes_\rho} \frac{\delta}{\rho}\Big)^{\sigma}
+\lessapprox_\delta \delta^{-2\eps_3+\sigma\zeta}\Big(\frac{\delta}{\rho}\Big)^{-\omega}\Big(\frac{\#\tubes_1}{\#\tubes_\theta} \frac{\delta\rho}{\theta^2}\Big)^{\sigma}.
+\end{equation}
+
+[b0615]
+\medskip
+
+[b0616]
+\noindent{\bf Step 5.}
+In previous applications of induction on scale, the estimate \eqref{upperBdMuFine} would be paired with a multiplicity estimate on the tubes in $\tubes_\rho$. Our innovation, however, is to pair the estimate \eqref{upperBdMuFine} with a multiplicity estimate on $\mathcal{G}$.
+
+[b0617]
+After refining the pair $(\mathcal{G},Y)_{a\times\rho c \times c}$ by a $\approx_\delta 1$ factor (this in turn refines $(\tubes_1,Y_1)_\delta$ by a similar quantity), we can find a number $\mu_{\operatorname{medium}}$ so that for each $T_\theta\in\tubes_\theta$ and each $x\in\bigcup_{G\in\mathcal{G}_{T_\theta}}Y(G)$, we have
+\[
+\#\{G \in \mathcal{G}_{T_\theta} \colon x\in Y(G)\} \sim \mu_{\operatorname{medium}}.
+\]
+
+[b0618]
+Our task is to estimate $\mu_{\operatorname{medium}}$. Recalling the conclusion of Step 3, we can cover $T_\theta$ by rectangular prisms $P$ of dimensions comparable to $\frac{\theta \delta^{1-\eps_2}}{\rho} \times \theta c \times c$, so that every pair of grains $G,G'\in\mathcal{G}_{T_\theta}$ with $Y(G)\cap Y(G')\neq\emptyset$ are contained in a common prism. Let $\mathcal{P}$ denote this set of prisms; then for each $P\in\mathcal{P}$, $\mathcal{G}_{T_\theta}^P$ is a set of prisms, each of which has dimensions roughly $\frac{\rho}{\theta}\times \frac{\rho}{\theta}\times 1$ (more precisely, each prism in $\mathcal{G}_{T_\theta}^P$ has dimensions comparable to $s\times t\times 1$, where $s,t\in [\delta^{\eps_2}\frac{\rho}{\theta},\frac{\rho}{\theta}]$; this additional $\delta^{\eps_2}$ factor will be harmless).  After pigeonholing, we may assume that the lengths $s$ and $t$ are the same for every $T_{\theta}\in \mathbb{T}_{\theta}$ and every $P\in \mathcal{P}$.
+
+[b0619]
+We have $\CKT(\mathcal{G}_{T_\theta}^P)\lesssim\delta^{-\eps_2} \CKT^{\operatorname{loc}}(\mathcal{G}) \leq\delta^{-\eps_1-\eps_2}$, while
+\[
+\FS(\mathcal{G}_{T_\theta}^P)\leq \CFC(\mathcal{G}_{T_\theta}^P)\leq \CKT(\mathcal{G}_{T_\theta}^P)(\rho/\theta)^{-2}(\#\mathcal{G}_{T_\theta}^P)^{-1}\leq \delta^{-\eps_1 -2\eps_2}(\rho/\theta)^{-2}(\#\mathcal{G}_{T_\theta}^P)^{-1}.
+\]
+
+[b0620]
+If $\eps_2$ is selected sufficiently small depending on $\eps_3$, $\omega$, and $\sigma$, then we can apply Assertion $\cE(\sigma,\omega)$ to conclude that
+\begin{equation*}
+\begin{split}
+\Big|\bigcup_{G^P \in \mathcal{G}_{T_\theta}^P}Y^P(G^P)\Big| & \geq \big(\frac{\rho}{\theta}\big)^{\omega+\eps_3} \delta^{5\eps_2} (\#\mathcal{G}_{T_\theta}^P)|G^P|\Big( \big[(\rho\theta)^{-2}(\#\mathcal{G}_{T_\theta}^P)^{-1}\big]\big[\#\mathcal{G}_{T_\theta}^P\big]\big[|G^P|^{1/2}] \Big)^{-\sigma}\\
+&\gtrapprox_\delta \big(\frac{\rho}{\theta}\big)^{\omega+\eps_3}  \delta^{5\eps_2} (\#\mathcal{G}_{T_\theta}^P)|G^P|\big(\frac{\rho}{\theta}\big)^{\sigma},
+\end{split}
+\end{equation*}
+and thus
+\begin{equation}\label{upperBdMuMedium}
+\mu_{\operatorname{medium}} \lessapprox_\delta \delta^{-2\eps_3} \big(\frac{\rho}{\theta}\big)^{-\omega-\sigma}.
+\end{equation}
+
+[b0621]
+\medskip
+
+[NEW afbf983095c136b74]
+Write $N=\#\tubes$, $J=\#\tubes_\theta$, $u=|T|$ and $M=\mu_{\operatorname{fine}}\mu_{\operatorname{medium}}$. Keep the full coarse family, allowing empty shadings. The fine incidences have multiplicity $O(M)$ within a parent and total mass $\gtrapprox_\delta\delta^{O(\eps_1)}Nu$. In each parent use $O(\theta^{-1})$ grid cells of diameter $\theta$, keeping those of incidence mass at least $s=c_0\delta^{C\eps_1}Nu\theta/J$. Large $C$ and small $c_0$ ensure half the mass survives. Endpoint comparison bounds cover degree by $O(\CKT(\tubes_\theta))$. Balance gives cell capacity $\lessapprox_\delta\delta^{-O(\eps_3)}\theta uN/J$, using $O(\theta u)$ per tube. Thus $\gtrapprox_\delta\delta^{O(\eps_1+\eps_3)}J/\theta$ cells survive.
+
+[NEW ada153a42a722e813]
+Shade each parent within distance $O(\theta)$ of its surviving cells. Each occupied cell supplies volume $\gtrsim\theta^3$ there with bounded overlap. Every coarse shaded point sees fine mass $\gtrsim s/M$ in an $O(\theta)$ ball. Fubini therefore bounds the fine union below by the coarse union times $s/(\theta^3 M)$.
+
+[NEW a69751d9b441ebef3]
+After fixed contraction, convex tests count the associated $Z$ of volume $\gtrsim\delta^{\eps_3}\theta^2$ in fixed dilates, giving $\CKT\lessapprox_\delta\delta^{-\eps_3}$. Positive slab tests have inverse width $O(|S|)$ and count fine tubes by the two balances and the cover degree, giving $\FS\lessapprox_\delta\delta^{-O(\eps_1+\eps_3)}$. By packing $D\lesssim1$. Lemma \ref{ambientRelativeVolume} at loss $\eps_3$, with $\cF$ from Proposition \ref{EiffF} gives coarse volume $\gtrapprox_\delta\delta^{O(\eps_1+\eps_3)}\theta^\omega J\theta^2(J\theta)^{-\sigma}$. Multiplying the Fubini factor and substituting \eqref{upperBdMuFine} and \eqref{upperBdMuMedium} gives the exponent $\omega-\sigma\zeta+O(\eps_1+\eps_3)$. Take the losses small compared to $\sigma\zeta$ to obtain (A).
+
+
+### `bigVolumeOrKatzTaoAllScales` (Lemma 11.2) after this entry, in full
+
+[b0698]
+\begin{lem}\label{bigVolumeOrKatzTaoAllScales}
+Let $\sigma\in(0,2/3]$ and $\omega,\eps>0$. Suppose that $\cE(\sigma,\omega)$ is true. Then there exists $\eta,\alpha,\kappa>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+\begin{itemize}
+	\item[(A)] \itemizeEqnVSpacing
+		\[
+			\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+		\]
+
+
+	\item[(B)] There is a $\delta^\eps$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$ that satisfies the Katz-Tao Convex Wolff Axioms at every scale with error $\delta^{-\eps}$ (recall Definition \ref{KatzTaoConvexWolffAtEveryScaleDefn}).
+\end{itemize}
+\end{lem}
+
+[b0699]
+\begin{proof}
+Let $\eps_1>0$ be a small quantity to be chosen below. Select $N$ sufficiently large so that $(1-\omega/100)^N<\eps$. Apply Lemma \ref{bigVolumeOrFineDivisions} to $(\tubes,Y)_\delta$ with this choice of $N$, with $\eps_1$ in place of $\eps$, and with $\omega,\sigma$ as above. If Conclusion (A) of Lemma \ref{bigVolumeOrFineDivisions} holds, then Conclusion (A) of Lemma \ref{bigVolumeOrKatzTaoAllScales} holds and we are done.
+
+[b0700]
+Suppose instead that Conclusion (B) of Lemma \ref{bigVolumeOrFineDivisions} holds. After a harmless refinement we can suppose that each set $\tubes_{\rho_i}$ is a balanced partitioning cover of $\tubes_{\rho_{i+1}}$, and hence $\tubes_{\rho_i}$ is a $2^J\leq\delta^{-\eps}$ balanced partitioning cover of $\tubes'$.
+
+[NEW a60ad8785f2274446]
+The first above-factor bound in the sole root gives $\CKT(\tubes_{\rho_1})\leq\delta^{-\eps_1}$ when $J\geq2$. The later below-factor bounds and Lemma \ref{KTWSubMultiplicativeTubes} give $\lesssim_J\delta^{-J\eps_1}$ at each level. For $J=1$ use the input bound with $\eta<\eps$. Take $2^N\eps_1<\eps/2$. The strict mesh exponent and balanced covers then give (B) at small $\delta$. At bounded-below $\delta$ an average shading gives (A) with smaller $\kappa$.
+
+
+### `bigVolOrFactorFrostmanSlabLem` (Lemma 7.14) after this entry, in full
+
+[b0368]
+\begin{lem}\label{bigVolOrFactorFrostmanSlabLem}
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true, and let $\eps>0$. Then there exists $\alpha,\eta,\kappa>0$ so that the following holds for all $0<\delta\leq\rho\leq 1$. Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced cover of $\tubes$, and suppose $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to the cover $\tubes_\rho$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionBigVolumeInFactorFrostmanSlab}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\boldsymbol{\omega}-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\boldsymbol{\sigma}}.
+\end{equation}
+
+\item[(B)] There exists a $\delta^{\eps}$ refinement $(\tubes',Y')_\delta$ and a set $\tubes_\rho'\subset\tubes_\rho$, so that $\tubes_\rho'$ factors $\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\eps}$.
+\end{itemize}
+\end{lem}
+
+[b0373]
+\begin{proof}[Proof of Lemma \ref{bigVolOrFactorFrostmanSlabLem}]
+$\phantom{1}$\\
+\noindent{\bf Step 1.}
+We may suppose that $\rho\leq\delta^{\eps/10}$, or else Conclusion (B) follows by selecting a single $\rho$-tube that contains at least $\rho^4(\#\tubes)$ tubes from $\tubes$. We may also suppose that $\rho \geq \delta^{\eps/10}$, or else Conclusion (B) holds trivially by taking $\tubes'=\tubes$ and $\tubes_\rho'=\tubes_\rho$.
+
+[b0374]
+By pigeonholing and replacing $\tubes_\rho$ by a subset $\tubes_{\rho,1}$, we can find a $\approx_\delta 1$ refinement $(\tubes_1,Y_1)_\delta$ of $(\tubes,Y)_\delta$ so that $\tubes_{\rho,1}$ is a balanced cover of $\tubes_1$, and furthermore each set $(\tubes_1^{T_\rho},Y^\rho)_{\delta/\rho}$ is $\gtrapprox_\delta\delta^{\eta}\gtrapprox_\rho\rho^{10\eta/\eps}$ dense.
+
+[b0375]
+Let $\eps_1=\eps{\boldsymbol{\beta}}/1600$. Apply Proposition \ref{slabWolffFactoring} with $\eps_1$ in place of $\eps$ to each set $\tubes_1^{T_\rho}$; this gives us a collection of convex sets $\mathcal{W}_{T_\rho}$ that factors  a $(\delta/\rho)^{\eps_1}$-fraction of $\tubes_1^{T_\rho}$  (abusing notation, we continue to use $\tubes_1^{T_\rho}$ to denote this $(\delta/\rho)^{\eps_1}$-fraction) from below with respect to the Frostman Slab Wolff axioms with error $(\delta/\rho)^{-\eps_1}\leq \delta^{-\eps_1}$.  We may do this, provided $\eta>0$ is selected sufficiently small depending on $\eps$ and $\eps_1$.
+
+[b0376]
+After further pigeonholing (which induces a further $\approx_\delta 1$ refinement $(\tubes_2,Y_2)_\delta$ of $(\tubes_1,Y_1)$ and replaces $\tubes_{\rho,1}$ by a subset $\tubes_{\rho,2}$), we may suppose that the convex sets in $\phi_{T_\rho}^{-1}(\mathcal{W}_{T_\rho})$ all have common dimensions (up to a factor of 2) for each $T_\rho\in\tubes_{\rho,2}$; call these dimensions $s\times t\times 1$. We may also suppose that the value of $\FS(\tubes_2^{T_\rho})$ is the same (up to a factor of 2) for all $T_\rho\in\tubes_{\rho,2}$, and that the mass $\sum_{T\in\tubes[T_\rho]}|Y_2(T)| $ is the same (up to a factor of 2) for each $T_\rho\in\tubes_{\rho,2}$.
+
+[b0377]
+Let $\mathcal{W} = \bigcup_{T_\rho\in\tubes_\rho}\phi_{T_\rho}^{-1}(\mathcal{W}_{T_\rho})$. To summarize, the situation is as follows:
+\begin{itemize}
+\item[(i)] We have $\sum_{T\in\tubes_2[T_\rho]}|Y_2(T)|\gtrapprox_\delta \delta^{\eps_1}\sum_{T\in\tubes[T_\rho]}|Y(T)|$ for each $T_\rho\in\tubes_{\rho,2}$.
+\item[(ii)] We have a collection $\mathcal{W}$ of convex sets of dimensions $s\times t\times 1$, with $\tubes_2 \prec \mathcal{W} \prec \tubes_\rho$.
+\item[(iii)] For each $T_\rho\in\tubes_{\rho,2}$, the sets $\bigcup_{\tubes_2[W]}Y_2(T),\ W\in\mathcal{W}[T_\rho]$ are disjoint.
+\item[(iv)] For each $W\in\mathcal{W}$, we have $\FS(\tubes_2^W)\leq\delta^{-\eps_1}.$
+\end{itemize}
+
+[b0378]
+By Items (ii) and (iv), for each $T_\rho\in\tubes_\rho$ we have
+\begin{equation}\label{crudeEstimateFSTubes2TRho}
+\FS(\tubes_2^{T_\rho})\leq \Big(\sup_{W\in\mathcal{W}[T_\rho]}\FS(\tubes_2^W)\Big)\Big(\frac{|T_\rho|}{|W|}\Big)^{100} \leq \delta^{-\eps/2}\Big(\frac{|T_\rho|}{|W|}\Big)^{100}.
+\end{equation}
+The last term in the above inequality is an (intentionally) crude estimate for the number of essentially distinct $s\times t\times 1$ prisms that can fit inside a $\rho$-tube.
+
+[b0379]
+If $\Big(\frac{|T_\rho|}{|W|}\Big)^{100}\leq \delta^{-\eps/2}$, then Conclusion (B) holds with $(\tubes',Y')_{\delta} = (\tubes_2,Y_2)$ and $\tubes_\rho = \tubes_{\rho,2}$ and we are done.
+
+[b0380]
+\medskip
+
+[b0381]
+\noindent{\bf Step 2.}
+We shall suppose henceforth that
+\begin{equation}\label{WSignificantlySmallerTRho}
+|W|\leq \delta^{\eps/200}|T_\rho|.
+\end{equation}
+Our goal is to prove the \eqref{conclusionBigVolumeInFactorFrostmanSlab} holds for an appropriate choice of $\alpha$.
+
+[NEW a2430e32e400c7600]
+By Item (iii) the retained tubes through each shaded point of a fixed $T_\rho$ belong to one prism of dimensions $s\times t\times1$. Their axes lie in a cap of radius $O(t/\rho)$ after normalizing $T_\rho$, since $t\gtrsim\delta$. The input broadness bounds the retained multiplicity by $O(\delta^{-\eta}(t/\rho)^{\boldsymbol\beta})$ times the original, also when $t\sim\rho$. Integrate and apply (i) to get $t/\rho\gtrapprox_\delta\delta^{(\eps_1+\eta)/\boldsymbol\beta}$. Hence \eqref{WSignificantlySmallerTRho} gives
+
+[NEW af47d230826dabf44]
+\begin{equation}\label{boundSvsT}
+s/t\lessapprox_\delta\delta^{\eps/200}(\rho/t)^2\lessapprox_\delta\delta^{\eps/200-3\eps_1/\boldsymbol\beta}\le\delta^{\eps/400},
+\end{equation}
+since $\eta\le\eps_1/2$ and $\eps_1=\eps\boldsymbol\beta/1600$. At bounded-below $\delta$ one shading gives (A) for smaller $\kappa$ by the unit-ball count.
+
+[b0385]
+\medskip
+
+[b0386]
+\noindent{\bf Step 3.}
+Apply Lemma \ref{everySetHasARegularShadingLem} to replace each shading $Y_2(T),\ T\in\tubes_2$ with a regular sub-shading $Y_3(T)\subset Y_2(T)$. Define $\tubes_3=\tubes_2$. We say a point $x\in\bigcup_{T\in\tubes}Y(T)$ has \emph{survived} if
+\[
+\#\{T\in\tubes_3\colon x\in Y_3(T)\}\geq \kappa_0\delta^{2\eps_1} \#\{T\in\tubes\colon x\in Y(T)\}.
+\]
+Let $Y_4(T)\subset Y_3(T)$ consist of surviving points and let $\tubes_4=\tubes_3$; we will choose the constant $\kappa_0$ sufficiently small so that $(\tubes_4,Y_4)_{\delta}$ is a $\gtrapprox_\delta\delta^{\eps_1}$ refinement of $(\tubes_3,Y_3)$.
+
+[b0387]
+Observe that if the point $x$ has survived, then there is a unique prism $W\in\mathcal{W}$ with $x\in \bigcup_{T\in\tubes_3[W]}Y(T)$, and at least two tubes $T,T'\in \tubes_3[W]$ with $x\in Y_3(T),\ x\in Y_3(T')$ with $\angle(\dir(T),\dir(T'))\gtrapprox_\delta \delta^{\frac{2\eps_1}{\boldsymbol{\beta}}}\rho$.
+
+[b0388]
+For each $T\in\tubes_4$, let $S(T)\supset T$ be the $\delta\times \frac{t}{s}\delta \times 1$ prism with coaxial line $T$, and plane parallel to $\Pi(W)$, where $W\in\mathcal{W}$ is the unique prism covering $T$. Recall that by \eqref{boundSvsT}, we have $\frac{t}{s}\delta\geq \delta^{1-\frac{\eps}{400}}.$
+A Cordoba style $L^2$ argument (see i.e.~Lemma \ref{cordobaLem} and its proof for an example of a similar argument) shows that for each $T\in\tubes_4$,
+\[
+\Big|S(T)\cap\bigcup_{T\in\tubes_3}Y_3(T)\Big|\gtrapprox_\delta \delta^{4\eps_1}\frac{|Y_4(T)|}{|T|}|S|.
+\]
+Let $b = \frac{t}{s}\delta\geq \delta^{1-\eps/400}$. Applying Lemma \ref{inflateTubesToSlabsLem}, we obtain Conclusion (A) for $\alpha = \eps {\boldsymbol{\omega}}/500$, provided we select $\eta>0$ sufficiently small.
+\end{proof}
+
+
+### `WolffHairbrush` (Proposition 1.8) after this entry, in full
+
+[b0035]
+\begin{prop}\label{WolffHairbrush}
+$\cD(1/2,0)$ is true.
+\end{prop}
+
+[NEW a24b4ab42e972edd3]
+Apply Lemma \ref{positiveScaleBootstrap} with $\sigma=1/2$.
+
+
 ## Obligations
+
+### O-proof:new:aspect-ratio-propositions
+
+Is the proof of the new unit `new:aspect-ratio-propositions` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:prism-density-transfer
+
+Is the proof of the new unit `new:prism-density-transfer` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:positive-scale-bootstrap
+
+Is the proof of the new unit `new:positive-scale-bootstrap` (operation above) a complete and correct proof of its statement?
+
+### O-patch:cDAndcEAreTrue
+
+Is the proof of `cDAndcEAreTrue` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:coveringTubesBroadCor
+
+Is the proof of `coveringTubesBroadCor` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:KTWSubMultiplicativeTubes
+
+Is the proof of `KTWSubMultiplicativeTubes` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:refinedInductionOnScaleProp
+
+Is the proof of `refinedInductionOnScaleProp` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:bigVolumeOrKatzTaoAllScales
+
+Is the proof of `bigVolumeOrKatzTaoAllScales` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:bigVolOrFactorFrostmanSlabLem
+
+Is the proof of `bigVolOrFactorFrostmanSlabLem` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-patch:WolffHairbrush
+
+Is the proof of `WolffHairbrush` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-proof:new:identity-aspect-ratio
+
+Is the proof of the new unit `new:identity-aspect-ratio` (operation above) a complete and correct proof of its statement?
+
+### O-ref:PropALLbPropConclusionBEstimate@b0139
+
+The kept passage below (block b0139 of `frame:5`) refers to `PropALLbPropConclusionBEstimate`. That label was defined by text this entry removes and is now defined by the new block a7bdc27a11932f6ab of `new:aspect-ratio-propositions`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `PropALLbPropConclusionBEstimate`:
+
+[REMOVED b0138]
+\begin{prop}\label{aLLbProp}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense. Let $\delta\leq a\leq b\leq 1$, and let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+\medskip
+
+\noindent (A)
+Suppose that $\mathcal{W}$ factors $\tubes$ from below with respect to the Frostman Convex Wolff axioms and from above with respect to the Katz-Tao Convex Wolff axioms, both with with error $\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ is a $\delta^{-\eta}$-balanced, $\delta^{-\eta}$-almost partitioning  cover of $\tubes$, and that
+$\#\tubes[W] \geq  \delta^{\eta}\CKT(\tubes)\frac{|W|}{|T|}$  for each $W\in \mathcal{W}$ (this condition is satisfied, for example, if $\mathcal{W}$ is the output when Proposition \ref{factoringConvexSetsProp} is applied to $\tubes$). Then
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\medskip
+
+\noindent (B)
+Suppose that $\mathcal{W}$ factors $\tubes$ from above and below with respect to the Frostman Convex Wolff Axioms, both with error $\leq\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ satisfies the Katz-Tao Convex Wolff axioms at scale $b$ in the following sense: for all $W\in\mathcal{W}$ we have $\CKT(\mathcal{W}[N_b(W)])\leq\delta^{-\eta}$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega}\big((\#\tubes)^{1/2}|T|\big)^{\sigma}.
+\end{equation}
+ \end{prop}
+
+New text of `PropALLbPropConclusionBEstimate`:
+
+[NEW a7bdc27a11932f6ab]
+\label{PropALLbPropGen}
+Assume $\cE(\sigma,\omega)$ with $0<\sigma\leq 2/3$ and $\omega>0$. Given $\eps>0$, take $\eta>0$ sufficiently small and put $K=\delta^{-\eta}$. Let $(\tubes,Y)_\delta$ be $K^{-1}$ dense and $\delta\leq\rho\leq a\leq b\leq1$. Let $\tubes_\rho$ cover $\tubes$ and $\mathcal W$ cover $\tubes_\rho$, both $K$-balanced and $K$-almost partitioning. Let $\mathcal W$ consist of parallelepipeds of John dimensions comparable to $a,b,1$, congruent $a\times b\times2$ prisms if $\rho>\delta$.
+(A) Suppose that the first cover factors from below for the Frostman slab axioms with error $\ell^\prime$, and $\mathcal W$ factors from above for the Katz--Tao convex axioms and from below for the Frostman convex axioms with error $K$. Then for $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$, we have
+\begin{equation}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell\ell^\prime(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+(B) Suppose $\rho=\delta$, $\tubes_\rho=\tubes$, and $\mathcal W$ is essentially distinct. Suppose it factors $\tubes$ above and below for the Frostman convex axioms with error $K$, and each $\CKT(\mathcal W[N_b(W)])\leq K$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega((\#\tubes)^{1/2}|T|)^\sigma.
+\end{equation}
+
+Kept passage:
+
+[b0139]
+\noindent Note that \eqref{PropALLbPropConclusionBEstimate} agrees with \eqref{eq: 5.1} when $\CKT(\tubes)= (\#\tubes) |T|$, in which case both $\CFC(\tubes)$ and $\FS(\tubes)$ have size $\sim 1$.
+
+
+### O-ref:eq: 5.1@b0139
+
+The kept passage below (block b0139 of `frame:5`) refers to `eq: 5.1`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `eq: 5.1`:
+
+[REMOVED b0138]
+\begin{prop}\label{aLLbProp}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense. Let $\delta\leq a\leq b\leq 1$, and let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+\medskip
+
+\noindent (A)
+Suppose that $\mathcal{W}$ factors $\tubes$ from below with respect to the Frostman Convex Wolff axioms and from above with respect to the Katz-Tao Convex Wolff axioms, both with with error $\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ is a $\delta^{-\eta}$-balanced, $\delta^{-\eta}$-almost partitioning  cover of $\tubes$, and that
+$\#\tubes[W] \geq  \delta^{\eta}\CKT(\tubes)\frac{|W|}{|T|}$  for each $W\in \mathcal{W}$ (this condition is satisfied, for example, if $\mathcal{W}$ is the output when Proposition \ref{factoringConvexSetsProp} is applied to $\tubes$). Then
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\medskip
+
+\noindent (B)
+Suppose that $\mathcal{W}$ factors $\tubes$ from above and below with respect to the Frostman Convex Wolff Axioms, both with error $\leq\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ satisfies the Katz-Tao Convex Wolff axioms at scale $b$ in the following sense: for all $W\in\mathcal{W}$ we have $\CKT(\mathcal{W}[N_b(W)])\leq\delta^{-\eta}$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega}\big((\#\tubes)^{1/2}|T|\big)^{\sigma}.
+\end{equation}
+ \end{prop}
+
+New text of `eq: 5.1`:
+
+[NEW aace6a1417e001ad7]
+\label{aLLbProp}
+In Proposition \ref{PropALLbPropGen} at $\rho=\delta$, $\tubes_\rho=\tubes$, (B) holds as stated and (A) gives
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+
+Kept passage:
+
+[b0139]
+\noindent Note that \eqref{PropALLbPropConclusionBEstimate} agrees with \eqref{eq: 5.1} when $\CKT(\tubes)= (\#\tubes) |T|$, in which case both $\CFC(\tubes)$ and $\FS(\tubes)$ have size $\sim 1$.
+
+
+### O-ref:aLLbProp@b0140
+
+The kept passage below (block b0140 of `frame:5`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `aLLbProp`:
+
+[REMOVED b0138]
+\begin{prop}\label{aLLbProp}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense. Let $\delta\leq a\leq b\leq 1$, and let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+\medskip
+
+\noindent (A)
+Suppose that $\mathcal{W}$ factors $\tubes$ from below with respect to the Frostman Convex Wolff axioms and from above with respect to the Katz-Tao Convex Wolff axioms, both with with error $\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ is a $\delta^{-\eta}$-balanced, $\delta^{-\eta}$-almost partitioning  cover of $\tubes$, and that
+$\#\tubes[W] \geq  \delta^{\eta}\CKT(\tubes)\frac{|W|}{|T|}$  for each $W\in \mathcal{W}$ (this condition is satisfied, for example, if $\mathcal{W}$ is the output when Proposition \ref{factoringConvexSetsProp} is applied to $\tubes$). Then
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\medskip
+
+\noindent (B)
+Suppose that $\mathcal{W}$ factors $\tubes$ from above and below with respect to the Frostman Convex Wolff Axioms, both with error $\leq\delta^{-\eta}$. Suppose as well that $\mathcal{W}$ satisfies the Katz-Tao Convex Wolff axioms at scale $b$ in the following sense: for all $W\in\mathcal{W}$ we have $\CKT(\mathcal{W}[N_b(W)])\leq\delta^{-\eta}$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega}\big((\#\tubes)^{1/2}|T|\big)^{\sigma}.
+\end{equation}
+ \end{prop}
+
+New text of `aLLbProp`:
+
+[NEW aace6a1417e001ad7]
+\label{aLLbProp}
+In Proposition \ref{PropALLbPropGen} at $\rho=\delta$, $\tubes_\rho=\tubes$, (B) holds as stated and (A) gives
+\begin{equation}\label{eq: 5.1}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+
+Kept passage:
+
+[b0140]
+In Section \ref{refinedInductionOnScaleSec} we will need the following mild generalization of Proposition \ref{aLLbProp}(A).
+
+
+### O-ref:PropALLbPropGen@b0142
+
+The kept passage below (block b0142 of `frame:5`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a7bdc27a11932f6ab of `new:aspect-ratio-propositions`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `PropALLbPropGen`:
+
+[REMOVED b0141]
+\begin{prop}\label{PropALLbPropGen}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $0<\delta\leq\rho\leq a\leq b\leq 1$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense and let $\tubes_\rho$ be a $\delta^{-\eta}$ balanced cover of $\tubes$. Let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes_\rho$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+Suppose that $\tubes_\rho$ factors $\tubes$ from below with respect to the Frostman Slab Wolff Axioms with error $\ell'$. Suppose that $\mathcal{W}$ factors $\tubes_\rho$ from above with respect to the Katz-Tao Convex Wolff axioms and from below with respect to the Frostman Convex Wolff axioms, both with error $\delta^{-\eta}$. Then
+\begin{equation}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell \ell' (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\end{prop}
+
+New text of `PropALLbPropGen`:
+
+[NEW a7bdc27a11932f6ab]
+\label{PropALLbPropGen}
+Assume $\cE(\sigma,\omega)$ with $0<\sigma\leq 2/3$ and $\omega>0$. Given $\eps>0$, take $\eta>0$ sufficiently small and put $K=\delta^{-\eta}$. Let $(\tubes,Y)_\delta$ be $K^{-1}$ dense and $\delta\leq\rho\leq a\leq b\leq1$. Let $\tubes_\rho$ cover $\tubes$ and $\mathcal W$ cover $\tubes_\rho$, both $K$-balanced and $K$-almost partitioning. Let $\mathcal W$ consist of parallelepipeds of John dimensions comparable to $a,b,1$, congruent $a\times b\times2$ prisms if $\rho>\delta$.
+(A) Suppose that the first cover factors from below for the Frostman slab axioms with error $\ell^\prime$, and $\mathcal W$ factors from above for the Katz--Tao convex axioms and from below for the Frostman convex axioms with error $K$. Then for $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$, we have
+\begin{equation}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega m^{-1}(\#\tubes)|T|(m^{-3/2}\ell\ell^\prime(\#\tubes)|T|^{1/2})^{-\sigma}.
+\end{equation}
+(B) Suppose $\rho=\delta$, $\tubes_\rho=\tubes$, and $\mathcal W$ is essentially distinct. Suppose it factors $\tubes$ above and below for the Frostman convex axioms with error $K$, and each $\CKT(\mathcal W[N_b(W)])\leq K$. Then
+\begin{equation}\label{PropALLbPropConclusionBEstimate}
+\Big|\bigcup_TY(T)\Big|\gtrsim\delta^{\omega+\eps}(b/a)^\omega((\#\tubes)^{1/2}|T|)^\sigma.
+\end{equation}
+
+Kept passage:
+
+[b0142]
+Proposition \ref{aLLbProp}(A) is the special case of Proposition \ref{PropALLbPropGen} where $\rho=\delta$ and $\tubes_\rho=\tubes$.
+
+
+### O-ref:aLLbProp@b0142
+
+The kept passage below (block b0142 of `frame:5`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0142]
+Proposition \ref{aLLbProp}(A) is the special case of Proposition \ref{PropALLbPropGen} where $\rho=\delta$ and $\tubes_\rho=\tubes$.
+
+
+### O-ref:PropALLbPropGen@b0143
+
+The kept passage below (block b0143 of `frame:5`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a7bdc27a11932f6ab of `new:aspect-ratio-propositions`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `PropALLbPropGen`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0143]
+The main goal of Section \ref{factoringTubesSection} is to prove Propositions \ref{aLLbProp} and \ref{PropALLbPropGen}. A second goal is to introduce two cousins of the estimate $\cE(\sigma,\omega),$ and to show that these three estimates are equivalent. The first estimate is (formally) weaker: it is the special case of the estimate $\cE(\sigma,\omega)$ when $\ell$ has size about 1.
+
+
+### O-ref:aLLbProp@b0143
+
+The kept passage below (block b0143 of `frame:5`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0143]
+The main goal of Section \ref{factoringTubesSection} is to prove Propositions \ref{aLLbProp} and \ref{PropALLbPropGen}. A second goal is to introduce two cousins of the estimate $\cE(\sigma,\omega),$ and to show that these three estimates are equivalent. The first estimate is (formally) weaker: it is the special case of the estimate $\cE(\sigma,\omega)$ when $\ell$ has size about 1.
+
+
+### O-ref:aLLbProp@b0150
+
+The kept passage below (block b0150 of `frame:5`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0150]
+\noindent {\bf Situation 2.}
+Suppose that for each $P\in\mathcal{P}$, we have $\CKT(\mathcal{P}[N_b(P)])\leq K,$ for some $K\geq 1$. This means that the Katz-Tao Convex Wolff constant of $\mathcal{P}$ might be large, but if we restrict attention to those prisms $\mathcal{P}'$ contained inside a tube of diameter $b$, then the Katz-Tao Convex Wolff constant of $\mathcal{P}'$ is small (this is the setup for Item (B) of Proposition \ref{aLLbProp}). Then for each $\rho\in[a,b]$ and $P\in\mathcal{P}$ we have
+$
+\#\mathcal{P}[N_\rho(P)]\lesssim K \frac{\rho\cdot b\cdot 1}{a\cdot b\cdot 1} =K\frac{\rho}{a},
+$
+and hence $D\lesssim K^{1/2}.$
+
+
+### O-ref:aLLbProp@b0219
+
+The kept passage below (block b0219 of `frame:5.3`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0219]
+\subsection{Proof of Proposition \ref{aLLbProp}: Tubes that factor through flat boxes}
+
+
+### O-ref:PropALLbPropGen@b0239
+
+The kept passage below (block b0239 of `frame:5.4`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a7bdc27a11932f6ab of `new:aspect-ratio-propositions`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `PropALLbPropGen`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0239]
+\subsection{Proof of Proposition \ref{PropALLbPropGen}: Factoring at two scales}
+
+
+### O-ref:aLLbProp@b0258
+
+The kept passage below (block b0258 of `frame:6`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0258]
+When $\eps<\omega$, the conclusion of Theorem \ref{WZThm52} gives a volume estimate that is superior to the volume estimate \eqref{defnCEEstimate} from Assertion $\cE(\sigma,\omega)$. However, the hypotheses of Assertion $\cE(\sigma,\omega)$ are weaker. The next result says that for every collection $\tubes$ of tubes that satisfies the Frostman Convex Wolff axioms, at least one of the following must occur:
+\begin{itemize}
+	\item[(A)] $\tubes$ satisfies the hypothesis of Theorem \ref{WZThm52}. This is good, provided we select $\eps<\omega$.
+	\item[(B)] At a suitable scale, $\tubes$ satisfies the Katz-Tao Convex Wolff axioms with error roughly 1. This is good, if we know that $\cD(\sigma,\omega_1)$ is true for some $\omega_1<\omega.$
+	\item[(C)] At a suitable scale, $\tubes$ is factored by flat rectangular prisms, and thus satisfies the hypotheses of Proposition \ref{aLLbProp}. This is good, since it gives a stronger volume estimate than $\cE(\sigma,\omega)$.
+\end{itemize}
+The precise statement is as follows.
+
+
+### O-ref:aLLbProp@a3acdef0c9cc75ddd
+
+The kept passage below (block a3acdef0c9cc75ddd of `weakerPropEquivDE`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[a3acdef0c9cc75ddd]
+For (C) write $k=\gamma$ or $k=\zeta_2/100$ according to its alternative. In Proposition \ref{aLLbProp}(B) use loss $k\omega/2$ in each alternative. Choose $\gamma$ small compared to the required tolerance for $k=\zeta_2/100$, then $\xi$ small compared to the tolerance for $k=\gamma$. Its aspect factor is at least $\delta^{-k\omega}$, giving a net gain $k\omega/2$ in the scale exponent relative to $\omega'$. The retained population and \eqref{desiredOmegaOmegaPrimeVolumeBd} compare as in the preceding case. Choose $\alpha<\gamma\omega/4$ and $\eta$ sufficiently small to absorb the population loss.
+
+
+### O-ref:aLLbProp@acc02ca9c0e1f400f
+
+The kept passage below (block acc02ca9c0e1f400f of `weakerPropEquivDE`) refers to `aLLbProp`. That label was defined by text this entry removes and is now defined by the new block aace6a1417e001ad7 of `new:identity-aspect-ratio`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `aLLbProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[acc02ca9c0e1f400f]
+If the factors are flat, with dimensions comparable to $a\times b\times1$ and $a\leq\delta^{\zeta_5}b$, use the subpower-balanced partitioning cover, subpower axiom bounds and incidence inequality from Proposition \ref{factoringConvexSetsProp}. Apply Proposition \ref{aLLbProp}(A) with loss $\zeta_5\omega/2$. The aspect ratio gains a factor at least $\delta^{-\zeta_5\omega}$ since $\omega'\geq\omega$. For the retained family the population is $\gtrapprox_\delta\delta^{O(\eta)}N$, its slab constant is $\lessapprox_\delta\delta^{-O(\eta)}$, and its Katz--Tao constant is $O(m)$. Substituting these in the estimate is permitted because $1-\sigma>0$ and $-1+3\sigma/2\leq0$. This proves \eqref{desiredOmegaOmegaPrimeVolumeBd} in this case for $\alpha<\zeta_5\omega/4$ and small $\eta$.
+
+
+### O-frame:findingGoodBroadness@b0346
+
+The fixed passage below (block b0346 of `frame:7.1`) refers to `findingGoodBroadness`, which this entry removes and does not define again. Accept only if the passage is navigation or commentary and no step of the proof of the target rests on it.
+
+Removed text of the label:
+
+[REMOVED b0341]
+\begin{lem}\label{findingGoodBroadness}
+Let $\delta>0$ and let $\mathcal{V}$ be a set of vectors in $\RR^n$ pointing in $\delta$-separated directions. Then there exists a scale $\rho\in[\delta,1]$; a set $\mathcal{B}$ of disjoint balls $B\subset S^{n-1}$ of radius $\rho$; and sets $\mathcal{V}_B\subset\mathcal{V}\cap B$ so that the following holds.
+\begin{itemize}
+\item[(i)] Each set $\mathcal{V}_B$ has cardinality $\gtrsim \rho^{\boldsymbol{\beta}}(\#\mathcal{V})$.
+\item[(ii)] $\mathcal{V}_B$ is broad with error $100$ at scales $\geq\delta$ inside $B$.
+\item[(iii)] $\bigcup_{\mathcal{B}} \mathcal{V}_B \gtrsim (\log 1/\delta)^{-1}(\#\mathcal{V})$.
+\end{itemize}
+\end{lem}
+
+Fixed passage:
+
+[b0346]
+\begin{rem}
+Lemma \ref{findingGoodBroadness} is similar to the standard ``two-ends'' broadness reduction. However, the standard two-ends broadness reduction typically replaces $\mathcal{V}$ by $\mathcal{V}\cap B$ for a \emph{single} $\rho$ ball $B$. The resulting set has cardinality $\gtrsim\rho^{\boldsymbol{\beta}}(\#\mathcal{V})$.  For our applications, this would have introduced an unacceptably large reduction in the cardinality of $\mathcal{V}$.
+\end{rem}
+
+
+### O-ref:boundSvsT@b0388
+
+The kept passage below (block b0388 of `bigVolOrFactorFrostmanSlabLem`) refers to `boundSvsT`. That label was defined by text this entry removes and is now defined by the new block af47d230826dabf44 of `bigVolOrFactorFrostmanSlabLem`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `boundSvsT`:
+
+[REMOVED b0384]
+Comparing \eqref{WSignificantlySmallerTRho} and \eqref{tAlmostAsBigRho}, we see that the prisms in $\mathcal{W}$ must be flat, i.e.
+\begin{equation}\label{boundSvsT}
+s \sim t^{-1}|W| \lesssim t^{-1} \delta^{\eps/200}\rho^2 \lessapprox_\delta \delta^{\frac{\eps}{200}-\frac{4\eps_1}{\boldsymbol{\beta}}}t \leq \delta^{\frac{\eps}{400}}t.
+\end{equation}
+
+New text of `boundSvsT`:
+
+[NEW af47d230826dabf44]
+\begin{equation}\label{boundSvsT}
+s/t\lessapprox_\delta\delta^{\eps/200}(\rho/t)^2\lessapprox_\delta\delta^{\eps/200-3\eps_1/\boldsymbol\beta}\le\delta^{\eps/400},
+\end{equation}
+since $\eta\le\eps_1/2$ and $\eps_1=\eps\boldsymbol\beta/1600$. At bounded-below $\delta$ one shading gives (A) for smaller $\kappa$ by the unit-ball count.
+
+Kept passage:
+
+[b0388]
+For each $T\in\tubes_4$, let $S(T)\supset T$ be the $\delta\times \frac{t}{s}\delta \times 1$ prism with coaxial line $T$, and plane parallel to $\Pi(W)$, where $W\in\mathcal{W}$ is the unique prism covering $T$. Recall that by \eqref{boundSvsT}, we have $\frac{t}{s}\delta\geq \delta^{1-\frac{\eps}{400}}.$
+A Cordoba style $L^2$ argument (see i.e.~Lemma \ref{cordobaLem} and its proof for an example of a similar argument) shows that for each $T\in\tubes_4$,
+\[
+\Big|S(T)\cap\bigcup_{T\in\tubes_3}Y_3(T)\Big|\gtrapprox_\delta \delta^{4\eps_1}\frac{|Y_4(T)|}{|T|}|S|.
+\]
+Let $b = \frac{t}{s}\delta\geq \delta^{1-\eps/400}$. Applying Lemma \ref{inflateTubesToSlabsLem}, we obtain Conclusion (A) for $\alpha = \eps {\boldsymbol{\omega}}/500$, provided we select $\eta>0$ sufficiently small.
+\end{proof}
+
+
+### O-ref:PropALLbPropGen@b0607
+
+The kept passage below (block b0607 of `refinedInductionOnScaleProp`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a7bdc27a11932f6ab of `new:aspect-ratio-propositions`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `PropALLbPropGen`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0607]
+First, we claim that either Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} holds, or else the prisms in $\mathcal{Z}$ are almost tubes. Indeed, let $t\times\theta\times 2$ be the dimensions of the prisms in $\mathcal{Z}$. If $\eps_1$ is chosen sufficiently small depending on $\eps_2, \omega,$ and $\sigma$, then by applying Proposition \ref{PropALLbPropGen} with $\eps_2$ in place of $\eps$, we have
+\begin{equation}
+\Big|\bigcup_{T\in\tubes_1}Y_1(T)\Big| \gtrsim   \delta^{\omega+\eps_2}\Big(\frac{\theta}{t}\Big)^{\omega} (\#\tubes)|T|\big( (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where the implicit constant depends on $\eps_2$. In particular, we may suppose that
+\begin{equation}\label{tAlmostTheta}
+t \geq \delta^{\eps_3}\theta,
+\end{equation}
+or else Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} holds, provided $\eps_2\leq \eps_3\omega/2$ and $\alpha\leq\eps_3\omega/2$. Replace each $t\times\theta\times 2$ prism $Z\in\mathcal{Z}$ with its coaxial $\theta$-tube. After dyadic pigeonholing and replacing $(\tubes_1,Y_1)_\delta$ and $\tubes_\rho$ with a $\approx_\delta 1$ refinement, we can find a balanced cover $\tubes_\theta$ of $\tubes_\rho$ that factors $\tubes_\theta$ from below with respect to the Frostman Convex Wolff Axioms and from above with respect to the Katz-Tao Wolff Axioms, both with error $\lessapprox_\delta \delta^{-\eps_3}$.
+
 
 ## Text the new blocks refer to
 
-The new text refers to nothing outside its own unit.
+`EiffF` is defined in block b0184 of `EiffF` (Proposition 5.14), statement:
+
+[b0184]
+\begin{prop}\label{EiffF}
+Let $0 <\sigma\leq 2/3,\ \omega> 0$. Then $\cF(\sigma,\omega) \Longleftrightarrow \cE(\sigma,\omega) \Longleftrightarrow \TcE(\sigma,\omega)$.
+\end{prop}
+
+`KTWSubMultiplicativeTubes` is defined in block b0133 of `KTWSubMultiplicativeTubes` (Lemma 4.12), statement:
+
+[b0133]
+\begin{lem}\label{KTWSubMultiplicativeTubes}
+Let $0<\delta\leq \rho \leq 1$. Let $\tubes$ be a multiset of $\delta$-tubes and let $\tubes_\rho$ be a cover of $\tubes$. Then
+\begin{equation}\label{CKTTubesBd}
+\CKT(\tubes)\lesssim  \Big(\sup_{T_\rho\in\tubes_\rho}\CKT(\tubes^{T_\rho})\Big)\Big(\CKT(\tubes_\rho)\Big).
+\end{equation}
+\end{lem}
+
+`ambientRelativeVolume` is defined in block aad498ee41b977417 of `new:ambient-relative-volume` (Lemma N2.1), statement:
+
+[aad498ee41b977417]
+\label{ambientRelativeVolume}
+Assume $\cF(\sigma,\omega)$ with $0<\sigma\leq2/3$. For each $L,c>0$ there exists $\eta>0$ such that for $0<\delta\leq1$ and $c\delta\leq a\leq b\leq1$, every $\delta^\eta$ dense $(\mathcal P,Y)_{a\times b\times1}$ satisfies the bound in Definition \ref{defnF} with $\delta^L$ in place of $a^\eps$.
+
+`cordobaLem` is defined in block a78ee87fdd71f324f of `new:cordoba-slab-overlap` (Lemma N3.8), statement:
+
+[a78ee87fdd71f324f]
+\label{cordobaLem}
+Let $0<\delta\leq1$ and $\lambda>0$. Let $\mathcal S$ be a nonempty collection of convex bodies in $\RR^n$ comparable to $\delta\times 1\times\cdots\times 1$ slabs, allowing repetitions. If $Y$ is a $\lambda$-dense shading on $\mathcal S$ and $m=\CKT(\mathcal S)$, then
+\begin{equation}\label{cordobaEstimate}
+\Big|\bigcup_{S\in\mathcal S}Y(S)\Big|\gtrsim (1+|\log\delta|)^{-1}m^{-1}\lambda^2\sum_{S\in\mathcal S}|S|.
+\end{equation}
+
+`discussionOfDRemark` is defined in block b0148 of `frame:5` (Section 5), fixed:
+
+[b0148]
+\begin{rem}\label{discussionOfDRemark}
+If $\mathcal{P}$ is non-empty, then by selecting $\rho=a$ we see that the quantity $D = D(\mathcal{P})$ from \eqref{defnOfD} is always $\gtrsim 1$. In general, $D$ can be as large as $(b/a)^{1/2}$: when $\rho=b$, it is possible for about $(b/a)^3$ essentially distinct $a\times b\times 1$ prisms to fit inside the $b$ tube $N_b(P)$. If this happens, then the RHS of \eqref{defnOfD} becomes $\frac{ab}{b^2}(b/a)^{3/2}=(b/a)^{1/2}$. However, there are several important situations where we can guarantee that $D$ has size roughly 1. We describe three of these below.
+\end{rem}
+
+`equivDE` is defined in block b0030 of `equivDE` (Proposition 1.6), statement:
+
+[b0030]
+\begin{prop}\label{equivDE}
+Let $0\leq\sigma\leq 2/3,\ \omega\geq 0$. Then $\cE(\sigma,\omega) \Longleftrightarrow \cD(\sigma,\omega).$
+\end{prop}
+
+`frostmanSlabTransitiveUnderCovers` is defined in block ab34de0b6c743b4ad of `new:tube-slab-transitivity` (Lemma N2.3), statement:
+
+[ab34de0b6c743b4ad]
+\label{frostmanSlabTransitiveUnderCovers}
+Let $W$ be a convex body in $\RR^3$ of diameter at most $10$. Let $\mathcal U,\mathcal V$ be families of $\delta$-tubes and $\rho$-tubes in $W$, respectively, with $\mathcal U\prec\mathcal V$ and $\#\mathcal U[V]\leq K(\#\mathcal U)/(\#\mathcal V)$ for all $V$. Then
+\begin{equation}\label{boundFSCalUW}
+\FS(\mathcal U^W)\lessapprox_\delta K\,\FS(\mathcal V^W)\sup_{V}\FS(\mathcal U^V).
+\end{equation}
+
+`improvingProp` is defined in block b0032 of `improvingProp` (Proposition 1.7), statement:
+
+[b0032]
+\begin{prop}\label{improvingProp}
+There exists a function $g\colon [0,2/3]\times(0,1]\to(0,1]$ so that the following is true. Let $0\leq\sigma\leq 2/3,\ \omega>0$. Then $\cE(\sigma,\omega)\implies \cD(\sigma,\omega-g(\sigma,\omega))$.
+\end{prop}
+
+`tubeTricotProp` is defined in block af2a75ac816a43f56 of `new:canonical-two-tolerance-trichotomy` (Proposition N1.2), statement:
+
+[af2a75ac816a43f56]
+\label{tubeTricotProp}
+Fix $0<\gamma<\zeta_2/100$ and $\xi>0$ with $\zeta_1\geq\zeta_2>0$. There is a sufficiently small $\eta>0$ for which the following holds for all sufficiently small $\delta$. Let $\tubes$ be $\delta$-tubes contained in a fixed $1/1000$-tube through the origin. Each center segment is centered at the point of its axis nearest the origin. Suppose $\CFC(\tubes)\leq\delta^{-\eta}$. A subpower refinement has one of these properties:
+\begin{enumerate}
+\item[(A)] It satisfies Definition \ref{convexAtEveryScaleFromAssouadPaper} with error $\delta^{-\zeta_1}$.
+\item[(B)] There are $\delta\leq\tau<\rho\leq1$, a balanced partitioning $\tau$-cover and a balanced partitioning $\rho$-cover of that cover, with $\tau\leq\delta^{\zeta_1/5}\rho$. Below each $\tau$ parent the normalized fine Frostman convex error is at most $\delta^{-\zeta_2}$. Inside each $\rho$ parent the $\tau$ population is at least $\delta^{\zeta_2}(\rho/\tau)^2$ and has Katz--Tao convex error at most $\delta^{-\zeta_2}$. The $\rho$-family has Frostman convex error $\lessapprox_\delta\delta^{-\eta}$.
+\item[(C)] An essentially distinct family $\mathcal W$ of congruent $a\times b\times2$ prisms is a $\delta^{-e}$-balanced partitioning cover and factors the fine tubes above and below with respect to the Frostman convex axioms with error $O(\delta^{-e})$. Here either $a\leq\delta^\gamma b$ and $e=\xi$, or $a\leq\delta^{\zeta_2/100}b$ and $e=4\gamma$. In both cases $\delta\leq a\leq b\leq1$ and $\CKT(\mathcal W[N_b(W)])\lesssim\delta^{-e}$ for each factor $W$.
+\end{enumerate}
+
+## Statements the kept paragraphs of the patched proofs cite
+
+`grainsDecomposition`, block b0332 of `grainsDecomposition` (Proposition 7.5):
+
+[b0332]
+\begin{prop}\label{grainsDecomposition}
+Let $\omega>0,\ \sigma\in(0,2/3]$, and $\zeta\in(0,\omega/1000)$. Suppose that $\cE(\sigma,\omega)$ is true. Then there exists $\alpha,\eta,\kappa>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+\begin{itemize}
+	\item[(A)] \itemizeEqnVSpacing
+		\[
+			\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+		\]
+
+
+	\item[(B)]
+There exist the following:
+\begin{itemize}
+	\item Numbers $\rho$ and $\delta\leq a\leq b\leq c\leq 1$, with $\rho=b / c$.
+	\item A $\delta^{\zeta}$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$.
+	\item A set $\tubes_{\rho}$ of $\rho$ tubes.
+	\item A pair $(\mathcal{G}, Y)_{a \times b\times c}$.
+	\end{itemize}
+These objects have the following properties:
+	\begin{itemize}
+	\item[(i)] $(\tubes',Y')_\delta$  is $\delta^{\zeta}$ dense, $\CKT(\tubes')\leq\delta^{-\zeta}$, and $\FS(\tubes')\leq\delta^{-\zeta}$.
+	\item[(ii)] $\tubes_{\rho}$ is a balanced partitioning cover of $\tubes'$ that factors $\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\zeta}$.
+	\item[(iii)] $(\mathcal{G}, Y)_{ a \times  b\times  c}$ is a robustly $\delta^\zeta$-dense two-scale grains decomposition of $(\tubes',Y')_\delta$ wrt $\tubes_\rho$.
+	\item[(iv)] \itemizeEqnVSpacing
+		\begin{equation}\label{cSuffBig}
+				 c \geq \delta^{\zeta} \frac{\rho}{\delta}\frac{\#\tubes_\rho}{\#\tubes_\delta}.
+		\end{equation}
+	\item[(v)] $\delta^{1-\omega/100}\leq\rho\leq \delta^{\omega/100}$.
+	\item[(vi)] $\CKT^{\operatorname{loc}}(\mathcal{G})\leq \delta^{-\zeta}$.
+	\end{itemize}
+\end{itemize}
+\end{prop}
+
+`WiderGrainsSmallCKT`, block b0502 of `WiderGrainsSmallCKT` (Lemma 8.3):
+
+[b0502]
+\begin{lem}\label{WiderGrainsSmallCKT}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true and let $\eps>0$. Then there exists $\alpha,\eta,c>0$ so that the following holds for all $0<\delta\leq \rho\leq 1$, and all $\delta\leq a\leq b\leq c$ with $b/c=\rho$.
+
+Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced partitioning cover of $\tubes$, and suppose that $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to $\tubes_\rho$. Let $(\mathcal{P},Y)_{a \times b\times c}$ be a robustly $\delta^\eta$-dense two-scale grains decomposition of $(\tubes,Y)_\delta$ wrt $\tubes_\rho$.
+
+Then at least one of the following must hold.
+
+\begin{itemize}
+
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+
+
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$.
+		\end{itemize}
+
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq c$, $\delta^{-\boldsymbol{\zeta}/400}\rho\leq \tilde\rho\leq 1$.
+	\end{itemize}
+
+\end{itemize}
+\end{lem}
+
+`bigVolumeOrFineDivisions`, block b0683 of `bigVolumeOrFineDivisions` (Lemma 11.1):
+
+[b0683]
+\begin{lem}\label{bigVolumeOrFineDivisions}
+Let $\sigma\in(0,2/3]$; $\omega,\eps>0$ and $N\geq 1$. Suppose that $\cE(\sigma,\omega)$ is true. Then there exists $\eta,\alpha,\kappa>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+\begin{itemize}
+	\item[(A)] \itemizeEqnVSpacing
+		\[
+			\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+		\]
+
+
+	\item[(B)] There is a $\delta^\eps$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$; a number $J\leq 2^N$; scales $\delta=\rho_J<\rho_{J-1}<\ldots<\rho_0 = 1$; and sets $\tubes_{\rho_j},\ j=0,\ldots,J$, so that the following holds
+	\begin{itemize}
+		\item[(i)] $\rho_{i+1}/\rho_i\geq \delta^{(1-\omega/100)^N}$ for each $i = 0,\ldots,J-1$.
+		\item[(ii)] $\tubes' = \tubes_{\rho_J},$ and $\tubes_{\rho_0}$ consists of a single 1 tube.
+		\item[(iii)] For each $i=1,\ldots,J-1$ and each $T_{\rho_{i-1}}\in\tubes_{\rho_{i-1}}$, we have that $\tubes_{\rho_i}^{T_{\rho_{i-1}}}$ factors $\tubes_{\rho_{i+1}}^{T_{\rho_{i-1}}}$ from above and below with regard to the Katz-Tao Convex Wolff Axioms and Frostman Slab Wolff Axioms, both with error $\delta^{-\eps}$.
+	\end{itemize}
+\end{itemize}
+\end{lem}
+
+`slabWolffFactoring`, block b0102 of `slabWolffFactoring` (Proposition 4.8):
+
+[b0102]
+\begin{prop}\label{slabWolffFactoring}
+For all $n\geq 2,\eps>0$, there exists $\eta>0$ and $\kappa,K>0$ so that the following holds for all $\delta>0$. Let $\mathcal{U}$ be a collection of closed convex subsets of the unit ball in $\RR^n$, each of which contains a ball of radius $\delta$. For each $U\in\mathcal{U}$, let $Y(U)\subset U$ be a shading with $|Y(U)|\geq\delta^{\eta}|U|$.
+
+Then there exists a set $\mathcal{U}'\subset \mathcal{U}$; sets $Y'(U')\subset Y(U'),\ U'\in\mathcal{U}'$; and a set $\mathcal{W}$ of closed convex subsets of $\RR^n$ with the following properties:
+\begin{enumerate}[i)]
+	\item $\mathcal{W}$ factors $\mathcal{U'}$ from below with respect to the Frostman Slab Wolff axioms with error $\delta^{-\eps}$.
+
+	\item The sets $\mathcal{U}'[W],$ $W\in\mathcal{W}$ do not interact, in the sense that the sets $\big\{ \bigcup_{U'\in\mathcal{U}'[W]}Y'(U'),\ W\in\mathcal{W}\big\}$ are disjoint.
+
+	\item The subset $\mathcal{U}'$ and the refined shading $Y'$ preserve most of the mass of the original collection $(\mathcal{U},Y)$, in the sense that
+	\begin{equation}\label{deltaEpsFractionMassPreserved}
+		\sum_{U'\in\mathcal{U}'}|Y'(U')| \geq \kappa \delta^{\eps}(\log \#\mathcal{U})^{-K} \sum_{U\in\mathcal{U}}|U|.
+	\end{equation}
+\end{enumerate}
+\end{prop}
+
+`everySetHasARegularShadingLem`, block b0164 of `everySetHasARegularShadingLem` (Lemma 5.9):
+
+[b0164]
+\begin{lem}\label{everySetHasARegularShadingLem}
+Let $W\subset\RR^n$ and let $Y(W)$ be a shading. Then there is a regular shading $Y'(W)\subset Y(W)$ with $|Y'(W)|\geq\frac{1}{2}|Y(W)|$.
+\end{lem}
+
+`inflateTubesToSlabsLem`, block b0247 of `inflateTubesToSlabsLem` (Lemma 5.17):
+
+[b0247]
+\begin{lem}\label{inflateTubesToSlabsLem}
+Let $\omega>0,\sigma\in[0,2/3]$ and suppose $\cE(\sigma,\omega)$ is true. For all $\eps>0$, there exist $\kappa,\eta>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_\delta$ be a set of tubes and their associated shading. Let $b\geq\delta$ and suppose that for each $T\in\tubes$ there exists a $\delta\times b\times 1$ prism $S\supset T$ with $\big|S\cap\bigcup_{T\in\tubes}Y(T)\big| \geq \delta^\eta|S|$. Then
+\begin{equation}\label{betterBoundPlanks}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^\eps b^{\omega}m^{-1}(\#\tubes)|T|\big(m^{-1}\ell(\#\tubes)|T|^{1/2}\big)^{-\sigma} \Big(\frac{|S|}{|T|}\Big)^{\sigma/2},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\end{lem}
