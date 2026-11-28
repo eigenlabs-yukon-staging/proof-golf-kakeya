@@ -1,4 +1,108 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Local prism counts and normalized scale products",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0202",
+      "to": "b0207",
+      "why": "Local counts",
+      "with": [
+        "In each normalized $W$, take a maximal separated tube net from \\eqref{densityOfTildeBNbhd}, enlarge it by a fixed factor, and assign each prism to a containing tube. Contract by a fixed factor and extend each contracted axis about its nearest point to the origin to a unit segment, giving tubes of radius $c\\tilde b\\leq1/8$ in the unit ball. Each tube still contains its contracted assigned prisms and shading. Color conflicting extended tubes by packing the original net at angular and transverse spacing $\\tilde b$ and longitudinal spacing one. One color retains a constant share by population. Keep a dyadic level of assigned populations in this parent, at subpower cost. Write $\\tubes_W$ for these tubes, $h_W$ for the population of each up to a factor of two, and $n_W\\sim h_W\\#\\tubes_W$ for their total assigned population. Shade the tubes by intersection with the contracted local shaded union. Equation \\eqref{densityOfTildeBNbhd} gives density $\\gtrsim a^{\\eta_1}$.",
+        "Pulling back slab tests, whose capped widths are $O(|S|)$ when a unit tube is counted, and using assigned balance gives $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Similarly every convex test, pulled back from the normalization of $W$, counts disjoint assigned prisms, giving $\\CKT(\\tubes_W)\\lesssim m |W||T|/(h_W|P|)$ for a coarse tube $T\\in\\tubes_W$. If $\\tilde b\\leq a^{\\eps/5}$, the density and slab bounds meet the hypotheses of $\\TcE(\\sigma,\\omega)$ with loss $\\eps/2$ by taking $\\eta_1$ sufficiently small. Its dimensionless factor $\\CKT(\\tubes_W)^{3\\sigma/2-1}(\\#\\tubes_W)^{1-\\sigma}|T|^{1-\\sigma/2}$ is bounded above by a constant: use $\\CKT(\\tubes_W)\\gtrsim\\max(1,(\\#\\tubes_W)|T|)$ and $\\#\\tubes_W\\lesssim |T|^{-2}$. Hence for $\\tilde b>a^{\\eps/5}$ one tube's shading gives the same lower bound with loss $a^{\\eps/2+O(\\eta_1)}$ and scale factor $b^\\omega$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0209",
+      "to": "b0213",
+      "why": "Local counts",
+      "with": [
+        "Undo both normalizations and take John boxes $\\hat{\\mathcal P}$ of longest side $\\sim1$ by the preceding dimensions. Each box contains its assigned prisms, so its shorter dimensions $a',b'$ satisfy $a'\\gtrsim a$ and $b'\\gtrsim b$. Also $|\\hat P|\\sim |W||T|$. Put $N=\\#\\mathcal P$, $J=\\#\\mathcal W$ and $L=\\min_{W,\\hat P}|\\hat P|/(|P|\\sqrt{h_W})$, with the minimum over boxes in their assigned parent.",
+        "Substituting the convex bound with $3\\sigma/2-1\\leq0$ and undoing both normalizations, the contribution of $W$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}|P|^{1-\\sigma/2}n_W(|W|^{1/2}L/n_W)^\\sigma$. Here $n_W\\leq\\#\\mathcal P_1[W]\\lessapprox_a N/J$ by the original balance. Summing the disjoint contributions, with $\\sum_W n_W\\gtrapprox_a a^{\\eta_1}N$, gives\n\\begin{equation}\\label{secondEstimateBigcupCalP}\n\\Big|\\bigcup_PY(P)\\Big|\\gtrapprox_a\na^{\\eps/2+O(\\eta_1)} b^\\omega m^{-1}N|P|(m^{-3/2}N|P|^{1/2})^{-\\sigma}\n[J|W|^{1/2}]^\\sigma L^\\sigma .\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0215",
+      "to": "b0216",
+      "why": "Local counts",
+      "with": [
+        "The contained population calculation below proves\n\\begin{equation}\\label{needToControlPInsideHatP}\nh_W\\lesssim (D|\\hat P|/|P|)^2\n\\end{equation}\nfor every box in $W$. Thus $L\\gtrsim D^{-1}$, and the preceding slab estimate gives \\eqref{desiredIneqForPropEiffF} for sufficiently small $\\eta_1$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0463",
+      "to": "b0463",
+      "with": [
+        "\\noindent{\\bf Step 4.} Apply the preceding extraction to the residual shading."
+      ],
+      "why": "The extraction preceding this recap already supplies every object used in the iteration."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0492",
+      "to": "b0492",
+      "with": [],
+      "why": "The disjointification claim is proved in the following paragraphs."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0494",
+      "to": "b0494",
+      "with": [
+        "\\noindent{\\bf Step 8.} For the disjointification claim write $(\\tilde{\\mathcal P},Y)=(\\tilde{\\mathcal P}_4,Y_4)$."
+      ],
+      "why": "Only the aliases from the preview are needed."
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0606",
+      "to": "b0606",
+      "with": [],
+      "why": "The next paragraph establishes the same volume alternative without this announcement."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "from": "b0701",
+      "to": "b0701",
+      "why": "Propagate the consecutive local convex tests from the root downwards.",
+      "with": [
+        "The root contains the whole balanced cover. If $J\\geq2$, the above-factor bound at the first split gives $\\CKT(\\tubes_{\\rho_1})\\leq\\delta^{-\\eps_1}$. Each subsequent below-factor bound and Lemma \\ref{KTWSubMultiplicativeTubes} multiply this by at most $C\\delta^{-\\eps_1}$. For $J=1$ use the input convex test. Take $2^N\\eps_1<\\eps/2$ and decrease the input exponent to $\\eta<\\eps$. For sufficiently small $\\delta$, these tests and the mesh and balance already obtained give (B), since the gap exponent is strictly below $\\eps$. At bounded-below $\\delta$ an average shading gives (A) with smaller $\\kappa$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "afb936bc620020e63",
+      "to": "aa9f93a3a10f6427d",
+      "why": "Select caps",
+      "with": [
+        "At each point keep one tube per direction, at bounded cost by packing transverse centers at spacing $\\delta$ and longitudinal centers at spacing one. Use Lemma \\ref{findingGoodBroadness} with $d=\\delta$ on the directions there, selecting its caps by fixed tie orders.",
+        "Pigeonhole by incidence mass to one radius $\\rho$ and one dyadic count level. Retain exactly $\\nu$ directions per selected cap at constant cost. The cap lower bound leaves $O(\\rho^{-\\boldsymbol\\beta})$ selected caps per point, and their individual relative broadness persists. Color the global $\\rho$-net by conflicts at distance $300\\rho$. Keep the color of greatest incidence mass, defining its family of caps $\\mathcal B$ and the surviving shadings $Y_2$. These caps have disjoint $100\\rho$ neighborhoods."
+      ]
+    },
+    {
+      "op": "add",
+      "why": "Separate the pointwise angular extraction from the volume argument.",
+      "unit": {
+        "id": "new:separated-angular-cap-extraction",
+        "label": "findingGoodBroadness",
+        "kind": "lemma",
+        "statement": "For $0<d\\leq1$ and each dyadic radius $r\\in[d,1]$, including the endpoints, fix a maximal $r/10$-separated angular net. Any finite direction set $\\mathcal V$ has disjoint subsets in net caps that retain a constant fraction of $\\mathcal V$. Every selected $r$-cap has $\\gtrsim r^{\\boldsymbol\\beta}\\#\\mathcal V$ selected directions broad at radii $[d,r]$ relative to that cap. The centers of selected caps of equal radius $r$ are $900r$-separated.",
+        "proof": [
+          "Among the remaining directions maximize $r^{-\\boldsymbol\\beta}$ times the count in a radius-$r$ net cap. Keep that cap's directions and remove all remaining directions within $1000r$ of the chosen center. Stop after removing half the input. The removed region is covered by boundedly many radius-$r$ net caps, so the maximizing cap keeps a constant fraction of the removed count. The radius-one tests supply the lower bound on its count, since at least half of $\\mathcal V$ remains when it is selected.",
+          "A later selected cap at the same radius must reach outside the earlier deleted region and thus have center at distance at least $999r$. For a test cap of radius $s\\in[d,r]$, cover it by boundedly many net caps at a radius comparable to $s$, within the allowed mesh. Maximality at the selection step bounds its retained fraction by $O((s/r)^{\\boldsymbol\\beta})$."
+        ]
+      }
+    }
+  ]
 }
