@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The entry shares a prism volume product across the aspect-ratio estimates. The refined-induction application records both partitioning covers and the original flat-factor case remains in place.
