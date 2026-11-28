@@ -1,4 +1,59 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Weighted local slabs and direct tube-strip composition",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Limit the radius range to that used in the applications, and replace the separated-line construction with weighted local incidences."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-tangent-planes",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c$ with $b\\leq1$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nAssume each point of $Y_0(P_0)$ lies in a shading $Y(P)$. Let $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "Put $h=b\\theta$. A maximal $2a$-separated subset of $Y_0(P_0)$ has size $\\gtrsim |Y_0(P_0)|/a^3$. The disjoint $a$-balls centered there are in $N_h(P_0)$, and regularity gives shading volume $\\gtrapprox_a\\lambda a^3$ in each, by using a shaded prism at its center. This gives $\\gtrapprox_a\\lambda^2|P_0|$ in total and handles $h<2a$.",
+          "Otherwise select a subset $E\\subset Y_0(P_0)$ of comparable mass up to logarithms on which the angle supremum belongs to one dyadic interval $[\\gamma,2\\gamma]$, with $\\gamma\\gtrsim\\theta$. Set $\\lambda_0=|E|/|P_0|$, $d=c_0\\lambda_0 h$, and $r=d/\\gamma$, where $c_0$ is sufficiently small. If $d<a$, the preceding estimate suffices because $h/a\\lesssim\\lambda_0^{-1}$ and $\\lambda_0\\gtrapprox_a\\lambda$. Henceforth $d\\geq a$ and $r\\gtrsim a$.",
+          "Remove points projected within $10r$ of the edges of the $b\\times c$ face, costing at most $O(r/b)|P_0|\\leq |E|/2$. Partition the face into squares of side $r$. In each square select a shaded prism at each remaining point $y$ with angle between $\\gamma/2$ and $2\\gamma$, using a fixed ordering for measurability. Keep the most populous sector of tangential normal directions in a bounded sector decomposition, using volume to count points. The selected tangential components have size $\\sim\\gamma$ and scalar product $\\gtrsim\\gamma$ with one tangential unit vector $e$.",
+          "For each square let $E_Q$ be its retained set and intersect its selected prisms and shadings with the radius-$4r$ ball centered at the square's center in the midplane. The pieces are in $N_h(P_0)$, since their projection stays inside the face and their excess normal distance is at most $a+O(r\\gamma)\\leq h$. They have bounded overlap between squares in tangential projection. Each piece contains its prism intersected with the ball of radius $\\max(a,r)$ at an assigned point. Such an intersection contains a box of dimensions comparable to $a\\times r\\times r$ with the original prism axes, even at a corner. Regularity gives density $\\gtrapprox_a\\lambda$ in the piece.",
+          "Divide the normal and tangential coordinates by $d$ and $r$, respectively. With $t=a/d$ the transformed pieces $S_P$ have bounded diameter and volume $\\sim t$, and their normals are proportional to $(d n_{\\perp},r n_{\\mathrm{tan}})$ of size $\\sim d$. They are therefore in strips of half-width $O(t)$, and each contains a planar disk of constant radius perpendicular to its transformed normal, which has positive scalar product bounded below with $e$ after unit normalization. The disk follows by transforming a face-parallel square of side $\\gtrsim r$ in the subbox.",
+          "Give $S_P$ weight $w_P$ equal to the normalized volume of base points assigned to it. If a convex $W$ contains a piece, every $e$-parallel segment of length $l$ in $W$ has an endpoint at distance $\\gtrsim l$ from that piece's disk plane. The hull of the disk and endpoint gives $l\\lesssim |W|$. The projection of the normalized $E_Q$ onto $e^\\perp$ has area $O(t)$, so $\\sum_{S_P\\subset W} w_P\\leq |E_Q\\cap W|\\lesssim t|W|$ by Fubini, measuring $E_Q$ in normalized coordinates.",
+          "Apply the overlap bound in Lemma \\ref{integratedSlabOverlap} to a strip of half-width $O(t)$ containing a fixed piece and the family meeting that piece in a bounded ball. Its weighted packing bound gives total weight $O(t)$ and strip weight $O(tu)$ at width $u$. The resulting sum of weighted relative overlaps is $O(t^2(1+|\\log t|))$. Writing $Y(S_P)$ for the normalized shadings, the function $\\sum_P (w_P/|S_P|)\\chi_{Y(S_P)}$ has squared $L^2$ norm $\\lesssim t(1+|\\log t|)\\sum_P w_P$ and integral $\\gtrapprox_a\\lambda\\sum_P w_P$. Cauchy--Schwarz gives union volume $\\gtrapprox_a\\lambda^2t^{-1}\\sum_P w_P$. Undo the normalization and add the squares with bounded overlap, obtaining $\\gtrapprox_a\\lambda^2(d/a)|E|$ inside $N_h(P_0)$. Since $d=c_0\\lambda_0 h$ and $|N_h(P_0)|\\sim(h/a)|P_0|$, this proves the claim."
+        ]
+      },
+      "why": "Use all base points as weights and obtain a direct volume bound on the weighted incidence distribution. Boundary trimming at a density-dependent radius eliminates base shading regularization and the separated-line selection."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Only the tube-in-prism case is used."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:tube-slab-transitivity",
+        "kind": "lemma",
+        "label": "frostmanSlabTransitiveUnderCovers",
+        "statement": "Let $W$ be an $a\\times b\\times 2$ prism, $\\delta\\leq\\rho\\leq a\\leq b\\leq1$, and let $\\mathcal U$ be a family of $\\delta$-tubes covered by a family $\\mathcal V$ of $\\rho$-tubes, all in $W$. Suppose $\\#\\mathcal U[V]\\leq K\\#\\mathcal U/\\#\\mathcal V$ for every $V\\in\\mathcal V$. Then\n\\begin{equation}\\label{boundFSCalUW}\n\\FS(\\mathcal U^W)\\lesssim K\\Big(\\sup_{V\\in\\mathcal V}\\FS(\\mathcal U^V)\\Big)\\FS(\\mathcal V^W).\n\\end{equation}",
+        "proof": [
+          "Test on a slab in the unit ball in $W$-coordinates that contains a normalized child tube. Clip its normal coordinate interval to $[-1,1]$ and write $s$ for its half-width and $t$ for the half-width of the physical preimage strip. The normalized child has diameter bounded below since $W$ has bounded diameter. The midpoint of two separated points lies a fixed distance inside the ball, so the test slab has volume $\\gtrsim s$ by slicing along the longer side of its interval from that midpoint.",
+          "Any parent containing a counted child lies in the thickening of the physical strip by $4\\rho$. Indeed its axis is within $3\\rho$ of the child's unit axis, by matching the child's endpoints to points of the parent axis and accounting for the remaining length at most $2\\rho$. The enlarged strip in $W$-coordinates has half-width $O(s(1+\\rho/t))$. The outer Frostman axiom therefore bounds the number of relevant parents by $\\lesssim \\FS(\\mathcal V^W)s(1+\\rho/t)\\#\\mathcal V$. In parent coordinates the physical test strip has width $O(t/\\rho)$, since the shortest semiaxis of the parent ellipsoid is comparable to $\\rho$. By its Frostman axiom the count per parent is at most $\\lesssim \\FS(\\mathcal U^V)\\min(1,t/\\rho)K\\#\\mathcal U/\\#\\mathcal V$. Multiplying bounds the total count, since $(1+\\rho/t)\\min(1,t/\\rho)\\leq2$, and $s$ is controlled by the original slab volume."
+        ]
+      },
+      "why": "For equal-length parent tubes a single thickening captures all relevant parents; the strip loss cancels the local width factor and no integration loss is necessary."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0382",
+      "to": "b0384",
+      "with": [
+        "Fix a retained $T_\\rho$. By the per-parent factoring construction and Item (iii), the retained tubes shaded at a point belong to one prism of dimensions $s\\times t\\times1$. Their axes make angle $O(t)$ with its long axis. Normalizing $T_\\rho$ takes the cap to radius $Ct/\\rho\\geq\\delta/\\rho$, since $t\\gtrsim\\delta$ and the transverse coordinates are scaled by $\\sim\\rho^{-1}$. Broadness therefore bounds the retained pointwise multiplicity by $\\lesssim\\delta^{-\\eta}(t/\\rho)^{\\boldsymbol\\beta}$ times the original multiplicity, with the trivial bound when $t/\\rho$ is comparable to one. Integrate and use the mass lower bound in Item (i) to obtain\n\\[\nt\\gtrapprox_\\delta \\rho\\,\\delta^{(\\eps_1+\\eta)/\\boldsymbol\\beta}.\n\\]",
+        "By \\eqref{WSignificantlySmallerTRho} and the preceding estimate, choosing $\\eta\\leq\\eps_1/2$ gives\n\\begin{equation}\\label{boundSvsT}\ns/t\\lessapprox_\\delta \\delta^{\\eps/200}(\\rho/t)^2\n\\lessapprox_\\delta\\delta^{\\eps/200-3\\eps_1/\\boldsymbol\\beta}\n\\leq\\delta^{\\eps/400}\n\\end{equation}\nfor sufficiently small $\\delta$, since $\\eps_1=\\eps\\boldsymbol\\beta/1600$. For $\\delta$ bounded below decrease $\\kappa$ in (A), since $\\#\\tubes\\lesssim\\delta^{-2-\\eta}$ by the unit-ball test and one shading has volume at least $\\delta^\\eta|T|$."
+      ],
+      "why": "Integrate the original cap bound over all retained points, rather than build and apply a second pointwise broadness estimate at a selected point. Use the input loss hierarchy to retain slack in the flatness exponent."
+    }
+  ]
 }
