@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use actual tube incidences for the planar and Guth steps, and transfer occupied-box and balanced-tree counts through the original proof hypotheses.
