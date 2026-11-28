@@ -1,4 +1,92 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Shared angular and scale tests",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0622",
+      "to": "b0625",
+      "why": "Threshold mass",
+      "with": [
+        "Write $N=\\#\\tubes$, $J=\\#\\tubes_\\theta$, $u=|T|$ and $M=\\mu_{\\operatorname{fine}}\\mu_{\\operatorname{medium}}$. Keep the full coarse family, allowing empty shadings. The fine incidences have multiplicity $O(M)$ within a parent and total mass $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}Nu$. In each parent use $O(\\theta^{-1})$ grid cells of diameter $\\theta$, keeping those of incidence mass at least $s=c_0\\delta^{C\\eps_1}Nu\\theta/J$. Large $C$ and small $c_0$ ensure half the mass survives. Endpoint comparison bounds cover degree by $O(\\CKT(\\tubes_\\theta))$. Balance gives cell capacity $\\lessapprox_\\delta\\delta^{-O(\\eps_3)}\\theta uN/J$, using $O(\\theta u)$ per tube. Thus $\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_3)}J/\\theta$ cells survive.",
+        "Shade each parent within distance $O(\\theta)$ of its surviving cells. Each occupied cell supplies volume $\\gtrsim\\theta^3$ there with bounded overlap. Every coarse shaded point sees fine mass $\\gtrsim s/M$ in an $O(\\theta)$ ball. Fubini therefore bounds the fine union below by the coarse union times $s/(\\theta^3 M)$.",
+        "After fixed contraction, convex tests count the associated $Z$ of volume $\\gtrsim\\delta^{\\eps_3}\\theta^2$ in fixed dilates, giving $\\CKT\\lessapprox_\\delta\\delta^{-\\eps_3}$. Positive slab tests have inverse width $O(|S|)$ and count fine tubes by the two balances and the cover degree, giving $\\FS\\lessapprox_\\delta\\delta^{-O(\\eps_1+\\eps_3)}$. By packing $D\\lesssim1$. Choose $L\\ll\\sigma\\zeta$ and then $\\eps_3\\ll\\eta(L)$ for Lemma \\ref{ambientRelativeVolume}. That lemma at loss $L$, with $\\cF$ from Proposition \\ref{EiffF} gives coarse volume $\\gtrapprox_\\delta\\delta^{L+O(\\eps_1+\\eps_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$. Multiplying the Fubini factor and substituting \\eqref{upperBdMuFine} and \\eqref{upperBdMuMedium} gives the exponent $\\omega-\\sigma\\zeta+L+O(\\eps_1+\\eps_3)$. Take the losses small compared to $\\sigma\\zeta$ to obtain (A)."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "from": "b0701",
+      "to": "b0701",
+      "why": "Propagate local convex tests",
+      "with": [
+        "The first above-factor bound in the sole root gives $\\CKT(\\tubes_{\\rho_1})\\leq\\delta^{-\\eps_1}$ when $J\\geq2$. The later below-factor bounds and Lemma \\ref{KTWSubMultiplicativeTubes} give $\\lesssim_J\\delta^{-J\\eps_1}$ at each level. For $J=1$ use the input bound with $\\eta<\\eps$. Take $2^N\\eps_1<\\eps/2$. The strict mesh exponent and balanced covers then give (B) at small $\\delta$. At bounded-below $\\delta$ an average shading gives (A) with smaller $\\kappa$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "why": "Charge by cap",
+      "with": [
+        "Angular separation gives $O(1)$ caps per parent-point group. Tube packing gives $O(1)$ such groups per active cap, proving (i). If the cover preserves mass fraction $f$, discard groups of multiplicity below $cf\\nu$. These lose $O(cf)$ times the pre-cover mass, so half the covered mass survives for small absolute $c$. In each remaining group the cap bounds give relative broadness with error $O(f^{-1})\\approx_\\delta1$, also after normalization. Delete empty tubes, then dyadically balance whole parent populations by mass. The tripled parents have the same groups."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0614",
+      "to": "b0616",
+      "why": "one ambient fine bound",
+      "with": [
+        "Apply Lemma \\ref{ambientRelativeVolume} with $\\eps_1\\ll\\eta(\\eps_2)$ and $\\cF$ from Proposition \\ref{EiffF} and loss $\\eps_2$ in the normalized fine family, where $D\\lesssim1$ by packing. Divide the fine incidence mass by the union bound, using axiom losses $\\delta^{-O(\\eps_1)}$ and balance $\\lessapprox_\\delta\\#\\tubes_1/\\#\\tubes_\\rho$ for the local count. Substitution of \\eqref{manyTubesRho} gives",
+        "\\begin{equation}\\label{upperBdMuFine}\n\\mu_{\\operatorname{fine}}\\lessapprox_\\delta\\delta^{-2\\eps_3+\\sigma\\zeta}(\\delta/\\rho)^{-\\omega}\\left(\\frac{\\#\\tubes_1}{\\#\\tubes_\\theta}\\frac{\\delta\\rho}{\\theta^2}\\right)^\\sigma.\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "broadnessAcrossScales",
+      "from": "b0363",
+      "to": "b0365",
+      "why": "Test one radius",
+      "with": [
+        "For a radius-$r$ test put $h=\\max(r,\\rho)$. Eligible centers lie in the concentric $2h$ cap, covered by boundedly many $h$-caps, so their fraction is $O(K_1h^{\\boldsymbol\\beta})$. Each contributes fraction at most $K_2(r/h)^{\\boldsymbol\\beta}$ by relative broadness or the full count. Comparable populations allow multiplication, giving fraction $O(K_1K_2r^{\\boldsymbol\\beta})$."
+      ]
+    },
+    {
+      "op": "add",
+      "why": "Use one cap selection for both covering results.",
+      "unit": {
+        "id": "new:common-angular-caps",
+        "label": "findingGoodBroadness",
+        "kind": "lemma",
+        "statement": "Use the spherical or acute-axis angular metric. Fix $\\gamma>0$. For $0<d\\leq1$ and each dyadic radius $r\\in[d,1]$, including the endpoints, fix a maximal $r/10$-separated angular net. Any finite direction set $\\mathcal V$ has disjoint subsets in net caps that retain a constant fraction of $\\mathcal V$. Every selected $r$-cap has $\\gtrsim r^{\\gamma}\\#\\mathcal V$ selected directions broad with error $O_\\gamma(1)$ at radii $[d,r]$ relative to that cap. The centers of selected caps of equal radius $r$ are $900r$-separated.",
+        "proof": [
+          "Among remaining directions maximize $r^{-\\gamma}$ times a net cap's count. Keep that cap and delete directions within $1000r$, continuing until half the input is deleted. The deleted region is covered by $O(1)$ net caps of radius $r$, so the maximizing cap keeps a fixed fraction. Radius-one testing gives count $\\gtrsim r^\\gamma\\#\\mathcal V$ while half remain. Cover any test cap at $s\\in[d,r]$ by $O(1)$ net caps at comparable radius to get relative broadness by maximality. Later caps of equal radius reach outside the deleted region, giving center separation at least $999r$."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "afb6955f9527f163e",
+      "to": "afb6955f9527f163e",
+      "why": "Share the pointwise angular selection.",
+      "with": [
+        "At each point keep one tube per direction by packing, and apply Lemma \\ref{findingGoodBroadness} at $d=\\delta$ and $\\gamma=\\boldsymbol\\beta$ to its direction set."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "new:centered-broad-cover",
+      "from": "a2896c30ce0dd1494",
+      "to": "a2896c30ce0dd1494",
+      "why": "Share the pointwise angular selection.",
+      "with": [
+        "At each point keep one tube per unoriented direction by packing and apply Lemma \\ref{findingGoodBroadness} at $d=\\delta$, keeping all radii."
+      ]
+    }
+  ],
+  "sources": []
 }
