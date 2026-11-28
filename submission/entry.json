@@ -1,4 +1,101 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Assigned anchors and grain census",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "afb6955f9527f163e",
+      "to": "afb6955f9527f163e",
+      "why": "Shared caps",
+      "with": [
+        "At each point keep one tube per direction by packing, and apply Lemma \\ref{findingGoodBroadness} at $d=\\delta$ and $\\gamma=\\boldsymbol\\beta$ to its direction set."
+      ]
+    },
+    {
+      "op": "add",
+      "why": "Angular extraction",
+      "unit": {
+        "id": "new:common-angular-caps",
+        "label": "findingGoodBroadness",
+        "kind": "lemma",
+        "statement": "Use the spherical or acute-axis angular metric. Fix $\\gamma>0$. For $0<d\\leq1$ and each dyadic radius $r\\in[d,1]$, including the endpoints, fix a maximal $r/10$-separated angular net. Any finite direction set $\\mathcal V$ has disjoint subsets in net caps that retain a constant fraction of $\\mathcal V$. Every selected $r$-cap has $\\gtrsim r^{\\gamma}\\#\\mathcal V$ selected directions broad with error $O_\\gamma(1)$ at radii $[d,r]$ relative to that cap. The centers of selected caps of equal radius $r$ are $900r$-separated.",
+        "proof": [
+          "Among remaining directions maximize $r^{-\\gamma}$ times a net cap's count. Keep that cap and delete directions within $1000r$, continuing until half the input is deleted. The deleted region is covered by $O(1)$ net caps of radius $r$, so the maximizing cap keeps a fixed fraction. Radius-one testing gives count $\\gtrsim r^\\gamma\\#\\mathcal V$ while half remain. Cover any test cap at $s\\in[d,r]$ by $O(1)$ net caps at comparable radius to get relative broadness by maximality. Later caps of equal radius reach outside the deleted region, giving center separation at least $999r$."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "why": "Cap charge",
+      "with": [
+        "Angular separation gives $O(1)$ caps per parent-point group. Tube packing gives $O(1)$ such groups per active cap, proving (i). If the cover preserves mass fraction $f$, discard groups of multiplicity below $cf\\nu$. These lose $O(cf)$ times the pre-cover mass, so half the covered mass survives for small absolute $c$. In each remaining group the cap bounds give relative broadness with error $O(f^{-1})\\approx_\\delta1$, also after normalization. Delete empty tubes, then dyadically balance whole parent populations by mass. The tripled parents have the same groups."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "aa4119db2ffb4b173",
+      "to": "aa4119db2ffb4b173",
+      "why": "Local exits",
+      "with": [
+        "Meeting $Y(G_i)$ now certifies an exiting incidence. The other segments miss $G_i$ by $Ar$ separation, so $Y_2(T)\\cap G_i\\subset Y(G_i)$. Half-volume overlap bounds the normal angle by $O(\\delta/r)$ by intersecting the two thickness strips. Conflicting neighbors therefore lie in a fixed dilate, and disjoint dense shadings give degree $O(\\delta^{-\\eps_2})$. Retain one color and its incidences by mass."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "b0753",
+      "to": "b0753",
+      "why": "Local incidences",
+      "with": [
+        "Pigeonhole $\\mu_i$ by retained local incidence mass, keeping one dyadic class $I_1'\\subset I_1$ with $\\mu_i\\sim\\mu'$. Put $\\mathcal G=\\{G_i:i\\in I_1'\\}$ with its index labels, and set $Y_1(G_i)=Y(G_i)=\\bigcup_{T\\in\\tubes^{(i)\\prime}}Y^{(i)\\prime}(T)$, and shade each $T$ by the union $Y_2(T)$ of its selected local subshadings. The mass bound in Step 2 and dyadic selection give $\\gtrapprox_\\delta\\delta^{\\eps_1+\\eps_2}$ of the input mass, at multiplicity comparable to $\\mu'$ since the parts $E_i$ are disjoint."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0489",
+      "to": "b0491",
+      "why": "New radius",
+      "with": [
+        "Choose the mesh radius $\\tau_i\\le\\tilde\\rho\\le\\delta^{-\\eps_1}\\tau_i$. An old $\\tau_i$ parent sharing a fine tube with a new parent $R$ lies in $N_{100\\tilde\\rho}(R)$ by endpoint comparison. Thus at each point of the $Y_5$ union in $R$, some such old parent supplies $\\gtrsim\\mu_i$ incidences from $Y_1$ inside that enlargement. No original fine tube is in two such enlargements by Step 6. Disjointness of the $Y_5$ grain shadings in each parent therefore gives $\\sum_P|Y_5(P)|\\lesssim\\mu_i^{-1}\\sum_T|Y_1(T)|$.",
+        "Step 6 gives density $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ on $\\mathcal P_4$, and the coarse refinement to $Y_5$ has mass fraction $\\gtrapprox_\\delta\\delta^{\\eps_2}$. Hence $\\sum_{P\\in\\mathcal P_6}|P|\\lessapprox_\\delta\\delta^{-4\\eta-4\\eps_1-\\eps_2}\\mu_i^{-1}\\sum_T|Y_1(T)|$. At any point in $R$, contributing old parents have phase distance $O(\\tilde\\rho)$ from $R$. Packing directions and midpoints at scale $\\tau_i$ gives $O(\\delta^{-5\\eps_1})$ such parents, each contributing $O(\\mu_i)$ fine incidences. Thus $\\mu\\lesssim\\delta^{-5\\eps_1}\\mu_i$. The disjoint $Y_6$ union has mass $\\gtrapprox_\\delta\\delta^{\\eps_2+5\\eps_1}\\mu_i^{-1}\\sum_T|Y_1(T)|$ by the two fine refinements and Step 4. Their quotient gives density $\\gtrapprox_\\delta\\delta^{4\\eta+9\\eps_1+2\\eps_2}\\ge\\delta^\\eps$, completing (C)."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0480",
+      "to": "b0480",
+      "why": "Grain volume",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "inflateTubesToSlabsLem",
+      "from": "b0249",
+      "to": "b0250",
+      "with": [
+        "Write $U=\\bigcup_TY(T)$, $n=\\#\\tubes$ and $u=|T|$. If $b>4$, replace each anchor's middle interval by the width-four interval centered at the origin in that coordinate. This keeps its tube and $U$-intersection. Since $|U\\cap S|\\lesssim\\delta$, density gives $b\\lesssim\\delta^{-\\eta}$. Thus replacing $b$ by $b_0=\\min(b,4)$ costs $\\delta^{O(\\eta)}$. Rename $b_0$ as $b$ and put $w\\sim\\delta b$.",
+        "Take a maximal essentially distinct set of anchors. Lemma \\ref{ellipsoidLem} in the three coordinate strips puts each discarded anchor in a fixed dilate of a representative, to which we assign its tube. The dilates have bounded conflict degree: half-volume overlap puts the original representatives in a bounded region in one representative's box coordinates, with comparable volume, so a fixed vertex grid bounds their essentially distinct count. Keep a color and a dyadic assigned population $k$ by assigned mass, leaving $Jk\\gtrapprox_\\delta n$ for $J$ retained dilates.",
+        "Shade the dilates by $U$ and contract into the central half-ball. Counting disjoint assignments gives $M=\\CKT\\lesssim mw/(ku)$ and $L=\\FS\\lessapprox_\\delta\\ell$. For a positive slab test its capped width is comparable to its volume since it meets the half-ball, and that width also controls its inverse test. The neighborhood convex count gives $D\\lesssim\\sqrt M$, since $|N_r(P)|\\ge|P|$. For $\\sigma>0$, Proposition \\ref{EiffF} gives $\\cF(\\sigma,\\omega)$, which at loss $\\eps/4$ bounds the shaded union below by $\\gtrapprox_\\delta\\delta^{\\eps/4}b^\\omega L^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}M^{\\sigma-1}$. Substitute the bounds on $M,L,Jk$ and undo the contraction to get \\eqref{betterBoundPlanks} for small $\\eta$.",
+        "For $\\sigma=0$, $m\\le n\\lesssim\\delta^{-4}$ and $\\ell\\gtrsim1$ give $m^{-3/2}\\ell n\\sqrt u\\gtrsim\\delta^3$, so $\\cE(0,\\omega)$ implies $\\cE(s,\\omega+3s)$ for $0<s\\le2/3$. Run the positive argument with loss $\\eps/2$. A slab counting a tube has width at least $\\delta$ and contains the midpoint of a unit segment inside the ball, so its volume is $\\gtrsim\\delta$. Thus $\\ell\\lesssim\\delta^{-1}$, and $nu\\lesssim\\delta^{-2}$, $w\\gtrsim\\delta^2$, $m\\gtrsim1$, and $b\\ge\\delta$. The extra factors cost at most $\\delta^{7s}$, absorbed by choosing $7s<\\eps/2$. Bounded-below $\\delta$ follows from one anchor and packing."
+      ],
+      "why": "Assigned anchors and direct endpoint comparison."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0497",
+      "why": "Test one angular cap per dominant plane.",
+      "with": [
+        "Consider\n\\begin{equation}\\label{nuGeqDeltaEps2}\n\\nu\\ge\\delta^{-\\eps_2}.\n\\end{equation}\nFor small $\\delta$ put $g=\\tilde a/(\\tilde\\rho\\tilde c)$. In parent coordinates their sides are comparable to $g\\tilde c,\\tilde c,\\tilde c$ by the $O(\\tilde\\rho)$ inclination. At a point, normals in a cap of radius $h\\ge g$ occupy $O((h/g)^2)$ cells of radius $g$. In each cell the grains through the point lie in one comparable box, and a fixed vertex grid bounds their essentially distinct count. Thus a cap of radius $c_0\\sqrt\\nu g$, with small absolute $c_0$, cannot contain all the active normals. Taking it centered at any active grain gives a partner making angle $\\gtrsim\\sqrt\\nu g$."
+      ]
+    }
+  ],
+  "sources": []
 }
