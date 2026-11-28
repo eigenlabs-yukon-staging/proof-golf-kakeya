@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 82-page state is shortened to 76 pages by the previous planar and widening methods and a direct cube-density comparison in the equivalence proof.
