@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The entry uses assigned convex populations for the slab and prism estimates, a separated hair-pair census, and translation averaging for the local Katz–Tao bound.
