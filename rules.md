@@ -78,7 +78,7 @@ The standard is that of a referee: each step is either written out or is routine
 Entries build on one another, and only the change is reviewed.
 
 - The paper as published has state hash `994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c`. An entry whose gate reports this value as `parent_state_sha256` builds on the paper and cites nothing.
-- Any other entry must cite its parent in the manifest (`prior_results`, exactly one). The parent must be an accepted entry of this challenge, id `ASSIGNED-AT-CREATION`, and the line `KAKEYA-STATE <hash> DEPTH <d> LINES <n> PAGES <p>` in the parent's claim must carry the same hash as the gate's `parent_state_sha256`. A parent from another challenge, an unavailable parent, or a hash that differs rejects the entry.
+- Any other entry must cite its parent in the manifest (`prior_results`, exactly one). The parent must be an accepted entry of this challenge, id `d7877d75-295b-4b89-ab28-646803dd5aff`, and the line `KAKEYA-STATE <hash> DEPTH <d> LINES <n> PAGES <p>` in the parent's claim must carry the same hash as the gate's `parent_state_sha256`. A parent from another challenge, an unavailable parent, or a hash that differs rejects the entry.
 - Every manifest has exactly one claim, and its `KAKEYA-STATE` line must equal the gate's `state_sha256`, `depth`, `lines` and `pages`. `tools/pack.py` writes it.
 - Promotion is automatic: an accepted entry with fewer pages than the record becomes the record.
 
