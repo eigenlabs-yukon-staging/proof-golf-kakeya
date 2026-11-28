@@ -1,4 +1,64 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Normalize the sticky tree by locally thinned translations",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "katzTaoEveryScaleStickyKakeyaThm",
+      "from": "b0632",
+      "to": "b0634",
+      "with": [
+        "Choose $\\eps_0>0$ smaller than $\\eps/4$ and half the error exponent in Theorem \\ref{WZThm52} with loss $\\eps/2$. Apply Proposition \\ref{factorizationProp} with loss $\\eps_0$ to the subfamily whose shadings have density at least $\\delta^\\eta/2$, which has size at least $\\delta^\\eta\\#\\tubes/2$. Transport its shadings to the output tubes by the indicated translations and homothety. Their density is $\\gtrsim\\delta^\\eta$. For sufficiently small $\\eta$ and $\\delta$, Theorem \\ref{WZThm52} gives union volume $\\gtrsim\\delta^{\\eps/2}$. Undo the homothety and divide by the number of translations. This gives \\eqref{katzTaoEveryScaleStickyKakeyaIneq} since $\\eps_0<\\eps/4$. Bounded $\\delta^{-1}$ follows by using a shading of at least average density and decreasing the constant."
+      ],
+      "why": "Use the revised factorization conclusion, in which the constructed tubes and transported shadings already fit in the unit ball."
+    },
+    {
+      "op": "remove",
+      "unit": "factorizationProp",
+      "why": "Replace the exact rigid-copy statement by the quantitative translated-copy output used by the sticky theorem."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodRotationManyFamilies",
+      "why": "Strengthen the translation estimate by dropping unused regularity and taking smaller translations for nesting."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:local-translation-averaging",
+        "kind": "lemma",
+        "label": "findingGoodRotationManyFamilies",
+        "statement": "For all $\\eps>0$, there exists $K_\\eps\\geq 1$ so that the following holds for all $0<\\delta\\leq\\rho\\leq 1$. Let $K,M\\geq 1$ and let $\\tubes_1,\\ldots,\\tubes_K$ be sets of $\\delta$ tubes in $B(0,4)\\subset\\RR^3$, each of cardinality at most $M$. Suppose that each set $\\tubes_j$ is contained in a $\\rho$ tube.\nThen there exists a set of rigid transformations $\\mathcal{A}\\subset\\mathfrak{A}_{\\rho/4}$ consisting of translations, with $\\#\\mathcal{A} = \\big\\lceil \\frac{\\rho^2}{M \\delta^2}\\big\\rceil$, so that\n\\begin{equation}\\label{favorableCKTBd}\n\\CKT\\Big(\\bigsqcup_{A\\in\\mathcal{A}} A(\\tubes_j)\\Big) \\leq K_\\eps\\delta^{-\\eps}(\\log(2+K))\\CKT(\\tubes_j),\\quad j = 1,\\ldots,K.\n\\end{equation}",
+        "proof": [
+          "Let $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$ and independently sample $N$ translations uniformly in $B(0,\\rho/4)$. They are almost surely distinct. If $N=1$ the identity already suffices. Otherwise $NM\\lesssim\\rho^2/\\delta^2$.",
+          "Use test parallelepipeds given by three strip intervals with unit normals forming a matrix whose singular values are comparable to one. If the three interval lengths are $a\\leq b\\leq c$ and a test can contain a tube, then its volume is comparable to $abc$ and $c\\gtrsim1$. Put $H=\\CKT(\\tubes_j)|Q|/|T|$ for such a test $Q$ and a nonempty family. A single translate contributes between zero and $H$. Its expected count is $O(Mab/\\rho^2)$ because for each tube the two narrow strip coordinates of its translated midpoint must be in intervals of lengths $a,b$, and the joint density of these translation coordinates is $O(\\rho^{-2})$. The total mean is $O(H)$, and the total variance is $O(H^2)$ since the square of each count is at most $H$ times that count. Bernstein's inequality for independent bounded variables gives probability at most $\\exp(-c_1 L)$ that the total exceeds $LH$ for $L$ larger than an absolute constant.",
+          "All relevant tests are contained in a fixed ball after intersecting arbitrary convex tests with the ball containing the translated tubes. An outer John box encloses the intersection with comparable volume and each side at least $2\\delta$. Approximate its three normals independently by a $\\delta$-net on the sphere and round the three support intervals outwards to a $\\delta$-grid, allowing $O(\\delta)$ for the normal errors on the fixed ball. The resulting parallelepiped still encloses the intersected test, its volume increases by at most a fixed factor, and its normals are uniformly well conditioned. There are only $\\delta^{-O(1)}$ such tests. Taking $L=C(1+\\log(1/\\delta)+\\log(2+K))$ and using the union bound over the tests and nonempty families gives a choice satisfying every test. Enclosing each convex body by one of these parallelepipeds proves \\eqref{favorableCKTBd}, because $1+\\log(1/\\delta)\\lesssim_\\eps\\delta^{-\\eps}$."
+        ]
+      },
+      "why": "Bound translates uniformly for arbitrary child families at a scale, with displacement at most a quarter parent radius."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "The earlier spatial-grid proof applies Wongkew's theorem directly to a local ball, so its separate grain-volume corollary is unused."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:locally-thinned-factorization",
+        "kind": "proposition",
+        "label": "factorizationProp",
+        "statement": "For every $\\eps>0$ there are $\\eta,K>0$ such that the following holds. Suppose that a nonempty collection $\\tubes$ of $\\delta$ tubes satisfies the Katz--Tao Convex Wolff axioms at every scale with error $\\delta^{-\\eta}$, and let $\\tubes_*\\subset\\tubes$ have size at least $\\frac12\\delta^\\eta\\#\\tubes$. There are at most $K\\delta^{-\\eps}/((\\#\\tubes)|T|)$ translations and a nonempty collection of $\\delta/10$ tubes in the unit ball satisfying the Frostman Convex Wolff axioms at every scale with error $K\\delta^{-\\eps}$. Each output tube contains the image under the homothety of ratio $1/10$ about the origin of one of the translated tubes from $\\tubes_*$.",
+        "proof": [
+          "Choose $J$ with $2/J<\\eps/2$. Write $\\eta_0$ for the input exponent and put $\\eta=6\\eta_0$, with $\\eta_0$ sufficiently small depending on $\\eps,J$. The fine collection has $\\CKT(\\tubes)\\lesssim\\delta^{-5\\eta_0}\\leq\\delta^{-\\eta}$ for small $\\delta$. Indeed the cover given at $\\delta$ has radius at most $\\delta^{1-\\eta_0}$. Each parent contains $O((\\rho/\\delta)^4)$ essentially distinct fine tubes by packing two angle and two transverse position coordinates at mesh $c\\delta$, with a bounded number of longitudinal intervals. Its local Katz--Tao constant is at most this population. Lemma \\ref{KTWSubMultiplicativeTubes} gives the stated bound.",
+          "Use the given covers at scales $\\delta^{j/J}$, $1\\leq j<J$, and write $\\rho_j$ for their actual radii. Put $\\rho_0=1$, $\\rho_J=\\delta$, with a unit tube containing the unit ball as sole root and the input tubes as leaves. The ratios $\\rho_j/\\rho_{j-1}$ tend to zero for $\\eta<1/(2J)$, and their reciprocals are at most $\\delta^{-2/J}$.",
+          "Keep only leaves in $\\tubes_*$. At each intermediate depth color the old tubes so that within a color their $10\\rho_j$ neighborhoods intersect pairwise in diameter less than $1/2$. A longer intersection forces the axes' transverse offsets and angles to be $O(\\rho_j)$ apart. All neighbors therefore lie in one convex box of volume $O(\\rho_j^2)$, giving degree $O(\\delta^{-\\eta})$ by the old cover's Katz--Tao bound. Choose one color at each depth to preserve a fraction $\\gtrsim\\delta^\\eta$ of the remaining leaves. A child and parent sharing a retained leaf have the child inside the parent's $O(\\rho_j)$ neighborhood, since the child's unit axis is within $O(\\rho_j)$ of the common fine axis, including endpoints. The conflict coloring makes this parent unique. This gives a rooted tree of original tubes. Starting from the bottom, retain at each depth a dyadic class of child counts preserving at least a reciprocal logarithmic fraction of the remaining leaves. Each surviving parent at level $j-1$ has branching comparable to $k_j$, with $\\prod_j k_j\\gtrapprox_\\delta\\delta^{J\\eta}\\#\\tubes$. The original Katz--Tao bounds applied to the enlarged parents give $k_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "Apply Lemma \\ref{findingGoodRotationManyFamilies} simultaneously to the child families of each level. Each fits in a tube of radius $R_j\\sim\\rho_{j-1}$, with $R_1=1$ and $R_j\\leq 2\\rho_{j-1}$ otherwise. Take $M_j$ to be the largest branching at that level. The lemma gives a common set of $A_j=\\lceil R_j^2/(M_j\\rho_j^2)\\rceil$ translations of length at most $R_j/4$. Within each original parent the translated multiset has $\\sim A_jk_j$ children and Katz--Tao constant at most $\\delta^{-2\\eta}$ times a subpower factor, since there are polynomially many parents and the loss in the lemma is $\\eta$. For each translated tube define its image to have the same unit direction and length, midpoint divided by $10$, and radius $\\delta/10$ at the leaves or $C_0\\rho_j$ otherwise, for a sufficiently large fixed $C_0$. Thin each multiset greedily so these images have pairwise intersections of diameter less than $1/2$. A larger intersection requires the original axes and transverse offsets to be $O(\\rho_j)$ apart because the midpoint change is a fixed homothety and the directions are preserved. Thus all neighbors of a child lie in one test box of volume $O(\\rho_j^2)$ and each choice deletes at most $\\lessapprox_\\delta \\delta^{-2\\eta}$ children. The remaining branching lies between $\\gtrapprox_\\delta \\delta^{2\\eta}(\\rho_{j-1}/\\rho_j)^2$ and $\\lessapprox_\\delta\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "For each retained translated child use the preselected descendants of its original tube with the accumulated shifts. Take the images just defined at every level. The original nesting gives transverse offsets and angles $O(\\rho_{j-1})$ and longitudinal endpoint displacement $O(\\rho_{j-1})$ between a parent and child after the added shift. Dividing midpoints by $10$ and keeping both unit lengths preserve these bounds. The child image therefore fits in the parent image for large $C_0$, using $\\rho_j/\\rho_{j-1}=o(1)$. All shifts have total length less than one. Thus the images lie in the unit ball for small $\\delta$, and the root may be taken to be a single unit tube covering that ball. Within siblings the images meet pairwise in diameter less than $1/2$, a property preserved by the common accumulated translation divided by $10$. Across branches it follows by containment in the separated ancestors. This makes each level a partitioning cover and the leaves essentially distinct.",
+          "If a convex test body contains an image, its tenfold dilate about the origin contains the original translated tube, because the image contains the contracted original tube. The local Katz--Tao bounds therefore transfer with absolute factors. From level one down, Lemma \\ref{KTWSubMultiplicativeTubes} bounds the global constant of the leaves by $\\lessapprox_\\delta\\delta^{-2J\\eta}$. Every parent has at least $\\gtrapprox_\\delta\\delta^{2J\\eta}(\\rho_j/\\delta)^2$ leaf descendants, and their counts differ by at most $\\lessapprox_\\delta\\delta^{-3J\\eta}$. Dividing the global Katz--Tao bound by the minimum volume-normalized population gives the local Frostman convex bounds with error $\\lessapprox_\\delta\\delta^{-4J\\eta}$, including at the root. Consecutive image radii differ by at most a constant times $\\delta^{-2/J}$.",
+          "All output tubes contain the fixed contraction of their shifted originals in $\\tubes_*$. The total number of translations is at most $\\prod_j A_j$. The bound on $k_j$ gives $A_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2/k_j$, so their product is $\\lessapprox_\\delta\\delta^{-2J\\eta}/((\\#\\tubes)|T|)$. The previous descendant and mesh bounds prove the stated every-scale property when $\\eta_0$ is sufficiently small. For $\\delta$ bounded below, use the identity and the contracted and extended image of a single tube of $\\tubes_*$, enlarging $K$ by a constant depending on the lower bound."
+        ]
+      },
+      "why": "Thin the translated siblings independently, yielding quantitative descendant populations directly instead of global pruning and deduplication."
+    }
+  ]
 }

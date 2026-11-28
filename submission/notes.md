@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 77-page proof is shortened with a locally thinned translation tree and a factorization statement tailored to the sticky-case volume estimate.
