@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry combines a common slab overlap estimate, a direct angular cap count, and a bounded-depth slab factoring proof with random isolation. It builds on the accepted 84-page convex-factoring state.
