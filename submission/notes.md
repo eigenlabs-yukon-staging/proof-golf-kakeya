@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 82-page proof is shortened to 81 pages by an integrated count of hairbrush incidences and an integrated angular cap bound for prism flatness.
