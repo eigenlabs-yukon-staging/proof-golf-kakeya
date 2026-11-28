@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry adds the accepted appendix, bootstrap, prism, and volume changes to the shallower mesh and sticky proof state.
