@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The entry uses local projected prism estimates, one cube census for broad grains, and a transverse overlap sum. It retains the paper's long-grain assembly and flat-factor application.
