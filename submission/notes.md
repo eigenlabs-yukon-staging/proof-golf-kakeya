@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Apply the local volume and tube slab bounds with an explicit bounded rectangular factor at their use.
