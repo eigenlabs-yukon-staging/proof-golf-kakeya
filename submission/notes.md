@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This stage uses a shared prism density product and the ambient relative-radius estimate. Both partitioning covers are proved at their refined-induction application.
