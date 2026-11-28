@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry consolidates the previously accepted translation, convex factoring and slab estimates directly onto the published proof.
