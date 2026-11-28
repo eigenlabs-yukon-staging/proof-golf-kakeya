@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Shared prism estimates and angular incidence selection
+
+Apply the accepted prism and angular reductions to the phase-separated proof branch and remove the unused rotation corollary.
