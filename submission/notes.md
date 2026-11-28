@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use an exponent-controlled cover of centered proxies and retain the full-length fine-tube covering step.
