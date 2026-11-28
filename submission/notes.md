@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Shared prism volume estimates and direct angular counts
+
+Use one prism volume product for the aspect-ratio estimates and select angular caps directly on the pointwise shaded incidences.
