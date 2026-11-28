@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Partition nested slab assignments, combine their tests directly, and prove one common angular selection.
