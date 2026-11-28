@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Three-dimensional assigned convex factoring, a post-disjoint long-grain census, and the diameter premise at the slab transitivity application.
