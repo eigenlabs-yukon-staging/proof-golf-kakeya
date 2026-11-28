@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry uses one integrated counting bound for slab intersections and a direct product bound for angular caps across scales. It builds on the accepted 84-page convex-factoring state. See packet.md for the complete proof changes.

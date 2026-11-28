@@ -1,4 +1,71 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Integrated slab overlap and direct projection estimates",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:integrated-slab-overlap",
+        "kind": "lemma",
+        "label": "integratedSlabOverlap",
+        "statement": "Let $H$ be a hyperplane in $\\RR^n$, let $s>0$, and let $\\mathcal V$ be a finite family of bounded convex bodies of positive volume with nonnegative weights $w_V$ and coefficients $a_V\\in[0,1]$. Assume $a_V\\geq t>0$ implies $V\\subset N_{C s/t}(H)$ for some fixed $C\\geq1$. Suppose that $\\sum_{V\\subset N_u(H)}w_V\\leq D u$ for every $u\\geq s$, for some $D\\geq0$, and write $M=\\sum_V w_V$. Then\n\\[\n\\sum_{V\\in\\mathcal V}w_Va_V\\lesssim_C Ds\\big(1+\\log_+(M/(Ds))\\big),\n\\]\nwhere $\\log_+(x)=\\max(0,\\log x)$ for $x>0$. The sum is zero when $M=0$.",
+        "proof": [
+          "For $0<t\\leq1$ the total weight of the members with $a_V\\geq t$ is at most $\\min(M,CDs/t)$. The weighted sum in the claim is the integral of this weight over $0<t<1$. Split the integral at $\\min(1,Ds/M)$ when $M>0$ and $D>0$. This proves the bound, and $D=0$ forces $M=0$ since the family is finite and bounded."
+        ]
+      },
+      "why": "Integrate one weighted overlap tail; the same estimate serves both slab transitivity and the C\u00f3rdoba bound."
+    },
+    {
+      "op": "patch",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "from": "b0124",
+      "to": "b0131",
+      "with": [
+        "Apply $\\phi_W$ and write the resulting families as $\\mathcal U,\\mathcal V$ within the unit ball. The local constants inside each $V$ change at most by an absolute dimensional factor: normalizing an affine image of a convex body by its outer ellipsoid agrees with the original normalization up to an orthogonal transformation. Set $F=\\sup_V\\FS(\\mathcal U^V)$ and $G=\\FS(\\mathcal V)$.",
+        "Let $I=N_s(H)$ and $S=I\\cap B(0,1)$ contain a member of $\\mathcal U$. We may take $s\\leq 2$ by replacing the interval on the normal axis by its intersection with $[-1,1]$. Then $|S|\\gtrsim_n s$. Indeed two points of $S$ at distance at least $1/200$ have a midpoint of norm at most $1-c$ for an absolute $c>0$. A ball of radius $c$ about that midpoint lies in $B(0,1)$, and at least a one-sided length $\\min(s,c/2)$ of its normal coordinates lies in $I$, where its cross-sectional areas are bounded below by a dimensional constant. Also $s\\gtrsim_n |U|$ since $S$ contains $U$.",
+        "For each $V$ that meets $I$, let $d_V$ be its width in the unit normal direction to $H$ and put $a_V=\\min(1,s/d_V)$; set $a_V=0$ otherwise. In the normalization of $V$, the image strip has half-width $s/|L_V^{\\mathsf T}e|$, where $e$ is the unit normal and $L_V$ is the linear part of $\\phi_V^{-1}$. Since the normalized $V$ lies in the unit ball, $d_V\\leq 2|L_V^{\\mathsf T}e|$. The normalized strip intersected with the unit ball therefore has volume $\\lesssim_n a_V$. The number of members of $\\mathcal U$ contained in $V\\cap I$ is thus $\\lesssim_n F a_V K\\#\\mathcal U/\\#\\mathcal V$.",
+        "If $a_V\\geq t>0$, then $V$ meets $I$ and has width at most $s/t$, so $V\\subset N_{2s/t}(H)$. The Frostman axiom for $\\mathcal V$ bounds the number contained in $N_u(H)$ by $\\lesssim_n Gu\\#\\mathcal V$. Apply Lemma \\ref{integratedSlabOverlap} with all weights one to sum the coefficients. Since $G\\geq |B(0,1)|^{-1}$ and $s\\gtrsim_n|U|$, the resulting sum is $\\lesssim_n Gs\\#\\mathcal V\\log(2+|U|^{-1})$. Summing the local tube counts over $V$ covers every $U$ contained in $S$. Using $s\\lesssim_n |S|$ proves \\eqref{boundFSCalUW}."
+      ],
+      "why": "Direct overlap integration concentrates the transitivity proof on the one needed weighted average."
+    },
+    {
+      "op": "patch",
+      "unit": "KTWSubMultiplicativeTubes",
+      "from": "b0134",
+      "to": "b0135",
+      "with": [
+        "Write $m=\\CKT(\\tubes_\\rho)$ and $k=\\sup_{T_\\rho}\\CKT(\\tubes^{T_\\rho})$. Test on a bounded convex set containing a $\\delta$-tube. By the enclosing John ellipsoid and its bounding box we can enlarge it to a box $Q$ of comparable volume and side lengths $a\\leq b\\leq c$, where $c\\geq 1/\\sqrt3$. Bounded tests suffice by intersecting an arbitrary set with balls of increasing radius.",
+        "If $T_\\rho$ contains a $\\delta$-tube with unit axis $I\\subset Q$, its own unit axis $J$ lies in $N_{3\\rho}(I)$. Indeed the endpoints of $I$ are within $\\rho$ of points of $J$ whose mutual distance is at least $1-2\\rho$. The segment between those points lies within $\\rho$ of $I$ by convexity, and the two unused ends of $J$ have total length at most $2\\rho$. Thus $T_\\rho$ lies in $N_{4\\rho}(Q)$, and the Katz--Tao bound on the covering family counts at most $\\lesssim m(a+\\rho)(b+\\rho)c/\\rho^2$ such parents.",
+        "Every parent has $|T_\\rho\\cap Q|\\lesssim \\min(a,\\rho)\\min(b,\\rho)$. When $b\\leq\\rho$ this follows by integration over the two shorter coordinates of $Q$, since $T_\\rho$ has bounded diameter. When $a\\leq\\rho<b$, slice along the shortest coordinate: the projection of $T_\\rho$ onto the other two coordinates has area $O(\\rho)$ because it is the $\\rho$-neighborhood of a segment of length at most one. When $a>\\rho$ use $|T_\\rho|\\lesssim\\rho^2$. The Katz--Tao axiom inside a parent is affine invariant, so its contribution to the tube count is at most $k|T_\\rho\\cap Q|/|T|$. Multiplying by the parent count gives $\\lesssim kmabc/|T|$, since $(u+\\rho)\\min(u,\\rho)\\leq 2u\\rho$. Every tube in $Q$ is counted at least once, proving \\eqref{CKTTubesBd}."
+      ],
+      "why": "Use direct section and projection bounds on the true tube-box intersection for all three width regimes and obtain cancellation with the volume of the enlarged test box."
+    },
+    {
+      "op": "patch",
+      "unit": "broadnessAcrossScales",
+      "from": "b0363",
+      "to": "b0365",
+      "with": [
+        "Put $\\mathcal V=\\bigsqcup_u\\mathcal V_u$. If a ball of angular radius $r\\geq\\delta$ centered at $v$ meets a child family, its center $u$ is within distance $r+\\rho$ of $v$. By parent broadness and comparability of the child cardinalities, the total child population belonging to such centers is $\\lesssim K_1\\max(r,\\rho)^{\\boldsymbol\\beta}\\#\\mathcal V$. Here the doubled radii are harmless by the triangle inequality and the broadness bound; if the radius exceeds one, the trivial cardinality bound suffices. Within each of those child families, the proportion in the ball is $\\lesssim K_2\\min(1,r/\\rho)^{\\boldsymbol\\beta}$: use the child broadness for $r\\leq\\rho$, and the trivial bound otherwise. Multiplying gives the conclusion because $\\max(r,\\rho)\\min(1,r/\\rho)=r$."
+      ],
+      "why": "Multiply a bound on the total populations of eligible child groups by the maximal within-group proportion, avoiding the intermediate supremum and its separate small-scale count."
+    },
+    {
+      "op": "remove",
+      "unit": "cordobaLem",
+      "why": "Use the integrated overlap lemma and a log loss valid through the unit endpoint."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cordoba-slab-overlap",
+        "kind": "lemma",
+        "label": "cordobaLem",
+        "statement": "Let $0<\\delta\\leq1$ and $\\lambda>0$. Let $\\mathcal S$ be a nonempty collection of convex bodies in $\\RR^n$ comparable to $\\delta\\times 1\\times\\cdots\\times 1$ slabs, allowing repetitions. If $Y$ is a $\\lambda$-dense shading on $\\mathcal S$ and $m=\\CKT(\\mathcal S)$, then\n\\begin{equation}\\label{cordobaEstimate}\n\\Big|\\bigcup_{S\\in\\mathcal S}Y(S)\\Big|\\gtrsim (1+|\\log\\delta|)^{-1}m^{-1}\\lambda^2\\sum_{S\\in\\mathcal S}|S|.\n\\end{equation}",
+        "proof": [
+          "Fix $S$ and enclose it in an infinite slab $I=N_{C\\delta}(H)$ with $C$ fixed by comparability. Restrict to the slabs $V$ meeting $S$, all lying in a fixed ball of radius $O_n(1)$ centered at a point of $S$. Assign weights $w_V=|V|$. The Katz--Tao condition on that ball gives total weight $\\lesssim_n m$, and on its intersection with $N_u(H)$ gives weight $\\lesssim_n mu$ for the slabs contained in $N_u(H)$. By Lemma \\ref{ellipsoidLem}, the coefficients $a_V=|V\\cap I|/|V|$ meet the containment hypothesis of Lemma \\ref{integratedSlabOverlap}. It gives $\\sum_V |S\\cap V|\\lesssim m|S|(1+|\\log\\delta|)$. Sum this bound over $S$ to control the squared $L^2$ norm of $\\sum_S\\chi_{Y(S)}$. Its $L^1$ norm is at least $\\lambda\\sum_S|S|$, so Cauchy--Schwarz on the support gives \\eqref{cordobaEstimate}."
+        ]
+      },
+      "why": "Reuse the overlap integral and bound all slabs meeting one fixed slab by a single bounded Katz--Tao test, including arbitrarily small positive intersections."
+    }
+  ]
 }
