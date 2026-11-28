@@ -1,4 +1,172 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Prism product",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "One prism product"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:aspect-ratio-propositions",
+        "kind": "proposition",
+        "label": "PropALLbPropGen",
+        "statement": "Assume $\\cE(\\sigma,\\omega)$ with $0<\\sigma\\leq 2/3$ and $\\omega>0$. Given $\\eps>0$, take $\\eta>0$ sufficiently small and put $K=\\delta^{-\\eta}$. Let $(\\tubes,Y)_\\delta$ be $K^{-1}$ dense and $\\delta\\leq\\rho\\leq a\\leq b\\leq1$. Let $\\tubes_\\rho$ cover $\\tubes$ and $\\mathcal W$ cover $\\tubes_\\rho$, both $K$-balanced and $K$-almost partitioning. Let $\\mathcal W$ consist of parallelepipeds of John dimensions comparable to $a,b,1$, congruent $a\\times b\\times2$ prisms if $\\rho>\\delta$.\n(A) Suppose that the first cover factors from below for the Frostman slab axioms with error $\\ell^\\prime$, and $\\mathcal W$ factors from above for the Katz--Tao convex axioms and from below for the Frostman convex axioms with error $K$. Then for $m=\\CKT(\\tubes)$ and $\\ell=\\FS(\\tubes)$, we have\n\\begin{equation}\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}(\\#\\tubes)|T|(m^{-3/2}\\ell\\ell^\\prime(\\#\\tubes)|T|^{1/2})^{-\\sigma}.\n\\end{equation}\n(B) Suppose $\\rho=\\delta$, $\\tubes_\\rho=\\tubes$, and $\\mathcal W$ is essentially distinct. Suppose it factors $\\tubes$ above and below for the Frostman convex axioms with error $K$, and each $\\CKT(\\mathcal W[N_b(W)])\\leq K$. Then\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega((\\#\\tubes)^{1/2}|T|)^\\sigma.\n\\end{equation}",
+        "proof": [
+          "At $\\rho=\\delta$ equal-radius containment gives identity, so the local convex Frostman test gives $L_I\\leq K$. Otherwise $\\diam W\\leq\\sqrt6$, and the local intermediate cover has balanced fine populations relative to their union. Lemma \\ref{frostmanSlabTransitiveUnderCovers} gives $L_I\\lessapprox_\\delta K^{O(1)}\\ell'$, since $\\FS(\\tubes_\\rho^W)\\leq K$. Affine invariance and restriction give $M_I\\leq m$. The outer hypotheses give $M_O\\leq K$ and $D\\lesssim K$ by Situation 2 of Remark \\ref{discussionOfDRemark}, and $L_O\\lesssim K^{O(1)}\\ell$ by counting the fine incidences in the inverse strips of coarse slab tests through both covers, using their balance and multiplicity bounds. Use Lemma \\ref{prismDensityTransfer} with loss $\\eps/2$ and the $\\cF$ supplied by Proposition \\ref{EiffF}.",
+          "For (B), use Lemma \\ref{prismDensityTransfer} at the same identity cover. Put $K=\\delta^{-\\eta}$, $N=\\#\\tubes$, $J=\\#\\mathcal W$, $u=|T|$ and $w\\sim|W|$. Then $M_I\\lesssim K^{O(1)}Nu/(Jw)$ and $L_I\\le K$ by the local convex Frostman tests and balance. The outer Frostman convex test gives $M_O\\lesssim KJw$ and $L_O\\lesssim K$. Situation 2 of Remark \\ref{discussionOfDRemark} bounds $D$, and Proposition \\ref{EiffF} supplies $\\cF$. Use loss $\\eps/2$ in the lemma. The product $M_I M_O$ is at most $K^{O(1)}Nu$, and $(Nu)^{3\\sigma/2-1}Nu(N\\sqrt u)^{-\\sigma}=(\\sqrt N\\,u)^\\sigma$. All remaining powers of $K$ fit $\\delta^{\\eps/2}$ for small $\\eta$."
+        ]
+      },
+      "why": "One prism product"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:prism-density-transfer",
+        "kind": "lemma",
+        "label": "prismDensityTransfer",
+        "statement": "Assume $\\cF(\\sigma,\\omega)$, with $0<\\sigma\\leq2/3$ and $\\omega>0$. Given $\\eps>0$ and fixed $C_0\\geq1$, take $\\eta>0$ sufficiently small and put $K=\\delta^{-\\eta}$. Let $(\\tubes,Y)_\\delta$ be $K^{-1}$ dense. Suppose $\\tubes_\\rho$ covers $\\tubes$ and $\\mathcal W$ covers $\\tubes_\\rho$, both $K$-balanced and $K$-almost partitioning, where $\\delta\\leq\\rho\\leq a\\leq b\\leq1$ and $\\mathcal W$ consists of parallelepipeds of John dimensions $a,b,1$ within factors $C_0$, rectangular if $\\rho>\\delta$. Suppose $\\CFC(\\tubes_\\rho^W)\\leq K$ for each $W$. Put $\\mathcal T_W=\\bigcup_{R\\in\\tubes_\\rho[W]}\\tubes[R]$. Let $M_I,L_I$ be uniform upper bounds for $\\CKT(\\mathcal T_W^W),\\FS(\\mathcal T_W^W)$, and $M_O,L_O$ upper bounds for the corresponding constants of the coarse prisms contracted by $1/(100C_0)$ about the origin. If $D(\\mathcal W)\\leq C_0 K^{C_0}$ and either $\\mathcal W$ is essentially distinct or $M_O\\leq C_0 K^{C_0}$, then, with $N=\\#\\tubes$ and $u=|T|$,\n\\[\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim \\delta^{\\omega+\\eps}(b/a)^\\omega\n(M_I M_O)^{3\\sigma/2-1}(L_I L_O)^{-\\sigma}Nu(N\\sqrt{u})^{-\\sigma}.\n\\]",
+        "proof": [
+          "Write $U=\\bigcup_TY(T)$, $J=\\#\\mathcal W$, $w=ab\\sim |W|$, and $n_W=\\#\\mathcal T_W$. If $\\delta$ is bounded below, all populations are bounded and one shading suffices. The two balance bounds and multiplicity at most $K$ per level give $n_W\\sim_{K^{O(1)}}N/J$. Select a dyadic level $\\lambda$ of $a$-ball densities of $U$ by shaded mass, writing $Y_1$ for the restriction. The number of levels is logarithmic after discarding densities below $\\delta^C$: cubes of diameter $a$ meeting those points carry $O(\\delta^C)$ union mass and the tube multiplicity is polynomial. Discard prisms with retained incidence mass below $\\delta^{4\\eta}n_Wu$. Each tube occurs at most $K^2$ times, so the discarded mass is $O(\\delta^{2\\eta}Nu)$; $\\gtrapprox_\\delta K^{-O(1)}J$ prisms remain.",
+          "The local retained union in $W$ has volume $O(\\lambda w)$, counting $a$-cubes and testing each occupied cube by a ball centered at a retained point. Shade $W$ within $2a$ of that union. At each coarse shaded point, $U$ has density $\\gtrsim\\lambda$ in a $3a$-ball; Fubini gives $|U|\\gtrsim\\lambda|\\bigcup_W Y(W)|$ for these shadings. If the prisms are not essentially distinct, join pairs overlapping in more than half the larger volume. The coordinate strips of the John box of $W$ force each neighbor into $CW$, since a convex slice of relative width $t$ contains at most $O(t)$ of its volume. The convex test bounds the degree by $O(M_O)$, so one color retains $\\gtrapprox_\\delta K^{-O(1)}J$ prisms.",
+          "For $\\rho=\\delta$, in affine cube coordinates an $s^2$-strip at a face carries at most $O(Ks\\,n_Wu)$ incidence volume. Tubes of width at most $s$ meeting it lie in the $2s$-strip and are counted by the local Frostman test. Wider tubes spend at most an $O(s)$ fraction of their volume there by convex slicing. Take $s=K^{-10}$ and discard the face strips, preserving the mass threshold up to constants. Remaining points admit internal balls of radius $h\\sim as^2$. For $\\rho>\\delta$ use $h\\sim a$ and clip to the rectangular prism.",
+          "For $R\\in\\tubes_\\rho[W]$ let $U_R$ be its retained child union, with fine incidence mass $I_R$ and count $n_R$. Use $S_R=N_{2a}(R)$ shaded by $W\\cap N_a(U_R)$. Each cube of diameter $h$ contains $O(hu)$ shading per tube, so balls at occupied points give at least $\\gtrsim h^2 I_R/(n_Ru)$ shaded volume, with bounded overlap. Since $|S_R|\\sim a^2$, balance and the mass threshold give multiset density $K^{-O(1)}$.",
+          "In John coordinates of $W$, the sets $S_R$ have volume $\\sim a/b$ and lie in bounded slabs of width $O(a/b)$: take a normal in the two wider coordinate directions perpendicular to the normalized axis. Their John dimensions are therefore comparable to $a/b\\times1\\times1$. A convex test on the multiset counts its intermediate tubes by containment, so $\\CFC(\\tubes_\\rho^W)\\leq K$ gives Katz--Tao constant $\\lesssim K(\\#\\tubes_\\rho[W])(a/b)$. Lemma \\ref{cordobaLem} supplies normalized shaded volume $\\gtrapprox_\\delta K^{-O(1)}$, all within the coarse shading.",
+          "Put $e=\\min(\\eps,1)/4$ and $q=3\\sigma/2-1\\leq0$. With $n=\\#\\mathcal T_W$ and $v\\sim u/w$, use Lemma \\ref{ambientRelativeVolume} with loss $e$ on the normalized fine family, with $D\\lesssim1$ by Situation 3 of Remark \\ref{discussionOfDRemark}. Substitute $M_I,L_I$ by monotonicity to bound $\\lambda$ below by $\\gtrapprox_\\delta\\delta^e(\\delta/a)^\\omega M_I^qL_I^{-\\sigma}n^{1-\\sigma}v^{1-\\sigma/2}$.",
+          "All coarse prisms meet the original ball and are in a fixed enlargement, so the fixed contraction puts them in $B(0,1/2)$. Restriction maintains the convex and $D$ upper bounds, and increases the slab bound by at most the ratio of the original and retained cardinalities. Apply Lemma \\ref{ambientRelativeVolume} with loss $e$ to the contracted coarse family. Thus the coarse union is at least $\\gtrapprox_\\delta\\delta^e b^\\omega M_O^qL_O^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}$. Multiply by the lower bound for $\\lambda$ using the Fubini comparison, $nJ$ comparable to $N$ within $K^{O(1)}$, and $vw\\sim u$. The losses fit $\\delta^\\eps$ for sufficiently small $\\eta$."
+        ]
+      },
+      "why": "One prism product"
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "One prism product"
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "Use the direct construction"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-scale-bootstrap",
+        "kind": "lemma",
+        "label": "positiveScaleBootstrap",
+        "statement": "For every $0<\\sigma\\leq 2/3$, the assertions $\\cD(\\sigma,0)$ and $\\cE(\\sigma,0)$ hold.",
+        "proof": [
+          "Fix $0<\\sigma\\leq2/3$ and write $n=\\#\\tubes$, $m=\\CKT(\\tubes)$. Tubes meeting $T$ at acute angle at most $s\\geq\\delta$ lie in a cylinder of volume $O(s^2)$ and number $O(ms^2/\\delta^2)$. Dyadic angle $s$ contributes overlap $O(\\delta^3/s)$ per pair, including the innermost bin. Summing gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Cauchy--Schwarz gives shaded union $\\gtrsim\\delta^{3+2\\eta}n/m\\gtrsim\\delta^{3+3\\eta}n$. The one-tube slab test gives $n\\delta\\gtrsim\\delta^\\eta$, so $(3+\\sigma)\\eta\\leq\\eps$ proves $\\cD(\\sigma,1)$.",
+          "Let $w$ be the infimum of $\\omega\\in[0,1]$ for which $\\cD(\\sigma,\\omega)$ holds. Then $\\cD(\\sigma,w)$ holds: for each $\\eps>0$ use an exponent within $\\eps/2$ of the infimum and apply its estimate with loss $\\eps/2$. If $w>0$, Proposition \\ref{equivDE} gives $\\cE(\\sigma,w)$, and Proposition \\ref{improvingProp} gives $\\cD(\\sigma,w')$ for some $0\\leq w'<w$, decreasing the positive improvement if necessary. This contradicts the infimum. Thus $\\cD(\\sigma,0)$ and, by Proposition \\ref{equivDE}, $\\cE(\\sigma,0)$ hold for every positive $\\sigma\\leq2/3$."
+        ]
+      },
+      "why": "Improve the rate"
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Apply Lemma \\ref{positiveScaleBootstrap} with $\\sigma=1/2$."
+      ],
+      "why": "Use rate closure"
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0348",
+      "to": "b0348",
+      "why": "Select caps",
+      "with": [
+        "At each point keep one tube per direction, at bounded cost by packing transverse centers at spacing $\\delta$ and longitudinal centers at spacing one. Write $m(x)$ for the remaining count. Fix a maximal $r/10$-separated angular net for each dyadic $r$ between $\\delta$ and one, including the endpoints, and use the radius-$r$ caps about its centers. At each point maximize the remaining count of a net cap times $r^{-\\boldsymbol\\beta}$, retain the directions in that cap, and delete all remaining directions within $1000r$ of its center. Continue while at least half the directions remain. The deleted set is covered by a bounded number of radius-$r$ net caps, so the maximizing property retains a fixed fraction of its count. Radius-one caps show each selected cap has count $\\gtrsim r^{\\boldsymbol\\beta}m(x)$.",
+        "For each selected cap, any test cap of radius $s\\in[\\delta,r]$ is covered by a bounded number of net caps at a radius comparable to $s$. Maximality at the selection step gives count $O((s/r)^{\\boldsymbol\\beta})$ times the retained count, proving broadness of its directions. Use fixed tie orders. Pigeonhole in incidence mass to a common radius $\\rho$ and a common dyadic count level, then retain exactly $\\nu$ directions per selected cap in that level, at constant cost. Within each point the selected caps of that radius were separated by the deletions. Color the global $\\rho$-net by conflicts at distance $300\\rho$ and retain the color of greatest incidence mass. The color has disjoint $100\\rho$ neighborhoods and gives the required set $\\mathcal B$.",
+        "Keep the surviving incidences as $Y_2$. At each point there are $O(\\rho^{-\\boldsymbol\\beta})$ surviving caps, each with $\\nu$ broad directions."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "tubeTricotProp",
+      "from": "b0314",
+      "to": "b0317",
+      "why": "Assigned counts",
+      "with": [
+        "For $R=T_\\rho$ let $F_R$ be its retained fine family. Summing disjoint lower counts \\eqref{lotsOfUinW} of Proposition \\ref{factoringConvexSetsProp} gives $\\CKT(\\mathcal U_R)\\lessapprox_\\delta1$. If $n$ is the balanced original fine count per $\\tau$ parent, declare it active when it has at least $n/L$ children in $F_R$, for a sufficiently large polylogarithm $L$. Inactive parents carry at most $n(\\#\\tubes_\\tau[R])/L<\\#F_R/2$ children. Thus active parents retain a subpower share in each $R$.",
+        "By failure of \\eqref{goodFrostmanBoundTauInsideRho}, keep at least half the $R$ having active Frostman convex constant greater than $\\delta^{-\\zeta_2/2}$. Apply Step 3 coloring to these $R$ and fix $s,t$ by mass. Their active Katz--Tao constant $m_R$ is $\\gtrapprox_\\delta\\delta^{-\\zeta_2/2}(\\#\\tubes_\\tau[R])|T_\\tau|/|R|$, so \\eqref{minimalCoverOfTubesByRhoUpperLower} gives\n\\begin{equation}\\label{eq: CKTtubestauTrho}\n\\CKT(\\tubes_\\tau[R])\\geq m_R\\gtrapprox_\\delta\\delta^{-\\zeta_2/2+100\\eta}.\n\\end{equation}\nEvery active-parent convex test counts disjoint fine children, so $\\CKT(F_R)\\geq m_R(n/L)|T|/|T_\\tau|$. Sum the assigned lower bounds and use $\\#F_R\\lessapprox_\\delta n\\#\\tubes_\\tau[R]$ to get $\\sum_U|U|\\lessapprox_\\delta (\\#\\tubes_\\tau[R])|T_\\tau|/m_R\\lessapprox_\\delta\\delta^{\\zeta_2/2}|R|$.",
+        "For $s\\geq\\tau$ we claim\n\\begin{equation}\\label{sSmall}\ns<\\delta^{\\zeta_2/100}t.\n\\end{equation}\nOtherwise $st\\geq\\delta^{\\zeta_2/100}t^2$, so the volume bound gives $t\\lessapprox_\\delta\\delta^{49\\zeta_2/200}\\rho$. Take the first admissible $t'\\geq t$. Phase packing gives $O(1)$ original $t'$ parents sharing a fine tube with each $U$, since their axes match its long direction and center to $O(t')$. By mesh balance the retained fine population meets a subpower share of the $t'$ parents. Divide the bound for $\\sum_U|U|$ by $st$, insert the lower bound for $m_R$, and sum to get $\\#\\tubes_{t'}\\lessapprox_\\delta\\delta^{47\\zeta_2/100}(\\#\\tubes_\\tau)(\\tau/t')^2$ for small $\\eta$. If $t'<\\delta_i$ the population of a $t'$ parent violates \\eqref{goodKatzTaoBoundTauInsideRhoI} in its enclosing $\\delta_i$ parent. Otherwise $t'\\in[\\delta_i,\\rho)$ satisfies \\eqref{minimalCoverOfTubesByRho}, contradicting minimality. For $s<\\tau$ write $\\tubes_\\tau[R]$ in the local test for its active parents sharing fine children with factors."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0622",
+      "to": "b0625",
+      "with": [
+        "Use the balanced partitions of Propositions \\ref{grainsDecomposition}(B)(ii) and \\ref{factoringConvexSetsProp}(ii) before the last shading refinements. Keep all $\\theta$ parents. Write $N=\\#\\tubes$, $J=\\#\\tubes_\\theta$, $u=|T|$, and $M=\\mu_{\\operatorname{fine}}\\mu_{\\operatorname{medium}}$. The full groups have $\\approx_\\delta\\delta^{O(\\eps_1)}N/J$ children. The refined shaded incidence mass is $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}Nu$, with multiplicity at most $M$ per group.",
+        "Keep $\\theta$-cubes of local union density at least $\\lambda=c_0\\delta^{C\\eps_1}Nu/(J\\theta^2M)$ with large $C$, small $c_0>0$. Across the $O(J/\\theta)$ cells the discard is $O(J\\theta^2M\\lambda)$. The capacity of each cell is $O(\\theta u)$ per fine tube and each parent has $\\lessapprox_\\delta N/J$ children. Thus $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}J/\\theta$ cells survive. Their fixed enlargements inside each parent give coarse average shading density $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}$. Each coarse shaded point sees density $\\gtrsim\\lambda$ of the fine union in an $O(\\theta)$ ball, giving the product lower bound by Fubini.",
+        "Contract into the central half-ball. Convex tests count the associated $Z$ in a fixed dilation, so $|Z|\\gtrsim\\delta^{\\eps_3}\\theta^2$ and the factor bound give $\\CKT\\lessapprox_\\delta\\delta^{-\\eps_3}$. Positive slab tests have inverse width $O(|S|)$ and count the assigned fine families, giving $\\FS\\lessapprox_\\delta\\delta^{-O(\\eps_1)}$. Comparable short sides give $D\\lesssim1$ by packing. Lemma \\ref{ambientRelativeVolume} with $\\cF$ from Proposition \\ref{EiffF} gives coarse volume $\\gtrapprox_\\delta\\delta^{L+O(\\eps_1+\\eps_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$ for $L\\ll\\sigma\\zeta$. Multiply by $\\lambda$ and use \\eqref{upperBdMuFine} and \\eqref{upperBdMuMedium} to get exponent $\\omega-\\sigma\\zeta+L+O(\\eps_1+\\eps_3)$ in (A)."
+      ],
+      "why": "Threshold the density."
+    },
+    {
+      "op": "remove",
+      "unit": "corFactoringSingleScale",
+      "why": "Use the direct construction"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:identity-aspect-ratio",
+        "label": "aLLbProp",
+        "kind": "corollary",
+        "statement": "In Proposition \\ref{PropALLbPropGen} at $\\rho=\\delta$, $\\tubes_\\rho=\\tubes$, (B) holds as stated and (A) gives\n\\begin{equation}\\label{eq: 5.1}\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}(\\#\\tubes)|T|(m^{-3/2}\\ell(\\#\\tubes)|T|^{1/2})^{-\\sigma}.\n\\end{equation}",
+        "proof": [
+          "In each identity parent the normalized singleton has $\\FS\\lesssim1$. Apply Proposition \\ref{PropALLbPropGen}."
+        ]
+      },
+      "why": "Record the identity-cover specialization."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Select caps"
+    },
+    {
+      "op": "patch",
+      "unit": "tubeTricotProp",
+      "from": "b0298",
+      "to": "b0299",
+      "why": "Separate covers",
+      "with": [
+        "At both scales use \\eqref{smallDiameterIntersectingRhoiTubes} with a small constant. Half-overlapping factors share a parent by intersection diameter and lie in a fixed John dilate. The local convex test bounds this conflict degree. Keep a color by mass. Proposition \\ref{factoringConvexSetsProp}(ii) and parent separation give partitioning. Dyadically select parent factor populations by mass and rebalance larger covers by retaining whole subtrees. The resulting global balance gives $\\CFC(\\mathcal W)\\lessapprox_\\delta\\delta^{-\\eta}$ by upward inheritance."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Use Lemma \\ref{positiveScaleBootstrap} at loss $\\eps/3$ with $0<\\sigma\\le\\min(2/3,\\eps/3)$. The slab test $\\ell(\\#\\tubes)|T|\\lesssim m$ bounds the penalty base by $m^{-1/2}|T|^{-1/2}\\lesssim\\delta^{-1}$. This gives both zero-exponent assertions since $m\\le\\delta^{-\\eps/3}$ in $\\cD$ after reducing $\\eta$."
+      ],
+      "why": "Take the limit"
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Proceed in the geometric case",
+      "from": "b0611",
+      "to": "b0611",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Proceed directly with the grain multiplicity",
+      "from": "b0616",
+      "to": "b0616",
+      "with": []
+    }
+  ]
 }
