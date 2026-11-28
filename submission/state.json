@@ -1,10 +1,83 @@
 {
 "added": {},
 "base": "31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202",
-"blocks": {},
-"depth": 0,
-"ml": 4715000,
-"texts": {},
-"units": {},
+"blocks": {
+"a23f6b1303a8e07cf": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "findingGoodRotationManyFamilies",
+"x": [
+"favorableCKTBd"
+]
+},
+"a2b0bef8366b72d0d": {
+"c": [],
+"l": [],
+"ml": 13000,
+"r": "proof",
+"u": "findingGoodRotationManyFamilies",
+"x": []
+},
+"a57b4aed467902704": {
+"c": [],
+"l": [],
+"ml": 12750,
+"r": "proof",
+"u": "findingGoodRotationManyFamilies",
+"x": []
+},
+"a82163365fbc15242": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "findingGoodRotationManyFamilies",
+"x": []
+},
+"ad13753c36e0db8b3": {
+"c": [],
+"l": [],
+"ml": 3000,
+"r": "proof",
+"u": "findingGoodRotationManyFamilies",
+"x": []
+}
+},
+"depth": 1,
+"ml": 4620500,
+"texts": {
+"a23f6b1303a8e07cf": [
+"proof",
+"Choose $L=B(1+\\log(1/\\delta)+\\log(2+K))$ for a sufficiently large absolute constant $B$. The union bound over the collection and the nonempty families gives probability at most $K C_0\\delta^{-C_0}e^{C-L}<1$ of any failure among boxes capable of containing a translated tube. Boxes incapable of containing one have zero count. Thus there is a choice of $N$ distinct translations for which every convex test set has count at most a constant times $L\\CKT(\\tubes_j)$ times its volume divided by $V$, by passing to the enclosing rounded box. Empty families have zero count throughout. Since $1+\\log(1/\\delta)\\lesssim_\\eps\\delta^{-\\eps}$ and $\\log(2+K)\\geq1$, this gives \\eqref{favorableCKTBd}, with any fixed positive granularity exponent $\\eta$."
+],
+"a2b0bef8366b72d0d": [
+"proof",
+"To test all convex sets it suffices to use a finite collection of boxes of cardinality $\\leq C_0\\delta^{-C_0}$, with $C_0$ absolute. Indeed all translated tubes lie in $B(0,2)$. Intersect a convex test set with this ball, and ignore it if it contains no tube. The bounding box of the outer John ellipsoid of the intersection contains the intersection and has volume at most an absolute constant times its volume, by John's theorem. Closure may be taken to apply that theorem since a convex set containing a tube has nonempty interior and its boundary has zero volume. The box has each side length at least $2\\delta$ because it contains a ball of radius $\\delta$, and its center and side lengths are bounded by absolute constants. Round its center to a grid of mesh $\\delta$ and its orientation to a net in $SO(3)$ of mesh $\\delta$ in matrix norm. Such a net with polynomial cardinality follows by partitioning the bounded set of rotation matrices into cubes of side $\\delta/10$ in the nine matrix entries and taking one representative in each occupied cube. Over the bounded original box, these changes introduce at most $O(\\delta)$ error in each coordinate of the new frame. Enlarge each side by twice that error bound and round it upwards to a multiple of $\\delta$. The resulting box contains the original one and has volume at most a constant times that of the original, because every original side was at least $2\\delta$. These rounded boxes constitute the claimed collection."
+],
+"a57b4aed467902704": [
+"proof",
+"Fix a nonempty family $\\tubes_j$ and an oriented rectangular box $Q$ with side lengths $a\\leq b\\leq c$ that could contain a translated tube. Write $V=|T|$ for the common volume of a $\\delta$-tube and $H=\\CKT(\\tubes_j)|Q|/V$. Let $X_i$ be the number of tubes from $\\tubes_j$ contained in $Q-v_i$. By the definition of $\\CKT$, $0\\leq X_i\\leq H$. For each individual tube to be counted, the translated midpoint of its central segment must lie in $Q$. In coordinates along the axes of $Q$, this restricts the first two components of $v_i$ to intervals of lengths $a$ and $b$. Each fiber of the ball in the third coordinate has length at most $2\\rho$. Thus the probability that the tube is counted is $\\lesssim ab/\\rho^2$. Linearity of expectation gives\n\\[\n\\sum_{i=1}^N \\mathbb E X_i\\lesssim NMab/\\rho^2\\lesssim ab/\\delta^2\\lesssim H.\n\\]\nThe last inequality uses $V\\sim\\delta^2$, $c\\geq 1/\\sqrt{3}$ because $Q$ contains a unit segment, and $\\CKT(\\tubes_j)\\geq1$ by testing on a single tube."
+],
+"a82163365fbc15242": [
+"proof",
+"We use translations alone, and the proof works without the regularity or common $\\rho$-tube hypotheses. Write $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$. If $N=1$, take the identity. Otherwise $N\\leq 2\\rho^2/(M\\delta^2)$. Choose vectors $v_1,\\ldots,v_N$ independently and uniformly in $B(0,\\rho)$. Almost surely they are all distinct, and the translations by these vectors belong to $\\mathfrak{A}_\\rho$."
+],
+"ad13753c36e0db8b3": [
+"proof",
+"The variables $X_i$ are independent. The inequality $e^x\\leq 1+(e-1)x$ for $0\\leq x\\leq 1$ and $1+y\\leq e^y$ imply $\\mathbb E\\exp(\\sum_i X_i/H)\\leq e^{C}$ for an absolute constant $C$. Consequently the probability of $\\sum_i X_i>L H$ is at most $e^{C-L}$."
+]
+},
+"units": {
+"findingGoodRotationManyFamilies": [
+"b0640",
+"a82163365fbc15242",
+"a57b4aed467902704",
+"ad13753c36e0db8b3",
+"a2b0bef8366b72d0d",
+"a23f6b1303a8e07cf"
+]
+},
 "v": 1
 }
