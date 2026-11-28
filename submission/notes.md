@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+The accepted 82-page proof is shortened to 79 pages by integrated hairbrush and flatness estimates, one spatial grid for broad grains, and a fixed positive-exponent bootstrap.

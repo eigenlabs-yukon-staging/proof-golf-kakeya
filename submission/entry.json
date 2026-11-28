@@ -1,4 +1,79 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Integrated planar concentration, one spatial grid, and a positive-exponent bootstrap",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "EiContainedInPlane",
+      "from": "b0738",
+      "to": "b0742",
+      "with": [
+        "Restrict the shadings to a dyadic multiplicity level with multiplicity between $\\mu$ and $2\\mu$ and retaining at least a reciprocal logarithmic fraction of the shaded mass. Write $U$ for its union and $n$ for the original tube count. Thus the retained mass is $\\gtrapprox_\\delta\\delta^{2+\\eta}n$, and $n\\lessapprox_\\delta\\delta^{-1-2\\eta}\\mu$ since $|U|\\le\\delta^{1-\\eta}$. Discarding from the following hair counts tubes whose retained shading has volume less than $\\delta^{2+2\\eta}$ removes at most half the mass for small $\\delta$.",
+        "Set $s=\\delta^{4\\eta/\\beta}$ and $q=s\\delta^{4\\eta}$. Use acute axis angles and both antipodal caps. A hair of a tube $L$ is a tube $T$ of retained shading volume at least $\\delta^{2+2\\eta}$ whose retained shading meets that of $L$ at angle at least $s$. At every shaded point of such a $T$, broadness excludes at most $O(\\delta^{-\\eta}s^\\beta\\mu)$ of the tubes there from this angle condition. Consequently the sum over directed hair incidences $(L,T)$ of the volumes of the two retained shadings' intersections is $\\gtrapprox_\\delta\\mu\\delta^{2+\\eta}n$. For each $L$ this sum is at most $2\\mu|L|\\lesssim\\mu\\delta^2$, so for at least $\\delta^{2\\eta}n$ choices of $L$ it is at least $\\mu\\delta^{2+2\\eta}$, after decreasing the smallness threshold on $\\delta$.",
+        "Fix such an $L$. An intersection with an individual hair has volume $O(\\delta^3/s)$, hence there are $\\gtrsim \\mu s\\delta^{-1+2\\eta}$ hairs. The intersection of each hair with $N_q(L)$ has volume $O(\\delta^2(q+\\delta)/s)$, which is at most half its retained shading volume for small $\\eta$ and $\\delta$. Let $h$ count the retained hair shadings outside $N_q(L)$. Then $A=\\int h\\gtrsim\\mu s\\delta^{1+4\\eta}$. If $\\theta=\\delta^{(10+8/\\beta)\\eta/\\beta}$, the integral counting ordered hair pairs meeting there at angle less than $\\theta$ is $O(\\delta^{-\\eta}\\theta^\\beta\\mu A)$ by broadness. This is at most half of $A^2/|U|$ for small $\\delta$. Cauchy\u2013Schwarz therefore counts at least $cA^2/|U|$ integrated separated pairs, and each contributes at most $C\\delta^3/\\theta$. Using the bound on $n$, there are $\\gtrapprox_\\delta n^2 s^2\\theta\\delta^{13\\eta}$ distinct ordered pairs for each selected $L$.",
+        "Some fixed pair $(T,T')$ therefore has at least $\\gtrapprox_\\delta s^2\\theta\\delta^{15\\eta}n$ such stems $L$. Fix a point $x$ in the two hair shadings outside $N_q(L)$ for each valid stem. The plane through the centerline of $T$ parallel to the direction of $T'$ is fixed and lies within $O(\\delta)$ of both hair centerlines, since the tubes meet. Each stem has two points within $O(\\delta)$ of this plane, at contacts with the two hair tubes. Choose $\\eta$ small so $q\\theta\\gg\\delta$. The contacts are separated by at least $c q\\theta$: the vectors from $x$ to the contacts have lengths $\\gtrsim q$ and are parallel to the hair directions up to angle $O(\\delta/q)$, so the sine of the angle between them is bounded by a constant times their separation divided by $q$. Thus each whole stem belongs to an $O(\\delta/(q\\theta))$ neighborhood of the fixed plane. Discretize two normal coordinates and the signed offset about this plane at mesh $c\\delta$. For each stem choose the plane through its axis closest in normal direction to the fixed normal. Its normal and offset are within $O(\\delta/(q\\theta))$ of those of the fixed plane, so a grid of $O((q\\theta)^{-3})$ planes suffices to put each stem into a $2\\delta$ neighborhood of one of them.",
+        "Each selected stem had retained shading volume at least $\\delta^{2+2\\eta}/2$, by its integrated hair incidence lower bound and the cap $2\\mu$. Thus for one plane the retained mass is at least $\\delta^{C_\\beta\\eta} n\\delta^2$ for a constant depending only on $\\beta$. Restrict its tubes to a dyadic multiplicity level retaining a reciprocal logarithmic fraction of that mass, giving (a) and (b). For (c), write $m$ for the retained mass at this second level. Applying Cauchy\u2013Schwarz there, near pairs at angle less than $\\delta^{D_\\beta\\eta}$ contribute at most $O(\\delta^{-\\eta+D_\\beta\\eta\\beta}\\mu m)$; for large enough $D_\\beta$ this is at most $m^2/(2|U|)$ since $\\mu|U|\\lesssim n\\delta^2$. Far pairs contribute at most $O(n^2\\delta^{3-D_\\beta\\eta})$. The new union therefore has volume at least $c\\delta^{1+(2C_\\beta+D_\\beta)\\eta}$, after absorbing the logarithmic loss into $C_\\beta$. All powers lost are less than $\\eps$ if $\\eta$ is small enough, yielding the claimed lower bounds. For $\\delta$ bounded away from zero one tube with at least average shading gives both lower bounds with a smaller $\\kappa$, since the tube count is bounded at such scales."
+      ],
+      "why": "Integrate weighted stem-hair contacts globally and use Cauchy\u2013Schwarz with an angular cutoff to count separated pairs without selecting an intermediate high multiplicity set per stem."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0382",
+      "to": "b0384",
+      "with": [
+        "Fix a retained $T_\\rho$. By the per-parent factoring construction and Item (iii), the retained tubes shaded at a point belong to one prism of dimensions $s\\times t\\times1$. Their axes make angle $O(t)$ with its long axis. Normalizing $T_\\rho$ takes the cap to radius $Ct/\\rho\\geq\\delta/\\rho$, since $t\\gtrsim\\delta$ and the transverse coordinates are scaled by $\\sim\\rho^{-1}$. Broadness therefore bounds the retained pointwise multiplicity by $\\lesssim\\delta^{-\\eta}(t/\\rho)^{\\boldsymbol\\beta}$ times the original multiplicity, with the trivial bound when $t/\\rho$ is comparable to one. Integrate and use the mass lower bound in Item (i) to obtain\n\\[\nt\\gtrapprox_\\delta \\rho\\,\\delta^{(\\eps_1+\\eta)/\\boldsymbol\\beta}.\n\\]",
+        "By \\eqref{WSignificantlySmallerTRho} and the preceding estimate, choosing $\\eta\\leq\\eps_1/2$ gives\n\\begin{equation}\\label{boundSvsT}\ns/t\\lessapprox_\\delta \\delta^{\\eps/200}(\\rho/t)^2\n\\lessapprox_\\delta\\delta^{\\eps/200-3\\eps_1/\\boldsymbol\\beta}\n\\leq\\delta^{\\eps/400}\n\\end{equation}\nfor sufficiently small $\\delta$, since $\\eps_1=\\eps\\boldsymbol\\beta/1600$. For $\\delta$ bounded below decrease $\\kappa$ in (A), since $\\#\\tubes\\lesssim\\delta^{-2-\\eta}$ by the unit-ball test and one shading has volume at least $\\delta^\\eta|T|$."
+      ],
+      "why": "Integrate the original cap bound over all retained points, rather than build and apply a second pointwise broadness estimate at a selected point. Use the input loss hierarchy to retain slack in the flatness exponent."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecompBroad",
+      "from": "b0717",
+      "to": "b0735",
+      "with": [
+        "Put $U=\\bigcup_T Y(T)$, $n=\\#\\tubes$ and $M=\\sum_T|Y(T)|$, so $\\mu|U|\\leq M\\leq 2\\mu|U|$ and $M\\gtrsim\\delta^{2+\\eta}n$. Choose an auxiliary exponent $0<p<1/10$ with $3(25+8/\\beta)p<\\eps$ and $8p<\\beta$, and take $\\eta\\leq p$. Constants below may depend on $p,\\beta$. For $\\delta$ bounded below take $N=r=1$, $E_1=U$, and keep all original shadings, discarding empty-shaded tubes: the unit tube itself is its one segment, and the diameter and volume conclusions follow from $U\\subset B(0,1)$ and the isodiametric bound. We work at sufficiently small $\\delta$.",
+        "Apply Proposition \\ref{grainsDecompProp} with exponent $p$ to an open superset of $U$ in the unit ball having excess volume less than $(4K_p)^{-1}\\delta^p|U|$, ignoring the boundary of the ball in the shadings. The pieces $E_G$ then cover a subset of $U$ of volume $\\gtrsim\\delta^p|U|$, each has volume $\\lesssim\\delta^{-p}|U|/H$, and each tube meets at most $K_p\\delta^{-p}H^{1/3}$ pieces, where $H=\\#\\mathcal G$. Put $R=H^{-1/3}$ and $r=\\max(100\\delta,\\delta^pR)$. Since every nonempty grain contains a ball of radius $100\\delta$ and has diameter at most $K_pR$, we have $r\\lesssim R$. Discard tube-piece incidences with volume $|Y(T)\\cap E_G|<c\\delta^{2+\\eta+2p}R$; the tube-piece count bounds the total loss by $cK_p\\delta^{2+\\eta+p}n$, less than half the captured mass for small $c$.",
+        "Partition space into cubes of side $r/100$. For each surviving tube-piece incidence keep its portion in the cube where it has largest volume. The tube meets only $O(1+R/r)$ cubes on a piece of diameter $O(R)$: its axis there runs through an interval of length $O(R)$ and the axis neighborhood has radius $\\delta\\leq r/100$. Each chosen portion thus has volume at least $c'\\delta^{2+\\eta+2p}r$, and this step retains a fraction $\\gtrsim r/R\\geq\\delta^p$ up to a constant. For each tube and cube retain only the largest of these portions. At most $O(\\delta^{-\\eta-2p})$ compete, by disjointness of the pieces and the bound $O(\\delta^2r)$ on the tube volume in the cube. In total this retains mass $\\gtrsim\\delta^{5p}M$. Color the cubes by coordinate residue classes so that cubes in one class are at distance greater than $200r$, and keep the class with greatest shaded mass. For each tube the remaining occupied cubes meet disjoint length-$r$ sub-tubes of that tube, separated by $100r$: the axial projections of points in a cube have length at most $\\sqrt{3}r/100$, and the covering axial interval of length $r$ may be taken inside the original axis segment, using the sub-tube end caps at the endpoints. Each such cube carries just one grain label on that tube.",
+        "Discard points at which the new multiplicity is less than $c''\\delta^{5p}\\mu$. This costs at most half the mass for small $c''$, and the remaining union has volume $\\gtrsim\\delta^{5p}|U|$. Partition that union by cube and original piece $E_G$. There are $O(Hr^{-3})=O(\\delta^{-6})$ parts. Discard parts of volume below $\\delta^{12}|U|$ and restrict to one dyadic range of part volumes retaining at least a reciprocal logarithmic fraction of the remaining measure. Label the nonempty parts $E_1,\\ldots,E_N$ and keep all surviving incidences there. Their total volume is $\\gtrsim\\delta^{6p}|U|$, each has volume $\\gtrsim\\delta^{6p}|U|/N$, and the final mass is $\\gtrsim\\delta^{11p}M$. The pointwise multiplicity lower bound implies broadness with error $O(\\delta^{-6p})$ by comparison with the input multiplicity. The cube and label choices give (d), after discarding empty segments.",
+        "For the upper bound in (b), each part has diameter $D\\leq 2r$ and lies within $100\\delta$ of the zero set of a polynomial of degree at most $K_p$. The relevant zero-set points lie in a ball of radius $D+101\\delta$ centered at any point of the part. Theorem \\ref{WonkewThm} gives volume $O(\\delta D^2)$ if $D\\geq\\delta$, and the isodiametric bound suffices if $D<\\delta$. Also every part has volume $\\lesssim\\delta^{-p}|U|/H$, so $N\\gtrsim\\delta^{7p}H$ and $r\\gtrsim\\delta^{4p}N^{-1/3}$.",
+        "Each tube meets at most $O(r^{-1})$ parts in its surviving shading. Hence some part $E_i$ receives incidences from at most $O(n/(rN))$ tubes. At every point in that part the angular cap estimate, applied to the two antipodal caps of radius $\\delta^{8p/\\beta}$, guarantees $\\gtrsim\\delta^{10p}\\mu^2$ ordered pairs at acute axis angle at least $\\delta^{8p/\\beta}$. Each such pair overlaps in volume $O(\\delta^{3-8p/\\beta})$. Integrating over $E_i$ and using $|U|\\gtrsim\\delta^{2+p}n/\\mu$ yields\n\\[\n\\delta^{17p+2}\\mu n/N\\lesssim \\delta^{3-8p/\\beta}(n/(rN))^2.\n\\]\nWith the lower bound on $r$, this implies $N^{1/3}\\lesssim\\delta^{1-(25+8/\\beta)p}n/\\mu$. The choice of $p$ gives all the desired exponents, after increasing $K$ and taking $\\delta$ sufficiently small for the mass refinement."
+      ],
+      "why": "A colored spatial grid simultaneously supplies separated tube segments and small-diameter pieces. Keeping winning labels in each tube-cube replaces independent tube segment and grain ball selections; a single multiplicity cutoff suffices for the final transverse count."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "For nonempty families let $n=\\#\\tubes$. Essential distinctness gives $n\\lesssim\\delta^{-4}$, and $\\FS(\\tubes)\\lesssim\\delta^{-2}$ since a slab containing any tube has volume at least $|T|$. Also $\\CKT(\\tubes)\\geq1$ by the test on an individual tube. Thus the factor raised to $-\\sigma$ in either assertion has base $O(\\delta^{-5})$. By Lemma \\ref{positiveScaleBootstrap}, both assertions hold at every positive $\\sigma$ with $\\omega=0$. For any $\\eps>0$ choose $0<\\sigma\\leq\\min(2/3,\\eps/10)$ and apply both positive-$\\sigma$ estimates with loss $\\eps/2$. This gives $\\cD(0,0)$ and $\\cE(0,0)$."
+      ],
+      "why": "Start with an elementary overlap estimate at scale exponent one, run the improvement at fixed positive multiplicity exponent, and then pass to zero multiplicity exponent using crude uniform bounds."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Apply Lemma \\ref{positiveScaleBootstrap} with $\\sigma=1/2$."
+      ],
+      "why": "The named estimate is the corresponding positive-exponent instance of the scale bootstrap, eliminating the separate hairbrush proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-scale-bootstrap",
+        "kind": "lemma",
+        "label": "positiveScaleBootstrap",
+        "statement": "For every $0<\\sigma\\leq 2/3$, the assertions $\\cD(\\sigma,0)$ and $\\cE(\\sigma,0)$ hold.",
+        "proof": [
+          "Fix $0<\\sigma\\leq 2/3$. We first prove $\\cD(\\sigma,1)$. For an input with density $\\delta^\\eta$ and both constants at most $\\delta^{-\\eta}$, put $n=\\#\\tubes$ and $m=\\CKT(\\tubes)$. Fix $T\\in\\tubes$. Tubes meeting $T$ at acute axis angle at most $s$, for $s\\geq\\delta$, lie in a single cylinder of length $O(1)$ and radius $O(s)$ around its axis, so their number is $O(ms^2/\\delta^2)$. At dyadic angles comparable to $s$ each overlap has volume $O(\\delta^3/s)$, and the innermost bin $s=\\delta$ has the same bound by tube volume. Summing gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Cauchy--Schwarz applied to the shaded multiplicity gives union volume $\\gtrsim \\delta^{3+2\\eta}n/m\\gtrsim\\delta^{3+3\\eta}n$. A slab of volume $O(\\delta)$ containing one tube gives $n\\delta\\gtrsim\\delta^\\eta$. Hence the preceding union bound proves $\\cD(\\sigma,1)$ by taking $(3+\\sigma)\\eta\\leq\\eps$.",
+          "Let $w$ be the infimum of $\\omega\\in[0,1]$ for which $\\cD(\\sigma,\\omega)$ holds. Then $\\cD(\\sigma,w)$ holds: for each $\\eps>0$ use an exponent within $\\eps/2$ of the infimum and apply its estimate with loss $\\eps/2$. If $w>0$, Proposition \\ref{equivDE} gives $\\cE(\\sigma,w)$, and Proposition \\ref{improvingProp} gives $\\cD(\\sigma,w')$ for some $0\\leq w'<w$, decreasing the positive improvement if necessary. This contradicts the infimum. Thus $\\cD(\\sigma,0)$ and, by Proposition \\ref{equivDE}, $\\cE(\\sigma,0)$ hold for every positive $\\sigma\\leq2/3$."
+        ]
+      },
+      "why": "One scale bootstrap at positive multiplicity exponent supplies both the named starting estimate and the endpoint theorem, while the improvement itself is invoked only at positive exponents."
+    }
+  ]
 }
