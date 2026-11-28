@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This stage closes the positive-scale bootstrap, counts grain incidences on one cube scale, and transfers the local prism and transverse overlap estimates.
