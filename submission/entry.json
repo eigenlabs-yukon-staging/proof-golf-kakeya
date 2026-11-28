@@ -1,4 +1,221 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Local covers",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0447",
+      "to": "b0453",
+      "why": "Square",
+      "with": [
+        "Let $Y^\\prime\\subset Y_1$ retain half its incidence mass. Put $h=\\min(1,\\tilde c)$. On each tube discard longitudinal pieces of length at most $h/10$ having mass below $\\delta^{2\\eta}h\\delta^2$. A partition with $O(1/h)$ pieces per tube loses $O(\\delta^{2\\eta}(\\#\\tubes)|T|)$ mass. Call the surviving incidences regular. The original multiplicity $\\mu_0$ and grain density give $\\sum_P|P|\\lesssim\\delta^{-\\eta}\\mu_0^{-1}\\sum_T|Y(T)|$. Each regular incidence lies in one grain shading in its parent. Some grain $P$ therefore gets regular mass $\\gtrapprox_\\delta\\delta^\\eta\\mu_0|P|$. Each tube contributes $O(c\\delta^2)$, so there are $\\gtrapprox_\\delta\\delta^\\eta\\mu_{\\operatorname{fine}}ab/\\delta^2$ such tubes, using $\\mu_{\\operatorname{fine}}\\lesssim\\mu_0$. These form $\\mathcal H$ and exit $P$ through its long ends by Definition \\ref{twoScaleGrainsDecomp}. Their normal slopes are $O(a/c)$, so they lie in one slab of that width. The slab test and unit-ball convex test give $\\#\\mathcal H\\lesssim\\delta^{-\\eta}(a/c)\\#\\tubes\\lesssim\\delta^{-2\\eta}a/(c\\delta^2)$. Thus $\\rho c^2\\lessapprox_\\delta\\delta^{-3\\eta}\\mu_{\\operatorname{fine}}^{-1}$. By \\eqref{muFineIsBig} and $\\rho>\\delta^{\\boldsymbol\\omega/100}$ we have $c\\leq\\delta^{\\boldsymbol\\omega/3}$ for small $\\eta,\\delta$, hence $h=\\tilde c$. The ball $B$ of radius $\\tilde c/4$ centered at $P$ contains the longitudinal piece of every incidence counted in $P$, since $c=o(\\tilde c)$ and $\\delta=o(\\tilde c)$. Thus each $T\\in\\mathcal H$ contributes at least $\\delta^{2\\eta}\\tilde c\\delta^2$ of $Y^\\prime(T)$ inside $B$. Summing gives $\\gtrapprox_\\delta\\delta^{3\\eta+\\boldsymbol\\omega/100}\\mu_{\\operatorname{fine}} a\\rho\\tilde c^2\\geq\\delta^{-\\boldsymbol\\omega/2}a\\rho\\tilde c^2$ by \\eqref{muFineIsBig}. Center the candidate extensions longitudinally at $P$'s center, so these pieces lie between their end planes."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0480",
+      "to": "b0480",
+      "why": "Square",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0489",
+      "to": "b0491",
+      "why": "Square",
+      "with": [
+        "Choose the mesh radius $\\tau_i\\le\\tilde\\rho\\le\\delta^{-\\eps_1}\\tau_i$. An old $\\tau_i$ parent sharing a fine tube with a new parent $R$ lies in $N_{100\\tilde\\rho}(R)$ by endpoint comparison. Thus at each point of the $Y_5$ union in $R$, some such old parent supplies $\\gtrsim\\mu_i$ incidences from $Y_1$ inside that enlargement. No original fine tube is in two such enlargements by Step 6. Disjointness of the $Y_5$ grain shadings in each parent therefore gives $\\sum_P|Y_5(P)|\\lesssim\\mu_i^{-1}\\sum_T|Y_1(T)|$.",
+        "Step 6 gives density $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ on $\\mathcal P_4$, and the coarse refinement to $Y_5$ has mass fraction $\\gtrapprox_\\delta\\delta^{\\eps_2}$. Hence $\\sum_{P\\in\\mathcal P_6}|P|\\lessapprox_\\delta\\delta^{-4\\eta-4\\eps_1-\\eps_2}\\mu_i^{-1}\\sum_T|Y_1(T)|$. At any point in $R$, contributing old parents have phase distance $O(\\tilde\\rho)$ from $R$. Packing directions and midpoints at scale $\\tau_i$ gives $O(\\delta^{-5\\eps_1})$ such parents, each contributing $O(\\mu_i)$ fine incidences. Thus $\\mu\\lesssim\\delta^{-5\\eps_1}\\mu_i$. The disjoint $Y_6$ union has mass $\\gtrapprox_\\delta\\delta^{\\eps_2+5\\eps_1}\\mu_i^{-1}\\sum_T|Y_1(T)|$ by the two fine refinements and Step 4. Their quotient gives density $\\gtrapprox_\\delta\\delta^{4\\eta+9\\eps_1+2\\eps_2}\\ge\\delta^\\eps$, completing (C)."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0456",
+      "to": "b0459",
+      "why": "Count actual active fine tubes in the exiting family directly.",
+      "with": [
+        "Apply Corollary \\ref{coveringTubesBroadCor} only to the exiting family in \\eqref{lotsOfMassInsidePDag}, shading each tube by $P^\\dagger\\cap Y'(T)$. Write $\\mathcal H'$, $Y_{P^\\dagger}$ and $\\tubes_{\\tilde\\rho}^{\\mathcal H}$ for its output at radius $\\tilde\\rho$. Its incidence mass $I$ retains a subpower share of the exiting input mass. Since each input tube exits, its intersection has volume comparable to $\\tilde c\\delta^2$. Thus \\eqref{lotsOfMassInsidePDag} gives both $I\\gtrapprox_\\delta\\delta^{-\\boldsymbol\\omega/4}|P^\\dagger|$ and\n\\begin{equation}\\label{mostMassPreservedInTildeHPrime}\nI\\gtrapprox_\\delta\\delta^{2\\eta}\\tilde c\\delta^2(\\#\\mathcal H').\n\\end{equation}",
+        "At a point each parent contributes $O((\\tilde\\rho/\\delta)^2)$ tubes by directional packing at scale $\\delta$. The covering corollary gives $\\lessapprox_\\delta \\tilde\\rho^{-\\boldsymbol\\beta}$ active parents. When $\\boldsymbol\\omega\\ge4$, the unit-ball convex test and density give (A) from one shading. Otherwise, if $\\tilde\\rho<\\delta^{1-\\boldsymbol\\omega/100}$, the product of the two counts is at most $\\lessapprox_\\delta\\delta^{-3\\boldsymbol\\omega/100}$ using $\\boldsymbol\\beta\\le\\boldsymbol\\omega/100$. Its integral on $P^\\dagger$ contradicts the lower bound on $I$. Hence $\\tilde\\rho\\ge\\delta^{1-\\boldsymbol\\omega/100}$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0440",
+      "why": "Square",
+      "with": [
+        "Apply Lemma \\ref{unsaturatedGrainMask} with $t<\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)/10$, and choose $\\alpha<t/2$. Bounded-below $\\delta$ follows from one shading and packing upon decreasing the constant in (A). Unless (A) holds, let $E$ be the mask. It retains at least $99/100$ of the fine incidence mass. Start all refinements on $E$. By the common multiplicity and disjointness in Definition \\ref{twoScaleGrainsDecomp}, this retains a constant fraction of grain mass as well and at every retained point all the original incident fine tubes remain.",
+        "If $a>\\delta^{1-\\eps_1}$, test each original grain at radius $\\delta^{1-\\eps_1}$. The mask gives total grain mass $O(\\delta^{\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)-t})\\sum_P|P|$, contradicting the retained density. Hence\n\\begin{equation}\\label{aAlmostDelta}\na\\leq\\delta^{1-\\eps_1}.\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0494",
+      "to": "b0495",
+      "why": "Square",
+      "with": [
+        "Discard $Y_4$ grain shades below a small constant multiple of the mean density. Then apply Lemma \\ref{everySetHasARegularShadingLem} in each parent's coordinates at the normalized short scale and pull back. The resulting $(\\tilde{\\mathcal P}',Y')$ retains a constant fraction of the mass, with individual density $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ and regularity in the coordinates of the angle test."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0499",
+      "why": "Square",
+      "with": [
+        "Consider\n\\begin{equation}\\label{nuGeqDeltaEps2}\n\\nu\\ge\\delta^{-\\eps_2}.\n\\end{equation}\nFor small $\\delta$ put $g=\\tilde a/(\\tilde\\rho\\tilde c)$. In parent coordinates their sides are comparable to $g\\tilde c,\\tilde c,\\tilde c$ by the $O(\\tilde\\rho)$ inclination. At a point, normals in a cap of radius $h\\ge g$ occupy $O((h/g)^2)$ cells of radius $g$. In each cell the grains through the point lie in one comparable box, and a fixed vertex grid bounds their essentially distinct count. Thus a cap of radius $c_0\\sqrt\\nu g$, with small absolute $c_0$, cannot contain all the active normals. Taking it centered at any active grain gives a partner making angle $\\gtrsim\\sqrt\\nu g$.",
+        "Choose a grain $P_0$ whose $Y''$ density is $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ by retained grain mass. In its parent coordinates all neighboring $Y'$ shades are regular and have this density by Step 8. The angular bound permits Lemma \\ref{OnePrismWithTangentPlanes} with angle comparable to $\\sqrt\\nu g$ (bounded above by one) and reference shade $Y''(P_0)$. The resulting dense neighborhood pulls back to a convex region containing a ball of radius comparable to $R=\\sqrt\\nu\\tilde a$: its normalized thickening has radius comparable to $R/\\tilde\\rho$, and the least stretching of the inverse is comparable to $\\tilde\\rho$. The density of the pulled-back $Y'$ union there is at least $\\gtrapprox_\\delta\\delta^{16\\eta+16\\eps_1}$.",
+        "Here $R\\gtrsim\\delta^{1-\\eps_2/2}$. All surviving grain shadings lie in $E$, so the mask bound at radius $\\delta^{1-\\eps_2/8}$ is $O(\\delta^{\\eps_2(\\boldsymbol\\omega+\\boldsymbol\\sigma)/8-t})$. This contradicts the lower bound for $\\eps_1$ small compared with $\\eps_2(\\boldsymbol\\omega+\\boldsymbol\\sigma)$ and small $\\eta$. Thus the high-multiplicity case cannot occur unless (A) held earlier."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-transverse-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nAssume also $Y_0(P_0)\\subset\\bigcup_{P\\in\\mathcal P}Y(P)$. Let $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "Put $H=1+\\max(0,\\log(1/a))$, $h=c_0\\lambda b\\theta/H$ and $E_0=Y_0(P_0)$, with $c_0$ small. If $h\\le Ca$ for large fixed $C$, then $|E_0|\\ge\\lambda abc\\gtrapprox_a\\lambda^4 b\\theta bc$. Otherwise the supremum angle is at least $\\theta/2$. Keep a dyadic level $\\theta_1$ of shaded mass $\\gtrsim|E_0|/H$. With $r=h/\\theta_1$ we have $a\\le r\\le\\min(1,b/100)$. Strips within $3r$ of the four tangential faces have volume $O(ra(b+c))\\lesssim c_0\\lambda abc/H$. Discarding them leaves $\\gtrsim\\lambda abc/H$.",
+          "Tile the base set by cubes of side $r/100$. For each point $y$ in a cube choose an incident prism of angle comparable to $\\theta_1$ and take its shading in $B(y,r)$. Regularity gives shaded volume $\\gtrapprox_a\\lambda ar^2$. These portions lie in $N_{b\\theta}(P_0)$: the tangential coordinates stay inside the base faces, and the normal displacement is $O(a+r\\theta_1)\\leq b\\theta$. For each occupied cube, normalize by scaling its normal coordinate by $h^{-1}$ and the two others by $r^{-1}$. In a bounded box the base anchors then have thickness $t=a/h$ and the incident pieces lie in slabs of thickness $O(t)$ with normal tangential projections bounded below. Indeed the scaled normal coefficients are $h$ times the original normal component and $r$ times the tangent components, of magnitude comparable to $\\theta_1 r=h$. Each incident piece has normalized shading volume $\\gtrapprox_a\\lambda t$.",
+          "For a cube with anchor mass $M$, keep one fixed small cap of the incident normals retaining a constant fraction of $M$. In the direction of the cap center's tangential projection, Fubini finds a line with normalized anchor length $\\gtrsim M/(ar^2)$, because the transverse area of the base is $O(t)$. Pick $J\\gtrsim M/(tr^2a)$ anchors spaced by $t$ on this line and index them in order. If slabs $i,j$ meet, a common point in the bounded box gives $t|i-j|\\lesssim t+|v_i-v_j|$ by the two slab equations and the transverse projection bound, where $v_i,v_j$ are the normals. Thus for $|i-j|$ above a constant the overlap volume is $O(t/|i-j|)$ by projection onto the plane of the normals; for closer indices it is $O(t)$. The squared $L^2$ norm of the sum of shadings is $O(Jt\\log(2J))$.",
+          "Cauchy--Schwarz gives normalized union size $\\gtrapprox_a\\lambda^2 Jt\\gtrapprox_a\\lambda^2 M/(ar^2)$, using $J=O(1/t)$ by taking a maximal separated set. Undo the scaling to get $\\gtrapprox_a\\lambda^2(h/a)M$. The physical neighborhoods for distinct cubes overlap only a bounded number of times. Summing over cubes gives $\\gtrapprox_a\\lambda^2(h/a)\\lambda abc/H\\gtrapprox_a\\lambda^4 b\\theta bc$, which is the claimed bound because $b\\theta\\geq a$ and $\\theta\\leq1$."
+        ]
+      },
+      "why": "Transverse"
+    },
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Transverse"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-prism-family",
+        "kind": "corollary",
+        "label": "prismsWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$, $\\lambda>0$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}, and satisfies $|Y(P)|\\geq\\lambda|P|$.\nThen for each $P_0\\in\\mathcal{P}$, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "For each shaded point of $P_0$, one member of the pair attaining the angular diameter makes angle at least half that diameter with $P_0$. Thus Lemma \\ref{OnePrismWithTangentPlanes} applies with $\\theta=\\max(a/b,\\min(1,\\theta_{\\operatorname{min}}/3))$. Its neighborhood is contained in the one in the claim and has comparable volume."
+        ]
+      },
+      "why": "Transverse"
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Transverse"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "from": "b0701",
+      "to": "b0701",
+      "why": "Convexprop",
+      "with": [
+        "The first above-factor bound in the sole root gives $\\CKT(\\tubes_{\\rho_1})\\leq\\delta^{-\\eps_1}$ when $J\\geq2$. The later below-factor bounds and Lemma \\ref{KTWSubMultiplicativeTubes} give $\\lesssim_J\\delta^{-J\\eps_1}$ at each level. For $J=1$ use the input bound with $\\eta<\\eps$. Take $2^N\\eps_1<\\eps/2$. The strict mesh exponent and balanced covers then give (B) at small $\\delta$. At bounded-below $\\delta$ an average shading gives (A) with smaller $\\kappa$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0382",
+      "to": "b0384",
+      "with": [
+        "By Item (iii) the retained tubes through each shaded point of a fixed $T_\\rho$ belong to one prism of dimensions $s\\times t\\times1$. Their axes lie in a cap of radius $O(t/\\rho)$ after normalizing $T_\\rho$, since $t\\gtrsim\\delta$. The input broadness bounds the retained multiplicity by $O(\\delta^{-\\eta}(t/\\rho)^{\\boldsymbol\\beta})$ times the original, also when $t\\sim\\rho$. Integrate and apply (i) to get $t/\\rho\\gtrapprox_\\delta\\delta^{(\\eps_1+\\eta)/\\boldsymbol\\beta}$. Hence \\eqref{WSignificantlySmallerTRho} gives",
+        "\\begin{equation}\\label{boundSvsT}\ns/t\\lessapprox_\\delta\\delta^{\\eps/200}(\\rho/t)^2\\lessapprox_\\delta\\delta^{\\eps/200-3\\eps_1/\\boldsymbol\\beta}\\le\\delta^{\\eps/400},\n\\end{equation}\nsince $\\eta\\le\\eps_1/2$ and $\\eps_1=\\eps\\boldsymbol\\beta/1600$. At bounded-below $\\delta$ one shading gives (A) for smaller $\\kappa$ by the unit-ball count."
+      ],
+      "why": "Flatness"
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Old Inflation Cor"
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "De Equiv",
+      "with": [
+        "The implication $\\cE\\Rightarrow\\cD$ follows by absorbing the two axiom errors in the loss. Suppose $\\cD(\\sigma,\\omega)$ for $\\sigma,\\omega>0$. A single average shading gives $\\cE(\\sigma,2)$ since $m\\gtrsim(\\#\\tubes)|T|$, $\\ell\\gtrsim1$ and $3\\sigma/2\\le1$. The infimum $w$ of admissible exponents for $\\cE$ is attained, using an admissible exponent within half any prescribed loss. If $w>\\omega$, apply Lemma \\ref{weakerPropEquivDE} with $t=w-\\omega$, then Proposition \\ref{EiffF} at a positive improved exponent below $w$, contradicting minimality. This proves the desired implication.",
+        "For $\\omega=0$ take positive exponents smaller than half the prescribed loss. For $\\sigma=0$, the single-tube slab test gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$ under $\\cD$ hypotheses, so $\\cD(0,\\omega)$ gives $\\cD(\\sigma,\\omega)$ for all positive $\\sigma\\le2/3$ with a smaller input exponent. The resulting $\\cE(\\sigma,\\omega)$ gives $\\cE(0,\\omega)$ by taking $\\sigma$ small relative to the loss: the bracket in Definition \\ref{defnCDE} is $O(\\delta^{-5})$ by the volume floor in positive slab tests and tube packing."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "ellipsoidLem",
+      "from": "b0105",
+      "to": "b0106",
+      "why": "Ellipsoid",
+      "with": [
+        "Take a John ellipsoid $E$ of $U$ and let $w$ be its half-width normal to $H$. Every section of $nE$ parallel to $H$ has area $O_n(|E|/w)$, by affine change of variables from a ball. Since $E\\subset U\\subset nE$, this gives $t\\lesssim_n s/w$. The projection of $U$ has length at most $2nw$ and meets the interval of radius $s$ about $H$, so the claimed containment follows."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Graininit"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-broad-scale",
+        "label": "findingBroadScale",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$, a shaded $\\delta$-tube family either has union $\\gtrapprox_\\delta\\delta^{\\boldsymbol\\omega/2}$ times its shaded mass, or has a subpower refinement with a balanced partitioning $\\rho$-cover relative to which it is broad with subpower error, for $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},1]$.",
+        "proof": [
+          "For $\\boldsymbol\\omega\\geq8$, packing gives $\\#\\tubes\\lesssim\\delta^{-4}$ and the volume bound. Otherwise Corollary \\ref{coveringTubesBroadCor} gives $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}$ active parents per point. In one parent their tubes through a point pack in $O((\\rho/\\delta)^2)$ directional cells with bounded repetition. For $\\rho<\\delta^{1-\\boldsymbol\\omega/100}$ integrate this multiplicity bound, using $\\boldsymbol\\beta\\leq\\boldsymbol\\omega/100$ and subpower mass retention."
+        ]
+      },
+      "why": "Graininit"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-data",
+        "label": "existsTwoScaleGrainsLem",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$ assume $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$. For every $\\eps>0$ there are $\\alpha,\\eta,\\kappa>0$ so that, for a $\\delta^\\eta$-dense input $(\\tubes,Y)_\\delta$ with $\\CKT,\\FS\\leq\\delta^{-\\eta}$, either (A) the volume bound \\eqref{volumeLowerBoundConclusionA} holds, or (C) a $\\delta^\\eps$ refinement, a cover and grains meet the input conditions of the three moves in Section \\ref{movesParallelStructureSec}, with tolerance $\\eps$ and $a=\\delta$.",
+        "proof": [
+          "The slab test on one tube gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$, so the volume alternative in Lemma \\ref{findingBroadScale} gives (A) for small $\\alpha,\\eta$. Otherwise failure of (A) gives volume at most $O(\\kappa)\\delta^{\\boldsymbol\\omega-\\alpha-\\boldsymbol\\sigma\\eta}(\\#\\tubes)|T|$. Broad extraction retains $\\gtrapprox_\\delta\\delta^\\eta$ of the population by mass. Apply Corollary \\ref{grainsDecompFromBroadCor} with tolerance $\\eps'<\\min(\\eps/3,\\boldsymbol\\omega/4)$, taking $\\eta$ smaller than its density and broadness tolerance. Its output is (C): convex constants decrease and the slab constant costs at most the inverse population fraction. At bounded-below scales one average shading and packing give (A)."
+        ]
+      },
+      "why": "Graininit"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Graininit",
+      "from": "b0429",
+      "to": "b0429",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Graininit",
+      "from": "b0424",
+      "to": "b0427",
+      "with": [
+        "Set $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\min(\\zeta/2,1))$. Packing gives (A) at bounded-below $\\delta$. Otherwise assume (A) fails and initialize by Lemma \\ref{existsTwoScaleGrainsLem}. The single-tube slab test and the cumulative population loss bound the original union by $\\delta^{\\omega/2}$ times the current tube volume. When $c<\\delta^{\\zeta/2}(\\rho/\\delta)\\#\\tubes_\\rho/\\#\\tubes_{\\rm current}$, use Corollary \\ref{grainsDecompFromBroadCor} with a small fraction of the next tolerance. Its length is at least $\\delta^{-\\zeta/3}c$ at the same $\\rho$. Balance the inherited partition by whole-parent dyadic selection and restart. Density and broadness come from the corollary, and the slab error grows at most inversely with the retained population.",
+        "Apply Lemmas \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order. Restart on (C). An (A) contradicts the assumed bound after prior losses. Two (B) outputs preserve dimensions and give the scale and local count bounds within the $\\zeta/2$ length slack.",
+        "For $s=\\min(\\zeta/3,\\omega/100)$ the potential $\\rho c^{2/s}\\in[\\delta^{1+2/s},1]$ gains at least $\\delta^{-1}$ on a length reset or Move 2 restart, and $\\delta^{-\\boldsymbol\\zeta/1000}$ on a Move 3 restart. Choose more tolerances than this bounds the applications, and choose them backwards for the next hypotheses and volume gains with sum below $\\zeta/2$, reserving the last for slab factoring. Take the input exponent smaller than the initial tolerance requires, and use $(\\tubes',Y')_\\delta$, $\\tubes_\\rho$, $(\\mathcal G,Y)_{a\\times b\\times c}$ for the final triple."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Graininit"
+    }
+  ],
+  "sources": []
 }
