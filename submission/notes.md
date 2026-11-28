@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use one prism density transfer, average coarse shading occupancy, and compose angular caps at a common test radius.
