@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+This entry proves the zero-exponent transfer by joint thinning and translation, then runs the improvement in the scale exponent. It builds on the accepted 82-page state.

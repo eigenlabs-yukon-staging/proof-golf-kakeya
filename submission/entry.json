@@ -1,4 +1,78 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Bootstrap at zero cardinality exponent using random normalization",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:zero-exponent-transfer",
+        "kind": "lemma",
+        "label": "zeroExponentTransfer",
+        "statement": "For $\\omega\\geq0$, Assertion $\\cD(0,\\omega)$ implies Assertion $\\cE(0,\\omega)$.",
+        "proof": [
+          "Assume $\\cD(0,\\omega)$, fix $\\eps>0$, and consider a nonempty $\\delta^\\eta$-dense shaded tube family with $m=\\CKT(\\tubes)$. At least $(\\delta^\\eta/2)\\#\\tubes$ tubes have shading density at least $\\delta^\\eta/2$. Partition their midpoints into cubes of fixed small side length, keep a largest class $\\mathcal G$ of size $M\\gtrsim\\delta^\\eta\\#\\tubes$, and translate the cube center to the origin. For small $\\delta$, these unit tubes are in $B(0,3/4)$. Write $v=|T|$, $p=m^{-1}$ and $L=\\lceil (pMv)^{-1}\\rceil$. The test on the unit ball gives $pMv\\lesssim1$, so $1\\leq LpMv\\lesssim1$.",
+          "Take $L$ independent translations by vectors uniform in $B(0,1/8)$, and independently keep each tube in each copy with probability $p$. For a fixed box $Q$ capable of containing a tube, set $H=|Q|/v\\geq1$. Let $A_i$ be the number of tubes in $Q$ after the $i$-th translation before thinning, and let $X_i$ be its retained count. We have $pA_i\\leq H$ by the original Katz--Tao bound, and $\\mathbb E A_i\\lesssim M|Q|$ by testing the translated midpoint of each tube. Conditionally on the translation,\n\\[\n\\mathbb E(e^{X_i/H}\\mid A_i)\\leq \\exp(p A_i(e^{1/H}-1))\\leq 1+C p A_i/H\n\\]\nfor an absolute $C$, using $pA_i/H\\leq1$. Independence across copies and $LpMv\\lesssim1$ give $\\mathbb E e^{\\sum_i X_i/H}\\lesssim1$.",
+          "A single polynomial-size collection of test boxes suffices. Intersect each convex test with the unit ball and, if it contains a tube, enclose it in a John box of comparable volume with sides at least $2\\delta$. Round its center and lengths on a grid of mesh $\\delta$, and its frame on a $\\delta$-net of rotation matrices obtained by rounding their entries. The centers, lengths and matrices range over bounded sets, so the collection has cardinality $\\delta^{-O(1)}$. Enlarging the rounded sides by $O(\\delta)$ guarantees containment and keeps the volume comparable. Markov's inequality in the preceding exponential estimate and the union bound give Katz--Tao constant $O(\\log(2/\\delta))$ for the retained multiset with probability at least $3/4$. The total retained count is binomial with mean $LMp\\geq1/v$, so with probability at least $3/4$ it is at least $1/(2v)$ for small $\\delta$.",
+          "Fix an outcome satisfying both bounds. A tube has at most $O(\\log(2/\\delta))$ other copies meeting it in more than half its volume. Such a tube must make angle $O(\\delta)$ with it, by the bound $O(\\delta^3/\\sin\\angle)$ on the intersection volume, and hence these tubes lie in a common box of volume $O(v)$. Apply the multiset Katz--Tao bound to this box. Greedy deletion of conflicts leaves an essentially distinct subfamily of size $\\gtrsim v^{-1}/\\log(2/\\delta)$. Its Frostman slab constant is at most its Katz--Tao constant divided by its total tube volume, thus $O(\\log^2(2/\\delta))$. All its shades have density at least $\\delta^\\eta/2$.",
+          "Apply $\\cD(0,\\omega)$ with $\\eps/2$, choosing $\\eta$ below half its density exponent. For small $\\delta$ the polylogarithmic errors meet its hypotheses. The output union has volume $\\gtrsim\\delta^{\\omega+\\eps/2}/\\log(2/\\delta)$ and is contained in the union of $L$ translates of the original shading union. Since $L\\lesssim m/(Mv)$ and $M\\gtrsim\\delta^\\eta\\#\\tubes$, taking $\\eta\\leq\\eps/4$ and absorbing the logarithm gives $\\cE(0,\\omega)$. On any remaining bounded range of $\\delta^{-1}$, a single shade has volume at least $\\delta^\\eta v$ and $m^{-1}(\\#\\tubes)v\\lesssim1$, giving the claim by decreasing the constant."
+        ]
+      },
+      "why": "One-scale thinning and translation preserve the linear density functional while making both Wolff constants small."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:slab-density-versus-packing",
+        "kind": "lemma",
+        "label": "slabDensityVersusPacking",
+        "statement": "For any nonempty family $\\tubes$ as in Definition \\ref{defnCDE}, with $m=\\CKT(\\tubes)$ and $\\ell=\\FS(\\tubes)$, one has $\\ell(\\#\\tubes)|T|^{1/2}\\gtrsim m^{3/2}$.",
+        "proof": [
+          "Choose a bounded convex test giving at least half the Katz--Tao supremum, intersect it with the unit ball, and take a containing John box $Q$ of comparable volume. Its ordered side lengths are $a\\leq b\\leq c$ with $a\\gtrsim\\delta$, $c\\sim1$, since a counted tube contains a radius-$\\delta$ ball and a unit segment. Writing $N_Q=\\#\\tubes[Q]$, the choice gives $N_Q\\gtrsim m ab/\\delta^2$. Testing the Frostman slab axiom on the strip of width $a$ along the short axis of $Q$ intersected with the unit ball gives $\\ell(\\#\\tubes)\\gtrsim N_Q/a$.",
+          "We also have $N_Q\\lesssim (ab/\\delta^2)^2$. Indeed, for each axis direction of a contained tube pick its largest coordinate in absolute value and orient it positively there. The corresponding box side has length at least $1/\\sqrt3$. Denote the two other side lengths by $a',b'$, so $a'b'\\lesssim ab$. The two other direction coordinates have sizes $O(a'),O(b')$ because the entire unit segment is in the box. Divide each of those coordinates into intervals of length $c_0\\delta$. The direction is determined up to $O(c_0\\delta)$ by the two coordinates and the positive sign. Use the same mesh for the two coordinates of the intersection of the axis line with the central plane transverse to the largest coordinate; these vary over ranges $O(a'),O(b')$, by projecting the segment midpoint to that plane along its direction. Finally bin the longitudinal coordinate of the segment midpoint at mesh $c_0$. Two tubes in the same bins have axes at distance $O(c_0\\delta)$ over a common axial interval of length $1-O(c_0)$, so their volume overlap exceeds half for a sufficiently small absolute $c_0$. Essential distinctness leaves at most one per bin, proving the bound.",
+          "Consequently $m\\lesssim ab/\\delta^2\\lesssim(b/\\delta)^2$, while $\\ell(\\#\\tubes)|T|^{1/2}\\gtrsim m b/\\delta$. Combining proves the claim."
+        ]
+      },
+      "why": "An elementary packing bound on tubes in a maximizing box controls the bracket in the general assertions."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "First, $\\cD(0,1)$ is true. For a fixed tube $T$, any other tube intersecting $T$ at angle at most $\\theta$, $\\delta\\leq\\theta\\leq2$, lies in an $O(\\theta)\\times O(\\theta)\\times O(1)$ box along $T$. Its cardinality bound is $O(m\\theta^2/\\delta^2)$, where $m=\\CKT(\\tubes)$. A tube at angle comparable to $\\theta$ has intersection volume $O(\\delta^3/\\theta)$, by integrating over its axis over an interval of length $O(\\delta/\\theta)$. For angles $\\leq\\delta$ use volume $O(\\delta^2)$. Summing over dyadic angles gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Thus the squared $L^2$ norm of the shading multiplicity is $\\lesssim m\\delta\\#\\tubes$. Its integral is at least $\\delta^\\eta(\\#\\tubes)|T|$, so Cauchy--Schwarz gives union volume $\\gtrsim \\delta^{1+3\\eta}(\\#\\tubes)|T|$ when $m\\leq\\delta^{-\\eta}$. For the loss $\\eps>0$ in $\\cD(0,1)$ choose $3\\eta\\leq\\eps$.",
+        "The set of $\\omega\\in[0,1]$ for which $\\cD(0,\\omega)$ holds is closed: at a limit exponent use a nearby valid exponent within $\\eps/2$ and its inequality with loss $\\eps/2$. Let $\\omega_*$ be its minimum. If $\\omega_*>0$, Lemma \\ref{zeroExponentTransfer} gives $\\cE(0,\\omega_*)$, and Proposition \\ref{improvingProp} gives $\\cD$ at an exponent below $\\omega_*$. By monotonicity the asserted estimate also holds at the maximum of that exponent and zero, still below $\\omega_*$. Hence $\\omega_*=0$. The transfer lemma then also gives $\\cE(0,0)$."
+      ],
+      "why": "Start from a second-moment bound at zero cardinality exponent and run the improvement in omega. A direct one-scale transfer closes the loop."
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0263",
+      "to": "b0284",
+      "with": [
+        "By Theorem \\ref{cDAndcEAreTrue}, $\\cE(0,0)$ holds. To verify $\\TcE(\\sigma,\\omega'-\\alpha)$ choose $\\alpha=t/2$. For the families in its definition, Lemma \\ref{slabDensityVersusPacking} and $\\ell\\leq\\delta^{-\\eta}$ give $m^{-3/2}(\\#\\tubes)|T|^{1/2}\\gtrsim\\delta^\\eta$. Apply $\\cE(0,0)$ with loss $\\eps/2$ and take $\\eta$ no larger than its density exponent and small enough that $\\eta\\sigma\\leq\\eps/2$. The extra factor in $\\TcE$ costs at most a constant times $\\delta^{-\\eta\\sigma}$, and $\\omega'-\\alpha\\geq0$. This proves the assertion."
+      ],
+      "why": "Use the endpoint already proved by the zero-exponent transfer. The only extra factor needed is bounded by the slab-density consequence of packing."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "with": [
+        "Theorem \\ref{cDAndcEAreTrue} gives $\\cE(0,0)$. By Lemma \\ref{slabDensityVersusPacking} the bracket $m^{-3/2}\\ell(\\#\\tubes)|T|^{1/2}$ in Assertion $\\cE$ is bounded below by an absolute constant. Hence $\\cE(0,0)$ implies $\\cE(\\sigma,\\omega)$ in the stated range. To get $\\cD(\\sigma,\\omega)$, apply $\\cE(\\sigma,\\omega)$ with loss $\\eps/2$ and use $1\\leq m\\leq\\delta^{-\\eta}$ and $\\ell\\leq\\delta^{-\\eta}$. The multiplier $m^{-1+3\\sigma/2}\\ell^{-\\sigma}$ is at least $\\delta^{\\eta(1-\\sigma/2)}$, since $\\sigma\\leq2/3$. Choose $\\eta\\leq\\eps/2$ as well as small enough for density in $\\cE$. Both assertions thus hold."
+      ],
+      "why": "The endpoint transfer and bootstrap no longer use this proposition, so the full equivalence follows from the endpoint and the universal packing relation."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Test the Frostman slab axiom on a strip of width $O(\\delta)$ containing one tube, intersected with the unit ball. For nonempty families with $\\FS(\\tubes)\\leq\\delta^{-\\eta}$ this gives $(\\#\\tubes)|T|^{1/2}\\gtrsim\\delta^\\eta$. Apply $\\cD(0,0)$ from Theorem \\ref{cDAndcEAreTrue} with loss $\\eps/2$. Choosing $\\eta\\leq\\eps$ in addition to the density and error requirements there, the factor $((\\#\\tubes)|T|^{1/2})^{-1/2}$ costs at most a constant times $\\delta^{-\\eps/2}$. This gives $\\cD(1/2,0)$."
+      ],
+      "why": "The endpoint bootstrap starts from a second-moment estimate, so the original exponent-one-half bound can follow from the endpoint and a one-tube slab test."
+    }
+  ]
 }
