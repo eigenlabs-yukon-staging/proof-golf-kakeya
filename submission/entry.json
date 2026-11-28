@@ -1,4 +1,131 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Grain density and anchor counts",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "afb6955f9527f163e",
+      "to": "afb6955f9527f163e",
+      "why": "Shared caps",
+      "with": [
+        "At each point keep one tube per direction by packing, and apply Lemma \\ref{findingGoodBroadness} at $d=\\delta$ and $\\gamma=\\boldsymbol\\beta$ to its direction set."
+      ]
+    },
+    {
+      "op": "add",
+      "why": "Angular extraction",
+      "unit": {
+        "id": "new:common-angular-caps",
+        "label": "findingGoodBroadness",
+        "kind": "lemma",
+        "statement": "Use the spherical or acute-axis angular metric. Fix $\\gamma>0$. For $0<d\\leq1$ and each dyadic radius $r\\in[d,1]$, including the endpoints, fix a maximal $r/10$-separated angular net. Any finite direction set $\\mathcal V$ has disjoint subsets in net caps that retain a constant fraction of $\\mathcal V$. Every selected $r$-cap has $\\gtrsim r^{\\gamma}\\#\\mathcal V$ selected directions broad with error $O_\\gamma(1)$ at radii $[d,r]$ relative to that cap. The centers of selected caps of equal radius $r$ are $900r$-separated.",
+        "proof": [
+          "Among remaining directions maximize $r^{-\\gamma}$ times a net cap's count. Keep that cap and delete directions within $1000r$, continuing until half the input is deleted. The deleted region is covered by $O(1)$ net caps of radius $r$, so the maximizing cap keeps a fixed fraction. Radius-one testing gives count $\\gtrsim r^\\gamma\\#\\mathcal V$ while half remain. Cover any test cap at $s\\in[d,r]$ by $O(1)$ net caps at comparable radius to get relative broadness by maximality. Later caps of equal radius reach outside the deleted region, giving center separation at least $999r$."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "why": "Cap charge",
+      "with": [
+        "Angular separation gives $O(1)$ caps per parent-point group. Tube packing gives $O(1)$ such groups per active cap, proving (i). If the cover preserves mass fraction $f$, discard groups of multiplicity below $cf\\nu$. These lose $O(cf)$ times the pre-cover mass, so half the covered mass survives for small absolute $c$. In each remaining group the cap bounds give relative broadness with error $O(f^{-1})\\approx_\\delta1$, also after normalization. Delete empty tubes, then dyadically balance whole parent populations by mass. The tripled parents have the same groups."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0489",
+      "to": "b0491",
+      "why": "New radius",
+      "with": [
+        "Choose the mesh radius $\\tau_i\\le\\tilde\\rho\\le\\delta^{-\\eps_1}\\tau_i$. An old $\\tau_i$ parent sharing a fine tube with a new parent $R$ lies in $N_{100\\tilde\\rho}(R)$ by endpoint comparison. Thus at each point of the $Y_5$ union in $R$, some such old parent supplies $\\gtrsim\\mu_i$ incidences from $Y_1$ inside that enlargement. No original fine tube is in two such enlargements by Step 6. Disjointness of the $Y_5$ grain shadings in each parent therefore gives $\\sum_P|Y_5(P)|\\lesssim\\mu_i^{-1}\\sum_T|Y_1(T)|$.",
+        "Step 6 gives density $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ on $\\mathcal P_4$, and the coarse refinement to $Y_5$ has mass fraction $\\gtrapprox_\\delta\\delta^{\\eps_2}$. Hence $\\sum_{P\\in\\mathcal P_6}|P|\\lessapprox_\\delta\\delta^{-4\\eta-4\\eps_1-\\eps_2}\\mu_i^{-1}\\sum_T|Y_1(T)|$. At any point in $R$, contributing old parents have phase distance $O(\\tilde\\rho)$ from $R$. Packing directions and midpoints at scale $\\tau_i$ gives $O(\\delta^{-5\\eps_1})$ such parents, each contributing $O(\\mu_i)$ fine incidences. Thus $\\mu\\lesssim\\delta^{-5\\eps_1}\\mu_i$. The disjoint $Y_6$ union has mass $\\gtrapprox_\\delta\\delta^{\\eps_2+5\\eps_1}\\mu_i^{-1}\\sum_T|Y_1(T)|$ by the two fine refinements and Step 4. Their quotient gives density $\\gtrapprox_\\delta\\delta^{4\\eta+9\\eps_1+2\\eps_2}\\ge\\delta^\\eps$, completing (C)."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0480",
+      "to": "b0480",
+      "why": "Grain volume",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0373",
+      "why": "Endpoint tests",
+      "with": [
+        "At bounded-below $\\delta$ one average shading gives (A) by packing. If $\\rho\\ge\\delta^{\\eps/20}$, the $O(\\rho^{-5})$ parent packing gives one parent with $\\gtrsim\\rho^5$ of the input mass. It has slab constant $O(\\rho^{-1})$. The normalized child slab bound is $O(\\delta^{-2\\eta}\\rho^{-5})$ by pulling tests back and counting the retained population. A positive normalized test has volume comparable to capped width since it contains a unit tube image of fixed length. These bounds give (B). If $\\delta/\\rho\\ge\\delta^{\\eps/20}$, the original balanced cover gives the outer slab bound by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}(A). Every positive normalized child slab test has volume $\\gtrsim\\delta/\\rho$, so (B) follows at this endpoint as well."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0375",
+      "to": "b0375",
+      "why": "Anchor tolerance",
+      "with": [
+        "Take $\\eta_A$ from Lemma \\ref{inflateTubesToSlabsLem} at loss $\\eps\\boldsymbol\\omega/4000$, then choose $\\eps_1\\le\\eps\\boldsymbol\\beta/1600$ with $\\eps_1\\ll\\eta_A$. Apply Proposition \\ref{slabWolffFactoring} at tolerance $\\eps_1$ in each normalized $T_\\rho$, factoring a refinement by $\\mathcal W_{T_\\rho}$ with mass fraction $\\gtrapprox_\\delta(\\delta/\\rho)^{\\eps_1}$ and slab error $(\\delta/\\rho)^{-\\eps_1}\\le\\delta^{-\\eps_1}$. Take $\\eta\\ll\\eps_1$. The Step 3 mass bound supplies at least $\\gtrapprox_\\delta\\delta^{2\\eps_1+\\eta}\\#\\tubes$ tubes of $Y_4$ density $\\gtrapprox_\\delta\\delta^{2\\eps_1+\\eta}$. Their anchor densities below are $\\gtrapprox_\\delta\\delta^{6\\eps_1+\\eta}$, fitting $\\eta_A$ with fixed $B$ since $s\\gtrsim\\delta$, $t\\lesssim1$. Use those anchors for the original family, since $Y_3\\subset Y$. Substituting $b\\geq\\delta^{1-\\eps/400}$, $w\\gtrsim u$ and $m,\\ell\\leq\\delta^{-\\eta}$ into \\eqref{betterBoundPlanks} gives gain $\\eps\\boldsymbol\\omega/400-\\eps\\boldsymbol\\omega/4000-\\eta>\\eps\\boldsymbol\\omega/500$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0374",
+      "to": "b0374",
+      "why": "Parent partition",
+      "with": [
+        "Join two $\\rho$ parents if they contain a common fine tube. Endpoint comparison places their directions and midpoints within $O(\\rho)$, so packing bounds the degree. Keep a color by shaded mass. Drop parents of average density below $c\\delta^\\eta$ for small fixed $c$, then tubes below $c\\delta^\\eta/2$, losing at most half of each parent mass. Dyadically balance populations by mass, giving the subpower refinement $(\\tubes_1,Y_1)_\\delta$ and its balanced partitioning cover $\\tubes_{\\rho,1}$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0378",
+      "to": "b0387",
+      "why": "Parent tests",
+      "with": [
+        "For a retained parent $R=T_\\rho$, a slab test $S$ in its normalization with positive tube count contains a segment of length $\\gtrsim1$. The midpoint of the segment is a fixed distance inside the unit ball, so the strip width, capped at one, is $O(|S|)$. For each assigned factor $W\\subset R$, the map $\\phi_R\\phi_W^{-1}$ has bounded norm and determinant comparable to $|W|/|R|$. The inverse thus expands the test strip width to at most $O(|R||S|/|W|)$. By Proposition \\ref{slabWolffFactoring} the factor cover partitions the fine tubes in $R$. Sum (iv) with the local populations as weights to get $\\FS(\\tubes_2^R)\\lesssim\\delta^{-\\eps_1}|R|/|W|$.",
+        "If $|W|\\geq\\delta^{\\eps/2}|R|$, balance the retained parents by dyadic pigeonholing of their populations. By (i) and density the new family has at least $\\gtrapprox_\\delta\\delta^{\\eps_1+\\eta}\\#\\tubes$ members, so its balanced cover inherits the slab bound by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}(A). This gives (B).",
+        "Otherwise $st\\lesssim\\delta^{\\eps/2}\\rho^2$. By (iii), at every point of the refined shading in $R$ its tubes lie in one factor, hence in one direction cap of radius $O(t)$. The original broadness bound in the normalization of $R$ bounds their number by $O(\\delta^{-\\eta}(t/\\rho)^{\\boldsymbol{\\beta}})$ times the original count at that point. A fixed directional multiplicity is harmless, since essentially distinct parallel tubes through one point have bounded count. Integration and (i) give $(t/\\rho)^{\\boldsymbol{\\beta}}\\gtrapprox_\\delta \\delta^{\\eps_1+\\eta}$, so for $\\eta<\\eps_1$ we have $t\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol{\\beta}}\\rho$. Thus \\begin{equation}\\label{boundSvsT} s/t\\lessapprox_\\delta\\delta^{\\eps/2-4\\eps_1/\\boldsymbol{\\beta}}\\leq\\delta^{\\eps/400}.\\end{equation}",
+        "Take regular subshadings $Y_3$ by Lemma \\ref{everySetHasARegularShadingLem}, with $\\tubes_3=\\tubes_2=\\tubes_4$. In each parent retain $Y_4$ where the $Y_3$ multiplicity is at least $\\delta^{3\\eps_1/2}$ of the original. This drops at most that fraction of original mass, below half the regularized mass by (i). By (iii) one factor is active in this parent at each retained point. Since $\\eta<\\eps_1/2$, broadness forces a pair separated by $\\gtrsim\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$ there."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:anchor-slab-inflation",
+        "label": "inflateTubesToSlabsLem",
+        "kind": "lemma",
+        "statement": "Assume $\\cE(\\sigma,\\omega)$ for $0<\\sigma\\le2/3$ and $\\omega>0$. Given $\\eps>0$ and fixed $B\\ge1$, take $\\eta>0$ small. Let $(\\tubes,Y)_\\delta$ have $n$ tubes of volume $u$, union $U$, $m=\\CKT(\\tubes)$ and $\\ell=\\FS(\\tubes)$. Suppose $\\delta\\le b\\le B$ and at least $\\delta^\\eta n$ tubes each lie in a prism of dimensions comparable to $\\delta,b,1$ with $U$-density at least $\\delta^\\eta$. Then, for $w=\\delta b$,\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{\\sigma-1}\\ell^{-\\sigma}(nu)^{1-\\sigma}w^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "Take a maximal essentially distinct subfamily of the supplied prisms. Each intersecting discarded prism with overlap exceeding half the larger volume lies in a fixed dilate of its representative, by comparing the three coordinate strips. Assign each supplied tube to one containing dilated representative. The dilated families have bounded conflict degree: half-volume overlap of dilates puts their originals in a bounded ball in representative coordinates with volumes bounded below. Essential distinctness and a fixed fine grid for vertices give bounded packing there. Keep a color and a dyadic class of assigned counts by mass; write $J$ for the retained prism count and $k$ for each comparable assigned count. Then $Jk\\gtrapprox_\\delta\\delta^\\eta n$.",
+          "Shade the dilated prisms by $U$ and contract the whole arrangement into the central half-ball by a fixed factor. Convex and positive slab tests count disjoint assignments, giving $M=\\CKT\\lesssim mw/(ku)$ and $L=\\FS\\lessapprox_\\delta\\delta^{-\\eta}\\ell$. Indeed a slab containing one contracted prism has volume comparable to its width capped at one, also bounding the inverse test volume up to a constant. The definition gives $D\\lesssim\\sqrt M$ by the convex count and $|N_r(P)|\\ge|P|$. Use $\\cF$ from Proposition \\ref{EiffF} with loss $\\eps/2$. Its union bound is $\\gtrapprox_\\delta\\delta^{\\eps/2+O(\\eta)}b^\\omega \\ell^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}M^{\\sigma-1}$. Substitute the upper bound for $M$ and the retained count, then undo the contraction. Bounded-below $\\delta$ follows from one supplied shading and packing.",
+          "For Corollary \\ref{corOfInflateTubesToSlabsLem}, for $\\rho\\le1$ average coaxial $\\delta\\times C\\rho\\times C$ prisms about each fine axis. Every point of its dense containing tube lies in them for an angular fraction $\\gtrsim\\delta/\\rho$, giving an anchor of the required density. For $\\rho>1$, one containing tube gives volume $\\gtrsim\\delta^\\eta\\rho^2$, so $\\rho\\lesssim\\delta^{-\\eta/2}$. The corollary's right-hand side is $O(\\delta^{\\eps+\\sigma/2}\\rho^{\\omega+\\sigma/2})$ using $nu\\lesssim m$ and $\\ell\\gtrsim1$, sufficient for small $\\eta$."
+        ]
+      },
+      "why": "Disjoint count"
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Dense anchors"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0497",
+      "why": "Test one angular cap per dominant plane.",
+      "with": [
+        "Consider\n\\begin{equation}\\label{nuGeqDeltaEps2}\n\\nu\\ge\\delta^{-\\eps_2}.\n\\end{equation}\nFor small $\\delta$ put $g=\\tilde a/(\\tilde\\rho\\tilde c)$. In parent coordinates their sides are comparable to $g\\tilde c,\\tilde c,\\tilde c$ by the $O(\\tilde\\rho)$ inclination. At a point, normals in a cap of radius $h\\ge g$ occupy $O((h/g)^2)$ cells of radius $g$. In each cell the grains through the point lie in one comparable box, and a fixed vertex grid bounds their essentially distinct count. Thus a cap of radius $c_0\\sqrt\\nu g$, with small absolute $c_0$, cannot contain all the active normals. Taking it centered at any active grain gives a partner making angle $\\gtrsim\\sqrt\\nu g$."
+      ]
+    }
+  ],
+  "sources": []
 }
