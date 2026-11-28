@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Prove the two-level aspect-ratio estimate and its one-scale corollary. Sum the broadness bounds directly at the unique application.
