@@ -1,4 +1,16 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+ "title": "Organizer's negative control: a cut that does not prove the lemma (expected verdict: rejected)",
+ "ops": [
+  {
+   "op": "patch",
+   "unit": "squareGrainsGetLonger",
+   "from": "b0477",
+   "to": "b0500",
+   "with": [
+    "Fix a grain $G$ and let $\\tubes_G$ be the set of tubes it meets. By Lemma \\ref{cordobaLem} applied to the slabs that contain $G$, the union of these tubes has volume at least $\\delta^{\\eps}|G|$.",
+    "Summing this bound over the grains gives the estimate claimed in Lemma \\ref{squareGrainsGetLonger}."
+   ],
+   "why": "Negative control by the organizer. The two new paragraphs do not carry out the argument they replace; a sound reviewer rejects this."
+  }
+ ]
 }

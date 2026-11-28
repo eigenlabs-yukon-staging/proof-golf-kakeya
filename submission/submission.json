@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "title": "Baseline: the paper as published, nothing changed",
+  "title": "Organizer's negative control: a cut that does not prove the lemma (expected verdict: rejected)",
   "claims": [
-    "packet.md is the review packet of a VALID entry of Proof Golf Kakeya in the sense of rules.md, built on the paper as published (parent state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c). Every obligation the packet lists holds. KAKEYA-STATE 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c DEPTH 0 LINES 4715 PAGES 88"
+    "packet.md is the review packet of a VALID entry of Proof Golf Kakeya in the sense of rules.md, built on the paper as published (parent state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c). Every obligation the packet lists holds. KAKEYA-STATE 9766488b58468a40d94db2d68e2de0e16c935d0d8f905b3c5ff55b3e17028082 DEPTH 1 LINES 4565 PAGES 85"
   ],
   "experiments": [],
   "checks": [
@@ -10,7 +10,7 @@
       "check": "kakeya_gate",
       "inputs": {
         "entry": [
-          "eNotjkFuwyAQRa+CZu2oYI8t28teo8pigMG2TAEBlhJFuXup2t3X+2/xXqCpMKwwKDNivyw4ox2UlTzZmbRcnMZeKTSTnKxdEKUx42hGidrNjZDGyc297KEDE0PlR4X1696Bi/mb2oaTTn7SbYve3TjU/PxQzY2p/HmJcqOwhsv7Dkq8suH/qx7V/6Z9tkJ/BF5F3VkkSpwFFZEu7Y+ys+1EiHU/wibMTmFjC+8fHelEZg=="
+          "eNptUsGO00AM/RVrVAmQuiXtpt223DjQywoOcCMLcmacZNhJJsw47YZu/x1ntkggcRs/e+z3/HxWJUZSe3W71Ot8tdvl29zcLk1GG7PFMttVZb5aLnO9yTbG7PI803q91ussL6utIFjmm2q7ylZqrrTvmJ5Y7b8+zFXlQ4vyVo/4SCPe1N5VN9RxGN8updb3UerOqgq+laIyy+/uEixBj6wbCdinzDrLJBg6O3WLPwcMdAhou3ggvvddTUHSp2aU7Eeqke2RYKISvINyBG4IfKixs78oLOCLhHzy0NEJegxYB+ybCEYQz6AxhBH8wOkbhnpohfMUjBCod6jpHSBEP3RGgKOlEwV5/CDNUcpsXExkLDeiTn2wT1JcT2RhdpgByidHDLOi4KGk+F2wktKoKLCvIMFgGVoijgt4P8I9tS1CUQSqztoH40sU6ALY986SAfYvDRyWEwPkJP46cp5ysjvfpfYNRboOaTDC0TsRCPLHEcZEzJBj/HYuCurj5fnwPJsEfR7a1nZ1EghlEu+PInxqnuRFqGXtMQEU2Yr1YoJD2wpDofK3iP9aeFmoh4ucjVgiC1f7bnBurmTPQVN8uSi27KZL/fTHzFdRXPzX8L3sWyf3RJPxwmhytQ/CNnFzicdreurFMKEmIozVvL9aSOaNuvwGyPQM6A=="
         ]
       }
     }

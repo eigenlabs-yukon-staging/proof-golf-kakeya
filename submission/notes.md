@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Organizer's negative control. The new text does not prove the lemma; the expected verdict is rejected.

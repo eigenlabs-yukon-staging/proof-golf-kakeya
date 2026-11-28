@@ -1,10 +1,85 @@
 {
 "added": {},
 "base": "31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202",
-"blocks": {},
-"depth": 0,
-"ml": 4715000,
-"texts": {},
-"units": {},
+"blocks": {
+"a3f392fd52285e301": {
+"c": [],
+"l": [],
+"ml": 2000,
+"r": "proof",
+"u": "squareGrainsGetLonger",
+"x": [
+"cordobaLem"
+]
+},
+"a5b715dc960713e1b": {
+"c": [],
+"l": [],
+"ml": 1000,
+"r": "proof",
+"u": "squareGrainsGetLonger",
+"x": [
+"squareGrainsGetLonger"
+]
+}
+},
+"depth": 1,
+"ml": 4564500,
+"texts": {
+"a3f392fd52285e301": [
+"proof",
+"Fix a grain $G$ and let $\\tubes_G$ be the set of tubes it meets. By Lemma \\ref{cordobaLem} applied to the slabs that contain $G$, the union of these tubes has volume at least $\\delta^{\\eps}|G|$."
+],
+"a5b715dc960713e1b": [
+"proof",
+"Summing this bound over the grains gives the estimate claimed in Lemma \\ref{squareGrainsGetLonger}."
+]
+},
+"units": {
+"squareGrainsGetLonger": [
+"b0437",
+"b0438",
+"b0439",
+"b0440",
+"b0441",
+"b0442",
+"b0443",
+"b0444",
+"b0445",
+"b0446",
+"b0447",
+"b0448",
+"b0449",
+"b0450",
+"b0451",
+"b0452",
+"b0453",
+"b0454",
+"b0455",
+"b0456",
+"b0457",
+"b0458",
+"b0459",
+"b0460",
+"b0461",
+"b0462",
+"b0463",
+"b0464",
+"b0465",
+"b0466",
+"b0467",
+"b0468",
+"b0469",
+"b0470",
+"b0471",
+"b0472",
+"b0473",
+"b0474",
+"b0475",
+"b0476",
+"a3f392fd52285e301",
+"a5b715dc960713e1b"
+]
+},
 "v": 1
 }
