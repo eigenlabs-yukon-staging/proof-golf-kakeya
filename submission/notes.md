@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Use an identity-cover corollary, reset grain lengths directly, and obtain the zero exponent from the convex slab comparison.
