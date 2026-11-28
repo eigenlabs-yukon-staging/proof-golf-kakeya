@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+Count occupied factor groups and carry full absolute slab tests through the centered widening.
