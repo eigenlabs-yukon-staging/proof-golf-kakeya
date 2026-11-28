@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Convex factoring, angular widths, and slab tests
+
+Use descending maximal densities, integrate the original angular incidences, and retain the slab hypotheses of the inflation argument.
