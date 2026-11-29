@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Planar selection and rectangular inflation
+
+This packet applies accepted geometric arguments to the present 63-page state. It replaces the planar selection proof and the rectangular inflation proof. Both keep their protected formal statements.

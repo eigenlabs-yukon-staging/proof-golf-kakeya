@@ -1,4 +1,32 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Planar selection and rectangular inflation",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "inflateTubesToSlabsLem",
+      "from": "b0249",
+      "to": "b0250",
+      "with": [
+        "Write $U=\\bigcup_TY(T)$, $n=\\#\\tubes$ and $u=|T|$. If $b>4$, replace each anchor's middle interval by the width-four interval centered at the origin in that coordinate. This keeps its tube and $U$-intersection. Since $|U\\cap S|\\lesssim\\delta$, density gives $b\\lesssim\\delta^{-\\eta}$. Thus replacing $b$ by $b_0=\\min(b,4)$ costs $\\delta^{O(\\eta)}$. Rename $b_0$ as $b$ and put $w\\sim\\delta b$.",
+        "Take a maximal essentially distinct set of anchors. Lemma \\ref{ellipsoidLem} in the three coordinate strips puts each discarded anchor in a fixed dilate of a representative, to which we assign its tube. The dilates have bounded conflict degree: half-volume overlap puts the original representatives in a bounded region in one representative's box coordinates, with comparable volume, so a fixed vertex grid bounds their essentially distinct count. Keep a color and a dyadic assigned population $k$ by assigned mass, leaving $Jk\\gtrapprox_\\delta n$ for $J$ retained dilates.",
+        "Shade the dilates by $U$ and contract into the central half-ball. Counting disjoint assignments gives $M=\\CKT\\lesssim mw/(ku)$ and $L=\\FS\\lessapprox_\\delta\\ell$. For a positive slab test its capped width is comparable to its volume since it meets the half-ball, and that width also controls its inverse test. The neighborhood convex count gives $D\\lesssim\\sqrt M$, since $|N_r(P)|\\ge|P|$. For $\\sigma>0$, Proposition \\ref{EiffF} gives $\\cF(\\sigma,\\omega)$, which at loss $\\eps/4$ bounds the shaded union below by $\\gtrapprox_\\delta\\delta^{\\eps/4}b^\\omega L^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}M^{\\sigma-1}$. Substitute the bounds on $M,L,Jk$ and undo the contraction to get \\eqref{betterBoundPlanks} for small $\\eta$.",
+        "For $\\sigma=0$, $m\\le n\\lesssim\\delta^{-4}$ and $\\ell\\gtrsim1$ give $m^{-3/2}\\ell n\\sqrt u\\gtrsim\\delta^3$, so $\\cE(0,\\omega)$ implies $\\cE(s,\\omega+3s)$ for $0<s\\le2/3$. Run the positive argument with loss $\\eps/2$. Each positive slab test contains a tube, so $\\ell\\lesssim\\delta^{-2}$, and $nu\\lesssim\\delta^{-2}$, $w\\gtrsim\\delta^2$, $m\\gtrsim1$, and $b\\ge\\delta$. The extra factors cost at most $\\delta^{8s}$, absorbed by choosing $8s<\\eps/2$. Bounded-below $\\delta$ follows from one anchor and packing."
+      ],
+      "why": "Use the accepted geometric proof for this result."
+    },
+    {
+      "op": "patch",
+      "unit": "EiContainedInPlane",
+      "from": "b0738",
+      "to": "b0742",
+      "why": "Use the accepted geometric proof for this result.",
+      "with": [
+        "Fix a small $\\gamma>0$ and put $\\xi=\\delta^\\gamma$, with $\\eta\\ll_\\beta\\gamma$. By incidence mass retain one dyadic multiplicity level $\\mu$. Write $U$ for its union, $M$ for its mass and $n=\\#\\tubes$. Then $M\\gtrapprox_\\delta\\delta^{2+\\eta}n$ and $n\\lessapprox_\\delta\\mu\\delta^{-1-2\\eta}$. Delete tubes with shading below $\\delta^{2+2\\eta}$. Their loss is $o(M)$, so on a set carrying $\\gtrsim M$ of the original incidence mass at least half the tubes through each point survive. Broadness in two antipodal $\\xi$-caps excludes $o(\\mu)$ near-parallel tubes.",
+        "The surviving ordered stem--hair pairs meeting in shade at angle at least $\\xi$ have total overlap $\\gtrsim\\mu M$ and individual overlap $O(\\delta^3/\\xi)$. Retain each hair shade outside distance $\\xi^2$ from its stem. By the angle bound this loses $O(\\delta^2(\\xi^2+\\delta)/\\xi)$ shade, less than half its volume. If $h_L$ counts the resulting hairs of stem $L$, then $A=\\sum_L\\int h_L\\gtrapprox_\\delta\\mu n\\xi\\delta^{1+3\\eta}$. Cauchy--Schwarz gives $\\sum_L\\int h_L^2\\ge A^2/(n|U|)$. Put $\\theta=\\xi^{2/\\beta}$. Hair pairs at acute angle below $\\theta$ cost $O(\\delta^{-\\eta}\\theta^\\beta\\mu A)=o(A^2/(n|U|))$. Other pairs overlap in volume $O(\\delta^3/\\theta)$, so there are $\\gtrapprox_\\delta\\xi^{O_\\beta(1)}n^3$ stem and hair-pair triples, using the bound on $n$.",
+        "Fix a hair pair occurring in that fraction of stems. The plane through one hair axis parallel to the other is within $O(\\delta)$ of both. At a common clipped shade point the vectors to the stem contacts have lengths $\\gtrsim\\xi^2$ and angle $\\gtrsim\\theta$, since $\\delta\\ll \\xi^2\\theta$. The contacts are thus separated by $\\gtrsim \\xi^2\\theta$ and within $O(\\delta)$ of the plane. A plane containing the stem axis has normal and offset within $O(\\delta/(\\xi^2\\theta))$ of the reference plane. A mesh of step $c\\delta$ in these three coordinates gives $O((\\xi^2\\theta)^{-3})$ choices placing each such stem within $2\\delta$ of its chosen plane.",
+        "Select a plane and then one shade multiplicity by mass. The retained good stems give mass $m\\gtrapprox_\\delta\\xi^{C_\\beta} M$ for some $C_\\beta$, proving (a) and (b) for small $\\gamma$. Choose $\\psi=\\xi^{(C_\\beta+2)/\\beta}$. Near pairs at angle below $\\psi$ contribute $O(\\delta^{-\\eta}\\psi^\\beta\\mu m)=o(m^2/|U|)$ by original broadness and $M\\sim\\mu|U|$. The other pairs cost $O(n^2\\delta^3/\\psi)$ in total, so Cauchy--Schwarz gives union $\\gtrapprox_\\delta\\delta^{1+O_\\beta(\\gamma)}$, proving (c). At bounded-below scales one average shading suffices by packing."
+      ]
+    }
+  ],
+  "sources": []
 }
