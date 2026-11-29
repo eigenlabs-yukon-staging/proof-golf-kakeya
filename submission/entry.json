@@ -1,4 +1,126 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Anchors",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "why": "Angular caps.",
+      "from": "afb6955f9527f163e",
+      "to": "afb6955f9527f163e",
+      "with": [
+        "\\label{findingGoodBroadness} For any finite direction set, the following selection retains a fixed fraction in cap subsets, with $999r$ separation at equal radius $r$. Each subset has bounded relative broadness and a fraction $\\gtrsim r^{\\boldsymbol\\beta}$ of the initial count. For dyadic $r\\in[\\delta,1]$ and the endpoints, use radius-$r$ caps from an $r/10$-net. Maximize the remaining cap count weighted by $r^{-\\boldsymbol\\beta}$, keep its directions, and delete those within $1000r$ of its center, forcing equal-radius centers $999r$ apart. Iterate until half the directions are removed. Each removed region is covered by $O(1)$ net caps at scale $r$, so a fixed fraction survives. The radius-one test gives count $\\gtrsim r^{\\boldsymbol\\beta}$ times the original count. Covering each smaller test cap by $O(1)$ net caps at a comparable radius gives broadness by maximality. Apply this at each point after keeping one tube per direction at bounded packing cost."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0499",
+      "why": "Mask.",
+      "with": [
+        "Consider\n\\begin{equation}\\label{nuGeqDeltaEps2}\n\\nu\\ge\\delta^{-\\eps_2}.\n\\end{equation}\nFor small $\\delta$ put $g=\\tilde a/(\\tilde\\rho\\tilde c)$. In parent coordinates their sides are comparable to $g\\tilde c,\\tilde c,\\tilde c$ by the $O(\\tilde\\rho)$ inclination. At a point, normals in a cap of radius $h\\ge g$ occupy $O((h/g)^2)$ cells of radius $g$. In each cell the grains through the point lie in one comparable box, and a fixed vertex grid bounds their essentially distinct count. Thus a cap of radius $c_0\\sqrt\\nu g$, with small absolute $c_0$, cannot contain all the active normals. Taking it centered at any active grain gives a partner making angle $\\gtrsim\\sqrt\\nu g$.",
+        "Choose a grain $P_0$ whose $Y''$ density is $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ by retained grain mass. In its parent coordinates all neighboring $Y'$ shades are regular and have this density by Step 8. The angular bound permits Lemma \\ref{OnePrismWithTangentPlanes} with angle comparable to $\\sqrt\\nu g$ (bounded above by one) and reference shade $Y''(P_0)$. The resulting dense neighborhood pulls back to a convex region containing a ball of radius comparable to $R=\\sqrt\\nu\\tilde a$: its normalized thickening has radius comparable to $R/\\tilde\\rho$, and the least stretching of the inverse is comparable to $\\tilde\\rho$. The density of the pulled-back $Y'$ union there is at least $\\gtrapprox_\\delta\\delta^{16\\eta+16\\eps_1}$.",
+        "Here $R\\gtrsim\\delta^{1-\\eps_2/2}$. All surviving grain shadings lie in $E$, so the mask bound at radius $\\delta^{1-\\eps_2/8}$ is $O(\\delta^{\\eps_2(\\boldsymbol\\omega+\\boldsymbol\\sigma)/8-t})$. This contradicts the lower bound for $\\eps_1$ small compared with $\\eps_2(\\boldsymbol\\omega+\\boldsymbol\\sigma)$ and small $\\eta$. Thus the high-multiplicity case cannot occur unless (A) held earlier."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "why": "Disjointness.",
+      "from": "b0483",
+      "to": "b0483",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0456",
+      "to": "b0459",
+      "why": "Incidence count.",
+      "with": [
+        "Apply Corollary \\ref{coveringTubesBroadCor} only to the exiting family in \\eqref{lotsOfMassInsidePDag}, shading each tube by $P^\\dagger\\cap Y'(T)$. Write $\\mathcal H'$, $Y_{P^\\dagger}$ and $\\tubes_{\\tilde\\rho}^{\\mathcal H}$ for its output. Its incidence mass $I$ retains a subpower share of the exiting input mass. Since each input tube exits, its intersection has volume comparable to $\\tilde c\\delta^2$. Thus \\eqref{lotsOfMassInsidePDag} gives both $I\\gtrapprox_\\delta\\delta^{-\\boldsymbol\\omega/4}|P^\\dagger|$ and\n\\begin{equation}\\label{mostMassPreservedInTildeHPrime}\nI\\gtrapprox_\\delta\\delta^{2\\eta}\\tilde c\\delta^2(\\#\\mathcal H').\n\\end{equation}",
+        "At a point each parent contributes $O((\\tilde\\rho/\\delta)^2)$ tubes by directional packing at scale $\\delta$. The covering corollary gives $\\lessapprox_\\delta \\tilde\\rho^{-\\boldsymbol\\beta}$ active parents. When $\\boldsymbol\\omega\\ge4$, the unit-ball convex test and density give (A) from one shading. Otherwise, if $\\tilde\\rho<\\delta^{1-\\boldsymbol\\omega/100}$, the product of the two counts is at most $\\lessapprox_\\delta\\delta^{-3\\boldsymbol\\omega/100}$ using $\\boldsymbol\\beta\\le\\boldsymbol\\omega/100$. Its integral on $P^\\dagger$ contradicts the lower bound on $I$. Hence $\\tilde\\rho\\ge\\delta^{1-\\boldsymbol\\omega/100}$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0494",
+      "to": "b0495",
+      "why": "Mask.",
+      "with": [
+        "Step 8. Discard $Y_4$ grain shades below a small constant multiple of the mean density. Then apply Lemma \\ref{everySetHasARegularShadingLem} in each parent's coordinates at the normalized short scale and pull back. The resulting $(\\tilde{\\mathcal P}',Y')$ retains a constant fraction of the mass, with individual density $\\gtrapprox_\\delta\\delta^{4\\eta+4\\eps_1}$ and regularity in the coordinates of the angle test."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0440",
+      "why": "Mask.",
+      "with": [
+        "Apply Lemma \\ref{unsaturatedGrainMask} with $t<\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)/10$, at radii $r_1=\\delta^{1-\\eps_1}$ and $r_2=\\delta^{1-\\eps_2/8}$, and choose $\\alpha<t/2$. Bounded-below $\\delta$ follows from one shading and packing upon decreasing the constant in (A). Unless (A) holds, let $E$ be the mask. It retains at least $99/100$ of the fine incidence mass. Start all refinements on $E$. By the common multiplicity and disjointness in Definition \\ref{twoScaleGrainsDecomp}, this retains a constant fraction of grain mass as well and at every retained point all the original incident fine tubes remain.",
+        "If $a>\\delta^{1-\\eps_1}$, test the double of each grain at radius $\\delta^{1-\\eps_1}$. The mask gives total grain mass $O(\\delta^{\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)-t})\\sum_P|P|$, contradicting the retained density. Hence\n\\begin{equation}\\label{aAlmostDelta}\na\\leq\\delta^{1-\\eps_1}.\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "add",
+      "why": "Mask.",
+      "unit": {
+        "id": "new:mask",
+        "kind": "lemma",
+        "label": "unsaturatedGrainMask",
+        "statement": "Assume $\\cE(\\sigma,\\omega)$ with $0<\\sigma\\leq2/3$, $\\omega>0$, and fix $0<t<1$. For sufficiently small $\\eta,\\delta>0$, fix two radii $r_1,r_2\\in[\\delta,1]$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense with $\\CKT,\\FS\\leq\\delta^{-\\eta}$. Set $U=\\bigcup_TY(T)$, $n=\\#\\tubes$ and $u=|T|$. Either $|U|\\geq\\delta^{\\omega-t/2}nu(n\\sqrt u)^{-\\sigma}$, or a measurable $E\\subset U$ retains at least $99/100$ of the shaded incidence mass, and every convex $K$ of inradius at least $r\\in\\{r_1,r_2\\}$ satisfies\n\\[\n|K\\cap E|\\lesssim\\delta^{-t}(\\delta/r)^{\\omega+\\sigma}|K|.\n\\]",
+        "proof": [
+          "At either radius $r$, mark points $x$ of $U$ for which $|B(x,r)\\cap U|>\\Lambda(r)r^3$, with $\\Lambda(r)=\\delta^{-t}(\\delta/r)^{\\omega+\\sigma}$. If removing all marks loses at least $1/100$ of the incidences, one radius accounts for at least $c\\delta^\\eta nu$ mass. Discard tubes carrying less than $c\\delta^{2\\eta}u$ of its marked shade, leaving $n'\\gtrsim\\delta^\\eta n$ tubes.",
+          "Write $U_r$ for the union of the radius-$r$ balls centered on marked points at this selected radius. In each retained tube there are $\\gtrsim\\delta^{2\\eta}/r$ disjoint small $r$-balls centered on such points, by axial capacity. A coaxial rectangular $Cr\\times Cr\\times2$ anchor contains them and the tube, so it has $\\gtrsim\\delta^{2\\eta}$ density of $U_r$. Lemma \\ref{inflateTubesToSlabsLem} at loss $t/8$ gives $|U_r|\\gtrapprox_\\delta\\delta^{t/8+O(\\eta)}r^{\\omega+\\sigma}(n'u)^{1-\\sigma}$ for the retained population $n'$; its convex constant decreases and its slab error grows at most inversely with the retained fraction. Every point of $U_r$ sees an original marked ball at double radius. Fubini gives $|U|\\gtrsim\\Lambda(r)|U_r|$, proving the volume alternative.",
+          "Otherwise let $E$ be the unmarked set. Tile any test $K$ of inradius at least $r$ by grid cubes of diameter at most $r$. Cubes meeting $E\\cap K$ are in test balls centered on unmarked points; their total volume is $O(|K|)$ by dilation about its inball. The marking threshold gives the claimed bound."
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "why": "Anchor estimate.",
+      "unit": {
+        "id": "new:inflation",
+        "label": "inflateTubesToSlabsLem",
+        "kind": "lemma",
+        "statement": "Let $\\omega>0,\\sigma\\in(0,2/3]$ and suppose $\\cE(\\sigma,\\omega)$ is true. Fix $C_0$. For all $\\eps>0$, there exist $\\kappa,\\eta>0$ so that the following holds for all $\\delta>0$. Let $U\\subset B(0,C_0)$ be measurable and let $\\tubes$ be $\\delta$ tubes. Suppose every $T$ has a rectangular anchor $S\\supset T$ of common dimensions $a\\times b\\times h$, with $\\delta\\leq a\\leq b\\leq C_0$, $1\\le h\\le C_0$, and $|U\\cap S|\\geq\\delta^\\eta |S|$. Then\n\\begin{equation}\\label{betterBoundPlanks}\n|U| \\geq \\kappa \\delta^\\eps b^{\\omega}m^{-1}(\\#\\tubes)|T|\\big(m^{-1}\\ell(\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma} \\Big(\\frac{|S|}{|T|}\\Big)^{\\sigma/2},\n\\end{equation}\nwhere $m = \\CKT(\\tubes)$ and $\\ell = \\FS(\\tubes)$. For $\\rho$-tube anchors with $\\rho\\in[\\delta,1]$, enclosing boxes give \\eqref{betterBoundPlanks} with $b=\\rho$ and the weaker last factor $(\\rho/\\delta)^{\\sigma/2}$.",
+        "proof": [
+          "Write $n=\\#\\tubes$, $u=|T|$, and $w\\sim ab$. A maximal essentially distinct set of anchors gives a cover by fixed dilates: apply Lemma \\ref{ellipsoidLem} in three coordinate strips to any discarded anchor overlapping more than half its volume. Assign each tube to one of those dilates. Half-overlap conflicts between dilates have bounded degree by packing the original distinct representatives in one dilate's John coordinates. Keep a color and one dyadic fibre count $k$ by assigned mass, leaving $Jk\\gtrapprox_\\delta n$ for $J$ retained bodies.",
+          "Contract by a constant depending on $C_0$ into the central half-ball. Shade the retained bodies by the contracted $U$, with density $\\gtrsim\\delta^\\eta$. Their Katz--Tao constant $M\\lesssim mw/(ku)$ follows by counting disjoint assignments. A positive slab test has volume comparable to its capped width and counts its assigned original tubes in an inverse strip, giving $L=\\FS\\lessapprox_\\delta\\ell$. Convex tests on $N_r(P)$ give $D\\lesssim\\sqrt M$. Use $\\cF$ from Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $\\eps/4$. This bounds the union below by $\\gtrapprox_\\delta\\delta^{\\eps/4}b^\\omega L^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}M^{\\sigma-1}$. Substituting and undoing the contraction proves \\eqref{betterBoundPlanks}, taking $\\eta$ small."
+        ]
+      }
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Anchor estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Anchor estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "why": "Disjointness.",
+      "from": "b0492",
+      "to": "b0492",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Infimum.",
+      "with": [
+        "The implication $\\cE\\Rightarrow\\cD$ follows by absorbing the two axiom errors in the loss. Suppose $\\cD(\\sigma,\\omega)$ for $\\sigma,\\omega>0$. A single average shading gives $\\cE(\\sigma,2)$ since its dimensionless factor is bounded. The infimum $w$ of admissible exponents for $\\cE$ is attained, using an admissible exponent within half any prescribed loss. If $w>\\omega$, apply Lemma \\ref{weakerPropEquivDE} with $t=w-\\omega$, then Proposition \\ref{EiffF} at a positive improved exponent below $w$, contradicting minimality. This proves the desired implication.",
+        "For $\\omega=0$ take positive exponents smaller than half the prescribed loss. For $\\sigma=0$, the single-tube slab test gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$ under $\\cD$ hypotheses, so $\\cD(0,\\omega)$ gives $\\cD(\\sigma,\\omega)$ for all positive $\\sigma\\le2/3$ with a smaller input exponent. The resulting $\\cE(\\sigma,\\omega)$ gives $\\cE(0,\\omega)$ by taking $\\sigma$ small relative to the loss: the bracket in Definition \\ref{defnCDE} is $O(\\delta^{-5})$ by the volume floor in positive slab tests and tube packing."
+      ]
+    }
+  ],
+  "sources": []
 }
