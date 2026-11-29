@@ -1,4 +1,207 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Grains",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0590",
+      "to": "b0591",
+      "why": "Wider",
+      "with": [
+        "At a point in $Y(Q)$, a test cap of radius $h$ meets only contributing old grains with axis within $O(\\max(h,\\rho))$ of its center. The coarse cap bound counts their fraction, and within each the fine cap bound counts a fraction $\\lessapprox_\\delta\\delta^{-2\\eps_2}\\min(1,(h/\\rho)^{\\boldsymbol\\beta})$. Their product is $\\lessapprox_\\delta\\delta^{-2\\eps_2}(h/\\tilde\\rho)^{\\boldsymbol\\beta}$, since the original grain multiplicity gives comparable fine counts. In the merger below each assigned $Q$ axis lies within $O(\\tilde\\rho)$ of the new prism axis. Sum over whole $Q$ shade groups. The old parent partition and disjoint grain shadings count each incidence once, so bounded parallel multiplicity gives local broadness before assigning the fine cover."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0580",
+      "to": "b0588",
+      "why": "Wider",
+      "with": [
+        "Keep a dyadic radius $\\tilde\\rho$ by mass. At a point there are $\\lessapprox_\\delta\\delta^{-\\boldsymbol\\beta}$ active parents, and in each cap the direction strip of width $O(\\rho)$ from $X$ has $O(\\tilde\\rho/\\rho)$ cells at scale $\\rho$, with bounded multiplicity by packing. The retained mass $\\gtrapprox_\\delta\\delta^{2\\eps_2}M|\\tilde T|$ is therefore $\\lessapprox_\\delta\\delta^{-\\boldsymbol\\beta}(\\tilde\\rho/\\rho)|X|$. By \\eqref{TooMuchOverlap} and $2\\eps_2+\\boldsymbol\\beta<19\\boldsymbol\\zeta/200$,\n\\begin{equation}\\label{tildeRhoBig}\\tilde\\rho\\gtrapprox_\\delta\\delta^{-\\boldsymbol\\zeta/200}\\rho.\\end{equation}",
+        "In each $X$, use the groups of tubes assigned to the $\\tilde\\rho$ parents from the preceding broad cover. Retain groups of density $\\gtrapprox_\\delta\\delta^{2\\eps_2}$, preserving a subpower share of the mass. For such a group, enclose the intersection of its parent tube with $X$ in a prism $U$ of dimensions comparable to $\\rho\\times\\tilde\\rho\\times1$. Its thin axis is normal to the broad plane of $X$, and its long axis $e_1$ is the planar projection of a child direction. The enclosure follows from the slab thickness of $X$ and the radius and length of the parent. Attach the original group to $U$, keeping separate labels if these enclosures coincide, and let $Y(U)$ be the union of its child shadings.",
+        "Write $n$ for the population of the group and $\\mu(x)$ for its shaded multiplicity. Broadness gives $\\gtrsim\\mu(x)^2$ ordered pairs making angle at least $\\gamma\\tilde\\rho$ at each shaded point, where $\\gamma\\gtrapprox_\\delta1$ is small enough by broadness and $\\gamma\\tilde\\rho\\gg\\rho$ by \\eqref{tildeRhoBig}. Parallel incidences have bounded multiplicity by packing. Each such pair overlaps in volume $O(\\rho^3/(\\gamma\\tilde\\rho))$. Thus Cauchy--Schwarz gives $|Y(U)|\\gtrapprox_\\delta \\delta^{4\\eps_2}\\rho\\tilde\\rho$, by squaring the incidence mass and dividing by the integrated pair bound.",
+        "Let $\\mathcal Q$ be John boxes enclosing the inverse images under $\\psi_Z$, with transported shadings $Y(Q)$ and assigned original grains $\\mathcal P_Q$. The inverse map has norm $O(c)$, and each $Q$ contains an assigned grain. Take dimension parameters $\\tilde c=c$ and $\\tilde a\\leq\\tilde b\\leq c$ comparable to the actual short sides. The longest dimension is comparable to $c$, and the shorter dimensions satisfy $\\tilde a\\gtrsim a$, $\\tilde b\\gtrsim b$ and $\\tilde a\\tilde b\\sim ac\\tilde\\rho$ by the determinant. Keep a common dyadic level of these dimensions by mass. If $\\tilde a>\\delta^{-\\eps_3}a$, take the largest density-mesh radius below $\\tilde a$. Cubes of that diameter meeting $Q$ have total volume $O(|Q|)$, so some cube has density $\\gtrapprox_\\delta\\delta^{4\\eps_2}$ of the surviving fine union. A retained point in the cube centers the ball testing the mesh density. Then \\eqref{tubesVolumeBdDensity} gives (A), since the radius is at least $\\delta^{\\eps_1}\\tilde a$ and $\\eps_1,\\eps_2,\\eta$ are small compared to $\\eps_3$. Hence we may assume\n\\begin{equation}\\label{aPrimeSmall}\n\\tilde a\\leq\\delta^{-\\eps_3}a.\n\\end{equation}",
+        "Put $q=\\tilde\\rho$ in the normalized coordinates and write $A$ for the linear part of $\\psi_Z^{-1}$. Child directions lie within $O(\\rho)$ of the plane of $X$. Their planar projections have image lengths $\\sim c$ because the original grains have length $\\sim c$ and $\\|A\\|\\lesssim c$. For the in-plane unit normal $e_2$ to $e_1$, put $s=|\\operatorname{proj}_{(Ae_1)^\\perp}Ae_2|$. The enclosure gives $sq\\lesssim\\tilde b\\lesssim c\\rho+sq$, by its planar parallelogram and its projection perpendicular to $Ae_1$. The determinant and thickness bounds give $\\tilde b/c\\geq\\delta^{-\\boldsymbol\\zeta/400}\\rho$, hence $sq\\sim\\tilde b$. The planar area formula gives angular distortion comparable to $s/c$ on the projected directions, since the area factor is $|Ae_1|s$ and the image lengths are $\\sim c$. The normal components cost angle $O(\\rho)$. Thus a physical cap of radius $h\\geq\\rho$ tests at most two normalized caps of radius $O(hc/s)$, proving relative broadness at physical radius $\\tilde\\rho=\\tilde b/c$.",
+        "Write $Y^\\prime(P)$ for each inverse-image child shading on its original grain $P$. Include every original $Y(T)$ incidence of its own parent on this mask. The common input multiplicity transfers the retained shaded mass to a $\\gtrapprox_\\delta\\delta^{2\\eps_2}$ dense fine refinement $(\\tubes',Y')_\\delta$. Its shaded union is $\\bigcup_QY(Q)$. Each $Y(Q)$ is the union of the retained shadings from $\\mathcal P_Q$ and has density $\\gtrapprox_\\delta\\delta^{8\\eps_2}$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0529",
+      "to": "b0534",
+      "with": [
+        "If $m\\leq c_0\\delta^{-\\boldsymbol\\zeta}$ on at least half the $Z$, keep the original grains indexed by $\\tilde\\tubes_Z'$ and pull back their shadings. The cell coloring makes $\\mathcal P'\\langle2\\square(P)\\rangle$ lie in one $Z$. Proxy comparison and a sufficiently small absolute $c_0$ give the required local Katz--Tao bound. For each selected grain $P$ restore all original incidences on its retained point set, using $Y(T)$ for the tubes of its original parent. Original multiplicity and broadness hold on these masks. Keep a dyadic level of the nonempty fine tube populations per parent by incidence mass, giving a balanced partitioning cover. The retained mass fraction and grain density are $\\gtrapprox_\\delta\\delta^{3K\\eps_1+O(\\eta)}$, and the exit and containment properties persist under these shading restrictions. This gives Conclusion (B). Otherwise retain the other half, so that\n\\begin{equation}\\label{mLarge}m>c_0\\delta^{-\\boldsymbol\\zeta}.\\end{equation}"
+      ],
+      "why": "Wider"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:centered-broad-cover",
+        "label": "centeredBroadCover",
+        "kind": "corollary",
+        "statement": "Let $\\gamma>0$ and $(\\tubes,Y)_\\delta$ be a shaded tube family with each axial midpoint the closest point on its axis to the origin. There is a subpower refinement with a balanced partitioning cover by genuine unit-length $\\rho$ tubes, $\\rho\\in[\\delta,1]$. At each point at most $\\lessapprox_\\delta\\rho^{-\\gamma}$ parent shaded unions are active. The refinement is broad with exponent $\\gamma$ and error $O_\\gamma(1)$ relative to the cover.",
+        "proof": [
+          "At each point keep one tube per unoriented direction at bounded packing cost and let $m$ be its count. Greedily select a cap maximizing $r^{-\\gamma}$ times its remaining count over dyadic $r\\in[\\delta,1]$ and $r/10$ nets of centers. Delete the remaining directions within $1000r$ and continue until half have been deleted. The deleted cap is covered by boundedly many radius-$r$ net caps. Thus the selected caps retain constant mass, each holding $\\gtrsim r^\\gamma m$ directions by the radius-one test. A test cap of radius $s\\in[\\delta,r]$ is covered by boundedly many net caps at scale comparable to $s$, giving the relative broad bound by maximality.",
+          "Pigeonhole by incidence mass to one $r$ and count level, trimming surviving caps to common count $\\nu$. Color the angular net at distance $300r$ and keep one color by mass. There are $O(r^{-\\gamma})$ active caps per point. Bin the surviving tube directions and transverse midpoint projections at mesh $r/100$. In each cell's frame a midpoint has axial coordinate $O(r/100)$ since it is perpendicular to its direction and has norm at most one. Corresponding endpoints in one cell are within $r/2$. Hence the genuine unit parent of radius $2r$ about a representative segment contains the cell. When $2r>1$ use one radius-one parent covering the unit ball.",
+          "In the small-$r$ case join parent phase neighbors at angular and transverse distances $O(r)$. The degree is bounded, and the conflicts include both half-volume overlap and sharing a child. Keep a color by mass for a partitioning cover with $\\rho=2r$.",
+          "Each active parent at a point sees only one angular cap by separation. A parent seeing a cap has direction within $O(r)$ of its center and transverse distance $O(r)$ from the point, so there are $O(1)$ per cap. Discard parent point sets with count below $c\\nu$ for a small absolute $c$. Their mass is at most $O(c)$ times the angular mass before the spatial color, which kept a constant fraction. Each active parent then inherits broadness with bounded error. For $\\rho<1$, in parent slope coordinates normalization divides slopes by $\\rho$, so normalized test radii correspond to physical radii up to a factor comparable to $\\rho$. For the radius-one parent the angular normalization is the identity. Dyadically select whole parents by their retained populations to balance the cover without changing local shadings."
+        ]
+      },
+      "why": "Wider"
+    },
+    {
+      "op": "patch",
+      "unit": "KTWSubMultiplicativeTubes",
+      "why": "Convexprop",
+      "from": "b0134",
+      "to": "b0135",
+      "with": [
+        "For bounded convex $W$ put $B=B(0,C\\rho)$. By Brunn--Minkowski, $(1_W*1_B)^{1/3}$ is concave on $W+B$. Integrate on a half homothety about a maximum to get $\\sup(1_W*1_B)\\lesssim |W||B|/|W+B|$. A parent $R$ of any fine tube in $W$ lies in $W+B$ by endpoint comparison. Cover $R$ by $O(\\rho^{-1})$ translates of $B$, giving $|R\\cap W||W+B|\\lesssim\\rho^2|W|$. Sum the local convex tests on $R\\cap W$ over parents counted in $W+B$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0538",
+      "to": "b0554",
+      "with": [
+        "Fix $\\beta_*=\\min(\\boldsymbol\\zeta\\boldsymbol\\sigma,\\boldsymbol\\omega)/2000$ before choosing $\\eps_2$. Apply Corollary \\ref{centeredBroadCover} to the proxies with exponent $\\beta_*/2$. Keep its cover $\\tubes_\\tau$ and original broad counts. Drop tubes shaded below $\\delta^{2\\eta}|\\tilde T|$, losing negligible mass.\n\\begin{equation}\\label{boundedOverlapSets}\n\\sup_x\\#\\{T_\\tau:x\\in\\bigcup_{\\tilde T\\in\\tilde\\tubes[T_\\tau]}\\tilde Y(\\tilde T)\\}\\lessapprox_\\delta\\tau^{-\\beta_*/2}\\leq\\delta^{-\\beta_*}.\n\\end{equation}",
+        "Step 6. Use $V=W\\cap T_\\tau$ for each broad parent, with its assigned proxies and shades. The partition preserves \\eqref{boundedOverlapSets}. A nonempty group contains a full $\\rho$ tube, and $V$ has diameter $\\sim1$ and short John sides $\\rho\\lesssim\\theta\\leq\\tau'\\lesssim\\tau$, with $\\theta\\lesssim s$ by containment in $W$. Discard groups below $\\delta^{3\\eps_2/2}$ density, a negligible loss as their total proxy volume in $W$ is $O(m|W|)$ and its input mass is $\\gtrapprox_\\delta\\delta^\\eta m|W|$. Select common dimensions by shaded mass. Discard any $W$ below retained mass $\\delta^{\\eta+\\eps_2/10}m|W|$, again costing a negligible total.",
+        "Step 7. For the common test put $r=\\rho/\\theta$. The tested bodies in $V$ have count $n_V$, physical volume $p_V$, normalized short scale $\\gtrsim\\delta$, middle scale comparable to $r$, $D\\lesssim1$ and density $\\gtrapprox_\\delta\\delta^{\\eps_3}$. After contraction their convex constant is $O(k)$ for $k\\gtrsim\\delta^{-9\\boldsymbol\\zeta/10}$. Require $\\sum_Vn_Vp_V/k\\gtrapprox_\\delta\\delta^{2\\eps_2}|W|$ and $\\sqrt{p_V/|V|}\\gtrsim\\delta^{\\boldsymbol\\zeta/20}r$. All tested shades lie in the pre-Step 9 group unions.",
+        "The slab constant is bounded by the Frostman convex constant, hence by $O(k|V|/(n_Vp_V))$. Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} with loss $\\eps_4$ therefore give physical union at least\n\\[\n\\gtrapprox_\\delta\\delta^{\\eps_4}r^{\\boldsymbol\\omega}(n_Vp_V/k)(k^{-1/2}\\sqrt{|V|/p_V})^{-\\boldsymbol\\sigma},\n\\]\nwhere substitution uses $3\\boldsymbol\\sigma/2-1\\leq0$. The bracket's power contributes $\\gtrsim\\delta^{-2\\boldsymbol\\zeta\\boldsymbol\\sigma/5}r^{\\boldsymbol\\sigma}$. Summing with \\eqref{boundedOverlapSets} gives $\\gtrapprox_\\delta\\delta^{-\\boldsymbol\\zeta\\boldsymbol\\sigma/4}r^{\\boldsymbol\\omega+\\boldsymbol\\sigma}|W|$ for small losses.",
+        "After pullback the shaded union has the same relative density in $\\psi_Z^{-1}W$, of inradius $\\gtrsim sa/\\rho\\gtrsim\\theta a/\\rho$ by the least affine stretch. Use the largest mesh radius at most $\\max(\\delta,c\\theta a/\\rho)$ for a fixed small $c$. Its occupied cubes meet $\\bigcup_TY_1(T)$ and hence are covered by mesh balls centered on retained shade with density at most $O(\\lambda_i)$. Their total volume is $O(|\\psi_Z^{-1}W|)$. Thus $\\lambda_i\\gtrapprox_\\delta\\delta^{-\\boldsymbol\\zeta\\boldsymbol\\sigma/4}r^{\\boldsymbol\\omega+\\boldsymbol\\sigma}$. Since $\\tau_i\\gtrsim\\delta^{\\eps_1}\\theta a/\\rho$ and $a\\geq\\delta$, \\eqref{tubesVolumeBdDensity} gives (A) for small $\\eps_1,\\alpha$.",
+        "In the almost-round case\n\\begin{equation}\\label{thetaBig}\n\\theta\\geq\\delta^{\\boldsymbol\\zeta/10}\\tau'.\n\\end{equation}\nThe proxy tubes lie in a coaxial John box of dimensions comparable to $\\theta,\\tau',1$. Situation 3 of Remark \\ref{discussionOfDRemark} gives normalized short dimensions comparable to $\\rho/\\tau',r$ and $D\\lesssim1$. These bounds hold in the John coordinates of $V$, by its box count $O((x\\tau^\\prime/\\rho)^2)$ for a neighborhood radius $x$: bounded diagonal changes only enlarge the counted physical box by fixed factors. Taking $p_V=|\\tilde T|$ gives $\\sqrt{p_V/|V|}\\gtrsim\\delta^{\\boldsymbol\\zeta/20}r$. The convex constant is $O(m)$ by affine invariance, and retained mass gives $\\sum_Vn_Vp_V/m\\gtrapprox_\\delta\\delta^{2\\eps_2}|W|$. The common test gives (A)."
+      ],
+      "why": "Wider"
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "why": "Wider",
+      "from": "b0556",
+      "to": "b0578",
+      "with": [
+        "In Step 9 the convex factors satisfy\n\\begin{equation}\\label{thetaSmall}\n\\theta<\\delta^{\\boldsymbol\\zeta/10}\\tau'.\n\\end{equation}",
+        "For each assigned stem $T_0$ take the box $X(T_0)$ along its axis with transverse widths $C\\rho,C\\rho\\tau'/\\theta$ in the normal and planar directions of $V$, and length $C$. Set\n\\begin{equation}\\label{shadingOfX}Y(X)=X\\cap\\bigcup_{T\\ {\\rm in}\\ V:\\,\\tilde Y(T)\\cap \\tilde Y(T_0)\\ne\\varnothing}\\tilde Y(T).\\end{equation}\n",
+        "Put $h=\\rho\\tau'/\\theta$, $g=\\delta^{C\\eps_2/\\beta_*}$ and $D=C_0\\rho/(g\\tau')$ for large constants. In each $V$ discard individual densities below $\\delta^{7\\eps_2/4}/2$, select a dyadic shading volume by mass and apply Lemma \\ref{everySetHasARegularShadingLem}. This retains subpower mass. Discard points where local multiplicity is below $\\delta^{C\\eps_2/4}$ times that in $T_\\tau$ before Step 6. Inside $T_\\tau$ there is only one group $V$, so integrating this point threshold loses $O(\\delta^{C\\eps_2/4})$ of the original mass, negligible. Keep factors where half the regularized mass survives. There a constant fraction of the selected tubes have good shading $\\gtrsim\\delta^{7\\eps_2/4}\\rho^2$ by uniformity. Step 5 broadness supplies a regularized brush tube through each good stem point at angle $\\gtrsim g\\tau'$ from its stem, also after projection since $\\theta\\ll g\\tau'$.",
+        "Select $N\\gtrsim\\delta^{7\\eps_2/4}/D$ good points separated longitudinally by $D$. Regularity in balls of radius $ch/\\tau'\\gg\\rho$ gives brush mass $\\gtrapprox_\\delta\\delta^{7\\eps_2/4}\\rho^2 h/\\tau'$ per point in \\eqref{shadingOfX}, since relative normal and planar slopes are $O(\\theta)$ and $O(\\tau')$. In projected stem coordinates $(z,y)$, the brush strips have section width $O(D)$ and axes $z=z_i+s_i y$ with intercepts separated by $\\gtrsim jD$ for indices $j$ apart, taking $C_0$ large. Overlap at $|y|\\lesssim h$ forces slope difference $\\gtrsim jD/h$, hence overlap area $O(Dh/j)$. Lift inside $X$ at cost $O(\\rho)$, including diagonal volume $O(Dh\\rho)$. Cauchy--Schwarz and the harmonic sum give\n\\begin{equation}\\label{YXBigShading}\n|Y(X)|\\gtrapprox_\\delta\\delta^{21\\eps_2/4}g^2\\rho h\\gtrapprox_\\delta\\delta^{\\eps_3}|X|.\n\\end{equation}\nKeep the original stem shadings and the pre-pruning box shadings.",
+        "In normalized $V$, assign stems to enlarged boxes of a maximal separated net, inheriting representative shadings. The boxes $\\mathcal X_V$ have John dimensions $r,r,1$ by bounded shear. Packing permits coloring for essential distinctness with constant mass loss. Select common dyadic assigned count $M$ by mass, with disjoint stem groups $(\\tilde\\tubes[V])_X$.",
+        "Put $v=\\rho^2\\tau'/\\theta\\sim |X|$, $p=|\\tilde T|$ and $k=mv/(Mp)$. If $M\\leq\\delta^{-\\boldsymbol\\zeta/10}v/p$, then \\eqref{mLarge} gives $k\\gtrsim\\delta^{-9\\boldsymbol\\zeta/10}$. Every convex test on the normalized, contracted boxes counts $M$ disjoint original stems per box in its inverse test, giving $\\CKT\\lesssim k$. With $n_V=\\#\\mathcal X_V$, retained mass gives $\\sum_Vn_Vv/k\\gtrapprox_\\delta\\delta^{2\\eps_2}|W|$.",
+        "The normalized boxes have both short radii comparable to $r$, with $r\\geq\\delta$, and $D\\lesssim1$ by packing the essentially distinct boxes in each test neighborhood. Their density is given by \\eqref{YXBigShading} and $\\sqrt{v/|V|}\\sim r$. Their shadings lie in the pre-selection union in $V$ by \\eqref{shadingOfX}, so the common test gives (A).",
+        "Step 12. Use the exponent of Definition \\ref{broadnessDefn}. In the complementary case\n\\begin{equation}\\label{TooMuchOverlap}M>\\delta^{-\\boldsymbol\\zeta/10}v/p.\\end{equation}\nLet $\\mathcal X=\\bigsqcup_V\\mathcal X_V$ and $\\tilde\\tubes_X=(\\tilde\\tubes[V])_X$. Their common density lower bound permits retaining groups of density $\\gtrapprox_\\delta\\delta^{2\\eps_2}$ by mass."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-prism-family",
+        "kind": "corollary",
+        "label": "prismsWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$, $\\lambda>0$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}, and satisfies $|Y(P)|\\geq\\lambda|P|$.\nThen for each $P_0\\in\\mathcal{P}$, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "For each shaded point of $P_0$, one member of the pair attaining the angular diameter makes angle at least half that diameter with $P_0$. Thus Lemma \\ref{OnePrismWithTangentPlanes} applies with $\\theta=\\max(a/b,\\min(1,\\theta_{\\operatorname{min}}/3))$. Its neighborhood is contained in the one in the claim and has comparable volume."
+        ]
+      },
+      "why": "Transverse"
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0514",
+      "to": "b0524",
+      "with": [
+        "Use the $Y_2$ union in \\eqref{thickenedNeighbourhoodDense}. At the largest mesh radius $\\tau_i\\le b\\theta_0$, covering cubes have total volume $O(|N_{b\\theta_0}(P_0)|)$. One has density $\\gtrapprox_\\delta\\delta^{8\\eta}$, and one of its points in $\\bigcup_TY_1(T)$ centers a mesh ball containing it. Thus $\\lambda_i\\gtrapprox_\\delta\\delta^{8\\eta}$. Since $\\tau_i\\gtrsim\\delta^{\\eps_1}b\\theta_0\\gtrsim\\delta^{1-(K-1)\\eps_1}$, $(K-1)(\\boldsymbol\\omega+\\boldsymbol\\sigma)>8$ leaves room for the $3\\eps_1$ loss and the small $\\eta,\\alpha$ in (A). Henceforth shaded pairs have angle $O(A)$.",
+        "Discard grains below a small reciprocal-log multiple of density $\\delta^\\eta$. Group squares by a $g$-net of normals and center grid $gc,c,c$. Join cells within angle $O(A)$, normal displacement $O(Ac)$ and tangential displacement $O(c)$. These bounds hold for meeting shadings by Step 2, or with $A=g$ for double-square containment or common box containment. Two angle coordinates and one normal coordinate give degree $O((A/g)^3)$. Keep one color by mass. Its $gc,c,c$ boxes $Z$ have disjoint shaded unions and contain only assigned squares.",
+        "At bounded-below $\\delta$ or $\\boldsymbol\\omega\\ge4$ one shading gives (A) by packing. The normal error $O(g)$ and determinant give normalized grain dimensions comparable to $\\rho,\\rho,1$. Contract after $\\phi_Z$ using $\\psi_Z$, and cover each grain by a unit $\\rho$-tube about its axis centered at its closest point to the origin. At small $\\rho$ these tubes are in the ball. Conflicting proxies give bounded relative grain coordinates, so packing and coloring retain essentially distinct proxies $\\tilde\\tubes_Z$ with transported shadings $\\tilde Y_5$. Grain tests transfer by fixed John dilation. At bounded-below $\\rho$ packing gives $m=O(1)$ directly; take $\\tilde\\tubes_Z'=\\tilde\\tubes_Z$.",
+        "Pigeonhole proxy counts and individual shading volumes by mass. Denote the original grains and retained shadings by $(\\mathcal P_5,Y_5)$. Each selected normalized family is $\\gtrapprox_\\delta\\delta^\\eta$ dense."
+      ],
+      "why": "Wider"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-transverse-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nLet $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "Put $H=1+\\max(0,\\log(1/a))$, $h=c_0\\lambda b\\theta/H$ and $E_0=Y_0(P_0)$, with $c_0$ small. The angle condition puts $E_0$ in the shaded union. If $h\\le Ca$ for large fixed $C$, then $|E_0|\\ge\\lambda abc\\gtrapprox_a\\lambda^4 b\\theta bc$. Otherwise the supremum angle is at least $\\theta/2$. Keep a dyadic level $\\theta_1$ of shaded mass $\\gtrsim|E_0|/H$. With $r=h/\\theta_1$ we have $a\\le r\\le\\min(1,b/100)$. Strips within $3r$ of the four tangential faces have volume $O(ra(b+c))\\lesssim c_0\\lambda abc/H$. Discarding them leaves $\\gtrsim\\lambda abc/H$.",
+          "Tile the base set by cubes of side $r/100$. For each point $y$ in a cube choose an incident prism of angle comparable to $\\theta_1$ and take its shading in $B(y,r)$. Regularity gives shaded volume $\\gtrapprox_a\\lambda ar^2$. These portions lie in $N_{b\\theta}(P_0)$: the tangential coordinates stay inside the base faces, and the normal displacement is $O(a+r\\theta_1)\\leq b\\theta$. For each occupied cube, normalize by scaling its normal coordinate by $h^{-1}$ and the two others by $r^{-1}$. In a bounded box the base anchors then have thickness $t=a/h$ and the incident pieces lie in slabs of thickness $O(t)$ with normal tangential projections bounded below. Indeed the scaled normal coefficients are $h$ times the original normal component and $r$ times the tangent components, of magnitude comparable to $\\theta_1 r=h$. Each incident piece has normalized shading volume $\\gtrapprox_a\\lambda t$.",
+          "For a cube with anchor mass $M$, keep one fixed small cap of the incident normals retaining a constant fraction of $M$. In the direction of the cap center's tangential projection, Fubini finds a line with normalized anchor length $\\gtrsim M/(ar^2)$, because the transverse area of the base is $O(t)$. Pick $J\\gtrsim M/(tr^2a)$ anchors spaced by $t$ on this line and index them in order. If slabs $i,j$ meet, a common point in the bounded box gives $t|i-j|\\lesssim t+|v_i-v_j|$ by the two slab equations and the transverse projection bound, where $v_i,v_j$ are the normals. Thus for $|i-j|$ above a constant the overlap volume is $O(t/|i-j|)$ by projection onto the plane of the normals; for closer indices it is $O(t)$. The squared $L^2$ norm of the sum of shadings is $O(Jt\\log(2J))$.",
+          "Cauchy--Schwarz gives normalized union size $\\gtrapprox_a\\lambda^2 Jt\\gtrapprox_a\\lambda^2 M/(ar^2)$, using $J=O(1/t)$ by taking a maximal separated set. Undo the scaling to get $\\gtrapprox_a\\lambda^2(h/a)M$. The physical neighborhoods for distinct cubes overlap only a bounded number of times. Summing over cubes gives $\\gtrapprox_a\\lambda^2(h/a)\\lambda abc/H\\gtrapprox_a\\lambda^4 b\\theta bc$, which is the claimed bound because $b\\theta\\geq a$ and $\\theta\\leq1$."
+        ]
+      },
+      "why": "Transverse"
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0512",
+      "to": "b0512",
+      "with": [
+        "Put $g=a/b$, $K=2+8/(\\boldsymbol\\omega+\\boldsymbol\\sigma)$ and $A=\\delta^{-K\\eps_1}g$. If $\\theta_0\\ge A$, retained mass gives a $P_0$ of $Y_3$ density at least $\\delta^{2\\eta}/100$. At each shaded point an extremal incident pair supplies a $Y_2$ plane at angle $\\gtrsim\\theta_0$ to $\\Pi(P_0)$. In particular,"
+      ],
+      "why": "Wider"
+    },
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Transverse"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:ambient-relative-volume",
+        "label": "ambientRelativeVolume",
+        "kind": "lemma",
+        "statement": "Assume $\\cF(\\sigma,\\omega)$ with $0<\\sigma\\leq2/3$. For each $L,c>0$ there exists $\\eta>0$ such that for $0<\\delta\\leq1$ and $c\\delta\\leq a\\leq b\\leq1$, every $\\delta^\\eta$ dense $(\\mathcal P,Y)_{a\\times b\\times1}$ satisfies the bound in Definition \\ref{defnF} with $\\delta^L$ in place of $a^\\eps$.",
+        "proof": [
+          "For $a\\leq\\delta^{L/8}$ the density is at least $a^{8\\eta/L}$. Apply $\\cF$ with loss $L/2$, selecting $\\eta$ for that assertion and using $a\\geq c\\delta$. Otherwise one shading has volume $\\gtrsim\\delta^\\eta a b\\geq\\delta^{\\eta+L/4}$. Since $b\\leq1$ and the dimensionless factor is bounded in Remark \\ref{rmk: RHSF}, this proves the bound for $\\eta<L/4$."
+        ]
+      },
+      "why": "Ambient"
+    },
+    {
+      "op": "add",
+      "why": "Closure",
+      "unit": {
+        "id": "new:complete-scale-closure",
+        "kind": "theorem",
+        "label": "cDAndcEAreTrue",
+        "statement": "For every $0\\leq\\sigma\\leq 2/3$, the assertions $\\cD(\\sigma,0)$ and $\\cE(\\sigma,0)$ hold.",
+        "proof": [
+          "For fixed $0<\\sigma\\leq2/3$ put $n=\\#\\tubes$, $m=\\CKT(\\tubes)$. Tubes meeting $T$ at angle at most $s\\ge\\delta$ lie in a cylinder of volume $O(s^2)$, so there are $O(ms^2/\\delta^2)$. Summing the pair overlap $O(\\delta^3/s)$ on dyadic angle bins (including the innermost) gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Cauchy--Schwarz gives union $\\gtrsim\\delta^{3+2\\eta}n/m$. Since $m\\le\\delta^{-\\eta}$ and the one-tube slab test gives $n\\delta\\gtrsim\\delta^\\eta$, this proves $\\cD(\\sigma,1)$.",
+          "The infimum $w$ of admissible exponents in $[0,1]$ is attained by spending half each requested loss on exponent approximation. If $w>0$, Proposition \\ref{equivDE} gives $\\cE(\\sigma,w)$ and Proposition \\ref{improvingProp} strictly improves $w$, a contradiction. Hence $\\cD(\\sigma,0)$ and, by Proposition \\ref{equivDE}, $\\cE(\\sigma,0)$ hold.",
+          "Obtain $\\cD(0,0)$ from $\\cD(s,0)$ at loss $\\eps/2$ with $0<s\\le\\min(2/3,\\eps/6)$, using $(\\#\\tubes)|T|^{1/2}\\lesssim\\delta^{-3}$ by packing. Proposition \\ref{equivDE} gives $\\cE(0,0)$."
+        ]
+      }
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Transverse"
+    },
+    {
+      "op": "patch",
+      "unit": "EiContainedInPlane",
+      "from": "b0738",
+      "to": "b0742",
+      "why": "Planar",
+      "with": [
+        "Fix a small $\\gamma>0$ and put $\\xi=\\delta^\\gamma$, with $\\eta\\ll_\\beta\\gamma$. By incidence mass retain one dyadic multiplicity level $\\mu$. Write $U$ for its union, $M$ for its mass and $n=\\#\\tubes$. Then $M\\gtrapprox_\\delta\\delta^{2+\\eta}n$ and $n\\lessapprox_\\delta\\mu\\delta^{-1-2\\eta}$. Delete tubes with shading below $\\delta^{2+2\\eta}$. Their loss is $o(M)$, so on a set carrying $\\gtrsim M$ of the original incidence mass at least half the tubes through each point survive. Broadness in two antipodal $\\xi$-caps excludes $o(\\mu)$ near-parallel tubes.",
+        "The surviving ordered stem--hair pairs meeting in shade at angle at least $\\xi$ have total overlap $\\gtrsim\\mu M$ and individual overlap $O(\\delta^3/\\xi)$. Retain each hair shade outside distance $\\xi^2$ from its stem. By the angle bound this loses $O(\\delta^2(\\xi^2+\\delta)/\\xi)$ shade, less than half its volume. If $h_L$ counts the resulting hairs of stem $L$, then $A=\\sum_L\\int h_L\\gtrapprox_\\delta\\mu n\\xi\\delta^{1+3\\eta}$. Cauchy--Schwarz gives $\\sum_L\\int h_L^2\\ge A^2/(n|U|)$. Put $\\theta=\\xi^{2/\\beta}$. Hair pairs at acute angle below $\\theta$ cost $O(\\delta^{-\\eta}\\theta^\\beta\\mu A)=o(A^2/(n|U|))$. Other pairs overlap in volume $O(\\delta^3/\\theta)$, so there are $\\gtrapprox_\\delta\\xi^{O_\\beta(1)}n^3$ stem and hair-pair triples, using the bound on $n$.",
+        "Fix a hair pair occurring in that fraction of stems. The plane through one hair axis parallel to the other is within $O(\\delta)$ of both. At a common clipped shade point the vectors to the stem contacts have lengths $\\gtrsim\\xi^2$ and angle $\\gtrsim\\theta$, since $\\delta\\ll \\xi^2\\theta$. The contacts are thus separated by $\\gtrsim \\xi^2\\theta$ and within $O(\\delta)$ of the plane. A plane containing the stem axis has normal and offset within $O(\\delta/(\\xi^2\\theta))$ of the reference plane. A mesh of step $c\\delta$ in these three coordinates gives $O((\\xi^2\\theta)^{-3})$ choices placing each such stem within $2\\delta$ of its chosen plane.",
+        "Select a plane and then one shade multiplicity by mass. The retained good stems give mass $m\\gtrapprox_\\delta\\xi^{C_\\beta} M$ for some $C_\\beta$, proving (a) and (b) for small $\\gamma$. Choose $\\psi=\\xi^{(C_\\beta+2)/\\beta}$. Near pairs at angle below $\\psi$ contribute $O(\\delta^{-\\eta}\\psi^\\beta\\mu m)=o(m^2/|U|)$ by original broadness and $M\\sim\\mu|U|$. The other pairs cost $O(n^2\\delta^3/\\psi)$ in total, so Cauchy--Schwarz gives union $\\gtrapprox_\\delta\\delta^{1+O_\\beta(\\gamma)}$, proving (c). At bounded-below scales one average shading suffices by packing."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "cDAndcEAreTrue",
+      "why": "Closure"
+    }
+  ],
+  "sources": []
 }
