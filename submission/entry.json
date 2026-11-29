@@ -1,4 +1,200 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Axial margins",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0447",
+      "to": "b0453",
+      "with": [
+        "In the longer-grain extraction set $\\tilde c=2\\delta^{-\\boldsymbol{\\omega}/100}c$. Packing gives (A) at bounded-below scales. Let $Y^\\prime\\subset Y_1$ retain half its incidence mass. Put $h=\\min(1,\\tilde c)$. On each tube discard longitudinal pieces of length at most $h/10$ having mass below $\\delta^\\eta h\\delta^2$. A partition with $O(1/h)$ pieces per tube loses $O(\\delta^\\eta(\\#\\tubes)|T|)$ mass. Call these incidences regular. The original within-parent count $\\mu_0$ of Definition \\ref{twoScaleGrainsDecomp}(iii) and grain density give $\\sum_P|P|\\lesssim\\delta^{-\\eta}\\mu_0^{-1}\\sum_T|Y(T)|$. Each incidence belongs to one grain in its parent, so some $P$ gets regular mass $\\gtrapprox_\\delta\\delta^\\eta\\mu_0|P|$. Each tube contributes $O(c\\delta^2)$, so there are $\\gtrapprox_\\delta\\delta^\\eta\\mu_{\\operatorname{fine}}ab/\\delta^2$ such tubes, using $\\mu_{\\operatorname{fine}}\\lesssim\\mu_0$. These $\\mathcal H$ tubes exit $P$ by Definition \\ref{twoScaleGrainsDecomp} and occupy a slab of width $O(a/c)$ by their normal slopes. The slab and unit-ball tests give $\\#\\mathcal H\\lesssim\\delta^{-\\eta}(a/c)\\#\\tubes\\lesssim\\delta^{-2\\eta}a/(c\\delta^2)$. Thus $\\rho c^2\\lessapprox_\\delta\\delta^{-3\\eta}\\mu_{\\operatorname{fine}}^{-1}$. By \\eqref{muFineIsBig} and $\\rho>\\delta^{\\boldsymbol\\omega/100}$ we have $c\\leq\\delta^{\\boldsymbol\\omega/3}$ for small $\\eta,\\delta$, hence $h=\\tilde c$. Each $T\\in\\mathcal H$ has a rich piece of length $H/10$ meeting $P$, with $H=\\tilde c$ and mass $\\ge\\delta^\\eta H\\delta^2$."
+      ],
+      "why": "Axial extraction"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0462",
+      "to": "b0469",
+      "with": [
+        "Inset the two long-end planes of each extracted box by $\\lambda H$, where $\\lambda=\\delta^{8(\\eta+\\eps_1)}$. Restrict all its labels to the same inset box, keeping complete point lists. Each label loses $O(\\lambda H\\delta^2)$, negligible compared with $pH\\delta^2$, while the grain union loses at most $O(\\lambda)$ times the old box volume. The density and cap inequalities persist. Choose $8(\\eta+\\eps_1)<\\boldsymbol\\omega/100$. True exits imply endpoint clearance $\\gtrsim\\lambda H$ (in particular $\\lambda H\\gg\\delta$). Merge at common length $H_*=(1-2\\lambda)H\\geq \\delta^{-\\boldsymbol\\omega/100}c$.",
+        "Iterate the preceding extraction on the remaining $Y^\\prime$, initially $Y_1$. Use the actual inset labels just constructed. For each such label delete from $Y^\\prime(T)$ every point whose axial projection is within $A\\tilde c$ of the extracted prism's projection. Here $A$ is a sufficiently large fixed constant for the merger below. The charge is $O_A(\\tilde c\\delta^2)$ per label, and its actual extracted incidence is $\\gtrsim p\\tilde c\\delta^2$. Thus the procedure reaches half the original incidence after finitely many steps, and the actual retained label mass is at least a fixed multiple of $p$ times the charged mass.",
+        "Keep the common inset length $H_*$ and select a dyadic angular class by extracted incidence. Denote the resulting boxes by $\\tilde{\\mathcal P}_1$ and their shaded unions by $Y_1(\\tilde P)$. Let $Y_2(T)$ be the union of its labelled shades and keep $\\tubes_2=\\tubes_1$. The actual incidence is $\\gtrapprox_\\delta p$ of the original. The labels retain (a) the actual exits, (b) the grain density and (c) the cap inequality from the extraction."
+      ],
+      "why": "Axial extraction"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0454",
+      "to": "b0457",
+      "with": [
+        "Bin normal slopes at mesh $a/H$, using $O(H/c)$ bins. Tilt the long axis by the bin center in the normal plane. Longitudinal speeds remain bounded below, and from crossings of $P$ the normal and middle offsets over $O(H)$ are $O(a),O(\\rho H)$. Trim rich pieces within $10s$ of true projected endpoints, where $s=\\delta^{2\\eta}H\\gg\\delta$. This costs $O(s\\delta^2)$ per tube. Each piece spans at most $H/10$. Choose a length-$H$ window containing it, with both faces at least $s$ from the true ends and start on mesh $s$. The $O(H)$ range gives $O(\\delta^{-2\\eta})$ choices.",
+        "Choose a class by count. Its box $P^\\dagger$ of dimensions comparable to $a,\\rho H,H$ contains every selected trimmed piece and has true exits, by the offset bounds. By \\eqref{muFineIsBig} after both bin losses,\n\\begin{equation}\\label{lotsOfMassInsidePDag}\n\\sum_{T\\in\\mathcal H}|Y'(T)\\cap P^\\dagger|\\gtrsim\\delta^\\eta H\\delta^2\\#\\mathcal H\\gtrsim\\delta^{-\\boldsymbol\\omega/4}|P^\\dagger|.\n\\end{equation}\nHere $\\mathcal H$ denotes the chosen class. Apply Corollary \\ref{coveringTubesBroadCor} to these shades, giving $\\mathcal H'\\subset\\mathcal H$, $Y_{P^\\dagger}$ and partition $\\tubes^{\\mathcal H}_{\\tilde\\rho}$.",
+        "Subpower retention gives\n\\begin{equation}\\label{mostMassPreservedInTildeHPrime}\n\\sum_{T\\in\\mathcal H'}|Y_{P^\\dagger}(T)|\\gtrapprox_\\delta\\delta^\\eta H\\delta^2\\#\\mathcal H'.\n\\end{equation}\nWith $p=\\delta^{2\\eta}$, peel labels below $pH\\delta^2$ and points below half their original parent count until neither applies. Each deleted label costs at most $pH\\delta^2$. At each deleted point charge its remaining list to labels already removed there. The loss is at most $2pH\\delta^2\\#\\mathcal H'$, preserving mass and broadness, and all surviving labels meet the floor."
+      ],
+      "why": "Actual exits"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0470",
+      "to": "b0473",
+      "with": [
+        "Use a maximal $q$-separated set of input box frames, $q=\\lambda^2$, in affine cube coordinates. Separation means their transition differs from the identity by more than $q$ in matrix or translation, with both directions tested. Assign each box to a nearby frame. Enlarge each representative to common widths that are large fixed multiples of the short and middle widths, and to length $(1+Cq)H_*$. This contains every assigned box. Its long faces meet every assigned axis within $O(qH_*)$ of the old crossing. By the slope bounds the new widths contain those crossings with transverse margin $C_1\\delta$, and the inset clearance exceeds these extensions. Thus all assigned exits and shades survive.",
+        "By Lemma \\ref{ellipsoidLem} in coordinate strips, half-overlapping frames and their inverses lie in a bounded chart. Packing the twelve coefficients at mesh $cq$ gives $O(q^{-12})$ conflicts. Color and retain one color by actual incidence. The essentially distinct outputs form $\\tilde{\\mathcal P}_3$. Write the thin side and length as $\\tilde a,\\tilde c$. The middle-to-long ratio capped at one is $\\tilde\\rho$, comparable to the selected angle. Unite assigned label lists and restrict $Y_2$ accordingly.",
+        "For a fixed tube, a point of any later extracted label lies outside the $A\\tilde c$ enlargement removed at an earlier one. Each extracted box and its merged box project to intervals of diameter $O(\\tilde c)$, and the latter contains the former. Hence the final projections of its labelled boxes are disjoint. In particular $Y_2(T)$ restricted to an assigned box is exactly its labelled shade there. The merged grain shade is dense by its contained original grain. The assigned axes differ by $O(\\tilde\\rho)$, so the cap inequalities add. Parallel tubes through a point have bounded multiplicity by phase packing, which gives the same bound for the resulting direction set up to a constant. Denote the merged grain shadings by $Y_3$."
+      ],
+      "why": "Affine frame net"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0486",
+      "to": "b0491",
+      "with": [
+        "Before normalizing multiplicity, consider the whole retained list at each parent-point. Disjointness in the Step 7 claim assigns a unique grain $P$ there. Write $k$ for the list size and $k_0$ for its original $Y_3$ count in $P$. The sum of $k_0$ integrated over these points is at most the original $Y_2$ incidence by the disjoint label identities from Step 5. Hence lists with $k/k_0<\\delta^{2\\eps_2}$ account for at most $\\delta^{2\\eps_2}$ of the $Y_2$ incidence, negligible compared with the Step 7 retention. Select a common dyadic class of $(k,k/k_0)$ by incidence, keeping the whole lists. Call the resulting common fine count $\\mu$ up to a factor two. All retained lists satisfy the cap bound with additional loss at most $\\delta^{-2\\eps_2}$.",
+        "Drop tubes whose shades are empty and keep a dyadic population class of whole parents by incidence. Write $\\tubes_{\\tilde\\rho}'$ for these parents, $(\\tubes_6,Y_6)$ for the retained fine system, and $\\mathcal P_6$ for the grains of these parents with nonempty retained shade. Let $Y_6(P)$ be the retained parent-points in $Y_5(P)$. For any retained intersection of a fine shade with $Y_6(P)$, the unique grain mask in \\eqref{defnOfY5Shading} makes that tube an assigned label of $P$, so it exits. The physical separation from Step 5 means any of its remaining shade in $P$ comes from this grain alone. The disjoint union identity also persists. The cover is balanced, and cap and multiplicity bounds persist since whole lists were selected. The convex bound is monotone, and the slab bound loses at most the reciprocal of the retained tube fraction.",
+        "Write $I=\\sum_T|Y_1(T)|$ and choose $\\tau_i\\leq\\tilde\\rho\\leq\\delta^{-\\eps_1}\\tau_i$. An old parent sharing a fine tube with $R$ lies in $N_{100\\tilde\\rho}(R)$ by endpoint comparison. At each point of the $Y_5$ grain union in $R$, one such old parent supplies $\\gtrsim\\mu_i$ original incidences. The enlarged parents have disjoint fine populations, so the disjoint $Y_5$ unions sum to $O(I/\\mu_i)$. By Step 6 density and Step 7 coarse retention, $\\sum_{P\\in\\mathcal P_6}|P|\\lessapprox_\\delta\\delta^{-4\\eta-4\\eps_1-\\eps_2}I/\\mu_i$.",
+        "Through a retained point, the old angle cell at scale $\\tau_i$ fixes the transverse position up to $O(\\tau_i)$, and unit centers have bounded axial packing. All contributing directions are within $O(\\tilde\\rho)$ of that of $R$, so at most $O((\\tilde\\rho/\\tau_i)^2)$ parents contribute. Hence $\\mu\\lesssim\\delta^{-2\\eps_1}\\mu_i$. The fine retention, including the axial charge and the merger class selection, is $\\gtrapprox_\\delta\\delta^{\\eps_2+240(\\eta+\\eps_1)}I$. Dividing by $\\mu$ and the volume bound above gives grain density $\\gtrapprox_\\delta\\delta^{244\\eta+246\\eps_1+2\\eps_2}\\ge\\delta^\\eps$ for the chosen losses. This proves (C)."
+      ],
+      "why": "Axial extraction"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0480",
+      "to": "b0480",
+      "with": [],
+      "why": "Axial extraction"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Graininit",
+      "from": "b0424",
+      "to": "b0425",
+      "with": [
+        "Use $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\min(\\zeta/2,1))$. Choose $\\eta_0<\\cdots<\\eta_{N+1}$ as below, with total loss below $\\zeta/2$ including final factoring. Apply Lemma \\ref{existsTwoScaleGrainsLem} to the $\\delta^{\\eta_0}$ dense input with tolerance $\\eta_1$. Its volume conclusion gives (A), and the other conclusion supplies the common hypotheses at tolerance $\\eta_1$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0440",
+      "with": [
+        "Use input tolerance $\\eta/10$, with $\\eta$ as the proof tolerance. Unless (A) holds, use Lemma \\ref{unsaturatedGrainMask} with $t\\ll\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)$ and $\\alpha<t/2$. Restrict the initial fine shades to $E$, retaining complete point lists. By the common count some grain has $E$ density $\\gtrsim\\delta^\\eta$, so its inradius test gives $a\\leq\\delta^{1-\\eps_1}$."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Graininit"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-data",
+        "label": "existsTwoScaleGrainsLem",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$, a shaded $\\delta$-tube family either has union $\\gtrapprox_\\delta\\delta^{\\boldsymbol\\omega/2}$ times its shaded mass, or has a subpower refinement broad with subpower error relative to a balanced partitioning $\\rho$-cover with $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},1]$.\\label{findingBroadScale}\nSuppose also $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$. For each $\\eps>0$ there are $\\alpha,\\eta,\\kappa>0$ such that a $\\delta^\\eta$-dense input with $\\CKT,\\FS\\leq\\delta^{-\\eta}$ satisfies (A) of \\eqref{volumeLowerBoundConclusionA}, or (C) a $\\delta^\\eps$ refinement, cover and grains meeting the common input of the moves in Section \\ref{movesParallelStructureSec} with tolerance $\\eps$ and $a=\\delta$.",
+        "proof": [
+          "For $\\boldsymbol\\omega\\geq8$, packing gives $\\#\\tubes\\lesssim\\delta^{-4}$ and the volume bound. Otherwise Corollary \\ref{coveringTubesBroadCor} gives $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}$ active parents per point. In one parent their tubes through a point pack in $O((\\rho/\\delta)^2)$ directional cells with bounded repetition. For $\\rho<\\delta^{1-\\boldsymbol\\omega/100}$ integrate this multiplicity bound, using $\\boldsymbol\\beta\\leq\\boldsymbol\\omega/100$ and subpower mass retention.",
+          "The slab test on one tube gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$, so the volume alternative just proved gives (A) for small $\\alpha,\\eta$. Otherwise failure of (A) gives volume at most $O(\\kappa)\\delta^{\\boldsymbol\\omega-\\alpha-\\boldsymbol\\sigma\\eta}(\\#\\tubes)|T|$. Broad extraction retains $\\gtrapprox_\\delta\\delta^\\eta$ of the population by mass. Apply Corollary \\ref{grainsDecompFromBroadCor} with tolerance $\\eps'<\\min(\\eps/3,\\boldsymbol\\omega/4)$, taking $\\eta$ smaller than its density and broadness tolerance. Its output is (C): convex constants decrease and the slab constant costs at most the inverse population fraction. At bounded-below scales one average shading and packing give (A)."
+        ]
+      },
+      "why": "Graininit"
+    },
+    {
+      "op": "add",
+      "why": "Weighted strips",
+      "unit": {
+        "id": "new:weighted-slab-selection",
+        "kind": "lemma",
+        "label": "findingSlabsLem",
+        "statement": "Let $\\mathcal U$ be a finite nonempty family of convex bodies in the unit ball, of volumes at least $v>0$, each with density at least $\\lambda>0$. Put $L=1+\\log(2+\\#\\mathcal U/v)$. There is a partitioning cover of a refinement by slabs $S_i=N_{s_i}(H_i)$ with $s_i\\leq1$. Each retained body keeps density at least $\\lambda/2$. Group shade unions are disjoint. The retained body volume is $\\gtrsim_n\\lambda L^{-2}\\sum_U|U|$. The fraction of each group's body volume contributed by bodies contained in any width-$u$ strip is $O_n(u/s_i)$.",
+        "proof": [
+          "At each step choose $S_i$ with $q_i=s_i^{-1}\\sum_{U\\subset S_i}|U|$ at least half the current maximum. Assign the contained bodies, clip the remaining shadings outside $S_i$, and discard any below half the original density threshold. For a body with overlap fraction at least $t$ with $S_i$, Lemma \\ref{ellipsoidLem} puts it in $N_{C_ns_i/t}(H_i)$. The total volume of such bodies is $O_n(q_i s_i/t)$ by maximality, also for widths exceeding one by the centered unit-width test. Integrate its minimum with the total volume over $0<t\\leq1$. Since $q_i s_i\\geq v$, the clipped shading volume at this step is $O_n(Lq_i s_i)$. Charging removed bodies yields total assigned volume $\\gtrsim_n\\lambda L^{-1}\\sum_U|U|$. The assigned shading unions are already disjoint.",
+          "Keep one dyadic range of $q_i$ by assigned volume, retaining volume $M\\gtrsim_n\\lambda L^{-2}\\sum_U|U|$. There are $O_n(L)$ ranges, since $q_i\\geq v$ and $s_i\\gtrsim_n v$. All these assignments were present at the first selected step. Its maximal strip test bounds the total selected volume contained in any $S_i$ by $4q_i s_i$. Thus $\\sum_U d_U|U|\\leq4M$, where $d_U$ counts selected slabs containing $U$. Sample slabs independently with probability $p=1/8$. Retain a body when only its assigned slab is sampled among those containing it. The union bound gives expected retained volume at least $pM/2$. Subtract one quarter of the expected assigned volume in sampled slabs and fix a realization achieving that difference. Discard sampled groups below one quarter retention. At least $pM/4$ survives, with an actual partition and the prescribed density.",
+          "The first selected maximality test counts $O_n(q_i u)$ in every width-$u$ strip, while each surviving group has volume $\\gtrsim q_i s_i$."
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:nested-slab-factors",
+        "kind": "proposition",
+        "label": "slabWolffFactoring",
+        "statement": "Given $\\eps,d_0>0$, take $\\eta>0$ sufficiently small. Let $\\emptyset\\ne\\mathcal U$ consist of essentially distinct convex bodies in the three-dimensional unit ball, each of diameter at least $d_0$, containing a ball of radius $\\delta$, and shaded with density at least $\\delta^\\eta$. There is a refinement $(\\mathcal U',Y')$ retaining shaded volume $\\gtrsim\\delta^\\eps(1+\\log\\#\\mathcal U)^{-C}\\sum_U|U|$ and a partitioning cover $\\mathcal W$ with disjoint group shade unions and $\\FS(\\mathcal U'^W)\\le\\delta^{-\\eps}$ for every $W$. If $\\#\\mathcal U\\le\\delta^{-O(1)}$, omit the logarithmic loss.",
+        "proof": [
+          "Start at the unit ball. In each node $W$ apply Lemma \\ref{findingSlabsLem} in its John coordinates at density $2^{-j}\\delta^\\eta$ at depth $j$, with volume floor $c\\delta^3$. Use children $W\\cap\\phi_W^{-1}S$ for its partitioning slabs of widths $s$. First differing splits give literal partition and disjoint shading. Stop a child when $s\\ge c_1\\delta^{\\eps/2}$. Otherwise $|W\\cap\\phi_W^{-1}S|\\lesssim s|W|\\le\\delta^{\\eps/2}|W|$ for small $c_1$. Every node contains an input body, so depth is $O(1+1/\\eps)$. The lemma's retention and successive density halves give the required mass for small $\\eta$ and $\\delta$.",
+          "For a terminal child, the inverse John map into the parent has bounded norm. A positive slab test in child coordinates contains a segment of length $\\gtrsim d_0$, with midpoint a fixed distance inside the unit ball. Its capped strip width is comparable to its volume, and the inverse test is contained in a strip of comparable width. The relative strip estimate gives $\\FS\\lesssim_{d_0}1/s\\le\\delta^{-\\eps}$ for small $\\delta$. For polynomial populations use loss $\\eps/2$ and absorb the logarithm.",
+          "At bounded-below $\\delta$ there are only boundedly many bodies: compactness in Hausdorff distance at uniform inradius implies nearby bodies overlap more than half. Use one body of largest shade as its own factor. Its John image contains the central radius-$1/3$ ball, and every slab containing that ball in the unit ball has volume greater than one. Bounded inverse John maps give $d_0\\gtrsim1$ for tubes and preserve essential distinctness."
+        ]
+      },
+      "why": "Selector"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0499",
+      "with": [
+        "Suppose \\begin{equation}\\label{nuGeqDeltaEps2}\\nu\\geq\\delta^{-e}.\\end{equation}\nUse $e=\\eps_2$. For Width, the closing steps take its $\\eps_4$ as their $\\eps_2$, an intermediate $\\eps_1$ absorbing its proxy losses, and the Width mask $E$. In parent coordinates the grains have sides $\\tilde a/\\tilde\\rho,\\tilde c,\\tilde c$ up to constants. Normal cells of radius $\\tilde a/(\\tilde\\rho\\tilde c)$ have $O(1)$ active grains at a point by packing. Hence every reference at the point has a regular partner with angle $\\gtrsim\\nu^{1/2}\\tilde a/(\\tilde\\rho\\tilde c)$. Choose a reference with $Y''$ density $\\gtrapprox_\\delta\\delta^w$ by retained volume, with $w$ above the density losses. Lemma \\ref{OnePrismWithTangentPlanes} gives $\\gtrapprox_\\delta\\delta^{4w}$ density in the thickened grain. Its inverse convex image has inradius $\\gtrsim\\nu^{1/2}\\tilde a$ by the least stretch $\\tilde\\rho$. All shades lie in $E$, contrary to its inradius bound since $\\tilde a\\ge\\delta$ and $t+4w<e(\\boldsymbol\\omega+\\boldsymbol\\sigma)/3$."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Slabs",
+      "from": "b0202",
+      "to": "b0216",
+      "with": [
+        "In normalized $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd} and assign prisms to fixed dilates. Contract by a fixed factor, then extend about the closest axis points to the origin, giving radius-$c\\tilde b$ unit tubes containing the contracted assignments. Angle and intercept packing permit bounded conflict coloring. Keep one color and dyadic load $h_W$, with $n_W\\sim h_W\\#\\tubes_W$ labels. Their shades have density $\\gtrsim a^{\\eta_1}$.",
+        "Inverse convex tests count assignments, giving $\\CKT(\\tubes_W)\\lesssim m|W||T|/(h_W|P|)$. Pull back capped strip widths, using balance and the volume of a positive slab comparable to its capped width, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. For small $\\eta_1$ use $\\TcE$ at loss $\\eps/2$ when $\\tilde b\\le a^{\\eps/5}$. Otherwise one shade of volume $\\gtrsim a^{2\\eps/5+\\eta_1}$ suffices by the round population bound of Remarks \\ref{rmk: RHSF} and \\ref{discussionOfDRemark}. The scale term uses $\\tilde b\\gtrsim b$.",
+        "Undo normalization, enclosing the resulting tubes by John boxes $\\hat P\\in\\hat{\\mathcal P}$ of volume $\\sim |W||T|$ and sides $a'\\gtrsim a,b'\\gtrsim b,1$ by containment of their fine prisms. The slab test gives $n_W\\lesssim\\ell N|W|^{1/2}$ for $N=\\#\\mathcal P$, since $W$ lies in a strip of width $O(|W|^{1/2})$. Below we prove\n\\begin{equation}\\label{needToControlPInsideHatP}\nh_W\\lesssim (D|\\hat P|/|P|)^2 .\n\\end{equation}",
+        "Use the convex bound with exponent $3\\sigma/2-1\\le0$ and $\\#\\tubes_W\\sim n_W/h_W$. In physical coordinates the bound is\n\\[\n\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}|P|^{1-3\\sigma/2}n_W\n\\left(\\frac{|W|^{1/2}|\\hat P|}{n_W\\sqrt{h_W}}\\right)^\\sigma .\n\\]\nThe parenthesis is $\\gtrsim |P|/(D\\ell N)$. Sum by \\eqref{disjointnessOfP1} and $\\sum_W n_W\\gtrapprox_a a^{\\eta_1}N$ to obtain \\ref{defnF}."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "slabWolffFactoring",
+      "why": "Selector"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0494",
+      "to": "b0494",
+      "with": [
+        "Step 8. Relabel $(\\tilde{\\mathcal P}_4,Y_4)$ as $(\\tilde{\\mathcal P},Y)$. Choose the regular subshades below in parent coordinates."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Graininit"
+    },
+    {
+      "op": "remove",
+      "unit": "findingSlabsLem",
+      "why": "Selector"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0378",
+      "to": "b0384",
+      "with": [
+        "A positive slab of relative width $u$ in $T_\\rho$ has comparable volume by its contained unit segment. Its width after normalizing a factor is $O(u\\rho/s)$. Weight the local factor slab bounds by their assigned populations to obtain $\\FS(\\tubes_2^{T_\\rho})\\lesssim\\delta^{-\\eps_1}\\rho/s$. If $s\\ge\\delta^{\\eps/2}\\rho$, balance parent populations dyadically and use upward inheritance for (B).",
+        "Otherwise in a parent choose a point retaining $\\gtrapprox_\\delta\\delta^{\\eps_1}$ of the original list by (i). Its retained tubes lie in one factor by (iii) and point in an $O(t)$ cap. Original broadness gives $t\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$. Consequently\n\\begin{equation}\\label{boundSvsT}\ns\\lessapprox_\\delta\\delta^{\\eps/2-2\\eps_1/\\boldsymbol\\beta}t\\le\\delta^{\\eps/400}t.\n\\end{equation}"
+      ],
+      "why": "Relative slab widths"
+    }
+  ]
 }
