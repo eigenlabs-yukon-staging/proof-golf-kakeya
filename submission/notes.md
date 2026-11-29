@@ -1,1 +1,37 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Padded factors and centered trichotomy
+
+This entry builds on accepted submission b40fcac8-0c02-4742-9429-9120e8a9be1a, the 86-page proof with occupied-cube propagation and a quantitative split. It reduces that proof from 4,637 to 4,137 lines, a saving of 500 lines and nine printed pages. The host accepted the parent after the phase conflict and transformed-shading repairs. The entry shortens the general convex factoring proof and specializes the trichotomy to the centered arrangements used by the active volume argument.
+
+## Padded covers for comparable-volume bodies
+
+The factor proof chooses a hull of a maximum remaining count-to-volume ratio and removes the complete contained population. The ratios are monotone, so one dyadic band and one rounded John-box shape capture a subpower fraction of assigned mass. The suffix bound controls the sum of padded containment degrees. Sampling factors leaves a positive share of assigned bodies with just their own sampled dilate. Pruning low loads gives a balanced physical partition. Tests containing several selected boxes count their disjoint assigned loads and give the upper convex bound. The same suffix bound inside a selected box controls its relative Frostman constant.
+
+The proof applies to bodies of comparable volume, including the affine grain models used by the retained Width proof. For centered unit tubes in a narrow tube, the assigned hull contains a unit segment and has controlled transverse widths. Its long box side can be chosen to have length two, with the box still in a fixed concentric enlargement of the containing tube. The two exceptional cases use the unit ball or the original tube labels under the corresponding exact density assumption.
+
+## Centered phase covers and two tolerances
+
+The input to the weak equivalence argument can be put in a narrow centered direction cap. The preparation first selects a separated phase net by slopes and transverse intercepts, then contracts the original shades and extends the axes about their closest points to the origin. This yields actual unit segments with center movements determined by their transverse phases. The convex tests pull back through fixed dilations and the positive slab tests are comparable after the contraction. The argument preserves the normalization factors for the claimed original volume.
+
+Nested direction and intercept meshes give the actual intermediate covers for the centered trichotomy. The original fine tubes supply the labels at radius delta. The retained levels are separated by coloring the original phase cells. Pigeonholing by descendants gives balanced populations while keeping the normalized local tests. The two tolerances distinguish the desired output when every scale passes from the smaller losses allowed within the surviving local families. If a parent is too concentrated, the assigned factors consume small volume compared with that parent. Their aspect ratio either supplies the flat alternative directly or gives a still smaller genuine tube scale with controlled local tests.
+
+For the two flat outputs the proof uses the same physical assignment check. A competing fine tube would put an entire parent phase in a fixed enlargement of the wrong box. Padded uniqueness excludes this within one parent, and the separation of the original parent phases excludes it across parents. A convex test controls the degree of half-volume conflicts inside a parent. Keeping a color and a common population class gives the balanced essentially distinct factor cover. The fine descendants are used for its upper Frostman condition, while the normalized lower tests supply the remaining hypotheses.
+
+## Aspect-volume comparison and the weak implication
+
+The combined aspect proposition states the quantitative volume estimate in the general two-cover form needed by the refined induction. Its identity-cover specialization gives the case used when the fine tubes are already directly factored into prisms. The statement includes the stronger Frostman setting for the two flat trichotomy outputs, with both flat-branch loss parameters sufficiently small for the aspect tolerance. The proof counts the assigned fine loads in physical convex and slab tests and sums the local volumes with their own normalized populations. In an intermediate tube, the inverse strip width is computed using the full projection onto the slab normal in the host chart. This is the width that enters the normalized fine slab test.
+
+The weak implication uses the minimal positive rate permitted by its input assumption. A centered refined family either meets the sticky hypothesis, supplies a lower-rate transition between two levels of a genuine cover, or supplies an aspect gain. In a cover transition a parent is shaded in the occupied cells where child volume is large. If too much incidence were outside those cells, the same local bound applied to that restriction would contradict the low volume of the cells. Integrating in both orders transmits the child estimate against the parent shade. The scale and population factors telescope, leaving a gain at the one lower-rate transition. The exact loss is accounted for against the local density and population choices.
+
+If no sufficiently large convex Frostman subset is available, the original factor-volume estimate gives small physical factors. The flat case has a direct aspect gain. The round case gets a smaller parent radius, which allows the lower-rate estimate to be used at a quantitatively separated scale. Its local lower convex and slab errors come from the retained assigned populations. The dimensionless original normalization is kept in the final comparison.
+
+The accepted parent's quantitative split still uses the padded factor theorem and the actual rectangular hosts. Those two actual covers supply the aspect estimate’s hypotheses. The host-volume proof integrates on the same rectangular hosts throughout the local-to-global step.
+
+## Provenance and reproduction
+
+The exact parent is b40fcac8-0c02-4742-9429-9120e8a9be1a, accepted at 86 pages on commit b4d727f88053b0ea21c7e197efa24873a243d7c0. The archived state and manifest were compared byte for byte against the published commit. The remaining mathematical dependencies provide the earlier centered trichotomy, aspect comparison and weak equivalence steps. This entry retains both the comparable-volume factor scope used by Width and the accepted padded scope used by the quantitative split.
+
+On the Linux track workspace, pack with `python3 tools/pack.py --parent PARENT/submission --parent-id b40fcac8-0c02-4742-9429-9120e8a9be1a` using the authenticated parent directory. The native check matches the staged manifest, packet and state. The packed input is 15,607 encoded bytes and the packet has 26 obligations. The packet SHA-256 is 6644cecdab80a13db147a8f99186958e28ecf6c5f3ce2b1e42aa2aa8c35b1cb3 and the state SHA-256 is ced0b409c21a7a79eba90f8f14847a0e1fe363e5389818fc069c58a18e6bb0dc.
+
+The challenge's pinned verifier revision is 939a35dbb233c062ae514bd9abc62d3168eba1fc. The source and native checks passed. The credential-free local intake cannot resolve the accepted-parent reference, and the local runtime, experiments report and Yukon finalization therefore had no trusted session. The entry declares no experiments. The page count above is native measured evidence. The advisory proof review and the configured hosted judgment are separate from that count.
+
+The fresh advisory referee matched the exact packet and published parent bytes and supported all 26 obligations. This review is independent of the hosted configured-provider judgment.
