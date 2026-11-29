@@ -1,4 +1,80 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Occupied balls",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:occupied-ball-cutoff",
+        "kind": "lemma",
+        "label": "squareOccupiedBallCutoff",
+        "statement": "Assume the common hypotheses of Section \\ref{movesParallelStructureSec} for Moves 1--3. Fix $0<s<1$, $0<v<s(\\boldsymbol\\omega+\\boldsymbol\\sigma)/4$, and take $z>0$ sufficiently small, then $\\eta,\\alpha>0$ sufficiently small. On failure of \\eqref{volumeLowerBoundConclusionA}, the points $x\\in U=\\bigcup_TY(T)$ with $|B(x,r)\\cap U|>\\delta^v r^3$, where $r=\\delta^{1-s}$, carry less than a $\\delta^z$ fraction of shaded incidence. Every convex body of inradius at least $r$ has unmarked density $O(\\delta^v)$.",
+        "proof": [
+          "Packing handles scales bounded below. Write $\\sigma=\\boldsymbol\\sigma$, $\\omega=\\boldsymbol\\omega$, $n=\\#\\tubes$, $u=|T|$ and $m=\\CKT(\\tubes)$. If the marks carry at least $\\delta^z$ of the incidence, discard labels of marked mass below $\\delta^{2(z+\\eta)}u$. Group by $r$-mesh direction and axis intercept, with a bounded mesh of longitudinal centers. After fixed contraction a prism of dimensions $Cr\\times Cr\\times1$ centered on the corresponding axis encloses each cell's tubes and marked balls. Color comparably positioned prisms by bounded phase degree and keep one color and a dyadic population $k$ by retained count. This leaves $Jk\\gtrapprox_\\delta\\delta^{z+\\eta}n$ labels in $J$ prisms. Shade by the marked balls. The axial capacity $O(ru)$ per length-$r$ interval gives density $\\gtrsim\\delta^{2(z+\\eta)}$.",
+          "Inverse convex tests count $k$ labels per prism, giving $m'\\lesssim mr^2/(ku)$ and $ku\\lesssim mr^2$. Positive inverse slab tests have comparable volume to the normalized tests (the counted axes meet the fixed interior), so balance gives slab error $\\lessapprox_\\delta\\delta^{-O(z+\\eta)}$. Round packing gives $D=O(1)$. Apply $\\cF$ from Proposition \\ref{EiffF} with loss $v/8$ at scale $Cr$. Its density requirement follows by choosing $z,\\eta$ small. Substitute the bound on $m'$ in the nonpositive power $3\\sigma/2-1$, substitute $J\\gtrapprox_\\delta\\delta^{z+\\eta}n/k$, and use $ku\\lesssim mr^2$ in the remaining $k^{-\\sigma/2}$. The coarse union is $\\gtrapprox_\\delta\\delta^{v/8+O(z+\\eta)}r^{\\omega+\\sigma}n^{1-\\sigma}u^{1-\\sigma}$.",
+          "Each coarse point sees $\\gtrsim\\delta^v r^3$ of $U$ within $O(r)$ after undoing contraction. Fubini gains $(r/\\delta)^{\\omega+\\sigma}$ over the baseline at cost $\\delta^{9v/8+O(z+\\eta)}$, giving \\eqref{volumeLowerBoundConclusionA}.",
+          "Cubes of diameter $r$ meeting a convex body with inradius at least $r$ have total volume $O(|K|)$ by dilation about its inball. Every occupied cube is contained in an $r$-ball about an unmarked point. Summing proves the density bound."
+        ]
+      },
+      "why": "Marks."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0442",
+      "with": [
+        "Assume (A) fails. Apply Lemma \\ref{squareOccupiedBallCutoff} with $s=\\eps_1/2$, admissible $v$, and small $z$. Write $E$ for the unmarked set.",
+        "The mask retains almost all incidence and keeps whole lists. By common input multiplicity and grain density some original grain has retained density $\\gtrsim\\delta^\\eta$, contradicting this test if $a>\\delta^{1-\\eps_1}$.",
+        "Write $\\tubes_1=\\tubes$ and $Y_1(T)=Y(T)\\cap E$. The whole lists retain the input cap bound and the common multiplicity $\\mu_{\\operatorname{fine}}$ up to constants."
+      ],
+      "why": "Thickness."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0458",
+      "to": "b0459",
+      "with": [
+        "The original convex test in a broad parent of radius $q=\\tilde\\rho$ bounds its assigned population by $O(\\delta^{-\\eta}(q/\\delta)^2)$. Corollary \\ref{coveringTubesBroadCor}(i) bounds the number of active parents at a point by $\\lessapprox_\\delta q^{-\\boldsymbol\\beta}$. Compare the integral over $P^\\dagger$ with the incidence retained from \\eqref{lotsOfMassInsidePDag}. It follows that $q^{2-\\boldsymbol\\beta}\\gtrapprox_\\delta\\delta^{2+\\eta-\\boldsymbol\\omega/4}$, hence $\\tilde\\rho\\ge\\delta^{1-\\boldsymbol\\omega/100}$ by the parameter choices."
+      ],
+      "why": "Population."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0483",
+      "to": "b0485",
+      "with": [
+        "Freeze the Step 5 count $k_P$ before thinning and put $F_P=\\int k_P$. A fixed share of pairs have angle $\\gtrsim\\delta^{O(\\eta)}\\tilde\\rho>\\delta$. Their overlap is $O(\\delta^3/\\angle)$. For $M_P$ labels use $F_P\\ge pM_P\\tilde c\\delta^2$ to obtain $\\int k_P^2\\lessapprox_\\delta\\delta^{-O(\\eta)-\\eps_1}F_P^2/|P|$. For broad proxies of radius $h$, cap $q$ and density $d$, use pair bound $n^2 O(h^3/q)$ up to angular loss, incidence $\\gtrsim dnh^2$ and box volume $\\sim hq$. This gives a mean-square loss $O(d^{-2})$ times angular loss. Transport through the affine map and common fine multiplicity, summing comparable groups by the $L^2$ triangle inequality. Write $B$ for the respective mean-square loss. Cauchy--Schwarz charges subsets of size $\\delta^w|P|$ negligibly to $F_P$ for $w$ larger than the preceding loss exponents.",
+        "For proxies use their $\\eps_4\\gg\\eps_3$ as overlap exponent and separate lists before Step 6. On each fine tube bin the starts of its assigned old grains at step $c/C$ for large fixed $C$, keeping the two extreme endpoints in each bin. Their full cores cover the bin's other intersections except axial bands of total length $O(\\delta)$, because the tilted end faces move by $O(\\delta)$ across the tube. Definition \\ref{twoScaleGrainsDecomp}(iv) excludes other old shades on those cores. The lost incidence is $O(\\delta/c)$ times total tube volume, negligible since $\\delta/c\\leq\\rho\\leq\\delta^{\\boldsymbol\\zeta/400}$ by the width gain. Each old label has one merged interval within $O(c)$, so the surviving intervals have bounded overlap degree on each tube. Keep one color by fine mass and rebuild the masks from its fine shades.",
+        "Choose the Step 6 color by testing its grain retention on the $j$th label at each point of each grain with the grid fixed. Sum over $j$ and all colors to retain a constant share of labelled incidence.",
+        "Step 8. Apply Lemma \\ref{squareOccupiedBallCutoff} at $s=\\eps_2/4$, with $4w<v$ and earlier losses much smaller than $z$. Deleting marks costs at most $\\delta^z$ of input incidence.",
+        "In parent coordinates enclose grains in common rectangular boxes of sides comparable to $\\tilde a/\\tilde\\rho,\\tilde c,\\tilde c$, preserving tangent planes. Partition each unmarked $Y_4(P)$ into regular layers on its box by iterating Lemma \\ref{everySetHasARegularShadingLem} until volume $<\\delta^w|P|$ remains. Drop that remainder. There are $O_w(\\log(1/\\delta))$ layers, each of density $\\gtrsim\\delta^w$. At a point in more than $\\delta^{-\\eps_2}$ active grains every one has a partner at normalized plane angle $\\gtrsim\\delta^{-\\eps_2/2}\\tilde a/(\\tilde\\rho\\tilde c)$: an angular cell of width $\\tilde a/(\\tilde\\rho\\tilde c)$ and a common point bound position and in-plane rotation up to comparability, and its packing count is bounded.",
+        "Color comparable enclosures at bounded degree by grain packing. If a high set has volume $\\ge\\delta^w|P|$, a random color and one random layer per partner preserve a separated witness on a reciprocal-log share in expectation. Lemma \\ref{OnePrismWithTangentPlanes} on those reference points supplies an inverse-normalized convex neighborhood of inradius $\\gtrsim\\delta^{-\\eps_2/2}\\tilde a$ of unmarked density $\\gtrapprox_\\delta\\delta^{4w}$. This contradicts the unmarked density bound for $4w<v$. Discard the high sets, whose fine mass is negligible by the moment bound.",
+        "At each remaining parent-point keep the largest complete grain list, breaking ties in fixed order. The resulting disjoint $Y_5(P)$ retain at least $\\delta^{\\eps_2}$ of fine mass. For the parent $R$ of $T$ put\n\\begin{equation}\\label{defnOfY5Shading}\nY_5(T)=Y_4(T)\\cap\\bigcup_{P\\in(\\tilde{\\mathcal P}_5)_R:\\ T\\in\\tubes_P}Y_5(P).\n\\end{equation}\n$\\tilde{\\mathcal P}_5$ indexes nonempty masks and $\\tubes_5=\\tubes_4$. The mask union in each parent is exactly its fine union."
+      ],
+      "why": "Disjointness."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "a267d704e87e0a253",
+      "to": "a267d704e87e0a253",
+      "with": [
+        "Put $q_P=F_P/|P|$. Drop lists with size below $\\delta^{2\\eps_2}k_P$ or $k_P>\\delta^{-3\\eps_2}q_P$, charging at most $\\lessapprox_\\delta(\\delta^{2\\eps_2}+B\\delta^{3\\eps_2})\\sum_PF_P$ by the moment bound. Choose common dyadic levels of the retained count $\\mu$ and mean $q$ by fine mass, in polynomial ranges by density and packing. The whole retained lists have cap loss at most $\\delta^{-2\\eps_2}$ and $\\mu\\lesssim\\delta^{-3\\eps_2}q$."
+      ],
+      "why": "Means."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "a2ac1e4ad7ac3ec91",
+      "to": "b0500",
+      "with": [
+        "The selected grain volumes sum to $O(q^{-1}\\sum_PF_P)$. Their shade mass is comparable to the final fine incidence divided by $\\mu$. That incidence is $\\gtrapprox_\\delta\\delta^{\\eps_2}\\sum_PF_P$, yielding grain density $\\gtrapprox_\\delta\\delta^{4\\eps_2}\\ge\\delta^\\eps$. The earlier fine retention gives fine density and the claimed refinement, proving (C)."
+      ],
+      "why": "Deduce density."
+    }
+  ],
+  "sources": []
 }
