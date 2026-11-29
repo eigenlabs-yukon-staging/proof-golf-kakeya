@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Aspect ratios and physical occupancy
+
+The aspect-ratio argument includes the formal hypotheses at its retained calls. The refined induction uses physical occupied cells for its coarse volume step.
