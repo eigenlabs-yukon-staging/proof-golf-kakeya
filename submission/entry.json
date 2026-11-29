@@ -1,4 +1,27 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Physical grain exits and translated covers",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0196",
+      "to": "b0199",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix the desired loss $\\eps>0$, and choose $\\eta_1>0$ sufficiently small for $\\TcE$ at loss $\\eps/4$. On an $a^\\eta$-dense input with $\\eta$ sufficiently small, apply Lemma \\ref{isolatePrismsBroad} with exponent $\\eta_1/4$. Write $\\mathcal P_1,Y_1,\\mathcal W$ for its output. By (B) each relative slab constant is at most $a^{-\\eta_1/4}$, and by (E) their shaded unions pull back to pairwise disjoint sets. Use $m,\\ell,D$ from \\eqref{defnOfD}."
+      ],
+      "why": "Local loads"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Local loads",
+      "from": "b0202",
+      "to": "b0216",
+      "with": [
+        "Inside each $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd}, at $r=\\tilde b$. Assign the prism labels to the dilated net tubes. After fixed contraction, extend their axes to centered unit segments and keep a bounded conflict color by phase packing. Choose one local dyadic load $h_W$, retaining $n_W\\sim kh_W\\gtrapprox_a\\#\\mathcal P_1[W]$ labels on $k$ unit tubes of radius comparable to $r$ shaded by the contracted union at density $\\gtrsim a^{\\eta_1}$.",
+        "Put $v=|W|$, $p=|P|$ and $N=\\#\\mathcal P$. Inverse tests count the corresponding labels in fixed John dilates, giving $M=\\CKT(\\tubes_W)\\lesssim mvr^2/(h_Wp)$. Strips counting these tubes have width $\\gtrsim r$ and comparable capped volume. Pad by $O(r)$ to count the assigned prisms and use (B), losing the retained count fraction, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Also $n_W\\lesssim\\ell N\\sqrt v$ by a slab containing $W$ of thickness $O(\\sqrt v)$. Let $\\hat{\\mathcal P}$ be fixed dilates of the pulled-back enclosures, with John sides comparable to $a',b',1$ and $a'\\ge a$, $b'\\ge b$. Such dilates suffice because each enclosure contains an assigned prism and its third side is comparable to one. They have volume $\\sim vr^2$ and contain their assigned loads. The packing below gives\n\\begin{equation}\\label{needToControlPInsideHatP}h_W\\lesssim (D|\\hat P|/p)^2.\\end{equation}",
+        "Use $\\TcE$ with loss $\\eps/2$ if $r\\le a^{\\eps/5}$; otherwise one shade suffices, since $M\\gtrsim kr^2$ and $k\\lesssim r^{-4}$ bound the dimensionless tube factor. The normalized bound multiplied by $v$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega v r^{2-\\sigma}k^{1-\\sigma}M^{3\\sigma/2-1}$. Substitute the convex bound and $k\\sim n_W/h_W$. The remaining quotient is $(\\sqrt v\\,|\\hat P|/(n_W\\sqrt{h_W}))^\\sigma\\gtrsim(p/(D\\ell N))^\\sigma$, with coefficient $a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}p^{1-3\\sigma/2}n_W$. Sum using disjointness and $\\sum_Wn_W\\gtrapprox_a a^{\\eta_1/4+\\eta}N$."
+      ]
+    }
+  ]
 }
