@@ -1,4 +1,197 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Short grains and translated covers",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "katzTaoEveryScaleStickyKakeyaThm",
+      "from": "b0633",
+      "to": "b0634",
+      "with": [
+        "Choose $e<\\eps/4$ below half the tolerance of Theorem \\ref{WZThm52} at loss $\\eps/2$. Apply Proposition \\ref{factorizationProp} at loss $e$. The contracted shades have density $\\gtrsim\\delta^{2\\eta}$, so the theorem gives union $\\gtrsim\\delta^{\\eps/2}$ for small $\\eta,\\delta$. Undo contraction and divide by the translation count. At bounded-below $\\delta$, one shade and packing suffice."
+      ],
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corFactoringSingleScale",
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "factorizationProp",
+      "why": "Proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:translated-tree",
+        "kind": "proposition",
+        "label": "factorizationProp",
+        "statement": "For $\\eps>0$ and sufficiently small $\\delta$, let a nonempty set $\\tubes$ of $\\delta$ tubes in the unit ball satisfy the Katz--Tao Convex Wolff axioms at every scale with sufficiently small error exponent. At most $O_\\eps(\\delta^{-\\eps}/((\\#\\tubes)|T|))$ translates, contracted by $1/10$, supply a nonempty family of $\\delta/10$ tubes in the unit ball with Frostman Convex Wolff error $O_\\eps(\\delta^{-\\eps})$ at every scale. Each output tube contains one contracted input tube from these translates.",
+        "proof": [
+          "Choose $2/J<\\eps/2$ and $\\eta=6\\eta_0$ for input exponent $\\eta_0$. The requested $\\delta$ cover has radius at most $\\delta^{1-\\eta_0}$ and at most $O(\\delta^{-4\\eta_0})$ children per parent by direction and intercept packing with bounded longitudinal repetition. Lemma \\ref{KTWSubMultiplicativeTubes} gives $\\CKT(\\tubes)\\lesssim\\delta^{-5\\eta_0}\\le\\delta^{-\\eta}$.",
+          "Take the covers requested at $\\delta^{j/J}$ with actual radii $\\rho_j$, and add the sole root at $\\rho_0=1$ and leaves at $\\rho_J=\\delta$. Consecutive ratios tend to zero and their reciprocals are at most $\\delta^{-2/J}$.",
+          "Link each active node to a parent sharing one contained leaf; discard nodes with no descendants. A child lies in the parent enlarged by $O(\\rho_j)$ because its unit endpoints differ from those of the shared leaf by $O(\\rho_j)$. Select dyadic branching classes bottom-up by descendant mass. Branching at level $j$ is comparable to $k_j$ with $\\prod_j k_j\\gtrapprox_\\delta\\#\\tubes$ and $k_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$ by the convex test on the enlarged parent.",
+          "Apply Lemma \\ref{findingGoodRotationManyFamilies} at each level with radius parameter $\\rho_{j-1}$ and maximum branching $M_j$. It gives $A_j=\\lceil\\rho_{j-1}^2/(M_j\\rho_j^2)\\rceil$ translations of length at most $\\rho_{j-1}/4$. Each translated sibling multiset has $\\sim A_jk_j$ members and $\\CKT\\lessapprox_\\delta\\delta^{-2\\eta}$. Keep directions and unit lengths, contract midpoints by $1/10$ and use radii $C_0\\rho_j$ (or $\\delta/10$ at leaves). Images whose intersection diameter exceeds $1/2$ have original axes separated by at most $O(\\rho_j)$ in angle and transverse position. A test box of volume $O(\\rho_j^2)$ bounds conflict degree by $\\lessapprox_\\delta\\delta^{-2\\eta}$. Greedy thinning leaves between $\\gtrapprox_\\delta\\delta^{2\\eta}(\\rho_{j-1}/\\rho_j)^2$ and $\\lessapprox_\\delta\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$ siblings.",
+          "At each retained image use the original descendants with its accumulated shifts. Parent and child unit endpoints differ by $O(\\rho_{j-1})$ after the added shift, including their longitudinal positions. Contracting midpoints preserves scale bounds on offsets; the child fits in the enlarged parent for large $C_0$ using $\\rho_j/\\rho_{j-1}=o(1)$. The shifts sum to less than one, so midpoint contraction and the unit length put the images in the unit ball for small $\\delta$. Sibling separation and containment in separated ancestors make the levels partition the leaves.",
+          "A test containing an image dilates tenfold to contain the original translated tube. The local convex bounds therefore multiply to $\\CKT\\lessapprox_\\delta\\delta^{-2J\\eta}$ at the leaves. Each radius-$\\rho_j$ parent has at least $\\gtrapprox_\\delta\\delta^{2J\\eta}(\\rho_j/\\delta)^2$ descendants, and counts differ by at most $\\lessapprox_\\delta\\delta^{-3J\\eta}$. Dividing the global convex bound by normalized descendant capacity gives local Frostman convex error $\\lessapprox_\\delta\\delta^{-4J\\eta}$, including at the root. The radius mesh costs at most a fixed factor times $\\delta^{-2/J}$.",
+          "Leaves contain the contracted original translated tubes. The number of shifts is at most $\\prod_j A_j\\lessapprox_\\delta\\delta^{-J\\eta}/((\\#\\tubes)|T|)$ by the bounds on $k_j$. Choose $\\eta_0$ small relative to $\\eps,J$."
+        ]
+      },
+      "why": "Proof."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "with": [
+        "Let $d$ be the incidence fraction retained in the parent selection. At a point each old cap contributes to only $O(1)$ parent lists by endpoint comparison and phase packing; each parent sees $O(1)$ old caps. Drop lists below $c d\\nu$, costing $O(cd\\nu)$ per old cap and less than half the retained incidence for small $c$. Dividing the cap estimates by list size and using the relative slope map gives broadness $O(d^{-1})$. Total point count is $O(\\rho^{-\\boldsymbol\\beta}\\nu)$, which bounds the number of surviving parent lists by $O(d^{-1}\\rho^{-\\boldsymbol\\beta})$."
+      ],
+      "why": "Proof."
+    },
+    {
+      "op": "patch",
+      "unit": "new:initial-grain-data",
+      "from": "ae8606c7b21717644",
+      "to": "ae8606c7b21717644",
+      "with": [
+        "Let $r$ be the radius of the selected cover. Fix large $K$. If $r>1/K$, keep one parent and one fixed small bin of directions and segment midpoints by incidence; both selections have bounded cost. If the bin retains an incidence fraction $f$, discard point lists below $f/2$ of their original size; their cost is at most half the retained incidence. Endpoint comparison puts the retained tubes in the $r_*=1/(100K)$-tube centered on one selected axis segment, if the bin mesh is small compared with $r_*$. Broadness transfers because both parent chart distortions are bounded. Reset $r=r_*$; for sufficiently small $\\delta$ it still exceeds $\\delta^{1-\\boldsymbol\\omega/100}$.",
+        "Enlarge each resulting parent to radius $\\rho=Kr$. Join original parent axes whose slopes and transverse intercepts differ by at most a sufficiently large fixed multiple of $\\rho$. Phase packing bounds the degree since only boundedly many unit longitudinal offsets are possible. Keep a color by incidence. By endpoint comparison any two enlarged hosts containing the same fine tube would be joined, as would any two half-overlapping hosts. The relative broadness persists under this fixed change of chart.",
+        "Put $a=b=\\delta$ and $c=\\delta/\\rho$. Delete the $C_1c$ true endpoint collars of the fine shades, costing $O(c\\delta^2\\#\\tubes)$, negligible since $c\\lesssim\\delta^{\\boldsymbol\\omega/100}$. Discard point lists below half their original count, charging to these deletions, so broadness remains. In each host tile by core cells of sides $\\delta,\\delta,c$ along its axis. Pad each cell to a prism of axial length $O(c)$ and transverse widths $O(\\delta)$. Fine axes through the core have slope $O(r)$ and move $O(rc)=O(\\delta)$ across the long interval. Thus their full sections cross both axial faces within the true endpoints by the collar removal.",
+        "The padded prism lies in the enlarged host: its transverse distance to the axis is at most $r+O(\\delta)$, and its axial range lies within $r$ of the host's true axial interval, by the fine endpoint clearance. Choose $K$ above the padding constants. Another host containing this prism with the allowed angular agreement in Definition \\ref{twoScaleGrainsDecomp} would have a joined phase. A half-overlap of prisms from different hosts also forces angle $O(\\delta/c)$ and nearby transverse intercepts, excluded by the same coloring.",
+        "Keep one spaced color of core cells by incidence in each host, so a padded prism meets no other chosen core there. Take the full retained point lists on these cores, and select a common dyadic count by incidence. Discard grains with shade density below $\\delta^e$, where the fixed $e$ is small compared with $\\eps$. Each fine tube meets $O(1/c)$ cells by its slope, so the discarded incidence is $O(\\delta^e\\delta^2\\#\\tubes)$. The masks thus give grain density and common multiplicity. Their separation gives shade containment for each assigned crossing. Remove empty tubes and balance the fine populations by a dyadic choice of whole hosts. The total subpower incidence loss gives the required refinement and density. The convex error decreases and the slab error costs the inverse retained count fraction. Take the input loss sufficiently small for (C)."
+      ],
+      "why": "Use parent-aligned cells to give the same common initialization data."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Proof."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0348",
+      "to": "b0348",
+      "with": [
+        "Use the empty cover for empty shades. At an occupied point let $n$ be its entering direction count with repetitions. In a fixed small chart capturing a constant fraction, repeatedly remove a smallest dyadic cube of side $s$ on the mesh stopped at $s\\sim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ of the surviving entries, until half that chart mass is removed. The chart root qualifies for small fixed $c$. Every strict descendant is below threshold, so a cap at radius $v\\in[\\delta,s]$ meets boundedly many comparable descendants and counts $O(nv^{\\boldsymbol\\beta})$ entries. This makes the removed list broad in its containing cap of radius $Cs\\in[\\delta,1]$, using its own total when $v\\sim s$. For bounded-below $\\delta$ use one cap from a fixed cover. Select a common cap radius $\\rho$ and dyadic list count $[\\nu,2\\nu)$ by incidence, and retain a residue color of the cells by incidence so their caps at any point have centers $100\\rho$ separated. Each list retains $\\gtrsim\\rho^{\\boldsymbol\\beta}n$ entries, so at most $O(\\rho^{-\\boldsymbol\\beta})$ lists occur per point. Call the selected fine shades $Y_2$."
+      ],
+      "why": "Proof."
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "aae05567b272c385e",
+      "to": "aae05567b272c385e",
+      "why": "Use the two-move grain output.",
+      "with": [
+        "Choose $L\\ll\\sigma\\zeta$, $\\eps_3$ small for the coarse volume tolerance at loss $L$, and $\\eps_2\\ll\\min(1,\\omega)\\eps_3$, then $\\eps_1$ small for the ensuing volume estimates, and $\\alpha,\\eta$ small for these choices. Apply Proposition \\ref{robustGrainDataForInduction} with tolerance $\\eps_1$. Its volume output gives (A); otherwise write $\\rho,c,(\\tubes_1,Y_1),\\tubes_\\rho,(\\mathcal G,Y)$ for its cover and robust decomposition data."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:robust-grains",
+        "kind": "proposition",
+        "label": "robustGrainDataForInduction",
+        "statement": "Fix $\\omega>0$, $0<\\sigma\\le 2/3$ and $0<\\zeta<\\omega/1000$ with $\\cE(\\sigma,\\omega)$ true. There are $\\alpha,\\eta,\\kappa>0$ such that a $\\delta^\\eta$-dense family $(\\tubes,Y)_\\delta$ with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ has one of these conclusions. (A) Its shaded union has volume at least $\\kappa\\delta^{\\omega-\\alpha}(\\#\\tubes)|T|((\\#\\tubes)|T|^{1/2})^{-\\sigma}$. (B) There is a $\\delta^\\zeta$ refinement of density $\\delta^\\zeta$ and errors $\\CKT,\\FS\\le\\delta^{-\\zeta}$, a balanced partitioning $\\rho$ cover factoring it above and below for the slab axioms at error $\\delta^{-\\zeta}$, and a robustly $\\delta^\\zeta$-dense two-scale grain decomposition $\\mathcal G$ relative to that cover. Its dimensions satisfy $\\delta\\le a\\le b\\le c\\le1$ and $\\rho=b/c\\in[\\delta^{1-\\omega/100},\\delta^{\\omega/100}]$, and $\\CKT^{\\mathrm{loc}}(\\mathcal G)\\le\\delta^{-\\zeta}$.",
+        "proof": [
+          "Set $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\zeta/2)$. Apply Lemma \\ref{existsTwoScaleGrainsLem} at the first tolerance. On its common data apply Lemmas \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order with successive tolerances. An (A) output ends the proof: the fine count has lost at most the initial density exponent and the sum of earlier refinement exponents, and these losses are absorbed by the volume gain. On (C) restart. Square increases $c$ by a fixed power of $\\delta^{-1}$, and Width increases $\\rho$ by a fixed power without decreasing $c$. Since $c,\\rho\\in[\\delta,1]$, the number of restarts is bounded. Choose input tolerances backwards, below each later volume gain, with sum below a small fraction of $\\zeta$. Two (B) outputs supply the common robust data and the required radius and local convex bounds.",
+          "Reserve a final tolerance $\\xi\\ll\\zeta$ for Lemma \\ref{bigVolOrFactorFrostmanSlabLem}, with the preceding tolerances small for it. If its volume output holds, the choice of earlier tolerances absorbs the accumulated fine count losses in its gain. Otherwise write $I,N,\\mu,s$ for the entering incidence, fine count, common multiplicity and tolerance. The slab refinement retains $\\delta^\\xi I$ and a subset of the partitioning parents. Intersect the old grain masks with their new parent unions, and keep a common dyadic point-count class by incidence. Within a parent these are restrictions by common masks, so true exits, shade containment and disjointness persist.",
+          "Keep every slab-output label in the selected parents, including labels with empty masks. Select a common dyadic parent population by remaining shaded incidence. This only deletes whole parents, so the lower slab tests persist. The resulting incidence $I'\\gtrapprox_\\delta\\delta^\\xi I$ gives the fine density and a lower bound on the retained label fraction since $I\\ge\\delta^sN|T|$. Thus the global slab error grows by at most the inverse count fraction, and balance gives the upper slab test by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}. Both convex tests decrease. The entering grain density gives $\\mu\\sum_P|P|\\lesssim\\delta^{-s}I$, and the retained point lists have size $O(\\mu)$. Hence the remaining grain density is $\\gtrapprox_\\delta\\delta^{s+\\xi}$. These losses fit (B)."
+        ]
+      },
+      "why": "Two geometric moves and one slab refinement suffice without the length output."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:local-translation-averaging",
+        "kind": "lemma",
+        "label": "findingGoodRotationManyFamilies",
+        "statement": "For $\\eps>0$, $0<\\delta\\le\\rho\\le1$, consider $K\\le\\delta^{-10}$ families $\\tubes_j$ of at most $M$ $\\delta$ tubes in $B(0,4)$. There are $\\lceil\\rho^2/(M\\delta^2)\\rceil$ translations $\\mathcal A$ of length at most $\\rho/4$ satisfying\n\\begin{equation}\\label{favorableCKTBd}\n\\CKT(\\bigsqcup_A A(\\tubes_j))\\lesssim_\\eps\\delta^{-\\eps}\\CKT(\\tubes_j).\n\\end{equation}",
+        "proof": [
+          "Put $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$, using the identity if $N=1$. Otherwise take independent uniform shifts in $B(0,\\rho/4)$, with $NM\\le2\\rho^2/\\delta^2$. In a box $Q$ of sides $a\\le b\\le c$ counting a tube, $c\\gtrsim1$. Each shifted count $Z_i\\le H=\\CKT(\\tubes_j)|Q|/|T|$. The midpoint must project onto the $a\\times b$ face, so projected density $O(\\rho^{-2})$ gives $\\sum_i\\mathbb EZ_i\\lesssim NMab/\\rho^2\\lesssim H$. Chernoff gives $\\mathbb P(\\sum_i Z_i>LH)\\lesssim e^{-c_0L}$.",
+          "Enclose each convex test intersected with the ball of all translates by a John box. Its sides are $\\gtrsim\\delta$ if it counts a tube. Round the center, dilated sides, and rotation on $\\delta$-nets to maintain containment and comparable volume. There are $\\delta^{-O(1)}$ boxes. Union bound over the boxes and $K$ families with $L=C\\log(2/\\delta)$ proves \\eqref{favorableCKTBd}."
+        ]
+      },
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "The aligned short-grain initialization avoids this auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodRotationManyFamilies",
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecomposition",
+      "why": "The aligned short-grain initialization avoids this auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "The direct cap selection is already in the retained cover proof."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "The aligned-cell proof does not use polynomial partitioning."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "The aligned short-grain initialization avoids this auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "LemEiContainedInPlaneRescaled",
+      "why": "Proof."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Joint closure.",
+      "with": [
+        "Theorem \\ref{cDAndcEAreTrue} gives both assertions at rate zero, so both hold for every $\\omega\\ge0$ by monotonicity."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Proof."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "The aligned short-grain initialization avoids this auxiliary result."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Use the $\\cD(1/2,0)$ conclusion of Theorem \\ref{cDAndcEAreTrue}."
+      ],
+      "why": "Use the zero-rate conclusion at sigma one half."
+    }
+  ]
 }
