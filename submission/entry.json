@@ -1,4 +1,92 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Assigned local tests and overlap control",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0440",
+      "with": [
+        "Unless (A) holds, use Lemma \\ref{unsaturatedGrainMask} with $t\\ll\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)$ and $\\alpha<t/2$. Restrict the initial fine shades to $E$, retaining complete point lists. By the common count some grain has $E$ density $\\gtrsim\\delta^\\eta$, so its inradius test gives $a\\leq\\delta^{1-\\eps_1}$."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0494",
+      "to": "b0494",
+      "with": [
+        "Step 8. Relabel $(\\tilde{\\mathcal P}_4,Y_4)$ as $(\\tilde{\\mathcal P},Y)$. Choose the regular subshades below in parent coordinates."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0497",
+      "to": "b0499",
+      "with": [
+        "Suppose \\begin{equation}\\label{nuGeqDeltaEps2}\\nu\\geq\\delta^{-e}.\\end{equation}\nUse $e=\\eps_2$ here; Width uses $\\eps_4$ and its initial $E$. In parent coordinates the grains have sides $\\tilde a/\\tilde\\rho,\\tilde c,\\tilde c$ up to constants. Normal cells of radius $\\tilde a/(\\tilde\\rho\\tilde c)$ have $O(1)$ active grains at a point by packing. Hence every reference at the point has a regular partner with angle $\\gtrsim\\nu^{1/2}\\tilde a/(\\tilde\\rho\\tilde c)$. Choose a reference with $Y''$ density $\\gtrapprox_\\delta\\delta^w$ by retained volume, with $w$ above the density losses. Lemma \\ref{OnePrismWithTangentPlanes} gives $\\gtrapprox_\\delta\\delta^{4w}$ density in the thickened grain. Its inverse convex image has inradius $\\gtrsim\\nu^{1/2}\\tilde a$ by the least stretch $\\tilde\\rho$. All shades lie in $E$, contrary to its inradius bound since $\\tilde a\\ge\\delta$ and $t+4w<e(\\boldsymbol\\omega+\\boldsymbol\\sigma)/3$."
+      ],
+      "why": "Mask"
+    },
+    {
+      "op": "remove",
+      "unit": "cordobaLem",
+      "why": "Overlap"
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Mask"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cordoba-slab-overlap",
+        "kind": "lemma",
+        "label": "cordobaLem",
+        "statement": "Let $0<\\delta\\leq1$ and $\\lambda>0$. Let $\\mathcal S$ be a nonempty collection of convex bodies in $\\RR^n$ comparable to $\\delta\\times 1\\times\\cdots\\times 1$ slabs, allowing repetitions. If $Y$ is a $\\lambda$-dense shading on $\\mathcal S$ and $m=\\CKT(\\mathcal S)$, then\n\\begin{equation}\\label{cordobaEstimate}\n\\Big|\\bigcup_{S\\in\\mathcal S}Y(S)\\Big|\\gtrsim (1+|\\log\\delta|)^{-1}m^{-1}\\lambda^2\\sum_{S\\in\\mathcal S}|S|.\n\\end{equation}",
+        "proof": [
+          "Fix $S\\subset N_{C\\delta}(H)$. The slabs $V$ meeting $S$ lie in a ball $B$ of bounded radius. Those with $|V\\cap S|/|V|\\geq t>0$ are in $B\\cap N_{C_nC\\delta/t}(H)$ by Lemma \\ref{ellipsoidLem}. The convex test gives total volume $O(m\\min(1,\\delta/t))$. Integrate in $t\\in(0,1]$ to obtain $\\sum_V|V\\cap S|\\lesssim m|S|(1+|\\log\\delta|)$. Summing this controls the squared $L^2$ norm of $\\sum_S1_{Y(S)}$. Cauchy--Schwarz on its support gives \\eqref{cordobaEstimate}, since its integral is at least $\\lambda\\sum_S|S|$."
+        ]
+      },
+      "why": "Overlap"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0382",
+      "to": "b0384",
+      "with": [
+        "By (iii) each retained point in $T_\\rho$ uses one $s\\times t\\times1$ prism. Its tubes lie in a relative cap of radius $O(t/\\rho)$ since $t\\gtrsim\\delta$. Broadness bounds the retained count by $O(\\delta^{-\\eta}(t/\\rho)^{\\boldsymbol\\beta})$ times the input count. Integrate and use (i) to get $t/\\rho\\gtrapprox_\\delta\\delta^{(\\eps_1+\\eta)/\\boldsymbol\\beta}$.",
+        "\\begin{equation}\\label{boundSvsT}\ns/t\\lessapprox_\\delta\\delta^{\\eps/200}(\\rho/t)^2\\lessapprox_\\delta\\delta^{\\eps/200-3\\eps_1/\\boldsymbol\\beta}\\le\\delta^{\\eps/400},\n\\end{equation}\nsince $\\eta\\le\\eps_1/2$ and $\\eps_1=\\eps\\boldsymbol\\beta/1600$. At bounded-below $\\delta$ one shading gives (A) for smaller $\\kappa$ by the unit-ball count."
+      ],
+      "why": "Cap width"
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Caps"
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Caps"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Slabs",
+      "from": "b0202",
+      "to": "a08e234924a250354",
+      "with": [
+        "In normalized $W$ take a maximal separated tube net from \\eqref{densityOfTildeBNbhd} and assign prisms to containing fixed dilates. Contract by a fixed factor and extend axes about their nearest points to the origin, obtaining unit tubes of radius $c\\tilde b\\le1/8$ inside the ball, containing their contracted assigned prisms. Conflicts have bounded degree by packing the net at angular and transverse spacing $\\tilde b$ and longitudinal spacing one. Keep a color and dyadic load $h_W$ by assigned population, with $n_W\\sim h_W\\#\\tubes_W$ retained assignments. Shade $\\tubes_W$ by the contracted local union. Equation \\eqref{densityOfTildeBNbhd} gives density $\\gtrsim a^{\\eta_1}$.",
+        "Pulling back slab tests, whose capped widths are $O(|S|)$ when a unit tube is counted, and using assigned balance gives $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Similarly every convex test, pulled back from the normalization of $W$, counts disjoint assigned prisms, giving $\\CKT(\\tubes_W)\\lesssim m |W||T|/(h_W|P|)$ for a coarse tube $T\\in\\tubes_W$. If $\\tilde b\\leq a^{\\eps/5}$, the density and slab bounds meet the hypotheses of $\\TcE(\\sigma,\\omega)$ with loss $\\eps/2$ by taking $\\eta_1$ sufficiently small. Its dimensionless factor $\\CKT(\\tubes_W)^{3\\sigma/2-1}(\\#\\tubes_W)^{1-\\sigma}|T|^{1-\\sigma/2}$ is bounded above by a constant: use $\\CKT(\\tubes_W)\\gtrsim\\max(1,(\\#\\tubes_W)|T|)$ and $\\#\\tubes_W\\lesssim |T|^{-2}$. Hence for $\\tilde b>a^{\\eps/5}$ one tube's shading gives the same lower bound with loss $a^{\\eps/2+O(\\eta_1)}$ and scale factor $b^\\omega$.",
+        "Undo both normalizations and enclose the images of the coarse tubes by John boxes $\\hat{\\mathcal P}$. A box has longest side comparable to one and short sides $a'\\gtrsim a$, $b'\\gtrsim b$, since it contains its assigned prisms. Also $|\\hat P|\\sim |W||T|$. Write $N=\\#\\mathcal P$. Each $W$ is in a slab of volume $O(|W|^{1/2})$, so $n_W\\lesssim\\ell N |W|^{1/2}$. The local count below gives\n\\begin{equation}\\label{needToControlPInsideHatP}\nh_W\\lesssim (D|\\hat P|/|P|)^2.\n\\end{equation}",
+        "Apply the convex upper bound with exponent $3\\sigma/2-1\\le0$, substitute $\\#\\tubes_W\\sim n_W/h_W$, and undo the change of volume. The physical union in this parent is at least\n\\[\n\\gtrapprox_a a^{\\eps/2+O(\\eta_1)} b^\\omega m^{3\\sigma/2-1}|P|^{1-3\\sigma/2}n_W\n\\left(\\frac{|W|^{1/2}}{n_W}\\frac{|\\hat P|}{\\sqrt{h_W}}\\right)^\\sigma .\n\\]\nThe two local estimates bound the parenthesis below by $\\gtrsim |P|/(D\\ell N)$. Sum the disjoint contributions from \\eqref{disjointnessOfP1}, using $\\sum_W n_W\\gtrapprox_a a^{\\eta_1}N$. For small $\\eta_1$ this gives Definition \\ref{defnF} at loss $\\eps$."
+      ]
+    }
+  ]
 }
