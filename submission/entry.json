@@ -1,4 +1,104 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Local loads and slab tests",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:dyadic-heavy-direction-cubes",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "A finite nonempty direction multiset has selected lists broad inside their caps at scales $\\geq\\delta$ with constant error. The cap radius $\\rho$ comes from a fixed $O(1+|\\log\\delta|)$-point mesh in $[\\delta,1]$, and their centers are $100\\rho$ separated. Each list contains $\\gtrsim\\rho^{\\boldsymbol\\beta}$ of the input, and together they retain a logarithmic fraction.",
+        "proof": [
+          "In a small chart retaining fixed mass, remove a smallest dyadic cube of side $s\\gtrsim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ surviving entries, repeatedly until half the chart mass is removed, where $n$ is the input count and $c$ is fixed small. The root qualifies. Every strict descendant is below threshold, and a smaller cap meets $O(1)$ descendants of comparable side. For radii comparable to $s$ use the full list. Select a side by removed mass and a residue color. Use caps of radius $Cs$ with fixed $C$ for all charts, choosing the charts small enough and the residue spacing large enough for the stated radius and separation. For bounded-below $\\delta$, use one unit cap from a fixed cover."
+        ]
+      },
+      "why": "Dyadic thresholds."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "a2ea1d0bbb6f77c92",
+      "to": "a2ea1d0bbb6f77c92",
+      "with": [
+        "Use Lemma \\ref{findingGoodBroadness} on each occupied point\u2019s incident labels. Keep a common mesh radius $\\rho$ and dyadic list size $[\\nu,2\\nu)$ by incidence, defining $Y_2$. There are $O(\\rho^{-\\boldsymbol\\beta})$ lists per point by their lower counts. Use the empty cover for empty shades."
+      ],
+      "why": "Use the common fixed radius mesh for direction multisets."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:unit-plane",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "At $r=1$ under the hypotheses of Corollary \\ref{LemEiContainedInPlaneRescaled}, one $O(\\delta)$ slab contains $\\gtrsim\\delta^\\eps$ of the incident mass.",
+        "proof": [
+          "Use the slab about the middle plane of the output prism."
+        ]
+      },
+      "why": "Unit case."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0196",
+      "to": "b0199",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix the desired loss $\\eps>0$, and choose $\\eta_1>0$ sufficiently small for $\\TcE$ at loss $\\eps/4$. On an $a^\\eta$-dense input with $\\eta$ sufficiently small, apply Lemma \\ref{isolatePrismsBroad} with exponent $\\eta_1/4$. Write $\\mathcal P_1,Y_1,\\mathcal W$ for its output. By (B) each relative slab constant is at most $a^{-\\eta_1/4}$, and by (E) their shaded unions pull back to pairwise disjoint sets. Use $m,\\ell,D$ from \\eqref{defnOfD}."
+      ],
+      "why": "Local loads"
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Local loads",
+      "from": "b0202",
+      "to": "aa99c28ef345d1148",
+      "with": [
+        "In normalized $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd} and assign prisms to fixed dilates. Contract by a fixed factor, then extend about the closest axis points to the origin, giving radius-$c\\tilde b$ unit tubes containing the contracted assignments. Angle and intercept packing permit bounded conflict coloring. Keep one color and dyadic load $h_W$, with $n_W\\sim h_W\\#\\tubes_W$ labels. Their shades have density $\\gtrsim a^{\\eta_1}$.",
+        "Inverse convex tests count assignments, giving $\\CKT(\\tubes_W)\\lesssim m|W||T|/(h_W|P|)$. Pull back capped strip widths, using balance and the volume of a positive slab comparable to its capped width, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. For small $\\eta_1$ use $\\TcE$ at loss $\\eps/2$ when $\\tilde b\\le a^{\\eps/5}$. Otherwise one shade of volume $\\gtrsim a^{2\\eps/5+\\eta_1}$ suffices by the round population bound of Remarks \\ref{rmk: RHSF} and \\ref{discussionOfDRemark}. The scale term uses $\\tilde b\\gtrsim b$.",
+        "Undo normalization, enclosing the resulting tubes by John boxes $\\hat P\\in\\hat{\\mathcal P}$ of volume $\\sim |W||T|$ and sides $a'\\gtrsim a,b'\\gtrsim b,1$ by containment of their fine prisms. The slab test gives $n_W\\lesssim\\ell N|W|^{1/2}$ for $N=\\#\\mathcal P$, since $W$ lies in a strip of width $O(|W|^{1/2})$. Below we prove\n\\begin{equation}\\label{needToControlPInsideHatP}\nh_W\\lesssim (D|\\hat P|/|P|)^2 .\n\\end{equation}",
+        "Use the convex bound with exponent $3\\sigma/2-1\\le0$ and $\\#\\tubes_W\\sim n_W/h_W$. In physical coordinates the bound is\n\\[\n\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}|P|^{1-3\\sigma/2}n_W\n\\left(\\frac{|W|^{1/2}|\\hat P|}{n_W\\sqrt{h_W}}\\right)^\\sigma .\n\\]\nThe parenthesis is $\\gtrsim |P|/(D\\ell N)$. Sum by parent disjointness and $\\sum_W n_W\\gtrapprox_a a^{\\eta_1}N$ to obtain \\ref{defnF}."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "a70c1fc2310f2d7f3",
+      "with": [
+        "For bounded-below $\\delta$ one average shade gives (A) by packing. Take $\\eps\\le1$. If $\\rho>\\delta^{\\eps/10}$, select one parent by incidence, retaining $\\gtrsim\\rho^4$ by packing. Its original fine population is $\\gtrsim\\delta^\\eta\\rho^4\\#\\tubes$, so its relative slab error is $O(\\delta^{-2\\eta}\\rho^{-4})$ by pulling back capped strip widths. If $\\rho<\\delta^{1-\\eps/10}$, every positive relative slab has volume $\\gtrsim(\\delta/\\rho)^2$. Both give (B), using upper slab inheritance by balance.",
+        "Otherwise put $d=\\delta/\\rho\\le\\delta^{\\eps/10}$ and choose $\\eps_1\\le\\eps\\min(1,\\boldsymbol\\beta)/1600$ small for inflation. Before local factoring, join parents sharing a fine child. Sharing forces their phases to be $O(\\rho)$-close by endpoint comparison, so packing bounds the degree. Keep a color by incidence, making the retained parent cover partitioning. Drop parents below fine density $\\delta^{2\\eta}$. Apply Proposition \\ref{slabWolffFactoring} at scale comparable to $d$ and loss $\\eps_1/3$ in each parent chart, where actual fine bodies have diameter $\\sim1$ and inradius $\\gtrsim d$ by the $O(\\rho)$ angle bound. Choose common pulled-back John dimensions $s,t,1$ by incidence, retaining groups whole, and call the resulting partition factors $\\mathcal W$. Their shade unions are disjoint inside each parent and each relative slab error is at most $\\delta^{-\\eps_1}$. The selection retains $\\gtrapprox_\\delta\\delta^{\\eps_1/3+2\\eta}$ of the entering incidence. Choose one dyadic class of the fine loads by incidence. Write $(\\tubes_2,Y_2)$ for this selection.",
+        "In each retained parent, a positive slab of width $u$ has volume comparable to its capped width. Its image in factor coordinates has width $O(u\\rho/s)$, since the long axes differ by $O(\\rho)$ and the transverse scaling of the parent is $\\rho^{-1}$. Averaging the factor bounds by assigned count gives relative slab error $O(\\delta^{-\\eps_1}\\rho/s)$. If $s\\ge\\delta^{\\eps/2}\\rho$ this proves (B), the upper test following by balance. Otherwise some retained point keeps $\\gtrapprox_\\delta\\delta^{\\eps_1}$ of its parent list. All its retained labels are from one factor by disjointness, in a cap of width $O(t)$. Entering relative broadness forces $t\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$, hence\n\\begin{equation}\\label{boundSvsT}s\\le\\delta^{\\eps/400}t.\\end{equation}"
+      ],
+      "why": "Relative slab counts"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0386",
+      "to": "b0387",
+      "with": [
+        "Regularize $Y_2(T)$ by Lemma \\ref{everySetHasARegularShadingLem}, obtaining $Y_3(T)$. In each parent discard point lists smaller than $c\\delta^{3\\eps_1/2}$ times their original lists in that parent, and discard tubes carrying less than $\\delta^{3\\eps_1/2+2\\eta}|T|$ in the surviving lists. Repeat both deletions until stable. Point deletions cost at most $c\\delta^{3\\eps_1/2}$ times the original incidence, and tube deletions cost at most $\\delta^{3\\eps_1/2+2\\eta}(\\#\\tubes)|T|$, so the retained mass is $\\gtrapprox_\\delta\\delta^{\\eps_1}$ times the input. Use the final labels for $\\tubes_3=\\tubes_4$ and write $Y_4$ for their surviving point lists. In the parent of a retained point list all its tubes belong to one $W$ by disjointness. Broadness of the entering list gives a partner at angle $\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$ for each retained tube at the point. Its regular shade is the original $Y_3$ on its retained label. Count and slab losses are powers $\\delta^{O(\\eps_1+\\eta)}$, while the convex error decreases."
+      ],
+      "why": "Relative slab counts"
+    },
+    {
+      "op": "remove",
+      "unit": "equivDE",
+      "why": "Only positive sigma enters the iteration."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-sigma-equivalence",
+        "kind": "proposition",
+        "label": "equivDE",
+        "statement": "For $0<\\sigma\\le2/3$ and $\\omega\\ge0$ one has $\\cE(\\sigma,\\omega)\\Longleftrightarrow\\cD(\\sigma,\\omega)$.",
+        "proof": [
+          "The implication $\\cE\\Rightarrow\\cD$ follows by absorbing the two axiom errors in the loss. Suppose $\\cD(\\sigma,\\omega)$ for $\\sigma>0$. A single average shading gives $\\cE(\\sigma,2)$ by the tube case of Remark \\ref{rmk: RHSF}. The infimum $w$ of admissible exponents for $\\cE$ is attained, using an admissible exponent within half any prescribed loss. If $w>\\omega$, choose $\\omega<u<w$ and use $\\cD(\\sigma,u)$. Lemma \\ref{weakerPropEquivDE} with $t=w-u$ and Proposition \\ref{EiffF} improve $w$, a contradiction. This proves the desired implication."
+        ]
+      },
+      "why": "The iteration uses only positive sigma."
+    }
+  ]
 }
