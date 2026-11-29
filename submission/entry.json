@@ -1,4 +1,160 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Aspect ratios and cover hypotheses",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Apply Theorem \\ref{cDAndcEAreTrue} with $\\sigma=1/2$."
+      ],
+      "why": "Closure"
+    },
+    {
+      "op": "remove",
+      "unit": "cDAndcEAreTrue",
+      "why": "Closure"
+    },
+    {
+      "op": "add",
+      "why": "Closure",
+      "unit": {
+        "id": "new:complete-scale-closure",
+        "kind": "theorem",
+        "label": "cDAndcEAreTrue",
+        "statement": "For every $0\\leq\\sigma\\leq 2/3$, the assertions $\\cD(\\sigma,0)$ and $\\cE(\\sigma,0)$ hold.",
+        "proof": [
+          "For fixed $0<\\sigma\\leq2/3$ put $n=\\#\\tubes$, $m=\\CKT(\\tubes)$. Tubes meeting $T$ at angle at most $s\\ge\\delta$ lie in a cylinder of volume $O(s^2)$, so there are $O(ms^2/\\delta^2)$. Summing the pair overlap $O(\\delta^3/s)$ on dyadic angle bins (including the innermost) gives $\\sum_{T'}|T\\cap T'|\\lesssim m\\delta$. Cauchy--Schwarz gives union $\\gtrsim\\delta^{3+2\\eta}n/m$. Since $m\\le\\delta^{-\\eta}$ and the one-tube slab test gives $n\\delta\\gtrsim\\delta^\\eta$, this proves $\\cD(\\sigma,1)$.",
+          "The infimum $w$ of admissible exponents in $[0,1]$ is attained by spending half each requested loss on exponent approximation. If $w>0$, Proposition \\ref{equivDE} gives $\\cE(\\sigma,w)$ and Proposition \\ref{improvingProp} strictly improves $w$, a contradiction. Hence $\\cD(\\sigma,0)$ and, by Proposition \\ref{equivDE}, $\\cE(\\sigma,0)$ hold.",
+          "Obtain $\\cD(0,0)$ from $\\cD(s,0)$ at loss $\\eps/2$ with $0<s\\le\\min(2/3,\\eps/6)$, using $(\\#\\tubes)|T|^{1/2}\\lesssim\\delta^{-3}$ by packing. Proposition \\ref{equivDE} gives $\\cE(0,0)$."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "inflateTubesToSlabsLem",
+      "from": "b0249",
+      "to": "b0250",
+      "with": [
+        "Write $U=\\bigcup_TY(T)$, $n=\\#\\tubes$ and $u=|T|$. If $b>4$, replace each anchor's middle interval by the width-four interval centered at the origin in that coordinate. This keeps its tube and $U$-intersection. Since $|U\\cap S|\\lesssim\\delta$, density gives $b\\lesssim\\delta^{-\\eta}$. Thus replacing $b$ by $b_0=\\min(b,4)$ costs $\\delta^{O(\\eta)}$. Rename $b_0$ as $b$ and put $w\\sim\\delta b$.",
+        "Take a maximal essentially distinct set of anchors. Lemma \\ref{ellipsoidLem} in the three coordinate strips puts each discarded anchor in a fixed dilate of a representative, to which we assign its tube. The dilates have bounded conflict degree: half-volume overlap puts the original representatives in a bounded region in one representative's box coordinates, with comparable volume, so a fixed vertex grid bounds their essentially distinct count. Keep a color and a dyadic assigned population $k$ by assigned mass, leaving $Jk\\gtrapprox_\\delta n$ for $J$ retained dilates.",
+        "Shade the dilates by $U$ and contract into the central half-ball. Counting disjoint assignments gives $M=\\CKT\\lesssim mw/(ku)$ and $L=\\FS\\lessapprox_\\delta\\ell$. For a positive slab test its capped width is comparable to its volume since it meets the half-ball, and that width also controls its inverse test. The neighborhood convex count gives $D\\lesssim\\sqrt M$, since $|N_r(P)|\\ge|P|$. For $\\sigma>0$, Proposition \\ref{EiffF} gives $\\cF(\\sigma,\\omega)$, which at loss $\\eps/4$ bounds the shaded union below by $\\gtrapprox_\\delta\\delta^{\\eps/4}b^\\omega L^{-\\sigma}J^{1-\\sigma}w^{1-\\sigma/2}M^{\\sigma-1}$. Substitute the bounds on $M,L,Jk$ and undo the contraction to get \\eqref{betterBoundPlanks} for small $\\eta$.",
+        "For $\\sigma=0$, $m\\le n\\lesssim\\delta^{-4}$ and $\\ell\\gtrsim1$ give $m^{-3/2}\\ell n\\sqrt u\\gtrsim\\delta^3$, so $\\cE(0,\\omega)$ implies $\\cE(s,\\omega+3s)$ for $0<s\\le2/3$. Run the positive argument with loss $\\eps/2$. Each positive slab test contains a tube, so $\\ell\\lesssim\\delta^{-2}$, and $nu\\lesssim\\delta^{-2}$, $w\\gtrsim\\delta^2$, $m\\gtrsim1$, and $b\\ge\\delta$. The extra factors cost at most $\\delta^{8s}$, absorbed by choosing $8s<\\eps/2$. Bounded-below $\\delta$ follows from one anchor and packing."
+      ],
+      "why": "Anchor"
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Its last use is gone."
+    },
+    {
+      "op": "patch",
+      "unit": "EiContainedInPlane",
+      "from": "b0738",
+      "to": "b0742",
+      "why": "Planar",
+      "with": [
+        "Fix a small $\\gamma>0$ and put $\\xi=\\delta^\\gamma$, with $\\eta\\ll_\\beta\\gamma$. By incidence mass retain one dyadic multiplicity level $\\mu$. Write $U$ for its union, $M$ for its mass and $n=\\#\\tubes$. Then $M\\gtrapprox_\\delta\\delta^{2+\\eta}n$ and $n\\lessapprox_\\delta\\mu\\delta^{-1-2\\eta}$. Delete tubes with shading below $\\delta^{2+2\\eta}$. Their loss is $o(M)$, so on a set carrying $\\gtrsim M$ of the original incidence mass at least half the tubes through each point survive. Broadness in two antipodal $\\xi$-caps excludes $o(\\mu)$ near-parallel tubes.",
+        "The surviving ordered stem--hair pairs meeting in shade at angle at least $\\xi$ have total overlap $\\gtrsim\\mu M$ and individual overlap $O(\\delta^3/\\xi)$. Retain each hair shade outside distance $\\xi^2$ from its stem. By the angle bound this loses $O(\\delta^2(\\xi^2+\\delta)/\\xi)$ shade, less than half its volume. If $h_L$ counts the resulting hairs of stem $L$, then $A=\\sum_L\\int h_L\\gtrapprox_\\delta\\mu n\\xi\\delta^{1+3\\eta}$. Cauchy--Schwarz gives $\\sum_L\\int h_L^2\\ge A^2/(n|U|)$. Put $\\theta=\\xi^{2/\\beta}$. Hair pairs at acute angle below $\\theta$ cost $O(\\delta^{-\\eta}\\theta^\\beta\\mu A)=o(A^2/(n|U|))$. Other pairs overlap in volume $O(\\delta^3/\\theta)$, so there are $\\gtrapprox_\\delta\\xi^{O_\\beta(1)}n^3$ stem and hair-pair triples, using the bound on $n$.",
+        "Fix a hair pair occurring in that fraction of stems. The plane through one hair axis parallel to the other is within $O(\\delta)$ of both. At a common clipped shade point the vectors to the stem contacts have lengths $\\gtrsim\\xi^2$ and angle $\\gtrsim\\theta$, since $\\delta\\ll \\xi^2\\theta$. The contacts are thus separated by $\\gtrsim \\xi^2\\theta$ and within $O(\\delta)$ of the plane. A plane containing the stem axis has normal and offset within $O(\\delta/(\\xi^2\\theta))$ of the reference plane. A mesh of step $c\\delta$ in these three coordinates gives $O((\\xi^2\\theta)^{-3})$ choices placing each such stem within $2\\delta$ of its chosen plane.",
+        "Select a plane and then a dyadic multiplicity by retained mass. The pair overlap bound already gives $\\mu M\\lesssim n^2\\delta^3/\\xi$. Since $M\\gtrapprox_\\delta\\delta^{2+\\eta}n$ and the retained multiplicities are $O(\\mu)$, their union has volume $\\gtrapprox_\\delta\\xi^{O_\\beta(1)}M/\\mu\\gtrapprox_\\delta\\xi^{O_\\beta(1)}\\delta^{1+2\\eta}$. The mass fraction and volume give (a)--(c) for small $\\gamma$. For bounded-below $\\delta$, use one average shading and packing."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0606",
+      "to": "b0606",
+      "why": "Supply the cover premises.",
+      "with": [
+        "The first cover is partitioning by Proposition \\ref{grainsDecomposition}(B), and the $\\mathcal Z$-cover is partitioning by Proposition \\ref{factoringConvexSetsProp}. Use these partitions to prove (A)."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Slabtransfer"
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Aspect"
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Aspect"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:aspect-ratio-propositions",
+        "kind": "proposition",
+        "label": "PropALLbPropGen",
+        "statement": "Assume $\\cE(\\sigma,\\omega)$ with $0<\\sigma\\leq 2/3$ and $\\omega>0$. Given $\\eps>0$, take $\\eta>0$ sufficiently small and put $K=\\delta^{-\\eta}$. Let $(\\tubes,Y)_\\delta$ be $K^{-1}$ dense and $\\delta\\leq\\rho\\leq a\\leq b\\leq1$. Let $\\tubes_\\rho$ cover $\\tubes$ and $\\mathcal W$ cover $\\tubes_\\rho$, both $K$-balanced and $K$-almost partitioning. Let $\\mathcal W$ consist of congruent $a\\times b\\times2$ rectangular prisms.\n(A) Suppose that the first cover factors from below for the Frostman slab axioms with error $\\ell^\\prime$, and $\\mathcal W$ factors from above for the Katz--Tao convex axioms and from below for the Frostman convex axioms with error $K$. Then for $m=\\CKT(\\tubes)$ and $\\ell=\\FS(\\tubes)$, the identity bound is\n\\begin{equation}\\label{eq: 5.1}\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}(\\#\\tubes)|T|(m^{-3/2}\\ell(\\#\\tubes)|T|^{1/2})^{-\\sigma}.\n\\end{equation}\n\\label{aLLbProp}The identity cover has $\\ell^\\prime\\lesssim1$ by the singleton test. In general multiply the right-hand side by $(\\ell^\\prime)^{-\\sigma}$.\n(B) Suppose $\\rho=\\delta$, $\\tubes_\\rho=\\tubes$, and $\\mathcal W$ is essentially distinct. Suppose it factors $\\tubes$ above and below for the Frostman convex axioms with error $K$, and each $\\CKT(\\mathcal W[N_b(W)])\\leq K$. Then\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\Big|\\bigcup_TY(T)\\Big|\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega((\\#\\tubes)^{1/2}|T|)^\\sigma.\n\\end{equation}\nThe flat outputs of Proposition \\ref{tubeTricotProp}(C) meet the cover hypotheses of (B).",
+        "proof": [
+          "Write $N=\\#\\tubes$, $u=|T|$, $J=\\#\\mathcal W$ and $w=ab$. Let $\\mathcal T_W$ be the union of the fine families of the intermediate tubes contained in $W$. Use uniform bounds $M_I,L_I$ for the normalized fine convex Katz--Tao and slab Frostman constants, and $M_O,L_O$ for the analogous constants of the coarse prisms after a fixed contraction into the central half-ball. Both cases have $\\CFC(\\tubes_\\rho^W)\\le K$. Situation 2 of Remark \\ref{discussionOfDRemark} gives $D\\lesssim K$ on the coarse family, since (A) has $M_O\\le K$ and (B) assumes local Katz--Tao tests.",
+          "Put $U=\\bigcup_TY(T)$ and $n_W=\\#\\mathcal T_W$. One shading suffices at bounded-below $\\delta$. Balance and cover multiplicity give $n_W\\sim_{K^{O(1)}}N/J$. Select a dyadic $a$-ball density level $\\lambda$ of $U$ by incidence mass. Discard densities below $\\delta^C$ first: cubes of diameter $a$ meeting them carry $O(\\delta^C)$ union volume and multiplicity is polynomial. Drop prisms below retained mass $\\delta^{4\\eta}n_Wu$. Each tube belongs to at most $K^2$ groups, so the discard is $O(\\delta^{2\\eta}Nu)$ and $\\gtrapprox_\\delta K^{-O(1)}J$ prisms remain.",
+          "The retained union in $W$ has volume $O(\\lambda w)$ by testing occupied $a$-cubes with balls centered on retained points. Shade $W$ within $2a$ of that union. Its shaded points see $\\gtrsim\\lambda$ density of $U$ in $3a$-balls, giving $|U|\\gtrsim\\lambda|\\bigcup_WY(W)|$ by Fubini. In (A) apply Lemma \\ref{ellipsoidLem} in three coordinate strips to put half-volume overlap neighbors in a fixed dilation of one prism. The convex test bounds their degree by $O(K)$, so a color retains $\\gtrapprox_\\delta K^{-O(1)}J$ prisms.",
+          "For each intermediate $R$ with retained mass $I_R$, shade $S_R=N_{2a}(R)$ by $W\\cap N_a(U_R)$ for its retained union $U_R$. A maximal $a$-separated set in $U_R$ has at least $\\gtrsim I_R/(an_Ru)$ points, since its $a$-balls cover and each counts $O(an_Ru)$ incidences, where $n_R$ is the fine count. Disjoint quarter-balls intersect $W$ in volume $\\gtrsim a^3$ each. Thus $|Y(S_R)|/|S_R|\\gtrsim I_R/(n_Ru)$. By balance $n_R\\lesssim K^{O(1)}n_W/\\#\\tubes_\\rho[W]$, and summing $I_R$ counts the retained mass in $W$. This gives density $K^{-O(1)}$.",
+          "In John coordinates of $W$, each $S_R$ has volume $\\sim a/b$ and is in a bounded strip of width $O(a/b)$, using a normal perpendicular to its axis in the two wider coordinate directions. Its dimensions are comparable to $a/b,1,1$. Counting intermediate tubes in convex tests gives Katz--Tao constant $\\lesssim K(\\#\\tubes_\\rho[W])a/b$. Lemma \\ref{cordobaLem} gives normalized shaded union $\\gtrapprox_\\delta K^{-O(1)}$ inside the coarse shade.",
+          "Use $\\cF$ by Proposition \\ref{EiffF}. Apply Lemma \\ref{ambientRelativeVolume} with loss $e=\\min(\\eps,1)/8$ to the normalized fine population and the contracted coarse prisms. The fine $D\\lesssim1$ follows from Situation 3 of Remark \\ref{discussionOfDRemark} using the enclosing John box. The coarse prisms meet the input ball, so contraction centers them inside the half-ball. Restriction preserves the convex and $D$ bounds and costs $K^{O(1)}$ in the slab bound. Set $q=3\\sigma/2-1$, $n=n_W$ and $v\\sim u/w$. The two applications have middle scales $\\delta/a,b$ and volume parameters $v,w$, respectively. Multiply their bounds by Fubini, using $nJ\\sim_{K^{O(1)}}N$ and $vw\\sim u$. For small $\\eta$ this gives\n\\[\n|U|\\gtrsim\\delta^{\\omega+\\eps/2}(b/a)^\\omega(M_I M_O)^q(L_I L_O)^{-\\sigma}Nu(N\\sqrt u)^{-\\sigma}.\n\\]",
+          "For (A), test a positive width-$s$ slab in normalized $W$, with $s\\gtrsim\\delta$ and capped width comparable to volume. Intermediate tubes meeting it and of transverse width $\\sim d\\ge s$ lie in an $O(d)$-strip. The convex Frostman test counts at most $O(Kd)$ of the intermediate fraction in that class. Pull the tested strip back into each tube's John coordinates, where width $O(s/d)$ gives fine fraction $O(\\ell' s/d)$. Collect widths below $s$ by taking $d=s$ and the trivial fine fraction one. Balance gives $O(K^{O(1)}\\ell' s)$ in every dyadic class. Summing gives $L_I\\lessapprox_\\delta K^{O(1)}\\ell'$. Affine invariance gives $M_I\\le m$ and $M_O\\le K$. Positive slab tests count fine incidences through both balanced covers in inverse strips, giving $L_O\\lesssim K^{O(1)}\\ell$. Substitute, absorbing these powers in half the loss.",
+          "For (B) the identity cover gives $M_I\\lesssim K^{O(1)}Nu/(Jw)$ and $L_I\\le K$ by local Frostman tests and balance. The outer Frostman test gives $M_O\\lesssim KJw$ and $L_O\\lesssim K$. The population factor is therefore at least $(Nu)^qNu(N\\sqrt u)^{-\\sigma}=(\\sqrt N\\,u)^\\sigma$, up to $K$ powers absorbed as above."
+        ]
+      },
+      "why": "Use a common volume product."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Direct cap count"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-data",
+        "label": "existsTwoScaleGrainsLem",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$, a shaded $\\delta$-tube family either has union $\\gtrapprox_\\delta\\delta^{\\boldsymbol\\omega/2}$ times its shaded mass, or has a subpower refinement broad with subpower error relative to a balanced partitioning $\\rho$-cover with $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},1]$.\\label{findingBroadScale}\nSuppose also $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$. For each $\\eps>0$ there are $\\alpha,\\eta,\\kappa>0$ such that a $\\delta^\\eta$-dense input with $\\CKT,\\FS\\leq\\delta^{-\\eta}$ satisfies (A) of \\eqref{volumeLowerBoundConclusionA}, or (C) a $\\delta^\\eps$ refinement, cover and grains meeting the common input of the moves in Section \\ref{movesParallelStructureSec} with tolerance $\\eps$ and $a=\\delta$.",
+        "proof": [
+          "For $\\boldsymbol\\omega\\geq8$, packing gives $\\#\\tubes\\lesssim\\delta^{-4}$ and the volume bound. Otherwise Corollary \\ref{coveringTubesBroadCor} gives $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}$ active parents per point. In one parent their tubes through a point pack in $O((\\rho/\\delta)^2)$ directional cells with bounded repetition. For $\\rho<\\delta^{1-\\boldsymbol\\omega/100}$ integrate this multiplicity bound, using $\\boldsymbol\\beta\\leq\\boldsymbol\\omega/100$ and subpower mass retention.",
+          "The slab test on one tube gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$, so the volume alternative just proved gives (A) for small $\\alpha,\\eta$. Otherwise failure of (A) gives volume at most $O(\\kappa)\\delta^{\\boldsymbol\\omega-\\alpha-\\boldsymbol\\sigma\\eta}(\\#\\tubes)|T|$. Broad extraction retains $\\gtrapprox_\\delta\\delta^\\eta$ of the population by mass. Apply Corollary \\ref{grainsDecompFromBroadCor} with tolerance $\\eps'<\\min(\\eps/3,\\boldsymbol\\omega/4)$, taking $\\eta$ smaller than its density and broadness tolerance. Its output is (C): convex constants decrease and the slab constant costs at most the inverse population fraction. At bounded-below scales one average shading and packing give (A)."
+        ]
+      },
+      "why": "Graininit"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Graininit",
+      "from": "b0429",
+      "to": "b0429",
+      "with": []
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Graininit"
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Graininit"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "why": "Graininit",
+      "from": "b0424",
+      "to": "b0427",
+      "with": [
+        "Set $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\min(\\zeta/2,1))$. Packing gives (A) at scales bounded below. Initialize by Lemma \\ref{existsTwoScaleGrainsLem}. Apply Lemmas \\ref{replaceGrainsWLongerEnsureLargeC}, \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order. Restart at the first (C). Any (A) gives the claimed gain after the population losses. Three (B) outcomes preserve dimensions, and their population losses fit within the $\\zeta/2$ slack in the length bound.",
+        "For $s=\\min(\\boldsymbol\\zeta,\\omega/100)$ the potential $\\rho c^{2/s}\\in[\\delta^{1+2/s},1]$ gains at least $\\delta^{-1}$ on a length restart, and $\\delta^{-\\boldsymbol\\zeta/1000}$ on a wider restart. Bound the number of applications by this potential and choose the tolerances backwards for the next hypotheses and volume gains, with sum below $\\zeta/2$ and a final reserve for slab factoring. Name the final triple $(\\tubes',Y')_\\delta$, $\\tubes_\\rho$, $(\\mathcal G,Y)_{a\\times b\\times c}$."
+      ]
+    }
+  ],
+  "sources": []
 }
