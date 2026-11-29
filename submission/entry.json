@@ -1,4 +1,134 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct scale changes and relative factors",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:dyadic-heavy-direction-cubes",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "A finite nonempty direction multiset has selected lists broad inside their caps at scales $\\geq\\delta$ with constant error. The cap radius $\\rho$ comes from a fixed $O(1+|\\log\\delta|)$-point mesh in $[\\delta,1]$, and their centers are $100\\rho$ separated. Each list contains $\\gtrsim\\rho^{\\boldsymbol\\beta}$ of the input, and together they retain a logarithmic fraction.",
+        "proof": [
+          "In a small chart retaining fixed mass, remove a smallest dyadic cube of side $s\\gtrsim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ surviving entries, repeatedly until half the chart mass is removed, where $n$ is the input count and $c$ is fixed small. The root qualifies. Every strict descendant is below threshold, and a smaller cap meets $O(1)$ descendants of comparable side. For radii comparable to $s$ use the full list. Select a side by removed mass and a residue color. Use caps of radius $Cs$ with fixed $C$ for all charts, choosing the charts small enough and the residue spacing large enough for the stated radius and separation. For bounded-below $\\delta$, use one unit cap from a fixed cover."
+        ]
+      },
+      "why": "Dyadic thresholds."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "a2ea1d0bbb6f77c92",
+      "to": "a2ea1d0bbb6f77c92",
+      "with": [
+        "Use Lemma \\ref{findingGoodBroadness} on each occupied point\u2019s incident labels. Keep a common mesh radius $\\rho$ and dyadic list size $[\\nu,2\\nu)$ by incidence, defining $Y_2$. There are $O(\\rho^{-\\boldsymbol\\beta})$ lists per point by their lower counts. Use the empty cover for empty shades."
+      ],
+      "why": "Use the common fixed radius mesh for direction multisets."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:unit-plane",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "At $r=1$ under the hypotheses of Corollary \\ref{LemEiContainedInPlaneRescaled}, one $O(\\delta)$ slab contains $\\gtrsim\\delta^\\eps$ of the incident mass.",
+        "proof": [
+          "Use the slab about the middle plane of the output prism."
+        ]
+      },
+      "why": "Unit case."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:translation-neighbor-test",
+        "kind": "lemma",
+        "label": "favorableCKTBdInsideRho",
+        "statement": "For $\\eps>0$, let $0<\\delta\\le\\rho\\le1$ and let essentially distinct $\\rho$ tubes $\\mathcal R$ form a partitioning cover of $\\tubes$ with $|\\mathcal R|\\le\\delta^{-10}$. Use the shifts $\\mathcal A$ from Lemma \\ref{findingGoodRotationManyFamilies} for these assigned child lists. For each $R\\in\\mathcal R$, $\\CKT((\\bigsqcup_{A\\in\\mathcal A} A(\\tubes))[N_{3\\rho}(R)])\\lesssim_\\eps\\delta^{-\\eps}\\CKT(\\tubes)$.",
+        "proof": [
+          "An original parent contributing a translated child inside $N_{3\\rho}(R)$ has corresponding unit endpoints within $O(\\rho)$ of those of $R$, including the shift. Phase packing leaves $O(1)$ such parents. Sum their familywise convex estimates and use monotonicity on restriction."
+        ]
+      },
+      "why": "Bounded neighboring parents."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "No application needs the round corollary."
+    },
+    {
+      "op": "patch",
+      "unit": "new:positive-slab-inflation",
+      "from": "a5d770aa90abde221",
+      "to": "a5d770aa90abde221",
+      "with": [],
+      "why": "Its scope note referred only to the unused corollary."
+    },
+    {
+      "op": "patch",
+      "unit": "KTWSubMultiplicativeTubes",
+      "why": "Proof.",
+      "from": "b0134",
+      "to": "b0135",
+      "with": [
+        "For bounded convex $W$ put $B=B(0,C\\rho)$. By Brunn--Minkowski, $(1_W*1_B)^{1/3}$ is concave on $W+B$. Integrate on a half homothety about a maximum to get $\\sup(1_W*1_B)\\lesssim |W||B|/|W+B|$. A parent $R$ of any fine tube in $W$ lies in $W+B$ by endpoint comparison. Cover $R$ by $O(\\rho^{-1})$ translates of $B$, giving $|R\\cap W||W+B|\\lesssim\\rho^2|W|$. Sum the local convex tests on $R\\cap W$ over parents counted in $W+B$."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "equivDE",
+      "why": "Joint minimization uses the weak improvement directly."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0424",
+      "to": "b0427",
+      "why": "Terminal length test.",
+      "with": [
+        "Apply Lemma \\ref{existsTwoScaleGrainsLem} at the first tolerance. Its (A) gives the volume conclusion. In (C), take its quantitative refinement with the common move hypotheses. Apply Lemmas \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order with successive tolerances. Any (A) ends the proof by absorbing earlier population losses in its gain, and (C) restarts it. Two (B) outputs preserve dimensions and supply the common robust grain data, the radius bound and the local convex test.",
+        "On these data test the length inequality with $\\zeta/2$. If it fails, let $N_j$ and $U_j$ be the current fine count and shaded union, and $N_0$ the original count. The singleton slab test gives $N_0\\delta\\gtrsim\\delta^\\eta$. The refinement and original density give $N_j\\ge\\delta^L N_0$ with $L$ the initial density exponent plus the preceding losses. Unless the proposition already gives (A), $|U_j|/(N_j|T|)\\lesssim\\delta^{\\omega-\\alpha-\\sigma\\eta-L}\\le\\delta^{\\omega/2}$. Use Corollary \\ref{grainsDecompFromBroadCor} at the next tolerance below $\\omega/4$. It preserves $\\rho$, returns thickness $\\delta$ and gives length $\\gtrsim(\\rho/\\delta)(\\#\\tubes_\\rho/N_j)\\ge\\delta^{-\\zeta/3}c$. The convex error decreases and the slab error costs only the inverse retained count fraction. Restart.",
+        "Otherwise stop with the common (B) data. Each restart increases $c$ by a fixed power of $\\delta^{-1}$, or increases $\\rho$ by such a power without decreasing $c$. Their ranges bound the number of restarts. Choose tolerances backwards, below each later volume gain, reserving the last tolerance for slab factoring. Their sum and $\\eta$ are below $\\zeta/4$, leaving slack in both incidence retention and the length bound."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0429",
+      "to": "b0429",
+      "with": [],
+      "why": "Terminal length test."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "The length test is now conditional."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "a70c1fc2310f2d7f3",
+      "with": [
+        "For bounded-below $\\delta$ one average shade gives (A) by packing. Take $\\eps\\le1$. If $\\rho>\\delta^{\\eps/10}$, select one parent by incidence, retaining $\\gtrsim\\rho^4$ by packing. Its original fine population is $\\gtrsim\\delta^\\eta\\rho^4\\#\\tubes$, so its relative slab error is $O(\\delta^{-2\\eta}\\rho^{-4})$ by pulling back capped strip widths. If $\\rho<\\delta^{1-\\eps/10}$, every positive relative slab has volume $\\gtrsim(\\delta/\\rho)^2$. Both give (B), using upper slab inheritance by balance.",
+        "Otherwise put $d=\\delta/\\rho\\le\\delta^{\\eps/10}$ and choose $\\eps_1\\le\\eps\\min(1,\\boldsymbol\\beta)/1600$ small for inflation. Before local factoring, join parents sharing a fine child. Sharing forces their phases to be $O(\\rho)$-close by endpoint comparison, so packing bounds the degree. Keep a color by incidence, making the retained parent cover partitioning. Drop parents below fine density $\\delta^{2\\eta}$. Apply Proposition \\ref{slabWolffFactoring} at scale comparable to $d$ and loss $\\eps_1/3$ in each parent chart, where actual fine bodies have diameter $\\sim1$ and inradius $\\gtrsim d$ by the $O(\\rho)$ angle bound. Intersect each pulled-back factor with its parent. The smaller John chart maps into the larger by a bounded affine map. A positive strip of width $u$ in the smaller chart contains a fixed-length fine segment, so its capped volume is $\\gtrsim u$. Its image has width $O(u)$, preserving the relative test. Choose common pulled-back John dimensions $s,t,1$ by incidence, retaining groups whole, and call the resulting partition factors $\\mathcal W$. Their shade unions are disjoint inside each parent and each relative slab error is at most $\\delta^{-\\eps_1}$. The selection retains $\\gtrapprox_\\delta\\delta^{\\eps_1/3+2\\eta}$ of the entering incidence. Balance fine loads per parent by incidence. Write $(\\tubes_2,Y_2)$ for this selection.",
+        "In each retained parent, a positive slab of width $u$ has volume comparable to its capped width. Its image in factor coordinates has width $O(u\\rho/s)$, since the long axes differ by $O(\\rho)$ and the transverse scaling of the parent is $\\rho^{-1}$. Averaging the factor bounds by assigned count gives relative slab error $O(\\delta^{-\\eps_1}\\rho/s)$. If $s\\ge\\delta^{\\eps/2}\\rho$ this proves (B), the upper test following by balance. Otherwise some retained point keeps $\\gtrapprox_\\delta\\delta^{\\eps_1}$ of its parent list. All its retained labels are from one factor by disjointness, in a cap of width $O(t)$. Entering relative broadness forces $t\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$, hence\n\\begin{equation}\\label{boundSvsT}s\\le\\delta^{\\eps/400}t.\\end{equation}"
+      ],
+      "why": "Relative slab counts"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0386",
+      "to": "b0387",
+      "with": [
+        "Regularize $Y_2(T)$ by Lemma \\ref{everySetHasARegularShadingLem}, obtaining $Y_3(T)$. In each parent discard point lists smaller than $c\\delta^{3\\eps_1/2}$ times their original lists in that parent, and discard tubes carrying less than $\\delta^{3\\eps_1/2+2\\eta}|T|$ in the surviving lists. Repeat both deletions until stable. Point deletions cost at most $c\\delta^{3\\eps_1/2}$ times the original incidence, and tube deletions cost at most $\\delta^{3\\eps_1/2+2\\eta}(\\#\\tubes)|T|$, so the retained mass is $\\gtrapprox_\\delta\\delta^{\\eps_1}$ times the input. Use the final labels for $\\tubes_3=\\tubes_4$ and write $Y_4$ for their surviving point lists. In the parent of a retained point list all its tubes belong to one $W$ by disjointness. Broadness of the entering list gives a partner at angle $\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$ for each retained tube at the point. Its regular shade is the original $Y_3$ on its retained label. Count and slab losses are powers $\\delta^{O(\\eps_1+\\eta)}$, while the convex error decreases."
+      ],
+      "why": "Relative slab counts"
+    },
+    {
+      "op": "remove",
+      "unit": "WolffHairbrush",
+      "why": "Joint closure proves the bound."
+    }
+  ]
 }
