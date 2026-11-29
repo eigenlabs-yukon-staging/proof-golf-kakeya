@@ -1,4 +1,111 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct angular selection and conditional grain moves",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "The pointwise cap selection is built directly on the incident lists."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0348",
+      "to": "b0348",
+      "with": [
+        "At each occupied point start with the full incident list of tube directions, allowing repetitions. While over half remains, choose a cap $B(v,s)$, $\\delta\\le s\\le1$, which maximizes remaining count divided by $s^{\\boldsymbol\\beta}$. Record its contained list and delete all remaining entries in $B(v,1000s)$. A bounded number of unit caps covers the sphere, so each recorded list contains $\\gtrsim s^{\\boldsymbol\\beta}$ times the original count. Maximality gives the cap bound at every radius at least $\\delta$ for the recorded list, and bounds each deletion by a fixed multiple of its recorded count, also when the deleted radius exceeds one. Thus a fixed share is recorded.",
+        "Choose a common dyadic radius $\\rho$ and a recorded list size class $[\\nu,2\\nu)$ by integrated count. The chosen caps at any given point have comparable radii and centers separated by more than $100\\rho$ from the greedy deletions. There are $O(\\rho^{-\\boldsymbol\\beta})$ lists there, by their lower fractions of the full entering count. Retain each label's shade $Y_2(T)$ at exactly the points surviving these two selections."
+      ],
+      "why": "Select a single class of actual angular lists without separate multiplicity classes for points and their caps."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "with": [
+        "If a parent-point list retains fewer than $\\lambda\\nu$ entries, erase it. For each original angular list at that point, only $O(1)$ parents that can contain one of its fine tubes occur: all such parents pass through the point and have axes within $O(\\rho)$ of that class or its antipode, so phase packing gives the bound. Each erased parent-point list costs at most $\\lambda\\nu$, and each active angular class has $\\nu$ or more original entries. Thus the total charge is at most $O(\\lambda)\\sum_T|Y_2(T)|$. Take $\\lambda$ a sufficiently small subpower multiple of the retained incidence fraction. Any retained parent-point list meets only $O(1)$ angular classes, and the cap bound for those original lists gives relative error $O(\\lambda^{-1})$. Indeed inverse parent normalization sends a cap of radius $v$ on the occurring directions into a physical cap of radius $O(\\rho v)$ by the transverse slope formula.",
+        "At a point the retained lists are disjoint by the partition property and each has at least $\\lambda\\nu$ entries. The entering angular lists give total count $O(\\rho^{-\\boldsymbol\\beta}\\nu)$, so at most $O(\\lambda^{-1}\\rho^{-\\boldsymbol\\beta})$ parents are active. The balanced partitioning cover is the actual one just selected."
+      ],
+      "why": "Charge erasures to angular lists and bound the number of active hosts by their actual incidence."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "Test the length condition only after the width test succeeds and replace short grains directly."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0429",
+      "to": "b0429",
+      "with": [],
+      "why": "The conditional length replacement is proved within the iteration."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0426",
+      "to": "b0427",
+      "with": [
+        "At stage $j$ use tolerance $\\eta_{j+1}$ in the move and assume the entering hypotheses at tolerance $\\eta_j$. If $\\rho>\\delta^{\\boldsymbol\\omega/100}$, apply Lemma \\ref{squareGrainsGetLonger}. Its (B) is excluded, so either its volume output holds or its length grows and we restart. When $\\rho\\le\\delta^{\\boldsymbol\\omega/100}$, apply Lemma \\ref{WiderGrainsSmallCKT}. Its (A) ends the proof. In (C), the length does not fall and the radius grows by $\\delta^{-\\boldsymbol\\zeta/1000}$, so restart. Its (B) makes the local convex test true without changing the radius or the dimensions.",
+        "On the width (B) output, stop the moves if $c\\ge\\delta^{\\boldsymbol\\zeta}(\\rho/\\delta)(\\#\\tubes_\\rho/\\#\\tubes)$. If this fails, use Corollary \\ref{grainsDecompFromBroadCor} on that output with a new tolerance to replace the grains at the same radius. Its small-union hypothesis follows from failure of (A) and $(\\#\\tubes)\\delta\\gtrsim\\delta^{O(\\eta_{j+1})}$ by the singleton slab test. It gives length at least a fixed multiple of $(\\rho/\\delta)(\\#\\tubes_\\rho/\\#\\tubes)$ before the corollary's refinement, so the length increases by at least $\\delta^{-\\boldsymbol\\zeta/2}$ for small $\\delta$. The corollary gives the common hypotheses again by monotonicity of the convex test and the inverse population fraction for the slab test.",
+        "A length increase occurs $O(1/\\boldsymbol\\zeta+1/\\boldsymbol\\omega)$ times, and between such increases the radius increases $O(1/\\boldsymbol\\zeta)$ times. This supplies a fixed bound $N$ for all applications. Choose $\\eta_{N+1}$ and then previous tolerances backwards, with total retention and error losses below $\\zeta/2$ before the final slab factoring. Count each corollary application as a separate step. Choose the volume constants over the finitely many steps, absorbing the earlier incidence losses with the backward choices."
+      ],
+      "why": "Test only the currently unresolved condition, so the length reset needs no standalone trichotomy."
+    },
+    {
+      "op": "patch",
+      "unit": "new:assigned-convex-factoring",
+      "from": "a49712ac63c670866",
+      "to": "a49712ac63c670866",
+      "with": [
+        "After merging coincident boxes, write $M$ for the assigned population. There are at most $C_1Mv/(mw)$ boxes. The sum of containment degrees in their $D$-dilates is at most $AM$ with $A=2C_1D^3$. Sample with probability $p=(4A)^{-1}$ and retain each degree-$\\le2A$ body only if its assigned box is the unique sampled dilate containing it. The expected retained count is at least $pM/4$. Fix a sample attaining that count. Delete all boxes of load below $h=pmw/(8C_1v)$, which costs at most $pM/8$ by the bound on the number of original boxes."
+      ],
+      "why": "The original capacity bounds all low-load costs, so no abstract graph pruning is needed."
+    },
+    {
+      "op": "patch",
+      "unit": "new:assigned-convex-factoring",
+      "from": "a47ad7477f526ce71",
+      "to": "a47ad7477f526ce71",
+      "with": [
+        "Each surviving box has load between $h$ and $2mw/v$ with padded uniqueness. Since $\\CKT(\\mathcal U')\\le2m$, this gives balance and \\eqref{lotsOfUinW}. A convex test containing boxes contains their disjoint assigned loads, giving $\\#\\mathcal W[Q]\\le 2m|Q|/(vh)$. The suffix bound inside each $W$, divided by its assigned count, gives the lower relative convex test by John comparability. These errors are $O(D^3)$. The retained count is at least $pN/(8LP)$, which proves the stated $K$."
+      ],
+      "why": "Use the same capacity in the two relative tests."
+    },
+    {
+      "op": "remove",
+      "unit": "graphRefinementLemma",
+      "why": "The direct bound on discarded load removes its only application."
+    },
+    {
+      "op": "remove",
+      "unit": "new:initial-grain-data",
+      "why": "The grain iteration uses only the broad cover and the direct small-radius exclusion."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "ac3818f91efccd2f0",
+      "to": "ac3818f91efccd2f0",
+      "with": [
+        "Put $(\\boldsymbol\\sigma,\\boldsymbol\\omega,\\boldsymbol\\zeta)=(\\sigma,\\omega,\\zeta/2)$. Set $N_0=\\#\\tubes$. At bounded-below $\\delta$ or $\\omega\\ge8$, a single shade gives (A) by packing. Otherwise apply Corollary \\ref{coveringTubesBroadCor}. If $\\rho<\\delta^{1-\\omega/100}$, the active parent count and phase packing inside each parent give fine multiplicity $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}(\\rho/\\delta)^2\\ll\\delta^{-\\omega/2}$, since $\\boldsymbol\\beta\\le\\omega/100$. The retained incidence gives (A) by $N_0\\delta\\gtrsim\\delta^\\eta$ from the singleton slab test.",
+        "Otherwise use Corollary \\ref{grainsDecompFromBroadCor}; failure of (A) and the same slab test give its small-union hypothesis for tolerance less than $\\omega/4$. The broad extraction has subpower loss, so for small entering tolerance the result meets the hypotheses of the moves with tolerance $\\eta_1$. The fine convex test decreases and the slab error costs at most the inverse fine population fraction."
+      ],
+      "why": "The point-level parent count excludes an inadmissible starting radius directly."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:global-planar-interface",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "Under the hypotheses of Corollary \\ref{LemEiContainedInPlaneRescaled} with $r=1$, there is a plane whose $O(\\delta)$-neighborhood contains a $\\gtrsim\\delta^\\eps$ share of the shaded incidence.",
+        "proof": [
+          "The middle plane of the output prism from Corollary \\ref{LemEiContainedInPlaneRescaled} has this property by its short width and retained incidence."
+        ]
+      },
+      "why": "Preserve the assigned interface."
+    }
+  ]
 }
