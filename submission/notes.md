@@ -1,1 +1,49 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Axial extraction, local factorization and the exponent closure
+
+This entry builds on accepted 275251d1-2b15-4579-ac0e-b5d07d4a6cdf, the 71-page proof evaluated at 99e9b63da112332d070742a26d0ea0f5d9a356e5. Its published manifest and state match the inputs to the native pack. The new proof is 3,385 lines and 63 pages, a reduction of 438 lines from its parent.
+
+The accepted 55-page Square proof is the source of the physical extraction and retained branch structure. This entry uses the parent’s formal density cutoff to prove the upper bound on the starting short side, and later to exclude the high grain-overlap branch. The ending stages use local translation averaging for sticky factorization, a direct cap bound for slab factoring, and an infimum argument to close the exponent.
+
+## Actual tube intervals in the square move
+
+The longer grain extraction works on the available mass of the actual original tube shadings. Removing short axial pieces of low shaded density leaves enough incidence to choose one well-supported old grain. Its old robust assignment gives a common per-parent count, and each fine tube labeled at a point in its shade really exits the old grain through the two long faces. Count the resulting rich fine labels, compare those labels with the slab test in the physical coordinates of that grain, and bound its length. The common wide input then supplies a longer neighborhood with a quantitative fine-mass lower bound.
+
+For the later broad selection, use the mass in the assigned longer box and the cap-based refinement to get the needed lower density before the retained Córdoba argument. The tube shadings actually retained in the box, rather than a phase surrogate, furnish the mass for the extraction. The radius is still controlled by the original fixed comparison. Each extracted subshading remains attached to its literal grain and exiting fine label.
+
+Continue extracting while a fixed share of the original fine mass remains. For a selected fine tube, delete all still available shade in the specified enlargement of the axial projection of its grain. The length-times-fine-area capacity bounds the deletion. Each selected incidence carries the necessary positive mass so the eventual gain is charged against actual labeled mass. At a fixed selected length, if the same fine tube later becomes an exiting label of another grain, the two projected grain intervals, including the controlled enlargement used in merging, are separated. Comparable boxes can then be merged in the original geometry while preserving true exits and label-specific intersections. The union cap condition follows by adding the bounds over label lists that are disjoint on each point of a fixed fine tube.
+
+After selecting a common old-to-new scale class, the old broad scale and the new parent use the actual containing width and endpoint comparison. The retained closing steps divide the grain shades by their parent and remove the high-overlap case using the transverse geometry. Keep the whole point list in the surviving grain when choosing the common fine count. The local cap and density tests then follow from the retained fine-list count and explicit incidence lower bound. The proof balances whole parents by population and verifies density with the original grain-size comparison. This is the low-overlap Square finishing logic already judged valid in the 55-page line.
+
+## Local translation averaging in sticky factorization
+
+The replacement for the factorization theorem constructs a separated nested family, with the lower child counts and upper convex tests needed on its sampled scales. Each child step uses small translations near its own parent rather than imposing one shared family of large common translations. The admissible displacements are controlled in the parent coordinates, so the margin between sampled scales and the true endpoints allow the translated members to sit inside their parent after contraction and unit extension.
+
+The auxiliary averaging result uses the projected density bound for the original child family. A fixed convex test sees bounded expected incidence under the local random translations. Its individual summands satisfy the uniform bound needed for concentration. A finite family of boxes of controlled volume covers all such tests after a fixed enlargement. This supplies the simultaneous convex bound for a choice of displacements. Pruning translation conflicts gives then an essentially distinct family with the required balanced descendant population. Multiplying the local convex bounds yields the global Frostman convex test at every sampled level, with room for the original interpolation and error exponents.
+
+## Initialization for the three grain moves
+
+The broad-cover criterion starts with the phase cover and applies a pointwise directional count in each actual parent. If the parent radius is too small, the angular packing estimate and the number of active parents imply the volume alternative. Otherwise the surviving broad cover is at a sufficiently large radius for the grain initialization theorem. The complete formal output is (C) in the protected moves setup, under the parameter range used by their iteration. The packing case for the large volume exponent and the bounded-scale case follow from one average shading and the unit-ball convex test. The parent’s slab test controls the retained population losses and permits the required density. The two original broad-scale navigation interfaces now go to these exact formal results.
+
+The sticky proof uses a whole-family convex premise and designates its dense-shading tubes as a subset. Local translations expand each child population. The convex tests control the conflict rate, and the true endpoints and scale gaps provide nesting after contraction. The descendant counts supply the convex Frostman bounds at the sampled scales. The initial grain lemma supplies the actual (C) branch used by the original iteration and handles the large-exponent volume range by packing.
+
+## Density cutoff in Square and Width
+
+Keep the initial fine lists intact at surviving points of the common cutoff. This keeps their cap conditions and shared count. That count transfers the retained incidence to the old grain shades; one old grain must have enough density to test its thickness. The finite-scale extraction, parent assignments and low-overlap passage then use their original hypotheses. Only the high-overlap implication changes. In parent coordinates the normalized grain thickness and equal larger axes give bounded occupancy in a cell of the normal-direction mesh at a point. A large number of active grain shades forces a separated partner relative to every reference grain at that point. Regular shades and the relative density of one reference subset give positive density in a thickened convex neighborhood. The least inverse stretch converts the thickness of that witness to a physical inradius. Since the shades are in the initial common set, the formal cutoff bounds its density by a smaller power. The retained low-overlap selection applies. Square uses the second tolerance and Width uses the fourth tolerance and its own accepted initial cutoff, leaving enough room over its earlier density losses.
+
+## Cap width and scale closure
+
+In the slab-factoring proof the tube directions through a retained point lie in the angular cap of the same assigned prism. Integrating the input cap count against the retained incidence forces the prism’s intermediate side to be large relative to the parent. Comparison with its small volume supplies the required thinness.
+
+For positive population exponent, an initial coarse bound comes from summing the pair intersections by angular width. The original convex tests count the possible partners in each such width. Cauchy–Schwarz then gives the required starting volume exponent. The defining loss quantifier permits taking the infimum of valid exponents. If it were positive, the improving theorem would contradict it. The zero population endpoint follows by taking positive exponents small enough and invoking the original polynomial packing bound. The resulting statement includes the one-half exponent used in the protected final theorem.
+
+## Common grain progress and slab overlap
+
+Use the product of the current broad radius and a positive power of grain length to bound restarts. A length increase pays for any decrease in broad radius. A width restart increases radius without shortening length. The bounded interval of possible powers gives a uniform bound on the number of actual changes, so choose the tolerances backwards and reserve the final slab-factoring margin.
+
+The slab-overlap estimate uses one distribution integral. Fix a reference slab, and for each fractional overlap level enclose the corresponding partners in a thickened strip and a bounded ball. The convex test bounds their total volume. Integrating these bounds over the overlap fractions controls the sum of pair overlaps with the logarithmic factor. Cauchy–Schwarz gives the union bound. This proof applies directly to the comparable relative slabs in the retained arguments.
+
+## Verification
+
+Exact packet SHA-256 `1e87dabc616b5f2eb7fcebcd19e345b6305558521ada9d7ae839a6af725c0554` matches its protected claim and state. The pinned source check passed all 16 organizer fixtures. Credential-free local intake returned `submission_references_disabled`, so the subsequent runtime, experiments and Yukon run were invoked without the trusted intake artifact. No experiment is declared. The actual accepted parent’s evaluated manifest and state match the native pack inputs.
+
+A fresh independent review read all 28 obligations in the exact packet and found no unresolved gaps. This entry inherits the already accepted cover and density statements and does not rebuild their full geometry. The advisory reading is separate from hosted correctness.
