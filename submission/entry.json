@@ -1,4 +1,55 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Quantitative split using shared normal cells",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Quantitative output."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:quantitative-refined-split",
+        "kind": "proposition",
+        "label": "refinedInductionOnScaleProp",
+        "statement": "Assume $\\cE(\\sigma,\\omega)$ with $0<\\sigma\\le2/3$ and $\\omega,\\zeta>0$. There are $\\alpha,\\eta,\\kappa>0$ such that a $\\delta^\\eta$ dense family $(\\tubes,Y)_\\delta$ with $\\CKT,\\FS\\le\\delta^{-\\eta}$ has one of the following outputs. (A)\n\\begin{equation}\\label{conclusionArefinedInductionOnScaleProp}\n\\left|\\bigcup_{T\\in\\tubes}Y(T)\\right|\\ge\\kappa\\delta^{\\omega-\\alpha}(\\#\\tubes)|T|((\\#\\tubes)\\sqrt{|T|})^{-\\sigma}.\n\\end{equation}\n(B) A $\\delta^\\zeta$ refinement $(\\tubes',Y')_\\delta$ of density at least $\\delta^\\zeta$ has a balanced partitioning $\\rho$ cover, $\\rho\\in[\\delta^{1-\\omega/100},\\delta^{\\omega/100}]$, factoring it above and below for the Katz--Tao convex and Frostman slab tests with error $\\delta^{-\\zeta}$.",
+        "proof": [
+          "For bounded-below $\\delta$ or $\\omega\\ge4$, an average shade gives (A) by tube packing with $\\alpha+\\eta<3\\sigma$. Choose $L\\ll\\sigma\\zeta$, $\\eps_3\\ll L$, $\\eps_2\\ll\\min(\\eps_3,\\omega\\eps_3)$, and $h\\ll\\eps_2(\\omega+\\sigma)$. Take $\\eps_1$ small for the mask at $h$ and both relative volume tests at loss $\\eps_2$, then $\\alpha,\\eta$ small. Apply Proposition \\ref{grainsDecomposition} with tolerance $\\eps_1$. Its first case gives (A). Otherwise take its $\\delta^{\\eps_1}$ refinement, balanced intermediate cover $\\tubes_\\rho$ and robust $a\\times\\rho c\\times c$ decomposition.",
+          "Peel $\\rho$ parents below fine density $\\delta^{3\\eps_1}$. Apply Proposition \\ref{factoringConvexSetsProp} with sufficiently large fixed rectangular padding, retaining $\\delta^{O(\\eps_1)}$ fine incidence by balance and the density floor. Let $m$ be the retained $\\rho$ family's convex constant. If $m\\leq\\delta^{-\\zeta}$, return (B): keeping whole parents preserves their lower tests, and balance and the fine population give the upper slab bound $\\lessapprox_\\delta\\delta^{-O(\\eps_1+\\eta)}$. The retained incidence is $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}$ of the input, and the density floor is at least $\\delta^\\zeta$.",
+          "Take axial intervals $[-1,1]$ through the origin. For transverse sides above one, select a fixed-mesh direction and intercept class in the wide coordinates and align the long axis with that class there. This leaves any thin direction fixed and retains a constant child fraction with both short widths at most one. The new boxes lie in fixed dilates of the old, so padding gives uniqueness. Volumes only decrease up to constants, so testing by intersection with the old box gives the lower relative convex bound. Each new box $Z$ retains $\\gtrapprox_\\delta m|Z|/|T_\\rho|$ children. In any convex test the disjoint child loads sum to at most $m$ times its volume divided by $|T_\\rho|$, supplying the upper test. Half-volume conflicts lie in fixed dilates by Lemma \\ref{ellipsoidLem}; the upper test bounds their degree. Keep one color by incidence. The resulting $\\mathcal Z$ has common dimensions $t\\times\\theta\\times2$.",
+          "Apply Proposition \\ref{PropALLbPropGen} with loss $\\eps_2$ using the two actual partitioning covers. For the common dimensions $t\\times\\theta\\times2$ of $Z$, this gives (A) unless $t\\geq\\delta^{\\eps_3}\\theta$. Write $J=\\#\\mathcal Z$, $N=\\#\\tubes$ and $u=|T|$. By the high load bound, $\\#\\tubes_\\rho\\gtrapprox_\\delta\\delta^{\\eps_3-\\zeta}J(\\theta/\\rho)^2$. The surviving $\\rho$ parents keep all their fine shades, so Definition \\ref{twoScaleGrainsDecomp} gives their common multiplicity $\\mu_f$ and disjoint actual grain shades. The normalized actual fine bodies have short sides comparable to $\\delta/\\rho$, the local slab and convex bounds, and $D\\lesssim\\sqrt{\\CKT}$. Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} with loss $\\eps_2$ give\n\\[\n\\mu_f\\lessapprox_\\delta\\delta^{-O(\\eps_2)+\\sigma\\zeta-\\sigma\\eps_3}(\\delta/\\rho)^{-\\omega}\n       \\big((N/J)\\delta\\rho/\\theta^2\\big)^\\sigma.\n\\]\nDivide the parent incidence by its union lower bound, then use balance and the bound on $\\#\\tubes_\\rho$.",
+          "Apply Lemma \\ref{unsaturatedGrainMask} to the actual retained fine family with tolerance $h\\ll\\eps_2(\\omega+\\sigma)$, taking $\\eps_1$ small for its input tolerance. Its first output gives (A) upon allowing the $\\delta^{O(\\eps_1)}$ population loss. Otherwise restrict all grain shades to its set $E$. The common fine multiplicity transfers incidence retention to grain mass, so the robust input gives average grain density $\\gtrapprox_\\delta\\delta^{O(\\eps_1)}$ after these selections. The bound on $E$ tested on every grain, and the initial average grain density, give $a\\leq\\delta^{1-\\eps_2/10}$ for sufficiently small $h$. In each $Z$ scale both transverse coordinates by $1/\\theta$. The grains are contained in comparable rectangular models with sides $a/\\theta,(\\rho/\\theta)c,c$, whose short normals are the transformed grain normals. The long axis makes angle $O(\\theta)$ with the $Z$ axis, and the grain normal has longitudinal component $O(\\theta)$. Thus the transformed long length is comparable to $c$, the tangent-plane area grows by $\\sim1/\\theta$, and the normal thickness grows by $\\sim1/\\theta$. Pad by a common factor and contract the chart by a fixed factor, giving congruent models of sides $a_*,b_*,c_*$ in the same ratios, with $a_*\\le1,c_*\\le1000$.",
+          "Color half-volume model conflicts using packing of the actual grains. Regularize their shades by Lemma \\ref{everySetHasARegularShadingLem} and discard densities below $\\lambda=\\delta^{C\\eps_1}$ for large $C$. Set $g=a_*/b_*=a/(\\rho c)$ and $A=\\min(1,\\delta^{1-\\eps_2}/(\\rho c))$. Then $g\\le A\\le\\delta^{-\\eps_2}g$ by the bounds on $a$. When $A<1$, the pullback of the model thickening has inradius $\\gtrsim\\rho c A=\\delta^{1-\\eps_2}$. The upper density mask gives the hypothesis of Lemma \\ref{linkedNormalCells} for $e,h,\\eps_1$ small relative to $\\eps_2(\\omega+\\sigma)$. Apply it separately in each $Z$, retaining $\\gtrsim\\delta^{3\\eps_2}$ of the incidence.",
+          "Normalize a cell by $B$, with thin normal $n_0$. Each model long unit direction $e_1$ has $|e_1\\cdot n_0|\\lesssim g$ by containment, so $c_*Be_1$ has bounded norm and tangential component bounded below. For its middle direction $e_2$, the John sides give $|c_*Be_1\\wedge b_*Be_2|\\lesssim b_*/c_*$. Thus $Be_2=(e_2\\cdot n_0)n_0/(gc_*)+O(1/c_*)$ is within $O(1/c_*)$ of $Be_1$'s line. The direction $n_0$ is transverse to that line, giving $|e_2\\cdot n_0|\\lesssim g$. Model normals differ by $O(g)$ and the cell bounds their centers. For the chart map $S_Z$, the backmap $\\nu\\mapsto S_Z^T\\nu/|S_Z^T\\nu|$ is uniformly Lipschitz since either $\\theta\\sim1$ or $|\\nu_\\perp|\\gtrsim1$ by the original normal\u2019s $O(\\theta)$ axial component. Normal offsets divide by $|S_Z^T\\nu|\\gtrsim1$. A fixed phase subdivision fits each original square in twice its representative square, giving the local convex bound.",
+          "The cells have disjoint shaded unions in each $Z$. Keep a common dyadic medium count $\\mu_m$ over all cells, by shade incidence, and choose a cell with average resulting density $\\gtrapprox_\\delta\\delta^{3\\eps_2+O(\\eps_1)}$. Use the cell normalization. Each actual grain is contained in a transformed model of comparable volume, hence has comparable John sides $r,r,1$, $r=\\rho/\\theta$, and retains essential distinctness. For their population $n$ and volume $v$, the local $M=\\CKT\\lesssim\\delta^{-\\eps_1}$ gives $\\FS\\lesssim M/(nv)$ and $D\\lesssim\\sqrt M$. For fixed $L>0$, Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} imply union $\\gtrapprox_\\delta\\delta^{L+O(\\eps_1)}r^{\\omega+\\sigma}nv$ for $\\eps_2$ small relative to $L$. Since incidence is at most $nv$ and multiplicity is comparable to $\\mu_m$, this bounds $\\mu_m\\lessapprox_\\delta\\delta^{-L-O(\\eps_1)}r^{-\\omega-\\sigma}$. In every selected cell retain complete fine lists at the selected points.",
+          "In each $Z$, mark the intervals of an axial partition at length $\\sim\\theta$ carrying fine incidence at least $s=c_0\\delta^{C\\eps_2}Nu\\theta/J$ and shade $Z$ by the corresponding full transverse sections. The count of intervals is $O(J/\\theta)$, so small $c_0$ and large $C$ retain half the mass. The $O(\\theta u)$ capacity per fine tube and balanced assigned populations bound each interval's mass by $\\lessapprox_\\delta Nu\\theta/J$. This gives a $\\gtrapprox_\\delta\\delta^{O(\\eps_2)}$ dense coarse shading. Each shaded point sees at least $\\gtrsim s/(\\mu_f\\mu_m)$ fine volume within $O(\\theta)$. Fubini gives the coarse-to-fine factor $\\gtrsim s/(\\theta^3\\mu_f\\mu_m)$.",
+          "Factoring and balanced upward inheritance give $\\CKT,\\FS\\lessapprox_\\delta\\delta^{-O(\\eps_1)}$ on $\\mathcal Z$. Apply a small fixed contraction to all boxes to apply $\\cF$ from Proposition \\ref{EiffF} with Lemma \\ref{ambientRelativeVolume}; $D\\lesssim\\sqrt{\\CKT}$ and $t\\ge\\delta^{\\eps_3}\\theta$ give coarse volume $\\gtrapprox_\\delta\\delta^{L+O(\\eps_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$. Multiplying by the Fubini factor and inserting the two multiplicity bounds gives $\\gtrapprox_\\delta\\delta^{\\omega-\\sigma\\zeta+2L+O(\\eps_3)}Nu(N\\delta)^{-\\sigma}$. Choose $L$ small relative to $\\sigma\\zeta$ and then the $\\eps_j$ in decreasing order to obtain (A)."
+        ]
+      },
+      "why": "Retain actual incidence."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "with": [
+        "Let $\\tau$ be the fraction of $Y_2$ incidence retained on $\\tubes_2$. At any point a host meets $O(1)$ active packets by angular separation, and a packet meets $O(1)$ hosts by packing their directions and transverse positions within $O(\\rho)$ and their unit-axis shifts in a bounded interval. Delete host lists of size below $c\\tau\\nu$. Each original packet contributes $\\nu$ incidences, so the loss is $O(c\\tau)$ of the $Y_2$ incidence. The packet cap bound divided by this list floor gives broadness error $O(\\tau^{-1})$ after the angular stretch by $\\sim 1/\\rho$ in the parent. Keep the same partitioning cover. The host count gives (i), and the cap bound gives (ii)."
+      ],
+      "why": "Preserve the assigned interface."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:global-planar-interface",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "Under the hypotheses of Corollary \\ref{LemEiContainedInPlaneRescaled} with $r=1$, there is a plane whose $O(\\delta)$-neighborhood contains a $\\gtrsim\\delta^\\eps$ share of the shaded incidence.",
+        "proof": [
+          "The middle plane of the output prism from Corollary \\ref{LemEiContainedInPlaneRescaled} has this property by its short width and retained incidence."
+        ]
+      },
+      "why": "Preserve the assigned interface."
+    }
+  ]
 }
