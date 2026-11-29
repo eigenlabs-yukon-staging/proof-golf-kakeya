@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Inline slab comparison and multiscale proof
+
+This is entry 3 in a four-entry proof reduction. The packet gives the mathematical changes and their reference obligations for its accepted parent.
