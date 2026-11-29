@@ -1,1 +1,3 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Aspect ratios with explicit factor-cover evidence
+
+The proof cites the exact partitioning statements used at the retained calls. The native packet includes those statements alongside the new shared aspect-ratio argument and all reference obligations.
