@@ -1,4 +1,181 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Local covers",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "katzTaoEveryScaleStickyKakeyaThm",
+      "from": "b0632",
+      "to": "b0634",
+      "with": [
+        "Choose $e<\\eps/4$ below half the tolerance of Theorem \\ref{WZThm52} at loss $\\eps/2$. Apply Proposition \\ref{factorizationProp} at loss $e$ to the input, with $\\tubes_*$ the tubes of shading density $\\ge\\delta^\\eta/2$, numbering at least $\\delta^\\eta\\#\\tubes/2$. The contracted shades have density $\\gtrsim\\delta^\\eta$. The theorem gives union $\\gtrsim\\delta^{\\eps/2}$ for small $\\eta,\\delta$. Undo the contraction and divide by the translation count. At bounded-below $\\delta$, use one shading and packing."
+      ],
+      "why": "Sticky"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:locally-thinned-factorization",
+        "kind": "proposition",
+        "label": "factorizationProp",
+        "statement": "For every $\\eps>0$ there are $\\eta,K>0$ such that the following holds. Suppose that a nonempty collection $\\tubes$ of $\\delta$ tubes satisfies the Katz--Tao Convex Wolff axioms at every scale with error $\\delta^{-\\eta}$, and let $\\tubes_*\\subset\\tubes$ have size at least $\\frac12\\delta^\\eta\\#\\tubes$. There are at most $K\\delta^{-\\eps}/((\\#\\tubes)|T|)$ translations and a nonempty collection of $\\delta/10$ tubes in the unit ball satisfying the Frostman Convex Wolff axioms at every scale with error $K\\delta^{-\\eps}$. Each output tube contains the image under the homothety of ratio $1/10$ about the origin of one of the translated tubes from $\\tubes_*$.",
+        "proof": [
+          "Choose $J$ with $2/J<\\eps/2$. Write $\\eta_0$ for the input exponent and put $\\eta=6\\eta_0$, with $\\eta_0$ sufficiently small depending on $\\eps,J$. The fine collection has $\\CKT(\\tubes)\\lesssim\\delta^{-5\\eta_0}\\leq\\delta^{-\\eta}$ for small $\\delta$. Indeed the cover given at $\\delta$ has radius at most $\\delta^{1-\\eta_0}$. Each parent contains $O((\\rho/\\delta)^4)$ essentially distinct fine tubes by packing two angle and two transverse position coordinates at mesh $c\\delta$, with a bounded number of longitudinal intervals. Its local Katz--Tao constant is at most this population. Lemma \\ref{KTWSubMultiplicativeTubes} gives the stated bound.",
+          "Use the given covers at scales $\\delta^{j/J}$, $1\\leq j<J$, and write $\\rho_j$ for their actual radii. Put $\\rho_0=1$, $\\rho_J=\\delta$, with a unit tube containing the unit ball as sole root and the input tubes as leaves. The ratios $\\rho_j/\\rho_{j-1}$ tend to zero for $\\eta<1/(2J)$, and their reciprocals are at most $\\delta^{-2/J}$.",
+          "Keep all of $\\tubes_*$ as leaves, and keep at each earlier level the tubes containing at least one of these leaves. Link each node to any parent containing one fine leaf that the node contains. Discard nodes with no leaf descendant in the resulting tree. A child of radius $\\rho_j$ sharing a fine tube with its parent lies in an $O(\\rho_j)$ neighborhood of that fine tube, since both unit axes have endpoints within $O(\\rho_j)$ and the child radius is $\\rho_j$. Thus the child fits in the parent enlarged in radius by $O(\\rho_j)$. From the bottom up select a dyadic level of branching at each depth by the number of retained leaves. The surviving branching at level $j$ is comparable to $k_j$, with $\\prod_j k_j\\gtrapprox_\\delta\\#\\tubes_*\\gtrsim\\delta^\\eta\\#\\tubes$. Testing the enlarged parent by the original convex bound gives $k_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "Apply Lemma \\ref{findingGoodRotationManyFamilies} simultaneously to the child families of each level. Use translation radius parameter $R_j=\\rho_{j-1}$. Take $M_j$ to be the largest branching at that level. The lemma gives a common set of $A_j=\\lceil R_j^2/(M_j\\rho_j^2)\\rceil$ translations of length at most $R_j/4$. Within each original parent the translated multiset has $\\sim A_jk_j$ children and Katz--Tao constant at most $\\delta^{-2\\eta}$ times a subpower factor, since there are polynomially many parents and the loss in the lemma is $\\eta$. For each translated tube define its image to have the same unit direction and length, midpoint divided by $10$, and radius $\\delta/10$ at the leaves or $C_0\\rho_j$ otherwise, for a sufficiently large fixed $C_0$. Thin each multiset greedily so these images have pairwise intersections of diameter less than $1/2$. A larger intersection requires the original axes and transverse offsets to be $O(\\rho_j)$ apart because the midpoint change is a fixed homothety and the directions are preserved. Thus all neighbors of a child lie in one test box of volume $O(\\rho_j^2)$ and each choice deletes at most $\\lessapprox_\\delta \\delta^{-2\\eta}$ children. The remaining branching lies between $\\gtrapprox_\\delta \\delta^{2\\eta}(\\rho_{j-1}/\\rho_j)^2$ and $\\lessapprox_\\delta\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2$.",
+          "For each retained translated child use the preselected descendants of its original tube with the accumulated shifts. Take the images just defined at every level. The original nesting gives transverse offsets and angles $O(\\rho_{j-1})$ and longitudinal endpoint displacement $O(\\rho_{j-1})$ between a parent and child after the added shift. Dividing midpoints by $10$ and keeping both unit lengths preserve these bounds. The child image therefore fits in the parent image for large $C_0$, using $\\rho_j/\\rho_{j-1}=o(1)$. All shifts have total length less than one. Thus the images lie in the unit ball for small $\\delta$, and the root may be taken to be a single unit tube covering that ball. Within siblings the images meet pairwise in diameter less than $1/2$, a property preserved by the common accumulated translation divided by $10$. Across branches it follows by containment in the separated ancestors. This makes each level a partitioning cover and the leaves essentially distinct.",
+          "If a convex test body contains an image, its tenfold dilate about the origin contains the original translated tube, because the image contains the contracted original tube. The local Katz--Tao bounds therefore transfer with absolute factors. From level one down, Lemma \\ref{KTWSubMultiplicativeTubes} bounds the global constant of the leaves by $\\lessapprox_\\delta\\delta^{-2J\\eta}$. Every parent has at least $\\gtrapprox_\\delta\\delta^{2J\\eta}(\\rho_j/\\delta)^2$ leaf descendants, and their counts differ by at most $\\lessapprox_\\delta\\delta^{-3J\\eta}$. Dividing the global Katz--Tao bound by the minimum volume-normalized population gives the local Frostman convex bounds with error $\\lessapprox_\\delta\\delta^{-4J\\eta}$, including at the root. Consecutive image radii differ by at most a constant times $\\delta^{-2/J}$.",
+          "All output tubes contain the fixed contraction of their shifted originals in $\\tubes_*$. The total number of translations is at most $\\prod_j A_j$. The bound on $k_j$ gives $A_j\\lesssim\\delta^{-\\eta}(\\rho_{j-1}/\\rho_j)^2/k_j$, so their product is $\\lessapprox_\\delta\\delta^{-(J+1)\\eta}/((\\#\\tubes)|T|)$. The previous descendant and mesh bounds prove the stated every-scale property when $\\eta_0$ is sufficiently small. For $\\delta$ bounded below, use the identity and the contracted and extended image of a single tube of $\\tubes_*$, enlarging $K$ by a constant depending on the lower bound."
+        ]
+      },
+      "why": "Translated tree thinning"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:local-translation-averaging",
+        "kind": "lemma",
+        "label": "findingGoodRotationManyFamilies",
+        "statement": "For all $\\eps>0$, there exists $K_\\eps\\geq 1$ so that the following holds for all $0<\\delta\\leq\\rho\\leq 1$. Let $K,M\\geq 1$ and let $\\tubes_1,\\ldots,\\tubes_K$ be sets of $\\delta$ tubes in $B(0,4)\\subset\\RR^3$, each of cardinality at most $M$.\nThen there exists a set of rigid transformations $\\mathcal{A}\\subset\\mathfrak{A}_{\\rho/4}$ consisting of translations, with $\\#\\mathcal{A} = \\big\\lceil \\frac{\\rho^2}{M \\delta^2}\\big\\rceil$, so that\n\\begin{equation}\\label{favorableCKTBd}\n\\CKT\\Big(\\bigsqcup_{A\\in\\mathcal{A}} A(\\tubes_j)\\Big) \\leq K_\\eps\\delta^{-\\eps}(\\log(2+K))\\CKT(\\tubes_j),\\quad j = 1,\\ldots,K.\n\\end{equation}",
+        "proof": [
+          "Put $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$. If $N=1$ use the identity. Otherwise draw $N$ independent uniform translations in $B(0,\\rho/4)$, so $NM\\le 2\\rho^2/\\delta^2$. For a box $Q$ of sides $a\\le b\\le c$ counting a tube, $c\\gtrsim1$. With $H=\\CKT(\\tubes_j)|Q|/|T|$, each translated count $Z_i$ is at most $H$. The midpoint must project into the $a\\times b$ face, with projected translation density $O(\\rho^{-2})$, giving $\\sum_i\\mathbb EZ_i\\lesssim NMab/\\rho^2\\lesssim H$. Since $\\sum_i\\mathbb EZ_i^2\\lesssim H^2$, Bernstein gives $\\mathbb P(\\sum_i Z_i>LH)\\lesssim e^{-cL}$.",
+          "Intersect convex tests with the fixed ball containing all translates and enclose the intersections in John boxes. Tests counting tubes have all sides $\\gtrsim\\delta$. Round the frame on a $\\delta$-net of $SO(3)$ and the center and enlarged side lengths on $\\delta$-grids. This keeps containment and comparable volume; there are $\\delta^{-O(1)}$ boxes. A union bound over them and the $K$ families with $L=C(1+\\log(1/\\delta)+\\log(2+K))$ gives \\eqref{favorableCKTBd}, since $L\\lesssim_\\eps\\delta^{-\\eps}\\log(2+K)$."
+        ]
+      },
+      "why": "Sticky"
+    },
+    {
+      "op": "remove",
+      "unit": "factorizationProp",
+      "why": "Sticky"
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodRotationManyFamilies",
+      "why": "Sticky"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0447",
+      "to": "b0453",
+      "why": "Square",
+      "with": [
+        "For scales bounded below, packing and one average shading give (A) with a sufficiently small constant. Let $Y^\\prime\\subset Y_1$ retain half its incidence mass. Put $h=\\min(1,\\tilde c)$. On each tube discard longitudinal pieces of length at most $h/10$ having mass below $\\delta^{2\\eta}h\\delta^2$. A partition with $O(1/h)$ pieces per tube loses $O(\\delta^{2\\eta}(\\#\\tubes)|T|)$ mass. Call the surviving incidences regular. The common original within-parent multiplicity $\\mu_0$ of Definition \\ref{twoScaleGrainsDecomp}(iii) and grain density give $\\sum_P|P|\\lesssim\\delta^{-\\eta}\\mu_0^{-1}\\sum_T|Y(T)|$. Each regular incidence lies in one grain shading in its parent. Some grain $P$ therefore gets regular mass $\\gtrapprox_\\delta\\delta^\\eta\\mu_0|P|$. Each tube contributes $O(c\\delta^2)$, so there are $\\gtrapprox_\\delta\\delta^\\eta\\mu_{\\operatorname{fine}}ab/\\delta^2$ such tubes, using $\\mu_{\\operatorname{fine}}\\lesssim\\mu_0$. These form $\\mathcal H$ and exit $P$ through its long ends by Definition \\ref{twoScaleGrainsDecomp}. Their normal slopes are $O(a/c)$, so they lie in one slab of that width. The slab test and unit-ball convex test give $\\#\\mathcal H\\lesssim\\delta^{-\\eta}(a/c)\\#\\tubes\\lesssim\\delta^{-2\\eta}a/(c\\delta^2)$. Thus $\\rho c^2\\lessapprox_\\delta\\delta^{-3\\eta}\\mu_{\\operatorname{fine}}^{-1}$. By \\eqref{muFineIsBig} and $\\rho>\\delta^{\\boldsymbol\\omega/100}$ we have $c\\leq\\delta^{\\boldsymbol\\omega/3}$ for small $\\eta,\\delta$, hence $h=\\tilde c$. The ball $B$ of radius $\\tilde c/4$ centered at $P$ contains the longitudinal piece of every incidence counted in $P$, since $c=o(\\tilde c)$ and $\\delta=o(\\tilde c)$. Thus each $T\\in\\mathcal H$ contributes at least $\\delta^{2\\eta}\\tilde c\\delta^2$ of $Y^\\prime(T)$ inside $B$. Summing gives $\\gtrapprox_\\delta\\delta^{3\\eta+\\boldsymbol\\omega/100}\\mu_{\\operatorname{fine}} a\\rho\\tilde c^2\\geq\\delta^{-\\boldsymbol\\omega/2}a\\rho\\tilde c^2$ by \\eqref{muFineIsBig}. In the candidate longitudinal coordinate, the old traversal and dense piece span $O(c)+\\tilde c/10$. Choose a length-$\\tilde c$ interval in the true projected tube segment containing both, allowing longitudinal shifts."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0480",
+      "to": "b0480",
+      "why": "Square",
+      "with": []
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0462",
+      "to": "b0469",
+      "with": [
+        "Iterate the preceding extraction on the remaining $Y^\\prime$, initially $Y_1$. Use the exact identity $Y_{\\tilde P}(T)=Y_{P^\\dagger}(T)$ just proved for its assigned tubes. For each such label delete from $Y^\\prime(T)$ every point whose axial projection is within $A\\tilde c$ of the extracted prism's projection. Here $A$ is a sufficiently large fixed constant for the merger below. The charge is $O_A(\\tilde c\\delta^2)$ per label, and its actual extracted incidence is at least $p\\tilde c\\delta^2$. Thus the procedure reaches half the original incidence after finitely many steps, and the actual retained label mass is at least a fixed multiple of $p$ times the charged mass.",
+        "Keep the common length $\\tilde c$ and select a dyadic angular class by extracted incidence. Denote the resulting boxes by $\\tilde{\\mathcal P}_1$ and their shaded unions by $Y_1(\\tilde P)$. Let $Y_2(T)$ be the union of its labelled shades and keep $\\tubes_2=\\tubes_1$. The actual incidence is $\\gtrapprox_\\delta p$ of the original. The labels retain (a) the actual exits, (b) the grain density and (c) the cap inequality from the extraction."
+      ],
+      "why": "Axial charge"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0473",
+      "to": "b0473",
+      "with": [
+        "For a fixed tube, a point of any later extracted label lies outside the $A\\tilde c$ enlargement removed at an earlier one. Each extracted box and its merged box project to intervals of diameter $O(\\tilde c)$, and the latter contains the former. Hence the final projections of its labelled boxes are disjoint. In particular $Y_2(T)$ restricted to an assigned box is exactly its labelled shade there. The merged grain shade is dense by its contained original grain. The cap inequalities add over the merged labelled lists. Parallel tubes through a point have bounded multiplicity by phase packing, which gives the same bound for the resulting direction set up to a constant. Denote the merged grain shadings by $Y_3$."
+      ],
+      "why": "Disjoint axial intervals"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0439",
+      "to": "b0442",
+      "with": [
+        "On failure of (A), apply Lemma \\ref{unsaturatedGrainMask} with $\\alpha<t/2$ and $t\\ll\\eps_1(\\boldsymbol\\omega+\\boldsymbol\\sigma)$. Set $\\tubes_1=\\tubes$ and $Y_1(T)=Y(T)\\cap E$. This retains almost all incidence by whole lists, preserving their count and cap tests. By the common count and grain density, a grain retains density $\\gtrsim\\delta^\\eta$. Its inradius test then gives $a\\le\\delta^{1-\\eps_1}$."
+      ],
+      "why": "Thickness."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0458",
+      "to": "b0459",
+      "with": [
+        "Set $p=\\delta^{8\\eta}$. Alternately drop tubes of remaining mass below $p\\tilde c\\delta^2$ and whole parent-point lists of remaining size below half their original size. The tube deletions cost at most $p\\tilde c\\delta^2\\#\\mathcal H^\\prime$; each list deletion costs at most its prior tube losses, charged once. By \\eqref{mostMassPreservedInTildeHPrime} the stable family keeps a fixed share of the incidence and its surviving lists inherit broadness. Keep the same notation for this family.",
+        "In a broad parent of radius $q=\\tilde\\rho$, the directions of fine tubes through any given point fit in $O((q/\\delta)^2)$ angular cells of width $\\delta$. Each cell contributes $O(1)$ tubes by transverse proximity at the point and bounded longitudinal packing. Corollary \\ref{coveringTubesBroadCor}(i) bounds the number of active parents by $\\lessapprox_\\delta q^{-\\boldsymbol\\beta}$. Thus the retained average incidence in $P^\\dagger$ is at most $\\lessapprox_\\delta\\delta^{-2}q^{2-\\boldsymbol\\beta}$. Its lower bound from \\eqref{lotsOfMassInsidePDag} forces $q^{2-\\boldsymbol\\beta}\\gtrapprox_\\delta\\delta^{2-\\boldsymbol\\omega/4}$, and hence $q\\ge\\delta^{1-\\boldsymbol\\omega/100}$."
+      ],
+      "why": "Directional packing"
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0483",
+      "to": "b0500",
+      "with": [
+        "Identify fine incidences on the input grain labels. In the wider application, before Step 6 keep the following separation. For a fine tube, the old grains it traverses have full-cross-section axial cores of length $\\sim c$, with at most $O(\\delta)$ trimmed at each oblique end. The union of their intervals outside the core union has length $O(\\delta/c)$, since each core component has length $\\gtrsim c$. On a shaded point in the cores, Definition \\ref{twoScaleGrainsDecomp}(iv) identifies a unique old grain by disjointness. Among three ordered witnesses of distinct unique cores, the outer span is $\\gtrsim c$ because the middle core avoids both other witnesses. Each surviving merged projection has length $O(c)$ and a witness. Their interval graph has bounded degree, so one color on each tube retains a fixed incidence share. The collar loss is negligible since $\\delta/c\\le\\rho\\le\\delta^{\\boldsymbol\\zeta/400}$.",
+        "Let $L$ be the largest input list size. On each occupied grain-list atom test the Step 6(ii) coloring with each label chosen with probability $1/L$ and no label otherwise. The separated projections make these valid joint fine and grain tests. Dividing fine incidence by $L$ gives the expected test mass, before and after each color. Thus summing the retained expectations over the bounded color set chooses one color retaining a constant share of incidence. Now select a common dyadic count $\\mu$ by incidence.",
+        "Step 8. Write $e=\\eps_2$ here and $e=\\eps_4$ in the wider application. Choose $d$ above the earlier loss exponents and sufficiently small relative to $e(\\boldsymbol\\omega+\\boldsymbol\\sigma)$. Drop any merged point list with fewer than $\\delta^d$ of its original labels. In the square case delete each grain-tube label with retained mass less than $\\delta^d\\tilde c\\delta^2$. By the extraction threshold $p$ the sum of their capacities $\\tilde c\\delta^2$ is $\\lesssim p^{-1}$ times the original incidence.",
+        "In the wider case use the original broad proxy groups in the merged boxes. Drop old-grain point lists of size below $\\delta^d\\mu_0$, where $\\mu_0$ is the original common fine multiplicity. Drop a group-point list when its surviving proxy label count is below $\\delta^d$ of its original count. Drop an entire proxy group when its retained fine mass is below $\\delta^d\\mu_0$ times the total volume of its proxy tubes in physical coordinates. The first two losses are at most $O(\\delta^d)$ of the original fine incidence by the original count $\\mu_0$. The last loss is negligible since the original proxy groups have density $\\gtrapprox_\\delta\\delta^{O(\\eps_3)}$ and carry original complete lists.",
+        "Alternate the relevant deletions with dropping each merged point list below half its selected initial count. The fixed original capacities bound the first losses, charging each deleted label or point once. The last losses cost at most the previous deletions at the same points. The process is finite on the atoms of the original lists and preserves a fixed share of the chosen incidence class. All remaining merged lists have comparable size $\\mu$ and inherit the cap bounds.",
+        "In a surviving square grain with $M_P$ labels, their incidence is at least $\\delta^d M_P\\tilde c\\delta^2$. Broadness supplies a fixed proportion of pairs at angle $\\gtrsim\\delta^{O(d+\\eta)}\\tilde\\rho>\\delta$. Their integrated overlap is $\\lesssim\\delta^{-O(d+\\eta)}M_P^2\\delta^3/\\tilde\\rho$. Cauchy--Schwarz therefore gives shade volume $\\gtrapprox_\\delta\\delta^{O(d+\\eps_1)}|P|$, using $|P|\\sim\\tilde a\\tilde\\rho\\tilde c^2$. In a surviving wider grain, take one surviving proxy group. Its unweighted proxy incidence is at least $\\gtrsim\\delta^d n h^2$ for population $n$ and proxy radius $h$, since its fine weights are $O(\\mu_0)$. At each retained point the proxy list inherits broadness; the integrated transverse pair sum is $\\lessapprox_\\delta\\delta^{-O(d+\\eps_3)} n^2 h^3/q$ for cap radius $q$. Thus its shade has density $\\gtrapprox_\\delta\\delta^{O(d+\\eps_3)}$ in its box of volume comparable to $hq$. Its physical image is comparable in volume to the merged grain and lies in it.",
+        "Regularize these grain shades in congruent enclosing boxes in parent coordinates, with sides comparable to $\\tilde a/\\tilde\\rho,\\tilde c,\\tilde c$ and their grain planes. The common fine count preserves a fixed incidence share. Keep one color of the enclosures by mass in each parent, using bounded conflict degree by packing. Choose $w$ above the preceding density-loss exponents and with $t+8w<e(\\boldsymbol\\omega+\\boldsymbol\\sigma)/4$, where $t$ is the tolerance of the unmarked set $E$ from Step 1 or the initial wider mask.",
+        "If more than $\\delta^{-e}$ active grains shade a point in one parent, every reference grain sees a partner at normalized angle $\\gtrsim\\delta^{-e/2}\\tilde a/(\\tilde\\rho\\tilde c)$. A normal cell at the thickness-to-length angular scale and a shared point bound frame and position up to comparability, giving bounded occupancy per cell. A reference high set of measure $\\delta^{2w}|P|$ would give by Lemma \\ref{OnePrismWithTangentPlanes} an inverse-image convex neighborhood of inradius $\\gtrsim\\delta^{-e/2}\\tilde a$ and density $\\gtrapprox_\\delta\\delta^{8w}$ in $E$, impossible. Delete the high sets, negligible relative to each regular shade.",
+        "In each parent split the finitely many complete-list atoms into equal measurable parts among their active grains and keep each corresponding complete list. This retains at least a $\\delta^e$ fraction per grain and gives disjoint masks with their actual fine union. Assignment and the Step 5 separated projections give true exits and exclude other retained fine shade inside an assigned grain. Keep a dyadic population class of whole parents by mass. The balanced partition, common count and cap bounds persist. All density and refinement losses are small compared to $\\eps$; the convex constant is monotone and the slab error loses at most the inverse retained fraction. This proves (C)."
+      ],
+      "why": "Peel selected lists to give individual grain density."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Its last use is gone."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Direct cap count"
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-data",
+        "label": "existsTwoScaleGrainsLem",
+        "kind": "lemma",
+        "statement": "For $\\boldsymbol\\zeta\\leq1$ or $\\boldsymbol\\omega\\geq8$, a shaded $\\delta$-tube family either has union $\\gtrapprox_\\delta\\delta^{\\boldsymbol\\omega/2}$ times its shaded mass, or has a subpower refinement broad with subpower error relative to a balanced partitioning $\\rho$-cover with $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},1]$.\\label{findingBroadScale}\nSuppose also $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$. For each $\\eps>0$ there are $\\alpha,\\eta,\\kappa>0$ such that a $\\delta^\\eta$-dense input with $\\CKT,\\FS\\leq\\delta^{-\\eta}$ satisfies (A) of \\eqref{volumeLowerBoundConclusionA}, or (C) a $\\delta^\\eps$ refinement, cover and grains meeting the common input of the moves in Section \\ref{movesParallelStructureSec} with tolerance $\\eps$ and $a=\\delta$.",
+        "proof": [
+          "For $\\boldsymbol\\omega\\geq8$, packing gives $\\#\\tubes\\lesssim\\delta^{-4}$ and the volume bound. Otherwise Corollary \\ref{coveringTubesBroadCor} gives $\\lessapprox_\\delta\\rho^{-\\boldsymbol\\beta}$ active parents per point. In one parent their tubes through a point pack in $O((\\rho/\\delta)^2)$ directional cells with bounded repetition. For $\\rho<\\delta^{1-\\boldsymbol\\omega/100}$ integrate this multiplicity bound, using $\\boldsymbol\\beta\\leq\\boldsymbol\\omega/100$ and subpower mass retention.",
+          "The slab test on one tube gives $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$, so the volume alternative just proved gives (A) for small $\\alpha,\\eta$. Otherwise failure of (A) gives volume at most $O(\\kappa)\\delta^{\\boldsymbol\\omega-\\alpha-\\boldsymbol\\sigma\\eta}(\\#\\tubes)|T|$. Broad extraction retains $\\gtrapprox_\\delta\\delta^\\eta$ of the population by mass. Apply Corollary \\ref{grainsDecompFromBroadCor} with tolerance $\\eps'<\\min(\\eps/3,\\boldsymbol\\omega/4)$, taking $\\eta$ smaller than its density and broadness tolerance. Its output is (C): convex constants decrease and the slab constant costs at most the inverse population fraction. At bounded-below scales one average shading and packing give (A)."
+        ]
+      },
+      "why": "Graininit"
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Graininit"
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Graininit"
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0425",
+      "to": "b0425",
+      "with": [
+        "Use (C) to initialize the Moves."
+      ],
+      "why": "The remaining branch initializes the iteration."
+    }
+  ],
+  "sources": []
 }
