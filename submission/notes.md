@@ -1,1 +1,1 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+A single initial true-end trim gives every retained point axial clearance larger than the later grain lengths. The extraction uses common centered end planes. Per-tube interval coloring preserves the physical shade identity without a pointwise high-multiplicity assumption. The finite angular selection also restores the direction-selection fact used by the fixed exposition.
