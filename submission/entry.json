@@ -1,4 +1,58 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Round anchors and coarse coverage",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "new:shaded-anchor-volume",
+      "why": "Round anchors suffice"
+    },
+    {
+      "op": "patch",
+      "unit": "new:occupied-ball-cutoff",
+      "from": "a14228d40e19e6ffe",
+      "to": "a14228d40e19e6ffe",
+      "with": [
+        "At dyadic $r\\in[\\delta,1]$ mark $x$ with $|B(x,r)\\cap U|>\\lambda r^3$, where $\\lambda=\\delta^{-t}(\\delta/r)^{\\omega+\\sigma}$. If marks carry $\\delta^{2z}$ of incidence, at least $\\gtrsim\\delta^{2z+\\eta}n$ tubes have marked mass $\\gtrsim\\delta^{2z+\\eta}u$. Let $V$ be the union of their marked $r$-balls. Give each such tube the coaxial $Cr\\times Cr\\times4$ prism centered at its midpoint. It contains the full tube and those balls. Axial capacity $O(ru)$ per covering ball yields $\\gtrsim\\delta^{2z+\\eta}/r$ separated marked centers, hence shade $V$ of density $\\gtrsim\\delta^{2z+\\eta}$ in that anchor.",
+        "Take maximal essentially distinct anchor representatives. A half-volume overlap puts the discarded anchor inside a fixed dilation of its representative by Lemma \\ref{ellipsoidLem}, applied to the three coordinate strips. Assign the corresponding full tubes to these dilates. Overlap conflicts of dilates have bounded degree by packing the distinct representatives in one representative's John coordinates. Keep one color and a dyadic class of loads $k$ by mass, with $Jk\\gtrapprox_\\delta\\delta^{2z+\\eta}n$. Shade them by intersection with $V$. Each dilate contains an assigned dense anchor of comparable volume. Contract all bodies into the half-ball. A convex test counts $k$ original full tubes per anchor through its inverse test, giving $M\\lesssim\\delta^{-\\eta}r^2/(ku)$. A positive slab test meets the half-ball, so its capped width is comparable to volume; so its inverse strip and balance give $L\\lessapprox_\\delta\\delta^{-O(z+\\eta)}$.",
+        "Use Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $t/8$, with $D\\lesssim\\sqrt M$ by the neighborhood test. The anchors have volume comparable to $r^2$ and larger short side comparable to $r$. The bound $\\delta^{t/8}r^{\\omega+2-\\sigma}J^{1-\\sigma}M^{\\sigma-1}L^{-\\sigma}$ is $\\gtrapprox_\\delta\\delta^{t/8+O(z+\\eta)}r^{\\omega+\\sigma}(nu)^{1-\\sigma}$. Undo the contraction. Fubini inserts $\\lambda$ because every shaded anchor point sees a marked ball within $O(r)$."
+      ],
+      "why": "Full assigned round anchors"
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0387",
+      "with": [
+        "Take $\\eps\\leq1$, and let $\\eps_1$ be sufficiently small relative to the density tolerance of Lemma \\ref{inflateTubesToSlabsLem} at loss $\\eps\\boldsymbol\\omega/10000$, with $\\eps_1\\leq\\eps\\boldsymbol\\beta/1600$ and $\\eta\\ll\\eps_1$. Packing and one shade handle bounded-below $\\delta$ or $\\boldsymbol\\omega\\geq4$. A body of physical short side $s$ containing a fine tube in a $\\rho$ parent has normalized minimum width $\\gtrsim s/\\rho$. Against transverse normals use its inscribed ball and transverse stretch. Against near-longitudinal normals use the contained axis, whose normalized slope is bounded. A positive parent slab test contains a unit-scale normalized segment with midpoint a fixed distance inside the unit ball, so its volume is comparable to its capped width.",
+        "If $\\rho\\geq\\delta^{\\eps/20}$, retain one parent of maximal shade mass. Packing gives fraction $\\gtrsim\\rho^4$ and hence its population is $\\gtrsim\\rho^4\\delta^\\eta\\#\\tubes$. Pulling normalized strips back to physical strips gives below constant $O(\\rho^{-4}\\delta^{-2\\eta})$ and the singleton above constant is $O(\\rho^{-1})$. If $\\delta/\\rho\\geq\\delta^{\\eps/20}$, the width test for a fine tube gives below constant $O(\\rho/\\delta)$, and the above bound is inherited. Both cases give (B).",
+        "In the remaining range color the coarse parents that share fine tubes by their bounded conflict degree from unit endpoint comparison, keeping a color by incidence mass. Their fine populations now partition. Discard all tubes below $\\delta^{2\\eta}$ density, costing $O(\\delta^{2\\eta}(\\#\\tubes)|T|)$. In parent coordinates fine tubes have unit-scale diameter and inradius $\\gtrsim\\delta/\\rho$ by bounded shear of their central cylinders. Apply Proposition \\ref{slabWolffFactoring} at loss $\\eps_1$ and scale comparable to $\\delta/\\rho\\leq\\delta^{\\eps/20}$, taking $\\eta$ sufficiently small. Select common dimensions comparable to $s\\times t\\times1$ of enclosing physical John boxes by mass. Keep the original convex factors and assignments for local tests; use the axes of their enclosing boxes for angular tests. Drop parents retaining less than $\\delta^{3\\eps_1/2}$ of their old local shade, which loses negligible mass against the $\\gtrapprox_\\delta\\delta^{\\eps_1}$ retention. Write $(\\tubes_2,Y_2)$ for the result and $\\mathcal W$ for the factors, labelled by parent. Each local partition has disjoint shade unions and below slab constant $\\leq\\delta^{-\\eps_1}$.",
+        "A parent strip of width $h$ pulls back to capped width $O(\\min(1,h\\rho/s))$ in a factor's John coordinates by the width test. Sum the local tests over its partition to obtain $\\FS(\\tubes_2^{T_\\rho})\\lesssim\\delta^{-\\eps_1}\\rho/s$. For $s\\geq\\delta^{\\eps/2}\\rho$ this gives (B): retention and balance keep a $\\gtrapprox_\\delta\\delta^{\\eta+\\eps_1}$ fraction of coarse parents, so the original above constant increases by at most the inverse fraction.",
+        "For $s<\\delta^{\\eps/2}\\rho$, at any retained point in one parent its assigned tube directions lie in the unique shaded factor label $W$ and in a relative cap of radius $O(t/\\rho)$. The input cap count and local retention show $t/\\rho\\gtrapprox_\\delta\\delta^{(3\\eps_1/2+\\eta)/\\boldsymbol\\beta}$. Thus\n\\begin{equation}\\label{boundSvsT}\ns/t\\lessapprox_\\delta\\delta^{\\eps/2-(3\\eps_1/2+\\eta)/\\boldsymbol\\beta}\\leq\\delta^{\\eps/400}.\n\\end{equation}",
+        "Apply Lemma \\ref{everySetHasARegularShadingLem} to each $Y_2(T)$, retaining at least half. In every parent discard points with count below $\\delta^{7\\eps_1/4}$ times the original local count, a negligible loss after regularization. Iteratively remove tubes below $\\delta^{2\\eps_1}|T|$ remaining mass and points below half their postcut count. Point losses charge to earlier tube losses at the same points, so the total peeling cost is at most $2\\delta^{2\\eps_1}\\sum |T|$, negligible against the total retained mass. Let $\\tubes_3=\\tubes_4$ be the surviving tubes with the original regular shadings $Y_3$, and let $Y_4$ be their peeled shadings, each of density at least $\\delta^{2\\eps_1}$. Every retained point has $\\gtrsim\\delta^{7\\eps_1/4}$ of its original local incidences, all in one factor. The initial cap bound finds another $Y_3$ tube there making angle $\\gtrapprox_\\delta\\delta^{2\\eps_1/\\boldsymbol\\beta}\\rho$ with the stem. For $\\Pi(W)$ use the enclosing box of its assigned factor. The common family retains $\\gtrapprox_\\delta\\delta^{\\eps_1}$ of the input mass, and $6\\eps_1$ lies below the inflation density tolerance. The original convex and slab tests cost only $O(\\eps_1+\\eta)$ in the resulting volume exponent."
+      ],
+      "why": "Actual assigned slab tests"
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0622",
+      "to": "b0625",
+      "why": "Occupied cells",
+      "with": [
+        "Let $N=\\#\\tubes$, $J=\\#\\tubes_\\theta$, $u=|T|$, and $M=\\mu_{\\operatorname{fine}}\\mu_{\\operatorname{medium}}$. In the $O(J/\\theta)$ parent-cells of diameter $\\theta$ retain those with fine incidence at least $s=c\\delta^{C\\eps_1}Nu\\theta/J$, preserving half the mass for large $C$ and small $c$. Endpoint comparison bounds the cover degree by $O(\\CKT(\\tubes_\\theta))$. Balance at both levels and capacity $O(\\theta u)$ per tube bound each cell's mass by $\\lessapprox_\\delta\\delta^{-O(\\eps_3)}Nu\\theta/J$. Thus $\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_3)}J/\\theta$ cells remain. Their fixed enlargements within their parents supply $\\gtrsim\\theta^3$ of coarse shade per cell with bounded overlap. Each coarse shaded point sees fine union volume $\\gtrsim s/M$ in an $O(\\theta)$ ball, because within its parent the two multiplicity bounds multiply. Fubini inserts a factor $s/(\\theta^3 M)$.",
+        "Convex tests count associated $Z$ in fixed dilates, costing $O(\\theta/t)$ by volume, so $\\CKT\\lessapprox_\\delta\\delta^{-\\eps_3}$. Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}(A) through both balanced covers gives $\\FS\\lessapprox_\\delta\\delta^{-O(\\eps_1+\\eps_3)}$. Contract into the half-ball. Packing gives $D\\lesssim1$. Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $L\\ll\\sigma\\zeta$ give coarse union volume $\\gtrapprox_\\delta\\delta^{L+O(\\eps_1+\\eps_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$, since $\\eps_3$ is small compared to the required density tolerance. By \\eqref{upperBdMuFine} and \\eqref{upperBdMuMedium}, multiplying by $s/(\\theta^3M)$ gives $\\gtrapprox_\\delta\\delta^{\\omega-\\sigma\\zeta+L+O(\\eps_1+\\eps_3)}Nu(N\\delta)^{-\\sigma}$. This is (A)."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "from": "b0701",
+      "to": "b0701",
+      "with": [
+        "The sole root gives the first above test. Multiply the successive below tests using Lemma \\ref{KTWSubMultiplicativeTubes}. The error at each level is $\\lesssim_J\\delta^{-J\\eps_1}$; for $J=1$ use the input error. Take $2^N\\eps_1<\\eps/2$ and $\\eta<\\eps$. The balanced mesh gives (B); at bounded-below $\\delta$ one average shading gives (A)."
+      ],
+      "why": "Convex mesh"
+    }
+  ]
 }
