@@ -1,4 +1,16 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "The positive weak estimate from the zero-rate assertion",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0263",
+      "to": "b0284",
+      "with": [
+        "Fix $\\omega,t>0$ and take $\\alpha=t/2$. For $\\omega'\\ge\\omega+t$ put $s=\\omega'-\\alpha>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense with $\\ell=\\FS(\\tubes)\\le\\delta^{-\\eta}$, and write $m=\\CKT(\\tubes)$, $N=\\#\\tubes$, and $u=|T|$. Discard the shades below the individual floor in the sticky assertion of Theorem \\ref{stickyOutputVolume}. If this family admits the centered sticky output of Proposition \\ref{tubeTricotProp} at the tolerance of that assertion for $s$, the entering union has volume $\\gtrsim\\delta^{s/2}$. This implies the desired bound, because $m\\gtrsim Nu$ and $3\\sigma/2\\le1$ give $m^{-1}Nu(m^{-3/2}N\\sqrt u)^{-\\sigma}\\lesssim(\\sqrt N u)^\\sigma\\lesssim1$, using fine phase packing.",
+        "In every other case apply $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $s/2$ to the entering shaded family. Choose $\\eta$ within its density tolerance and with $\\eta\\sigma\\le s/2$. Its lower bound has the desired shape times $\\ell^{-\\sigma}$ and the factor $\\delta^{s/2}$. The relative slab test absorbs the former into the remaining rate, establishing $\\TcE(\\sigma,s)$."
+      ],
+      "why": "The zero-rate result proves the whole target weak estimate; the named trichotomy still provides its original sticky branch."
+    }
+  ]
 }

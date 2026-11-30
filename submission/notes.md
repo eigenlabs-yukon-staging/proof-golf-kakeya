@@ -1,1 +1,37 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# The weak positive-rate estimate from the established endpoint
+
+The accepted technical parent retains the original statement of the refined induction proposition and gives its volume conclusion directly. The present entry makes a separate replacement inside the weak tube-volume lemma. Its original statement remains in place, including the original positive parameters, its comparison of two rates and the existence of a fixed improvement. The new proof uses the previously established zero-rate assertion on the original fine family. It also retains a direct use of the sticky trichotomy in its actual admissible case.
+
+## The rate and the required shape
+
+Fix the two positive parameters of the original statement. One is the lower comparison rate and the other is the gap above it. Set the improvement to half of that gap. For every upper rate in the stipulated range the reduced rate is then still positive. Denote it by s. The weak assertion at rate s asks for a lower bound on the shaded union when the mean fine shade density is at least a small power of the fine radius and the relative slab error is at most the inverse of that power. The upper convex constant is allowed to be arbitrary. The weak estimate includes a shape expression determined by the original fine population, fine tube volume and convex error. Those quantities are taken from the entering family throughout the proof.
+
+For the weak bound it is enough to prove the expression at the rate s itself. The definition also allows an arbitrarily small additional fine-scale loss. The proof has two cases and uses half of s as its available intermediate loss. Its input shade and slab tolerances are chosen after s. These are the quantifiers in the original weak assertion. The improvement parameter was selected before the upper rate, as required by the original lemma.
+
+## The sticky branch of the actual trichotomy
+
+The current trichotomy applies after a suitable small relative convex error and uses the centered model radius. When assessing this possible branch, discard lightly shaded fine labels at the individual floor in the accepted sticky assertion. Its statement controls the original combined shaded union from the transported model shades and already tracks the fixed normalization. For a family with the actual sticky output at the stated tolerance, apply that assertion at the positive rate s. This gives the fine radius to the power s divided by two up to the fixed lower-bound constant. The proof never infers the sticky output merely from the relative slab bound. It uses that output when the entering family is eligible for the trichotomy and takes that branch.
+
+The size of the weak shape expression can be bounded directly in this case. Testing the entire containing ball gives a lower bound on the Katz–Tao constant by a fixed multiple of population times the tube volume. In the weak expression the net exponent of this constant is three halves of the exponent sigma minus one. This exponent is nonpositive for the entire range of the lemma. Substituting the lower bound therefore bounds the weak expression from above by a constant times the sigma power of the square root of the fine population times the tube volume. Fine phase packing makes that last quantity bounded. The sticky volume bound at half of s therefore implies the desired inequality. It is a bound for the entering shaded union, even if only the trimmed and transported family was used to obtain it.
+
+## The direct endpoint branch
+
+All other entering configurations are treated directly by the zero-rate E assertion. This assertion supplies a lower bound with arbitrary upper convex and relative slab errors in its displayed shape expression, assuming the fine shade density passes its tolerance. Apply it to the entering family at loss half of s. Compared with the desired weak expression, its shape has the extra inverse sigma power of the slab error. The small entering slab bound makes this factor at least the fine radius to the power eta sigma. Choose eta within the input shade tolerance of the zero-rate result and so that eta sigma is at most half of s. The two powers together fit inside the original target rate. All exponents and population terms in the weak estimate therefore retain their original values.
+
+The zero-rate assertion and the sticky assertion already appear in the technical ancestry. Their current mathematical statements are reproduced by label in the review packet. The proof uses only those statements, the quantitative trichotomy statement, and the elementary ambient and fine phase counts explained above. The two input implications involving the original positive-rate D and E assertions still appear in the statement; the available zero-rate argument establishes its conclusion even without spending those hypotheses.
+
+## Preservation of the uses of the lemma
+
+The original named weak estimate has one role in the proof of the tube equivalence. The result it returns at the reduced positive rate is the same assertion here. The existing equivalence proof can still call it with the same notation, gap and ranges. The fixed transition that introduces the weak estimate through the trichotomy is also reflected in the proof through the explicit sticky branch. The other trichotomy outcomes need no separate shape analysis, since the zero-rate endpoint is now available on the entering family.
+
+The line cut removes the former separate volume arguments for the different geometric outcomes. The proposition itself, including its original references and implication, stays in the document. The entry changes just one proof and carries no experiment declarations.
+
+## Verification
+
+The technical parent is 75b6f06f-0fe4-4b18-93d8-ddf8826e6026, evaluated at cf8fa02a22df4c924ab7ffe00f05e90eca9295fa. Its published manifest and state match the archived parent byte for byte. Native packing reports 2,811 lines, 53 pages, and a cut of 152 lines from 2,963. The resulting state is dd7d69e60c1d46cfba72c757b773e6ad1de821684adbf8c3da50f570e81ffb58. Packet SHA-256 ab1db05441697f3b35ad05fe190fe3134b9f56ac791445261c33212444b94c10 binds the 1 obligations.
+
+Native consistency and the source check passed with the pinned verifier revision `939a35dbb233c062ae514bd9abc62d3168eba1fc`. I invoked intake, runtime preparation and experiments without model credentials, and ran `yukon run --track pages`. Local intake lacks the trusted capability to verify the accepted predecessor. Runtime preparation, experiments and local scoring did not complete after that intake failure. The manifest declares zero experiments.
+
+The independent referee supported the sole O-patch:weakerPropEquivDE on exact SHA ab1db05441697f3b35ad05fe190fe3134b9f56ac791445261c33212444b94c10. The gain alpha=t/2 leaves strictly positive reduced rate s. The centered sticky output applies only at its actual tolerance, and ambient and phase packing bound the weak shape factor. Otherwise the zero-rate estimate at loss s/2 yields the required bound after spending at most half the target rate on the relative slab error. The proposition statement and actual equivalence readers are preserved.
+
+The accepted published manifest and state matched the archive. Native pack and pinned source check passed, giving 2,811 lines, 53 pages and a cut of 152. Local authenticated intake was unavailable, so runtime, experiments and local finalization did not complete. The experiment plan is empty. The configured-provider judgment is separate.
