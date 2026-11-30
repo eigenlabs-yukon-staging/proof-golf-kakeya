@@ -1,4 +1,111 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Volume",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:frostman-zero",
+        "label": "frostmanZero",
+        "kind": "theorem",
+        "statement": "The convex Frostman estimate $A(0)$ of Lemma \\ref{frostmanPrismEstimates} holds. Both $\\cE(\\sigma,0)$ and $\\cD(\\sigma,0)$ hold for $0\\le\\sigma\\le2/3$. \\label{stickyOutputVolume} For every $\\omega>0$ take $\\zeta>0$ sufficiently small. From a $\\delta^\\eta$-dense tube family, discard labels of shade density below $\\delta^\\eta/2$, with $\\eta$ sufficiently small. If the retained family has the centered output (A) of Proposition \\ref{tubeTricotProp} at all-scale error at most $d^{-\\zeta}$ for model radius $d$, then the entering union has volume $\\gtrsim\\delta^{\\omega/2}$.",
+        "proof": [
+          "For the sticky assertion, each selected model contains its contracted fine shade and $d\\asymp\\delta$. Thus the model density is $\\gtrsim\\delta^\\eta$. Take $\\zeta$ and then $\\eta$ below the tolerance of Theorem \\ref{WZThm52} at loss $\\omega/2$. That theorem gives the volume on the transported shades, and undoing the fixed contraction gives the claim. At bounded scales the average shade gives a fixed positive lower bound.",
+          "Fix $s>0$ with $A(s)$. For fixed power gains use counterexample sequences with density $\\delta^{o(1)}$ and required errors $\\delta^{-o(1)}$, taking the input tolerance and lower-bound constant to zero. Bounded scales follow by packing and an average shade. In each original or round chart keep a $1/1000$ cap and separated phase color by incidence, contract into $B(0,1/1000)$ and extend centered units. Containment transfers convex tests and shades. In half-incidence subshadings keep labels above half their mean density, preserving a subpower count and the test slack.",
+          "Use the mesh of Lemma \\ref{balancedPhaseMesh} and Lemma \\ref{roundDensityProduct} on the round gaps. In any chart with normalized shortest side $\\ge\\delta^L$, one average shade incurs a loss $\\delta^{2L}$ times its density, since $b^s/F\\lesssim1$. Otherwise take the entering losses below $L$ times the relative tolerances. Take $L$ small compared with each gain.",
+          "Given $\\xi>0$, we claim gains $\\delta^{s-h}$ under the small convex Frostman test if $D=N\\delta^2\\ge\\delta^{-\\xi}$, and $\\delta^{s-h}D$ under the small convex Katz--Tao test if $D\\le\\delta^\\xi$, at sufficiently small density and test losses. The common admissible upper interval contains $(2,\\infty)$, since $\\delta^2\\le D\\lesssim\\delta^{-2}$ by packing. Suppose their infimum $\\xi_0$ is positive. Write $\\zeta_1,\\zeta_2,\\zeta_3$ for the trichotomy tolerances. Choose the first one by the sticky assertion at $\\omega=s$, and choose the upper-test stopping margins for the all-scale sticky bound at that loss. Both middle gaps have logarithmic length $\\ge c>0$. Choose admissible $\\xi_0<\\xi'<\\xi''<(1+c/4)\\xi_0$ and its common gain $h$. Choose $\\ell\\ll c\\xi_0$, then the second trichotomy and stopping losses below the threshold margins, $\\ell h$ and $\\ell$ times its input tolerance. Take the last trichotomy tolerance small relative to the flat aspect gain with entering loss $\\ll u,\\zeta_3$.",
+          "For high $D$ apply Proposition \\ref{tubeTricotProp} after dropping labels of density below $\\delta^\\eta/2$, transporting the contracted fine shades. The proved sticky assertion gives the (A) bound. In (C), select a dyadic class of box loads, using one label per tube--box incidence. The normalized fine dimensions are $\\delta/b,\\delta/a,1$ by the mapped unit-order axis, transverse disk and determinant. Lemmas \\ref{frostmanPrismEstimates} and \\ref{inducedFrostmanShade} multiply the two middle scales to $\\delta b/a$, at cost $O(\\zeta_3)$ in the loss by the two relative Frostman tests and balanced retention of the boxes, which is absorbed by the flat gain $a/b\\le\\delta^{\\zeta_2/100}$. In the low-$D$ case use Lemma \\ref{balancedConvexGaps}. Its every-scale alternative gives the gain by Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm}.",
+          "In the remaining three-gap case write $r_i,k_i$ for the radius ratios and branching counts, $D_i=k_i r_i^2$ and $t_i=\\log(r_i)/\\log(\\delta)$. Nesting gives $\\sum_i t_i=1$, and retention gives $|\\log_{1/\\delta}(\\prod_iD_i/D)|=O(J_0u+\\eta)+o(1)$. Put $\\iota=1$ in the high case and $\\iota=-1$ in the low case. If some endpoint has $t_i\\ge\\ell$ and $D_i^\\iota\\ge r_i^{-\\xi''}$, apply the gain at $\\xi'$ there, preserving the strict slack in half-incidence refinements. Use the arbitrary-error estimate on the other gaps with the local Frostman errors in the high case (the middle error is at most $O(\\delta^{-2\\zeta_2})$ by dividing its upper test by its normalized population), or small upper errors $M_i$ and $1/F_i\\sim D_i/M_i$ in the low case. Use the marked-cell product with $L\\ll\\ell h$, gaining $\\delta^{-\\ell h}$ before the small test and near-unit losses. Otherwise both end contributions to $\\log_{1/\\delta}(D_i^\\iota)$ sum to at most $(1-t_2)\\xi''+4\\ell+o(1)$ by phase packing and the singleton volume bound in the near-unit cases. For small losses and $\\xi$ close to $\\xi_0$, the middle contribution is at least $t_2\\xi_0/4$. This contradicts the intermediate upper test in the high trichotomy branch (B), where $D_2\\lesssim\\delta^{-\\zeta_2}$. In the low case it gives $D_2\\le r_2^{\\xi_0/4}$.",
+          "Write $r=r_2$. The stopping rule gives the robust high upper test on the interior mesh. Choose a mesh scale $\\rho$ within a factor $\\delta^{-O(1/M)}$ of $r^{1-2e'}$, where $e'\\ll \\xi_0$ is the interior margin. Factor the $\\rho$ family by Proposition \\ref{factoringConvexSetsProp}, keeping full assigned groups. Its upper box test is subpower. Every representative has a descendant and the retained representatives have $\\CKT\\gtrsim1$. Their assigned loads give $a^2\\lesssim\\sum_V|V|\\lessapprox_r D_2(\\rho/r)^2$ for the short sides $a\\le b$ of the length-one factors. Hence $a\\lesssim r^{\\xi_0/10}$ for small $e'$ and mesh error. If $b\\geq r^{2e'}$, this gives a fixed eccentricity power. Otherwise choose the next larger mesh scale $b'$ bigger than a fixed multiple of $b$. It remains in the admissible interior since $b\\gtrsim\\rho$ and the mesh is sufficiently fine. Keep the whole assigned $\\tau$ subtrees, meeting the $\\delta^u$ leaf floor by balance and subpower retention. Each $b'$ parent contains its attached rectangular factors after a fixed dilation: all fine axes in a factor have endpoint phases within $O(b)$, while distinct $b'$ parents have separated phases. Charge one factor per nonempty parent, with $O(1)$ charges per factor. The upper convex test on these factors bounds the $b'$ parent Katz--Tao constant by $\\lessapprox_r b'^2/(ab)$. The robust high test at $b^\\prime$ is at least $\\delta^{-\\eta_{j+1}/4}$, hence $b/a\\ge\\delta^{-\\eta_{j+1}/8}$ by taking the mesh error sufficiently small. Use the eccentric volume product at this middle gap. The $\\rho$ families in each factor have small convex Frostman error. Select an original union density class $B$ on physical $a$-cubes by retained incidence. Drop groups of negligible retained density and balance loads by incidence. In each $\\rho$ tube the selected fine shades induce a dense shade on $\\rho$ axial cells, by the fine incidence capacity per cell. Its points lie near the retained fine witnesses at distance $O(\\rho)\\leq O(a)$. Apply Lemma \\ref{inducedFrostmanShade} to these $\\rho$ shades. The dense factor shades are within $O(a)$ of the $\\rho$ shades and thus of the fine witnesses. If there are $J$ factors, their convex Frostman error is at most $\\lessapprox_r(Jab)^{-1}$. The normalized fine family in each factor has arbitrary convex Frostman error at most $\\lessapprox_r M_{\\rm fine}ab/(N_{\\rm fine}r^2/J)$ by its absolute upper test and balanced loads. The product of the two errors is at most a subpower multiple of $M_{\\rm fine}/(N_{\\rm fine}r^2)$. Apply the two prism estimates of Lemma \\ref{frostmanPrismEstimates} and integrate over the induced coarse union. Each $V$ meets $O(|V|/a^3)$ cubes, so the selected local fine union is at most $O(B|V|)$. Its prism lower bound therefore bounds $B$ below. Every induced coarse point has original fine density $\\gtrsim B$ in an $O(a)$ ball; Fubini yields the product. The product of middle scales is $rb/a$, which gives the required power gain at this gap. Choose each $\\eta_j$ below the next gain and the relative prism input tolerances. Multiplication gives the low-population gain, so both gains hold at the same $\\xi<\\xi_0$, a contradiction.",
+          "In particular, given $\\xi>0$, $A(s)$ itself improves by a positive power over $\\delta^s/F$ whenever the convex Frostman error $F$ or the convex Katz--Tao error $M$ is at least $\\delta^{-\\xi}$. If $M$ is large, apply the augmentation of Lemma \\ref{frostmanPrismEstimates}. Its total tube volume is $\\gtrsim\\lambda M/L$ and its Frostman error at most $O(L^2/\\lambda)$. The entering density loss can be taken arbitrarily small, so this is in the high-population regime at a slightly smaller exponent. If $F$ is large and $M$ is below a sufficiently small inverse power, then $D\\asymp M/F$ is in a low-population class and its upper test lies within the tolerance of the low-population gain. Choose the dividing power of $M$ small enough for the latter, and use the high-population result at half that power in the former. Rebalance a half-incidence subshading by dyadic branching loads. At $R=\\delta^\\nu$ keep a separated grid color by fine incidence. For each occupied cell $B$ and fine tube carrying shade there, associate a radius-$O(\\delta)$ tubelet of length comparable to $R$, about the fine axis centered near the cell center. It contains the part of the original shade in the cell; one may extend the short axis beyond an original endpoint. Group the tubelets in relative phase cells at mesh $\\delta/R$ in $B$ coordinates. A fixed padded representative contains the assigned short pieces. Keep common dyadic group size and mean shade density by original incidence. Discard mean densities below a smaller power than the entering density first, since a fine tube meets $O(1/R)$ cells. Select the largest shade in each group. The representative density is at least its group mean, and group masses are comparable, so retaining a subpower count of representatives retains a subpower share of original incidence. The representative family can be taken essentially distinct by a constant phase color. Retained original incidences are assigned to the same parent as their representative. Apply Proposition \\ref{factoringConvexSetsProp} inside each dilated cell to these tubelet models, retaining whole assigned groups. The factor boxes have physical sides $a,b,R$, with $\\delta\\lesssim a\\leq b\\lesssim R$. Select a common dyadic size of the boxes by assigned incidence; in the cells that remain, select a common size of the representative population and a common dyadic assigned load. The relative Frostman tests on each factor and its outer convex upper test are subpower by factoring. Lemmas \\ref{inducedFrostmanShade} and \\ref{frostmanPrismEstimates} applied in the factor charts give the local bound for the shaded union $U$\n\\[\n|U\\cap B|\\gtrapprox_\\delta \\left(\\frac{\\delta b}{Ra}\\right)^s \\sum_{V\\text{ in the cell}}|V|.\n\\]\nIndeed the middle scales in the outer and inner estimates are $b/R$ and $\\delta/a$. The inner relative error is subpower, and the inverse outer relative error is bounded below by the normalized total volume of factors by their upper convex test. The induced shades are obtained from the representative tubelets in the cell, so the local fine volume is in the original shaded union there. Sum the cell estimates. The factors $\\mathcal V$ retain a subpower share of the original tube--cell incidence. Each tube has only $O(R\\delta^2)$ shade in a cell; hence there are at least a subpower multiple of $N/R$ pairs.",
+          "Suppose the original tube family is balanced and has small global convex Frostman error $F_0$, and has tube population-volume at least $\\delta^{-\\xi}$ at every intermediate scale in $[\\delta^{1-\\nu/2},\\delta^{\\nu/2}]$ in its uniform centered phase covers. Put $q=b/R$. Work at the nearest suitably larger mesh scales to $a$ and $q$; all constants and volume errors below can be absorbed by taking the logarithmic mesh sufficiently fine. Use the balanced ancestry of the profile input. Axes in $V$ meet a common $O(b)$ ball and have angular spread $O(q)$, so their global endpoint phases differ by $O(b+q)=O(q)$. Packing gives $O(1)$ $q$ parents per box. In each $q$ group shade the actual $a$ parents by their radius-$a$ sections of axial length comparable to $R$ near the assigned boxes. An original short piece inside $V$ has a comparable core on the common tubelet axis, and the $a$ parent differs by $O(a)$ there by true endpoint comparisons. Thus each such section lies in a fixed enlargement of $V$, with the fixed or mesh-width enlargement of its short side allowed. On any one $a$ parent the sections from separated $R$ cells have bounded overlap. Dividing the fine pair count by the balanced fine load gives $\\gtrapprox_\\delta N_a/R$ distinct $a$-parent--cell pairs. Keep $q$ parents with subpower local density by incidence. Let $D_a=N_a a^2$ and $D_q=N_q q^2$ be the balanced population-volumes, $F_P$ the relative Frostman error of the $a$ parents in a $q$ parent $P$, and $M_P$ their normalized absolute upper error. Balanced upward inheritance gives the same global Frostman bound for the $a$ family. Dividing this global count by the common $a$-population per $q$ parent gives $F_P\\lessapprox_\\delta F_0D_q$. Also $M_P\\gtrsim D_a/D_q$ by the ambient test in the normalized chart. The ratio $a/q\\leq R$ is at most $\\delta^{\\nu/2}$ after fine mesh rounding. If either error is at least $\\delta^{-\\xi/4}$, use the large convex error gain on the relative $a/q$ tubes. It gives relative volume at least $\\gtrapprox_\\delta\\delta^{-h}(a/q)^s/(F_0D_q)$ with $h$ the relative gain times $\\nu/2$. If neither error is large and $D_q\\geq\\delta^{-\\xi/2}$, use the arbitrary-error estimate directly, with denominator $F_P\\leq\\delta^{-\\xi/4}$. After multiplying by $|P|\\sim q^2$ and summing in $P$, this gains a power over $(a/q)^s$. When $D_a\\geq\\delta^{-\\xi}$ but $D_q<\\delta^{-\\xi/2}$, the lower bound on $M_P$ precludes the small-error case. These estimates remain valid with slack for the subpower or sufficiently fine mesh losses. The assigned boxes, enlarged by the mesh-width factors, contain the coarse shades just counted, and a box is charged in only boundedly many $q$ parents. Therefore if either $a$ or $q$ is in the intermediate range, $\\sum_V|V|\\gtrapprox_\\delta\\delta^{-h}(a/q)^s$ for some $h>0$. If neither is in the range, then $a\\lesssim\\delta^{1-\\nu/2}$ and $q\\gtrsim\\delta^{\\nu/2}$, because always $a\\lesssim R$ and $q\\gtrsim\\delta/R$. All original fine labels incident to a given box are contained in a test of dimensions $O(a/R),O(b/R),O(1)$ by prolonging their short axes. Its volume is $O(|V|/R^3)$. The global Frostman test bounds this box's label count by $O(F_0N|V|/R^3)$. The lower $N/R$ net incidence then yields $\\sum_V|V|\\gtrapprox_\\delta R^2/F_0$. In the first case multiply the lower factor volume bound by $(\\delta q/a)^s$ to gain over $\\delta^s$. In the other case the resulting volume is at least $\\gtrapprox_\\delta\\delta^{\\nu(s+2)}/F_0$. Choose $\\nu<s/(10(1+s))$; this again gains over $\\delta^s$. Thus the high profile of actual intermediate populations forces a power gain for the normalized problem. Run the Frostman case of Lemma \\ref{balancedConvexGaps} with initial density and global error sufficiently small. The short-gap alternative is Theorem \\ref{WZThm52}. In a long normalized gap of fine radius $d=\\tau/\\theta$, the actual middle family has a small global Frostman error. On every intermediate scale $u$ in its core range, at least one surviving $u$ parent has relative error at least a fixed positive power. Writing $F$ for the middle global error and $N_u$ for the parent count, balance and the global test bound every relative error by $\\lessapprox_\\delta F N_u u^2$. Hence $N_u u^2\\gtrapprox_\\delta\\delta^{-\\eta_{j+1}/8}\\ge d^{-\\eta_{j+1}/8}$ if $\\eta_j\\ll\\eta_{j+1}$. Take $e^\\prime<\\nu/2$. The profile gain applies inside that gap. Pass dense parent shades up through the remaining two gaps by the marked-cell estimate. Their arbitrary-error bounds multiply the scale powers to $\\delta^s$ and cost only small relative error powers. Choose $\\eta_j$ backwards: apply the profile calculation at exponent $\\eta_{j+1}/8$, writing its gain as $d^{-h_j}\\ge\\delta^{-e h_j}$. Take $\\eta_j$ small compared to $e h_j/J_0$ and to $e$ times the input tolerance in that calculation. Take $1/M\\ll\\min_j(\\eta_{j+1},e h_j)$, so the gain survives multiplication. This proves $A(s-g)$ for some $g>0$, choosing $g<s/2$. The set of admissible rates is nonempty by one average shade and closed at its infimum by spending half the arbitrary loss above it. Its infimum is therefore zero. The arbitrary-error and uniform shape bounds of Lemma \\ref{frostmanPrismEstimates} now give $\\cE(\\sigma,0)$, hence $\\cD(\\sigma,0)$ by Definition \\ref{defnCDE}."
+        ]
+      },
+      "why": "Direct volume."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Direct volume."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "improvingProp",
+      "from": "b0702",
+      "to": "b0702",
+      "with": [
+        "For $\\sigma>0$ choose $\\alpha$ from Proposition \\ref{refinedInductionOnScaleProp} at $\\zeta=\\omega/2000$ under the assumed $\\cE(\\sigma,\\omega)$. Take $\\eta<\\omega/8$ below the input tolerances. If the all-scale Katz--Tao test of Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm} holds at its tolerance, use it at loss $\\omega/2$. The singleton slab test gives $(\\#\\tubes)\\sqrt{|T|}\\gtrsim\\delta^\\eta$, and $\\omega/2+\\sigma\\eta<7\\omega/8$. Otherwise apply the refined proposition, giving gain $\\alpha$ in its volume case. In the remaining case and for $\\sigma=0$ apply $\\cD(\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\omega/2$. Take $g=\\min(\\alpha,\\omega/8,1/4)$, omitting $\\alpha$ for $\\sigma=0$."
+      ],
+      "why": "Direct volume."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Direct volume."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0424",
+      "to": "b0429",
+      "with": [
+        "Use $\\cD(\\sigma,0)$ from Theorem \\ref{frostmanZero} at loss $\\omega/2$. Its input tolerance gives (A) with $\\alpha=\\omega/2$."
+      ],
+      "why": "Direct volume."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "WiderGrainsSmallCKT",
+      "from": "b0503",
+      "to": "b0595",
+      "with": [
+        "Use $\\cD(\\boldsymbol\\sigma,0)$ from Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$. Its input tolerance gives the common volume alternative with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "squareGrainsGetLonger",
+      "from": "b0438",
+      "to": "b0500",
+      "with": [
+        "Take the input tolerance of $\\cD(\\boldsymbol\\sigma,0)$ in Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives $\\cD(1/2,0)$."
+      ],
+      "why": "Direct volume."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Apply Theorem \\ref{frostmanZero} at $\\sigma=0$ for both stated assertions."
+      ],
+      "why": "Direct estimate."
+    }
+  ]
 }
