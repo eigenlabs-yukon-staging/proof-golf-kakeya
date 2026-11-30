@@ -1,4 +1,33 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct volume in the grain initialization",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "The zero-rate theorem supplies the original volume alternative."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:initial-grain-volume",
+        "kind": "lemma",
+        "label": "existsTwoScaleGrainsLem",
+        "statement": "Suppose $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$ holds and $\\eps>0$. For suitable $\\alpha,\\eta,\\kappa>0$, a $\\delta^\\eta$-dense tube family with $\\CKT,\\FS\\le\\delta^{-\\eta}$ satisfies (A), the volume bound \\eqref{volumeLowerBoundConclusionA}, or (C): a $\\delta^\\eps$ refinement is broad with error $\\le\\delta^{-\\eps}$ relative to its balanced partitioning cover at $\\rho\\in[\\delta^{1-\\boldsymbol\\omega/100},\\delta^{\\boldsymbol\\omega/100}]$. In (C) the refinement has the robust $\\delta^\\eps$-dense decomposition of Corollary \\ref{grainsDecompFromBroadCor}, with dimensions $\\delta,b,c$, $b/c=\\rho$, and $c\\gtrsim(\\rho/\\delta)(\\#\\tubes_\\rho)/(\\#\\tubes)$ for the entering $\\tubes$.",
+        "proof": [
+          "Apply $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$, choosing $\\eta$ below its tolerance. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+        ]
+      },
+      "why": "Obtain the preserved initial alternative through the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0388",
+      "with": [
+        "Apply $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$, using its tolerance for the entering tests and shade density. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Use the zero-rate estimate for the original volume alternative."
+    }
+  ]
 }
