@@ -1,4 +1,118 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Slab stopping",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "new:nested-slab-factors",
+      "why": "Shared stop."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:clipped-slab-stopping",
+        "kind": "proposition",
+        "label": "findingSlabsLem",
+        "statement": "Let a finite family of convex bodies in the unit ball have inradius at least $r$ and individual shade density at least $\\lambda$. For $H\\ge2$ there is a refinement keeping individual density at least $\\lambda/2$ and body volume $\\gtrsim\\lambda[1+\\log(2+\\#\\mathcal U/r)]^{-2}\\sum_U|U|$. Either its relative body-volume fraction in every strip of width $u\\le1$ is $O(Hu)$, or it has a partitioning cover by strips of width $O((\\lambda H)^{-1})$ whose assigned shade unions are disjoint.\\label{slabWolffFactoring} In dimension three, for fixed $d_0,\\eps>0$ and sufficiently small $\\eta>0$, if the original bodies are essentially distinct, have diameter at least $d_0$ and inradius at least $\\delta$, and entering density at least $\\delta^\\eta$, a refinement with disjoint group shade unions and a partitioning cover factors from below for the slab test at error $\\delta^{-\\eps}$ and retains $\\gtrsim\\delta^\\eps\\sum_U|U|$ shaded volume.",
+        "proof": [
+          "Write $M=\\sum_U|U|$ and $L=1+\\log(2+\\#\\mathcal U/r)$. Take an active strip of width $s\\le1$ and score $q=s^{-1}\\sum_{U\\subset S}|U|$ at least half the maximum until the maximum falls below $\\lambda HM$. Record the contained bodies, clip other shades outside $S$, and peel those below density $\\lambda/2$. Lemma \\ref{ellipsoidLem} puts bodies cut in fraction $v$ in the width-$O(s/v)$ strip. Maximality, also using the centered unit strip, bounds their volume by $O(\\min(M,qs/v))$. Integrating costs $O(qsL)$; peeled shades cost at most their clipping loss. If the residue carries half the original shade mass, its volume is at least $\\lambda M/2$ and the stopping bound gives the first outcome.",
+          "Otherwise recorded volume is $\\gtrsim\\lambda M/L$ on widths $O((\\lambda H)^{-1})$. Keep one dyadic score range by volume. Its first maximum bounds the sum of selected body volumes in each strip by $O(qs)$, so the average containment degree by volume is bounded. Sample strips at a small constant rate, retaining a body only in its unique assigned sampled strip. Markov's inequality and independent sampling preserve a fixed share. Clipping gives disjoint shades.",
+          "For the second assertion, discard shades below $\\delta^\\eta/2$. Apply the first in every normalized node at $H=\\delta^{-\\eps/3}$, halving the density floor per level. Original inradii and lengths remain bounded below by $c\\delta$ and $c d_0$ since the inverse chart is bounded. John frames on $\\delta$-nets and essential distinctness give polynomial population. Stop at the first outcome: a positive slab's volume controls its width by the contained core midpoint. Otherwise recurse in the strip intersections. Their relative volumes are $O((\\lambda H)^{-1})\\le\\delta^{\\eps/4}$ and originals have volume $\\gtrsim\\delta^3$, bounding depth. The first differing split gives partition and shade disjointness. Thus retention costs less than $\\delta^\\eps$ for small $\\eta,\\delta$. At bounded-below $\\delta$ take one largest shade, whose normalized body contains the radius-$1/3$ ball and so has slab error at most one."
+        ]
+      },
+      "why": "Shared stop."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "One strip step.",
+      "from": "b0373",
+      "to": "b0387",
+      "with": [
+        "An average shade handles bounded-below $\\delta$. Fix $L=\\eps/8$. Choose $e\\ll L\\min(1,\\boldsymbol\\beta,\\boldsymbol\\omega,\\boldsymbol\\beta\\boldsymbol\\omega)$ below one twentieth of the density tolerance of Lemma \\ref{inflateTubesToSlabsLem} at loss $\\eps\\boldsymbol\\omega/8000$. Endpoint phase packing bounds the parent cover degree, so constant-rate parent sampling and retaining unique labels keep a fixed share of incidence. Discard labels shaded below $c\\delta^\\eta$. Apply Lemma \\ref{findingSlabsLem} to each normalized parent at $H=\\delta^{-L}$. If the residue cases carry half the entering mass, they give lower slab error $O(\\delta^{-L})$ by the unit-core midpoint. Dyadic count balance and upward inheritance of the fine slab test give (B).",
+        "Otherwise use the recorded strip intersections in physical coordinates. Their short sides satisfy $s\\lesssim\\rho\\delta^{L-O(\\eta)}$ and $t\\lesssim\\rho$. For $\\rho<1/10$, a contained unit core has transverse endpoint difference at most $2\\rho$ in the physical parent. Thus the normalized strip normal has a transverse component bounded below, and its physical width is $O(\\rho)$ times its normalized width. At larger $\\rho$ the inverse map has bounded distortion. Select common dimensions by incidence, retaining $\\delta^e$ of the original mass in the partition $\\mathcal W$, with disjoint shade unions in each parent.",
+        "Use $\\eps_1=3e$. Regularize by Lemma \\ref{everySetHasARegularShadingLem}. Peel label masses below $\\delta^{3e}|T|$ and parent point lists below $\\delta^{3e}$ of their original counts. Charge each label and parent point once, costing $O(\\delta^{3e}\\sum_T|T|)$. Let $Y_4$ be the peeled shades and $Y_3$ their regular original shades on $\\tubes_3=\\tubes_4$. Each retained point list lies in one factor. Since $\\delta\\lesssim s\\lesssim\\rho\\delta^{L-O(\\eta)}$, broadness supplies partners at angles $\\gtrsim\\delta^{(4e+\\eta)/\\boldsymbol\\beta}\\rho$, yielding this lower bound on $t$. Hence\n\\begin{equation}\\label{boundSvsT}\ns\\le\\delta^{\\eps/400}t .\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "inflateTubesToSlabsLem",
+      "from": "b0249",
+      "to": "b0250",
+      "why": "Load sampling.",
+      "with": [
+        "Put $U=\\bigcup_TY(T)$ and $N=\\#\\tubes$. Clip the middle intervals to width four about the tube midpoints, preserving tubes and $S\\cap U$. As $|S\\cap U|\\lesssim\\delta$, one has $b\\lesssim\\delta^{-\\eta}$, so replacing $b$ by $b_0\\sim\\min(b,1)$ costs $\\delta^{O(\\eta)(\\omega+\\sigma)}$. Take maximal essentially distinct clipped boxes and assign each tube to its chosen box or a half-overlapping one. Lemma \\ref{ellipsoidLem} on the face strips put every assigned tube in a fixed dilate. Contract into the half-ball, using their $\\delta^\\eta$-dense shades from $U$ and volume $w\\sim\\delta b_0$.",
+        "Sample the boxes independently with probability their assigned load divided by the largest load $K$. The convex and slab expected counts are bounded by $Cm|V|/(K|T|)$ and $C\\ell N|V|/K$ by disjoint assignment and test dilation. A largest group gives $K\\lesssim\\min(mw/|T|,\\ell N\\delta)$, so both bounds are $\\gtrsim1$ on tests counting a box (volumes $\\gtrsim w$ and $\\gtrsim\\delta$). Affine-functional signs on the fixed vertices give polynomially many halfspace patterns by hyperplane arrangements, hence also polynomially many rectangular and strip patterns. For each positive pattern take a test of near-minimal volume. John boxes then reduce convex tests to rectangles. Chernoff and the union bound give logarithmic loss, and the total count $J\\gtrsim N/K$ has fixed positive probability by the second moment.",
+        "Writing $B=\\CKT\\lessapprox_\\delta mw/(K|T|)$, we have $D\\lesssim\\sqrt B$ and $\\FS\\lessapprox_\\delta\\ell N/(KJ)$. For $\\sigma>0$, Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $\\eps/2$ give $|U|\\gtrapprox_\\delta\\delta^{\\eps/2}b_0^\\omega J w^{1-\\sigma/2}B^{\\sigma-1}(\\ell N/K)^{-\\sigma}$. Substitution cancels $K$ and gives \\eqref{betterBoundPlanks}, absorbing the clipping loss.",
+        "For $\\sigma=0$, the singleton slab test and $m\\le N\\lesssim\\delta^{-4}$ give $m^{-3/2}\\ell N\\sqrt{|T|}\\gtrsim\\delta^6$. Thus $\\cE(0,\\omega)$ implies $\\cE(s,\\omega+6s)$. Apply the positive case at loss $\\eps/2$. Since $b\\ge\\delta$, $|S|\\gtrsim|T|$ and $m^{-1}\\ell N\\sqrt{|T|}\\lesssim\\delta^{-1}$ by the convex test, the extra loss is at most $\\delta^{7s}$ up to constants. Choose $0<s<\\min(2/3,\\eps/14)$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "from": "b0701",
+      "to": "b0701",
+      "why": "Prefix tests.",
+      "with": [
+        "Use the gap bound and, for $J=1$, the fine test. Otherwise Lemma \\ref{KTWSubMultiplicativeTubes} multiplies the root and child tests along each prefix, giving $(C\\delta^{-\\eps_1})^{2^N}$. For bounded-below $\\delta$ one shade gives (A) by packing."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0426",
+      "to": "b0427",
+      "with": [
+        "Apply Square, Width and Move 1 in order at successive tolerances $\\eta_{j+1}$, restarting on (C). Absorb prior mass losses in any (A) gain. Three (B) outcomes give the bounds in the table, since dimensions persist and passing to subfamilies preserves the local convex bound. Put $\\gamma=\\min(\\boldsymbol\\zeta,\\boldsymbol\\omega/100)/2$ and $h=\\gamma\\min(1,\\boldsymbol\\zeta/1000)$. Every restart increases $c\\rho^\\gamma$ by $\\delta^{-h}$ or more: a length gain absorbs even a factor $\\delta$ radius loss, while Width increases the radius at fixed or larger length. The potential ranges from $\\delta^{1+\\gamma}$ to $1$, so $N=5+3\\lceil(1+\\gamma)/h\\rceil$ bounds initialization and all calls. Choose $\\eta_N$ within the final slab and gain margins and choose the earlier tolerances successively small enough for each next move and gain. Set $\\eta=\\eta_0$."
+      ],
+      "why": "Increasing product."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:point-cap-partition",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "Given $0<\\delta\\le1$ and $\\boldsymbol\\beta>0$, a finite nonempty $\\delta$-separated direction set has disjoint caps of a common radius $\\rho\\in[\\delta,1]$ carrying selected lists. Each list contains $\\gtrsim\\rho^{\\boldsymbol\\beta}$ of the input and is broad with constant error at scales $[\\delta,\\rho]$. The lists together retain a fraction $\\gtrsim(1+|\\log\\delta|)^{-1}$.",
+        "proof": [
+          "Keep a fixed population fraction in a small spherical chart, with a dyadic cube tree down to side comparable to $\\delta$. Write $n$ for the initial count. Until half the chart's points are removed, choose a smallest cube containing at least $c n\\ell^{\\boldsymbol\\beta}$ surviving points, where $\\ell$ is its side and $c$ is fixed small. The root qualifies. Record and remove the chosen points. A smaller cap of radius $h$ tests $O(1)$ strict descendant cubes of side comparable to $h$, all below the threshold. This proves broadness, using the full list bound for $h\\sim\\ell$.",
+          "Keep a side length by recorded population and a grid residue color so the circumscribed caps are disjoint. Their radii are comparable to that side, chosen in $[\\delta,1]$, and the list-size floor and broadness persist."
+        ]
+      },
+      "why": "Caps."
+    },
+    {
+      "op": "add",
+      "why": "True exits.",
+      "unit": {
+        "id": "new:global-planar-corollary",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "For $\\eps,\\beta>0$ there are $\\kappa,\\eta>0$ such that any nonempty $\\delta^\\eta$-dense, $\\delta^{-\\eta}$-broad shaded tube family of exponent $\\beta$ and union volume at most $\\delta^{1-\\eta}$ admits a plane $\\Pi$. The tubes contained in $N_{2\\delta}(\\Pi)$ support subshades of constant dyadic multiplicity, retaining at least $\\kappa\\delta^\\eps$ of the original incidence and with union volume at least $\\kappa\\delta^{1+\\eps}$.",
+        "proof": [
+          "Remove shade points within axial distance $h=\\delta^{2\\eta}$ of the true endpoints, costing $O(h\\delta^2\\#\\tubes)$. At points losing more than half their list discard the remainder. Select a dyadic multiplicity by incidence. The losses are constant or logarithmic, broadness persists, and $h$ and the density and volume bounds meet the corollary's tolerance for small $\\eta$. Invoke Corollary \\ref{LemEiContainedInPlaneRescaled} at $r=1$, identity, and loss $\\eps/4$. At bounded-below $\\delta$, use one shade.",
+          "Use its inner box with long coordinate $x$ and thin coordinate $z$, centered at the origin of these coordinates. Its true exits give each retained axis a nonvanishing $x$ component and equation $z=A+Bx$ with $|A|\\lesssim\\delta$ and $|B|\\lesssim\\delta/c$, where $c\\sim h$. Select a bin of mesh $c_0\\delta$ in $(A,B)$ by incidence; there are $O(1/c)$ bins. The plane corresponding to its center contains the full selected tubes in its $2\\delta$ neighborhood for small fixed $c_0$, since the axes have bounded $x$ range. Keep a common dyadic output multiplicity. Dividing the retained mass by its upper multiplicity bound gives volume $\\gtrapprox_\\delta\\delta^{1+\\eps/4}c^3$, and its mass is still $\\gtrapprox_\\delta c\\delta^{\\eps/4}$ of the entering incidence. Small $\\eta$ yields both claims."
+        ]
+      }
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Volume product.",
+      "from": "b0689",
+      "to": "b0689",
+      "with": [
+        "Put $d_i=\\rho_{i+1}/\\rho_i$, $k_i=\\#\\tubes_{\\rho_{i+1}}/\\#\\tubes_{\\rho_i}$ and $P_i=d_i^{\\omega+2-\\sigma}k_i^{1-\\sigma}$. The balanced counts and adjacent upper or lower tests give errors $\\delta^{-O(\\eps_2)}$; for a single gap use the entering tests. The physical normalized child dimensions are comparable to $d_i,d_i,1$. Proposition \\ref{EiffF} with Lemma \\ref{ambientRelativeVolume} at half the loss gives normalized shaded union $\\gtrsim\\delta^{\\eps_1}P_i$ when $d_i\\le\\delta^{\\eps_1/10}$, using $D\\lesssim\\sqrt{\\CKT}$ and choosing $\\eps_2,\\eta$ small. Otherwise $k_i d_i^2\\lesssim\\delta^{-O(\\eps_2)}$, and one average shade of volume $\\gtrapprox_\\delta\\delta^{O(\\eta)}d_i^2$ gives the same bound."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Volume product.",
+      "from": "b0693",
+      "to": "b0693",
+      "with": [
+        "For a Type A index $j$, the supremum relative volume gains $d_j^{-\\alpha_2}$ by Proposition \\ref{refinedInductionOnScaleProp}. In (f) we may include the root factor, which is at most one. Since $\\prod_i d_i=\\delta$ and $\\prod_i k_i=\\#\\tubes'$, multiplication gives (A) with gain $\\alpha<\\alpha_2(1-\\omega/100)^N/2$ after choosing $2^N\\eps_1$ and the retention losses smaller than the remaining margin. For $\\omega\\geq 3$, one average shade already gives (A), by $(\\#\\tubes)\\delta^2\\lesssim\\delta^{-\\eta}$ and $(\\#\\tubes)\\delta\\gtrsim\\delta^\\eta$ from the entering tests."
+      ]
+    }
+  ]
 }
