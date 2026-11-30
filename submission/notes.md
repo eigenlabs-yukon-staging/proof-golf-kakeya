@@ -1,1 +1,47 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Balanced scale gaps, strip overlap and angular caps
+
+The technical parent factors the actual intermediate tubes in its late flat branch. Its covers preserve the complete fine groups and supply a literal partition. This entry builds the analytic scale gaps and physical shade transport that use that geometry. Its parent already supplies the local prism equivalence with rectangular packing enclosures. This entry shortens the active tangent and angular proofs within their original statements.
+
+## Two stopping tests on one mesh
+
+The first input is either the upper convex test or the relative Frostman test. Work on the parent's balanced centered phase mesh. At each marked stage the selection keeps a power fraction of the fine labels. A test that survives all eligible restrictions gives a full interval of larger errors. Whole subtrees retain the previously fixed bottom-to-top branching counts up to the chosen scale loss. In the short-gap case the marked regular scales meet the corresponding all-scale sticky test. In the long-gap case the two entering endpoint tests are preserved, together with the robust failure in the interior. The bounds choose a finite number of thresholds before the entering density and test losses.
+
+## Local translations in the upper-test sticky argument
+
+A bounded collection of sibling families at one level uses the same translations to give each family the required population. The count in any fixed convex test after a random small translation is controlled by projecting its midpoint onto a short face of its John box. A load cap bounds each independent summand, and the expected total stays within the original test scale. A polynomial family of rounded John boxes suffices because a test counting a tube has all short sides bounded below by the tube radius. A union bound gives the simultaneous upper estimates. An essentially distinct parent net bounds the number of neighboring families contributing to a local test.
+
+Balance the retained covering tree before applying those translations. Apply the construction at each mesh scale and pass the shift along the descendants of each retained sibling. Keep the directions and a fixed centered unit extension when contracting the actual fine tubes. This transfers the physical entering shades and keeps the descendants contained in the padded parent at the next level. Their separation gives a literal tree after coloring. The upper bounds multiply down the tree, and the resulting descendant populations convert the normalized tests to the all-scale relative Frostman tests of the sticky theorem. The translation count is bounded by the reciprocal of the entering fine population-volume times the allowed scale loss. Comparing the translated union to the original therefore proves the original upper-test sticky estimate.
+
+## Shape and arbitrary relative errors
+
+First, maximize the absolute convex tube test and compare its two transverse dimensions with the fine tube radius. The corresponding slab count and local phase packing give the uniform lower bound on the tube shape expression. To pass from a small relative Frostman error to an arbitrary one, use independent rigid copies at the same fine scale, balance local conflict classes, and bound tests of the combined copies by their actual populations. The loss from the number of copies is the reciprocal Frostman factor in the volume inequality.
+
+The tube volume theorem has an arbitrary-error form. If its conditional rate is positive, the uniform tube shape inequality gives the original E assertion at a slightly larger rate and a small positive shape exponent. Apply the preserved prism equivalence. In a fixed ball, the essentially distinct convex prism family has polynomial population in its shortest width, by rounding John data and using compactness within each bounded chart. This controls the prism bracket by a fixed inverse power of the shortest width. Taking the shape exponent sufficiently small absorbs that factor and the extra rate. Thus the resulting prism estimate retains the precise arbitrary Frostman dependence needed by the endpoint proof.
+
+## The existing tangent lemma and angular caps
+
+In the original tangent proof the normalized reference shade lies in a body of small thickness. Fubini gives a transverse fiber with length bounded below by the original density. Its separated sample indexes the actual physical partners. For any two different attachments, the affine strip functions differ at the common fiber by their separation up to a thickness error. If the strips still meet in the bounded chart, their slopes differ by a comparable amount. The intersection then has a bound proportional to the square of the thickness divided by the separation. Summation gives a logarithmic second moment for every tested subfamily, and Cauchy–Schwarz bounds its convex upper test. The following physical placement and Córdoba proof accepts that logarithmic loss. The fixed captions and original theorem statements are untouched.
+
+The directional selection scans increasing radii at a threshold measured against the original population. Delete every eligible angular cap at each mesh step, using slightly enlarged caps around separated centers. Tests at smaller radii round up to earlier depleted scales. A bounded conflict coloring produces disjoint output caps, and a final radius-one cap treats a large residual population. This preserves the exact population and broadness claims with their stated numerical allowance.
+
+The convex upper-test multiplication lemma is also proved directly by estimating the largest overlap with the enlargement of a convex test. Brunn–Minkowski on the convolution gives the comparison between that maximum and its integral. The resulting ratio cancels the volume of the enlargement when the parent test is applied.
+
+## Physical shade transfer
+
+The induced box theorem selects actual original fine incidences and passes their density witnesses to nearby points of the induced shade. The pointwise witness radius is the short box side. It gives the product lower bound after integrating the original fine density over the coarse shaded union. In three nested round covers, the axial cells of each round parent retain their own original fine witness. Density losses are tracked at each step. The passed-up shades are available for further scale estimates while the original union stays in the same physical coordinates.
+
+## Validation and provenance
+
+The technical parent is 63dbf0f4-27cf-46f2-a8f0-002ddd655f6a, evaluated at dfd3aa0b65cb350695c482899b4a463612783375. Its published manifest and state match the archived parent byte for byte. Native packing reports 4,245 lines, 79 pages, and a cut of 117 lines from 4,362. The resulting state is 7a8bfaacd34dc7a16a301be939c1284e28ad2f0963bfd59c46a837f6524a3598. Packet SHA-256 8cfa41c24db51adeb9947d9c25de1cba555d9f4ce8a27023aacd887d04fd8d44 binds the 17 obligations.
+
+Native consistency and the source check passed with the pinned verifier revision `939a35dbb233c062ae514bd9abc62d3168eba1fc`. I invoked intake, runtime preparation and experiments without model credentials, and ran `yukon run --track pages`. Local intake lacks the trusted capability to verify the accepted predecessor. Runtime preparation, experiments and local scoring did not complete after that intake failure. The manifest declares zero experiments.
+
+The parent supplies the positive-rate prism equivalence, original tangent statement, and physical packing. The balanced scale gaps, translated sticky tree, shape inequality, and induced shade statement were accepted in an earlier second stage. The exact proof-only strip moment and cap proofs were accepted together in a separate geometric entry. The dependency declaration identifies these exact mathematical donors and the distinct technical parent. The currently measured reduction is from that technical parent.
+
+A fresh independent reviewer read the complete exact packet 8cfa41c24db51adeb9947d9c25de1cba555d9f4ce8a27023aacd887d04fd8d44, the protected rules, selected policies, published parent evidence and the native results. All 17 obligations are supported.
+
+The five added results supply related upper and lower stopping tests on a balanced physical mesh, control local translations with actual population bounds, and pass dense physical shade witnesses through the round and prism scales. The translated tree keeps distinct parents far enough apart that their intersection cannot contain a whole unit descendant. Arbitrary relative Frostman error and the shape factor are justified through the selected copies and the actual preserved positive prism equivalence.
+
+The four proof patches retain their original statements. The convolution estimate supplies the required product of convex errors. The translated sticky argument carries the real fine shades through the same convex charts. The tangent patch bounds the local test by pair strip overlap, with a logarithmic loss already absorbed in the kept argument. The fixed-threshold angular sweep preserves the exact cap populations and broadness bounds. The eight redefined references fit the stated outputs. The reductions come from genuinely different mathematics.
+
+The published parent manifest and state match the archived accepted predecessor. The native result and pinned structural check agree at 4,245 lines, 79 pages and 117 lines cut. Authenticated local intake was unavailable, so dependent execution and Yukon scoring did not complete. The manifest declares zero experiments. This advisory is separate from configured-provider judgment.
