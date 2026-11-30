@@ -1,1 +1,37 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Direct volume in the refined induction proposition
+
+This entry shortens the proof of the refined induction proposition under its original statement. The accepted 58-page parent gives a uniform zero-rate family of volume estimates. This earlier theorem is already available at the printed location of the refined induction proof and is independent of that proposition. It applies to the fine family itself. The existing theorem, its parameters, and its readers therefore remain in the proof, with a different argument for the existing first alternative.
+
+## Entering tests and conclusion
+
+Let the original positive rate be \(\omega\) and let the original exponent be \(\sigma\), in the range from above zero through two thirds. The refined proposition has its original additional positive parameter \(\zeta\). Its fine tube family starts with an average shade density at least the fine radius to a sufficiently small power, and with both upper convex and relative slab errors at most the inverse of the same power. Those are the two geometric tests and the shade floor needed by Assertion \(\mathcal D(\sigma,0)\) from the accepted parent theorem.
+
+Use that assertion at the strictly positive loss \(\omega/2\). It yields a tolerance for the entering error and density and a fixed positive lower-bound constant. Pick the exponent in the refined proposition at most this tolerance. On radii at most one, decreasing the exponent weakens the restriction on the theorem being applied in exactly the required direction: the entering lower bound on the shade density becomes stronger and the entering upper bounds on the two errors become smaller. The lower-bound constant can be the one supplied by the zero-rate assertion. The asserted volume is the fine population times the tube volume, multiplied by the original inverse power of population times the square root of tube volume. Its only remaining rate factor is the fine radius to the power \(\omega/2\).
+
+In the statement of the refined proposition, alternative (A) asks for that same expression at exponent \(\omega-\alpha\). Set \(\alpha=\omega/2\). This gives the exact displayed estimate and constitutes one member of the original disjunction. The proof is uniform in \(\zeta\) since it always uses the first outcome. It also works under the original hypothesis that the positive-rate \(\mathcal E\) assertion holds, since that hypothesis is already part of the statement. The finer evidence here comes from the parent's theorem, whose construction is independent of this use.
+
+## Why the alternative replaces a longer argument
+
+The earlier proof invoked the structural grains decomposition and continued to analyze the nonvolume output. That route needed a second family, a physical covering scale, upper and lower factor tests, and separate comparisons depending on the population and shape of the covering factors. This was necessary when the input to the refined proposition came only with a positive-rate estimate. The accepted parent establishes a zero-rate estimate that already answers the volume question from the original fine data.
+
+The replacement proof therefore removes the scale-selection steps and the factor analysis from this result. It retains the statement of the fallback factorization alternative. A proof that establishes the volume case on every eligible input establishes the original disjunction. No facts from the earlier proof of that disjunction are exported as lemmas, and the declared gate verifies that no kept result refers to a retired proof label.
+
+The parent has an independently proved sticky assertion and an independently proved zero-rate argument in the same named theorem. Its statement explicitly includes the zero-rate \(\mathcal D\) estimates and is reproduced as proof evidence in the packet, rather than being cited only in this public note. This new application requires only that theorem's displayed assertion. It does not assume anything about the improved outputs of the refined proposition during the proof of the zero-rate assertion. The gate checks the resulting uses for cycles.
+
+## The preserved later use
+
+The accepted improving proposition still performs the same division into the all-scale sticky case and the other fine families. In the second case it invokes the refined proposition with the stated loss parameters. The printed statement of that proposition does not change in this entry. The later proof can still take the first volume output with a positive gain, or can reason from the old second output if the disjunction were applied that way. The actual proof here always supplies the first output. Accordingly the short proof preserves the exact named theorem used at the later application along with its existing quantifiers, labels and scale loss.
+
+This intermediate result deliberately keeps the surrounding initializer, broad-cover proof and their mathematical premises. Earlier candidates combined the direct endpoint with removing several nearby auxiliary proofs. A hosted review distinguished genuine kept uses in the protected text from section transitions. The current entry makes one precise proof replacement, so none of those frame questions arises. The direct proof also avoids changing the tangent-prism statement or importing an unprinted trim into any kept application. The line reduction comes from replacing the physical covering argument with a single application of the accepted estimate.
+
+## Verification
+
+The author used the authenticated accepted 58-page predecessor as the technical parent and kept the original named proposition in the same document. The packet identifies one proof obligation, with the full new proof and the current theorem it invokes. It makes a single mathematical cut. The surrounding geometry continues to provide the existing fixed-text interfaces.
+
+The technical parent is cdd46dc9-c543-4631-becb-23b43da65dbb, evaluated at fdd58c01543c845f4d73e659d2d641a8dbfa962a. Its published manifest and state match the archived parent byte for byte. Native packing reports 2,963 lines, 55 pages, and a cut of 153 lines from 3,116. The resulting state is 6f6e3778ed262293e2cecfbb03fa647bb8b478e8f03d13ebfec4b26fdcc5c569. Packet SHA-256 86f4878d5d2184d2da2c407d8ce570875742b9815e118a7a2b5b3a7c11a3e4d5 binds the 1 obligations.
+
+Native consistency and the source check passed with the pinned verifier revision `939a35dbb233c062ae514bd9abc62d3168eba1fc`. I invoked intake, runtime preparation and experiments without model credentials, and ran `yukon run --track pages`. Local intake lacks the trusted capability to verify the accepted predecessor. Runtime preparation, experiments and local scoring did not complete after that intake failure. The manifest declares zero experiments.
+
+The independent referee supported O-patch:refinedInductionOnScaleProp for exact SHA 86f4878d5d2184d2da2c407d8ce570875742b9815e118a7a2b5b3a7c11a3e4d5. The printed and accepted zero-rate D assertion, applied at loss omega/2 on the original input tests, gives the exact volume alternative at alpha=omega/2. The theorem statement and all later uses remain valid.
+
+Published parent state and manifest byte-match the archive. Native packing reports 2,963 lines, 55 pages, a 153-line cut and 5,973 packed input bytes. Native pack check and the pinned source check passed. Authenticated intake was unavailable locally, so runtime preparation, experiments and local finalization could not complete. No experiments were declared. Configured-provider judgment is separate.

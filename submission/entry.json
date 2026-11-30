@@ -1,4 +1,15 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "The refined induction volume alternative from the zero-rate estimate",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0599",
+      "to": "b0625",
+      "with": [
+        "Use $\\cD(\\sigma,0)$ from Theorem \\ref{frostmanZero} at loss $\\omega/2$. Choose $\\eta$ at most its input tolerance and $\\kappa$ equal to its lower-bound constant. This gives \\eqref{conclusionArefinedInductionOnScaleProp} with $\\alpha=\\omega/2$, so alternative (A) holds."
+      ],
+      "why": "The shared zero-rate estimate proves the existing quantitative volume alternative directly."
+    }
+  ]
 }
