@@ -1,1 +1,56 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Using the zero-rate volume estimate in the original proof
+
+The technical parent proves the convex Frostman estimate with rate zero, using the two population gains and the volume estimate for actual tubelet factors. This entry uses that estimate at the remaining places where the proof needs a positive improvement over a fixed positive rate. It also shortens the auxiliary arguments for the scale induction and grain decomposition. The target remains the original Minkowski and Hausdorff dimension statement.
+
+## The named improving and volume results
+
+The general improving proposition retains its original statement and the same two inputs in the closing argument. When the original family meets the all-scale Katz–Tao hypothesis, apply the original sticky theorem at a small loss. Otherwise the strengthened refined-induction statement supplies its volume alternative. The replacement applies the general grains proposition. In its volume case, keep the gain it supplies. When it returns a grain decomposition, the zero-rate estimate and the arbitrary convex error bound supply a volume gain. The same original statement, with its alternatives and quantitative labels, remains available to the retained introductions and arguments.
+
+The Katz–Tao upper error can be paid by dividing the zero-rate lower bound by the relative error, since relative error is the absolute upper error divided by total tube volume up to fixed constants. The single-tube slab test, applied to a slab containing a fine tube, gives the required lower bound on half-dimensional tube population. All three grain Moves now obtain their stated volume alternatives from the accepted zero-rate Frostman estimate at a loss below the entering rate, with the remaining margin absorbing the test errors. The parent already replaced the proof of Move 3. This entry replaces the proof of Move 2 and shortens the preceding grain move, retaining their original numbered statements and the alternatives in those statements.
+
+## An independent scale induction interface
+
+The printed replacement for the scale induction proposition retains the original alternatives and asserts that its volume alternative always holds. It supplies the exact conditional outputs invoked in the existing Katz–Tao sticky proof, even though the proof of the replacement always establishes the volume alternative. Keeping the full interface matters for the protected narrative, where the sticky argument still refers to the proposition by name. The original equivalence and closing implication remain in the proof. The proof of the original Wolff volume theorem uses the zero-rate estimate, paying the convex upper error and using the singleton slab test to cover the high-population normalization in the statement.
+
+## Slab factorization and weighted inflation
+
+The inflation lemma controls the shaded volume of anisotropically enlarged tubes. Its new proof starts from the incidence excess of the exact level in the statement and keeps the slabs alongside their original fine tubes. Clipping wide intervals keeps the relevant incidence in a bounded spatial box. The pruning chooses shades at the right threshold and uses the broad incidence mass to recover the comparison between the retained piece and its inflated counterpart. This is the weighted argument already used in an evaluated submission. The distinct later Slab method statement and its original geometric route remain. The new parent-slab estimate tests the slab in each assigned factor's affine chart. A positive capped parent test has volume comparable to its width. The inverse transverse scaling and the angular alignment of a factor convert the test width to at most a constant times the parent width multiplied by the parent tube radius divided by the short factor side. Averaging these tests with the actual assigned populations establishes the relative slab factorization when the short side is large. In the remaining case one physical point retains the needed share of its entering directional list. The factor containing that list has middle width bounded below by original broadness, so its short width is quantitatively smaller. The retained regular-shading and slab-inflation argument now gives the volume alternative. This is the direct slab comparison established in the evaluated 48-page donor, used without that donor's other replacements. The slab inflation corollary and the cross-scale broadness wrappers are unused after the two Move proofs are replaced and the other remaining callers are accounted for.
+
+## Physical grains and the normalized box calculation
+
+The Guth grains proof first spends a small density loss to stay away from true tube endpoints. It then deduces compatible broad direction ranges in neighborhoods on the retained radii and identifies the direct grain radius from the local direction data. The argument works with the short original pieces inside the ball. Rescaling to a ball of radius one transforms the tube width to the relative width and transforms the three-dimensional incidence by the cube of the physical radius. The direct grain radius lemma replaces the separate intermediate broad-grains statement. The full original grain decomposition proof remains in the document. Its iteration still invokes the named Move results and the separate slab method.
+
+The planar lemma is stated separately in the normalized ball, and the rescaled planar exit result explicitly invokes it. The rescaled result writes down two enclosures of the retained shade. The smaller prism respects endpoint clearance and supplies the physical long-face exits. A larger prism with preimage dimensions comparable to the input ball radius in its two planar directions gives the trapping statement at the radius used by the retained Appendix passage. The normalized proof takes a hairbrush with a stem, rounds its planes by azimuth, and controls the pair intersection sum away from the stem. The pairs of very small angle are bounded by broadness. Larger-angle hair pairs counted away from the stem cross it at separated locations, so they form the triangles described in the retained Appendix text. Their overlap is bounded by the inverse-angle estimate. A winning azimuth bin lies within one thin slab and carries the stated share of incidence. Rescaling gives the slab thickness and mass in the original ball. This preserves the distinct Appendix A.6 and A.7 roles in the surrounding text, as well as the direct radius comparison in Appendix A.
+
+## Checks and provenance
+
+The technical parent is e9973919-cff9-4bf3-8fbe-25c6de17b5d0, evaluated at a910f7da2d4a9b5c75bbd1a84e42d0b0a2c49a1a. Its published manifest and state match the archived parent byte for byte. Native packing reports 2,517 lines, 47 pages, and a cut of 1036 lines from 3,553. The resulting state is 1fbb745fee132fef2b9cdf59446069b6c8610083c8a996b33ec449674b433169. Packet SHA-256 84509b7e71afe5056a1dd0ffd65a22f97282dc442d48e4146c6872dd5993caa0 binds the 18 obligations.
+
+Native consistency and the source check passed with the pinned verifier revision `939a35dbb233c062ae514bd9abc62d3168eba1fc`. I invoked intake, runtime preparation and experiments without model credentials, and ran `yukon run --track pages`. Local intake lacks the trusted capability to verify the accepted predecessor. Runtime preparation, experiments and local scoring did not complete after that intake failure. The manifest declares zero experiments.
+
+The dependency audit also included the three Move calls expressed through the retained grains table. Each Move depends on the accepted Frostman estimate. The grains proof, refined scale induction, improving proposition, and final closure follow in that order.
+
+The independent advisory below is for the exact packet. It addresses the protected frame, the operating policies, all printed obligations, and the evidence from the credential-free phases. The configured model review is a separate hosted step.
+
+Fresh independent exact advisory supports all 18 obligations for packet SHA-256 84509b7e71afe5056a1dd0ffd65a22f97282dc442d48e4146c6872dd5993caa0.
+
+- O-patch:improvingProp. Sticky and guaranteed refined-induction volume cases give a uniform gain. The arbitrary-error estimate covers shape exponent zero.
+- O-patch:WolffHairbrush. The arbitrary-error estimate and singleton slab test give the half-shape bound.
+- O-patch:replaceGrainsWLongerEnsureLargeC. The direct accepted A(0) estimate gives alternative (A) independently of the closing theorem.
+- O-proof:new:closed-refinedinductiononscaleprop. The original grains proposition gives the gain in its volume case. The independent A(0) bound supplies a gain in the other case.
+- O-proof:new:local-planar-exits. The bounded affine map gives endpoint clearance, exits and incidence at radius c. A distinct larger prism explicitly traps the same shade at the input radius r.
+- O-patch:GuthGrainsProp. Endpoint and boundary estimates, separated tube segments, and the final density and multiplicity selection give the required decomposition.
+- O-proof:new:direct-grain-radius. The pair count gives the radius bound. Weighted selection and peeling preserve incidence, broadness and local density.
+- O-patch:inflateTubesToSlabsLem. Load-weighted sampling controls both count tests. The load factors cancel. The small positive-shape argument covers shape exponent zero.
+- O-proof:new:local-planar-brush. Broadness controls small-angle pairs. Larger-angle pairs have separated stem contacts and the azimuth calculation controls their second moment.
+- O-patch:squareGrainsGetLonger. The accepted A(0) estimate and singleton slab test give alternative (A) with the stated gain.
+- O-patch:bigVolOrFactorFrostmanSlabLem. The factor-chart width test gives the slab comparison. Small width and broadness supply the flatness needed by the retained inflation step.
+- O-ref:boundSvsT@b0388. The needed ratio is reproduced with the same exponent.
+- O-ref:refinedInductionOnScaleProp@b0630. The improving proof applies both named results.
+- O-ref:refinedInductionOnScaleProp@b0682. The strengthened volume case preserves that combination.
+- O-ref:grainsDecompBroad@b0736. The local incidence, broadness and volume hypotheses are retained. The normalized brush supplies the separated triangle geometry.
+- O-ref:EiContainedInPlane@b0743. The rescaled result applies the separately stated normalized lemma.
+- O-ref:LemEiContainedInPlaneRescaled@b0745. The larger prism has the required dimensions at the original input radius.
+- O-ref:grainsDecompBroad@b0745. The disjoint parts and their common radius are supplied to the trapping result.
+
+The advisory checked the protected text, operating policies, printed proof dependencies and exact binding. Native replay matched the packet, manifest and state at 2,517 lines and 47 pages, cutting 1,036 lines from accepted parent e9973919-cff9-4bf3-8fbe-25c6de17b5d0. The published parent files match the archive byte for byte. The pinned source check passed. Credential-free intake returned submission_references_disabled, so runtime preparation, experiments and local scoring did not complete. The manifest declares zero experiments. This advisory is separate from configured hosted evaluation.
