@@ -1,4 +1,76 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Quantitative tests for scale refinement",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "slabWolffFactoring",
+      "why": "Unused."
+    },
+    {
+      "op": "remove",
+      "unit": "findingSlabsLem",
+      "why": "Unused."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "Direct proof.",
+      "from": "b0373",
+      "to": "b0387",
+      "with": [
+        "An average shade handles bounded-below $\\delta$. Fix $L=\\eps/8$. Choose $e\\ll L\\min(1,\\boldsymbol\\beta,\\boldsymbol\\omega,\\boldsymbol\\beta\\boldsymbol\\omega)$ below one twentieth of the density tolerance of Lemma \\ref{inflateTubesToSlabsLem} at loss $\\eps\\boldsymbol\\omega/8000$. Endpoint phase packing bounds the parent cover degree, so constant-rate parent sampling and retaining unique labels keep a fixed share of incidence. Discard labels shaded below $c\\delta^\\eta$. Apply Lemma \\ref{findingSlabsLem} to each normalized parent at $H=\\delta^{-L}$. If the residue cases carry half the retained mass, they give lower slab error $O(\\delta^{-L})$ by the unit-core midpoint. Dyadic count balance and upward inheritance of the fine slab test give (B).",
+        "Otherwise the recorded strip charts retain the shade floor, inradius $\\gtrsim\\delta$ and definite core length. Recurse there by Proposition \\ref{slabWolffFactoring} at loss $e/10$. Use the resulting leaf factors in physical coordinates. Their short sides satisfy $s\\lesssim\\rho\\delta^{L-O(\\eta)}$ and $t\\lesssim\\rho$. For $\\rho<1/10$, a contained unit core has transverse endpoint difference at most $2\\rho$ in the physical parent. Thus the first normalized strip normal has a transverse component bounded below, and its physical width is $O(\\rho)$ times its normalized width. At larger $\\rho$ the inverse map has bounded distortion. Select common dimensions by incidence, retaining $\\delta^e$ of the original mass in the partition $\\mathcal W$, with disjoint shade unions in each parent.",
+        "Use $\\eps_1=3e$. Regularize by Lemma \\ref{everySetHasARegularShadingLem}. Peel label masses below $\\delta^{3e}|T|$ and parent point lists below $\\delta^{3e}$ of their original counts. Charge each label and parent point once, costing $O(\\delta^{3e}\\sum_T|T|)$. Let $Y_4$ be the peeled shades and $Y_3$ their regular original shades on $\\tubes_3=\\tubes_4$. Each retained point list lies in one factor. Since $\\delta\\lesssim s\\lesssim\\rho\\delta^{L-O(\\eta)}$, broadness supplies partners at angles $\\gtrsim\\delta^{(4e+\\eta)/\\boldsymbol\\beta}\\rho$, yielding this lower bound on $t$. Hence\n\\begin{equation}\\label{boundSvsT}\ns\\le\\delta^{\\eps/400}t .\n\\end{equation}"
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:clipped-slab-stopping",
+        "kind": "proposition",
+        "label": "findingSlabsLem",
+        "statement": "Let a finite family of convex bodies in the unit ball have inradius at least $r$ and individual shade density at least $\\lambda$. For $\\lambda H\\ge4$ there is a refinement keeping individual density at least $\\lambda/2$ and body volume $\\gtrsim\\lambda[1+\\log(2+\\#\\mathcal U/r)]^{-2}\\sum_U|U|$. Either its relative body-volume fraction in every strip of width $u\\le1$ is $O(Hu)$, or it has a partitioning cover by strips of width $O((\\lambda H)^{-1})$ whose assigned shade unions are disjoint.\\label{slabWolffFactoring} In dimension three, for fixed $d_0,\\eps>0$ and sufficiently small $\\eta>0$, if the original bodies are essentially distinct, have diameter at least $d_0$ and inradius at least $\\delta$, and entering density at least $\\delta^\\eta$, a refinement with disjoint group shade unions and a partitioning cover factors from below for the slab test at error $\\delta^{-\\eps}$ and retains $\\gtrsim\\delta^\\eps\\sum_U|U|$ shaded volume.",
+        "proof": [
+          "Write $M=\\sum_U|U|$ and $L=1+\\log(2+\\#\\mathcal U/r)$. Take an active strip of width $s\\le1$ and score $q=s^{-1}\\sum_{U\\subset S}|U|$ at least half the maximum until the maximum falls below $\\lambda HM$. Record the contained bodies, clip other shades outside $S$, and peel those below density $\\lambda/2$. Lemma \\ref{ellipsoidLem} puts bodies cut in fraction $v$ in the width-$O(s/v)$ strip. Maximality for widths at most one and $q\\ge2M$ for larger widths bound their volume by $O(\\min(M,qs/v))$. Integrating costs $O(qsL)$; the remaining mass of a peeled body is at most its cumulative clipping loss, since it entered at density at least $\\lambda$. If the residue carries half the original shade mass, its volume is at least $\\lambda M/2$ and the stopping bound gives the first outcome.",
+          "Otherwise recorded volume is $\\gtrsim\\lambda M/L$ on widths $O((\\lambda H)^{-1})$. Keep one dyadic score range by volume. Its first maximum bounds the sum of selected body volumes in each strip by $O(qs)$, so the average containment degree by volume is bounded. Sample strips at a small constant rate, retaining a body only in its unique assigned sampled strip. Markov's inequality and independent sampling preserve a fixed share. Clipping gives disjoint shades.",
+          "For the second assertion, discard shades below $\\delta^\\eta/2$. Apply the first in every normalized node at $H=\\delta^{-\\eps/3}$, halving the density floor per level. Original inradii and lengths remain bounded below by $c\\delta$ and $c d_0$ since the inverse chart is bounded. John frames on $\\delta$-nets and essential distinctness give polynomial population. Stop at the first outcome: a positive slab's volume controls its width by the contained core midpoint. Otherwise recurse in the strip intersections. Their relative volumes are $O((\\lambda H)^{-1})\\le\\delta^{\\eps/4}$ and originals have volume $\\gtrsim\\delta^3$, bounding depth. The first differing split gives partition and shade disjointness. Thus retention costs less than $\\delta^\\eps$ for small $\\eta,\\delta$. At bounded-below $\\delta$ take one largest shade, whose normalized body contains the radius-$1/3$ ball and so has slab error at most one."
+        ]
+      },
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Unused."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Unused."
+    },
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Replace it by the actual quantitative split."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:quantitative-split",
+        "label": "refinedInductionOnScaleProp",
+        "kind": "proposition",
+        "statement": "Let $0<\\sigma\\le2/3$ and $\\omega,\\zeta>0$, and assume $\\cE(\\sigma,\\omega)$. There exist $\\alpha,\\eta,\\kappa>0$ such that every $\\delta^\\eta$-dense $(\\tubes,Y)_\\delta$ with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ has one of the following properties. (A) Its union satisfies \\begin{equation}\\label{conclusionArefinedInductionOnScaleProp}\\Big|\\bigcup_TY(T)\\Big|\\ge\\kappa\\delta^{\\omega-\\alpha}(\\#\\tubes)|T|((\\#\\tubes)|T|^{1/2})^{-\\sigma}.\\end{equation} (B) There is a $\\delta^\\zeta$ refinement $(\\tubes',Y')_\\delta$ of density $\\delta^\\zeta$, a radius $\\rho\\in[\\delta^{1-\\omega/100},\\delta^{\\omega/100}]$ and a balanced partitioning $\\rho$ cover factoring $\\tubes'$ above and below for both the Katz--Tao convex and Frostman slab axioms with error at most $\\delta^{-\\zeta}$.",
+        "proof": [
+          "Fix $L\\ll\\sigma\\zeta$, then $e_3$ small for the coarse volume tolerance at loss $L$, $e_2\\ll\\min(1,\\omega)e_3$, and finally $e_1$ and the input tolerance sufficiently small for the ensuing estimates. Apply Proposition \\ref{grainsDecomposition} at loss $e_1$. Its volume conclusion suffices; otherwise take the robust grains $\\mathcal G$ of length $c$ and parents $\\tubes_\\rho$. Discard parents of relative fine density below $\\delta^{3e_1}$, costing at most $\\delta^{2e_1}$ of the refined incidence. Apply Proposition \\ref{factoringConvexSetsProp} with fixed large padding to $\\tubes_\\rho$. Its subpower selection of balanced whole parents retains $\\gtrapprox_\\delta\\delta^{4e_1}$ of the input incidence. If $\\CKT(\\tubes_\\rho)\\le\\delta^{-\\zeta}$, keep the remaining fine family: the upper slab test passes by balance, the local tests are inherited, and the density and incidence meet (B).",
+          "Otherwise let $Z$ be the actual congruent factors of sides comparable to $t,\\theta,2$; the long side is comparable to one by containment of a unit tube in each bounded box. Proposition \\ref{PropALLbPropGen}(A) at loss $e_2$ applied to the two assigned covers gives (A) unless $t\\ge\\delta^{e_3}\\theta$. The factor load bound gives at least $\\gtrapprox_\\delta\\delta^{e_3-\\zeta}(\\theta/\\rho)^2$ assigned $\\rho$ tubes per factor. Write $J=\\#\\mathcal Z$. Keep these factors, with their original assignments, as the coarse bodies. Half-overlap would put both factors in fixed mutual dilates by the three face-strip tests, excluded by padded uniqueness. Their convex bound is inherited, and their slab bound passes from the fine inputs by balance and count retention.",
+          "Use Lemma \\ref{unsaturatedGrainMask} on the retained fine family at mask loss $h\\ll e_2(\\omega+\\sigma)$ with $e_1$ sufficiently small. Its gain suffices for (A); else restrict complete fine lists to the mask $E$. This preserves the common fine count $\\mu_f$ in each $\\rho$ parent. The grain shades partition those lists, and some grain retains relative density $\\gtrapprox_\\delta\\delta^{O(e_1)}$. Its inradius test yields $a\\le\\delta^{1-e_2/10}$. In one sufficiently dense $\\rho$ parent, the relative round fine bodies have both inherited tests and $D\\lesssim\\sqrt{\\CKT}$. Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $e_2$ bound the fine multiplicity by\n\\[\n\\mu_f\\lessapprox_\\delta\\delta^{-O(e_2)+\\sigma\\zeta-\\sigma e_3}(\\delta/\\rho)^{-\\omega}\\big((N/J)\\delta\\rho/\\theta^2\\big)^\\sigma .\n\\]\nHere $N=\\#\\tubes$ and the population in this parent is comparable to the retained population divided by $\\#\\tubes_\\rho\\gtrapprox_\\delta\\delta^{e_3-\\zeta}(\\theta/\\rho)^2J$.",
+          "In each factor chart divide the two transverse axes by $\\theta$. A grain's exiting child bounds its angle to the axis by $O(\\theta)$. Its length remains comparable to $c$, its tangential area grows by $\\sim\\theta^{-1}$, and the determinant gives its thickness. Use congruent padded rectangular enclosures of sides comparable to $a/\\theta,\\rho c/\\theta,c$, contracted by a fixed factor. Half-overlap conflicts cost a bounded phase color by packing the original distinct grains in the common chart. Remove low-density grain shades by the inherited average density, and regularize the survivors with density $\\lambda=\\delta^{O(e_1)}$ using Lemma \\ref{everySetHasARegularShadingLem}. Apply Lemma \\ref{linkedNormalCells} with $g\\sim a/(\\rho c)$ and $A=\\min(1,C\\delta^{1-e_2}/(\\rho c))$, taking $e\\ll e_2(\\omega+\\sigma)$. When $A<1$, the witness pulls back to physical inradius $\\gtrsim\\delta^{1-e_2}$, so the mask verifies its density premise. The loss $(g/A)^3$ is a small power $\\delta^{O(e_2)}$.",
+          "In a cell of sides $gc,c,c$ the normalized second side is $r\\sim\\rho/\\theta$. Containment bounds a grain's long-axis normal component by $O(g)$, so the stretched long vector has tangential size comparable to one. The stretched middle vector, of tangential size $O(r)$, is within $O(r)$ of that line by the second-side bound. Its original thin component is therefore $O(grc)$. Thus grain normals lie in an $O(g)$ cap. Since physical normals have axial component $O(\\theta)$, the inverse normal map is uniformly Lipschitz there. Physical centers vary by $O(gc)$ normally and $O(c)$ tangentially. After a bounded finer subdivision the physical squares lie in twice one representative's square, giving cell convex bound $M\\lesssim\\delta^{-e_1}$.",
+          "Keep a common medium count $\\mu_m$ by actual incidence on the disjoint cell unions, taking entire surviving lists in each factor. One cell has relative density at least $\\delta^{O(e_2)}$ relative to its grain volumes. With volume $v$ and $n$ normalized grains, $\\FS\\lesssim M/(nv)$ and $D\\lesssim\\sqrt M$. Apply Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $e_3/2$ to obtain normalized union $\\gtrapprox_\\delta\\delta^{e_3/2+O(e_2)}r^{\\omega+\\sigma}nv$. Dividing its incidence by this bound yields $\\mu_m\\lessapprox_\\delta\\delta^{-2e_3}(\\rho/\\theta)^{-\\omega-\\sigma}$.",
+          "Coarsely shade each actual factor on its full sections at axial mesh $\\theta$ where fine incidence is at least a small constant times $\\delta^{C(e_1+e_2)}N|T|\\theta/J$. There are $O(J/\\theta)$ sections and the cutoff keeps a fixed share. Balance and axial capacity bound the incidence per factor section by $\\lesssim N|T|\\theta/J$, so the coarse shade is $\\delta^{O(e_1+e_2)}$ dense. Any coarse point sees original fine-union volume at least the incidence threshold divided by $\\mu_f\\mu_m$ in a comparable $\\theta$-ball. Integrating gives the factor $\\delta^{O(e_1+e_2)}N|T|/(J\\theta^2\\mu_f\\mu_m)$. Use Lemma \\ref{ambientRelativeVolume} on the contracted factors at loss $L$; their tests, $D\\lesssim\\sqrt{\\CKT}$ and $t\\ge\\delta^{e_3}\\theta$ give coarse union $\\gtrapprox_\\delta\\delta^{L+O(e_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$. Multiplication and the two multiplicity estimates give $\\gtrapprox_\\delta\\delta^{\\omega-\\sigma\\zeta+L+O(e_3)}N|T|(N\\delta)^{-\\sigma}$. Take $L,e_3$ small compared with $\\sigma\\zeta$. For bounded-below $\\delta$ a single average shade suffices."
+        ]
+      },
+      "why": "Retain actual coarse factors and the disjoint normal cells; state the positive proportion of entering incidence kept."
+    }
+  ]
 }
