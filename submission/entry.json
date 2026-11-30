@@ -1,4 +1,50 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Tangent strip overlap and local prism loads",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "OnePrismWithTangentPlanes",
+      "from": "b0175",
+      "to": "b0176",
+      "with": [
+        "Put $t=a/(b\\theta)$. The projection of $\\phi_Q(E')$ perpendicular to $v'$ has area $O(t)$ whereas $|\\phi_Q(E')|\\gtrapprox_a\\lambda t$. Fubini gives a fiber $L$ in direction $v'$ on which the intersection has length $\\gtrapprox_a\\lambda$. Take a maximal $t$-separated subset $\\{z_i\\}$ of this intersection, so $N\\gtrapprox_a\\lambda/t$. For each $i$, set $y_i=\\phi_Q^{-1}(z_i)$, $S_i=\\phi_Q(P_{y_i}\\cap B(x,b'))$ and $Y(S_i)=\\phi_Q(Y(P_{y_i})\\cap B(x,b'))$. Use the multiset $\\mathcal S$ of these shaded slabs. By the preceding local bounds these sets have volume comparable to $t$ and their shades have density $\\gtrapprox_a\\lambda$.",
+        "Each $S_i$ is contained in a strip $|s-f_i(z)|\\le Ct$ with $s$ along $L$ and affine $f_i$ in the two remaining coordinates. Restrict the strips to the common bounded region of the slabs. Their slopes are bounded by the fixed normal sector. At the transverse coordinate of $L$ the two strip functions differ by at least $|z_i-z_j|-O(t)$. Thus, if the strips meet in the bounded region and $|z_i-z_j|\\gg t$, their slope difference has magnitude $\\gtrsim |z_i-z_j|$. Their overlap has volume $O(t\\min(1,t/|z_i-z_j|))$ by integrating in the direction of that slope difference. Consequently any $M$ of the slabs have second moment $O(Mt\\log(2/t))$ by the $t$-separation. Their union has volume $\\gtrsim Mt/\\log(2/t)$ by Cauchy--Schwarz. Applied to the slabs contained in any convex test this gives $\\CKT(\\mathcal S)\\lessapprox_a1$."
+      ],
+      "why": "Control the convex upper test through direct tube-strip pair overlap and Cauchy--Schwarz on each tested subfamily."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Direct estimate.",
+      "from": "b0202",
+      "to": "b0216",
+      "with": [
+        "Inside each $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd}, at $r=\\tilde b$. Assign the prism labels to the dilated net tubes. After fixed contraction, extend their axes to centered unit segments and keep a bounded conflict color by phase packing. Choose one local dyadic load $h_W$, retaining $n_W\\sim kh_W\\gtrapprox_a\\#\\mathcal P_1[W]$ labels on $k$ unit tubes of radius comparable to $r$ shaded by the contracted union at density $\\gtrsim a^{\\eta_1}$.",
+        "Put $v=|W|$, $p=|P|$ and $N=\\#\\mathcal P$. Inverse tests count the corresponding labels in fixed John dilates, giving $M=\\CKT(\\tubes_W)\\lesssim mvr^2/(h_Wp)$. Strips counting these tubes have width $\\gtrsim r$ and comparable capped volume. Pad by $O(r)$ to count the assigned prisms and use (B), losing the retained count fraction, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Also $n_W\\lesssim\\ell N\\sqrt v$ by a slab containing $W$ of thickness $O(\\sqrt v)$. Let $\\hat{\\mathcal P}$ be the pulled-back enclosures, of sides $a',b',1$ and volume $\\sim vr^2$, each containing its assigned load. The packing below gives\n\\begin{equation}\\label{needToControlPInsideHatP}h_W\\lesssim (D|\\hat P|/p)^2.\\end{equation}",
+        "Use $\\TcE$ with loss $\\eps/2$ if $r\\le a^{\\eps/5}$; otherwise one shade suffices, since $M\\gtrsim kr^2$ and $k\\lesssim r^{-4}$ bound the dimensionless tube factor. The normalized bound multiplied by $v$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega v r^{2-\\sigma}k^{1-\\sigma}M^{3\\sigma/2-1}$. Substitute the convex bound and $k\\sim n_W/h_W$. The remaining quotient is $(\\sqrt v\\,|\\hat P|/(n_W\\sqrt{h_W}))^\\sigma\\gtrsim(p/(D\\ell N))^\\sigma$, with coefficient $a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}p^{1-3\\sigma/2}n_W$. Sum using disjointness and $\\sum_Wn_W\\gtrapprox_a a^{\\eta_1/4+\\eta}N$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0196",
+      "to": "b0199",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix loss $\\eps>0$ and take $\\eta_1$ small for $\\TcE$ at loss $\\eps/4$. For $a\\ge a_0>0$ one average shade suffices by Remark \\ref{rmk: RHSF}. For smaller $a$, discard shades below density $a^\\eta/2$ and trim at $q=a^\\eta/100$ by the concentric $(1-q)$ homothety of each prism. The shell has volume at most $3q|P|$, so the retained density is $\\gtrsim a^\\eta$, and the margin is affine invariant. Choose $\\eta$ below half the input tolerance of Lemma \\ref{isolatePrismsBroad} at loss $\\eta_1/100$ and $a_0$ sufficiently small. Apply that lemma, giving $\\mathcal P_1,Y_1,\\mathcal W$. By (B) their relative slab errors are at most $a^{-\\eta_1/100}$ and by (E) the physical shade unions are disjoint. Use the entering $m,\\ell,D$ from \\eqref{defnOfD}."
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "findingGoodBroadness",
+      "from": "b0342",
+      "to": "b0345",
+      "with": [
+        "Write $N=\\#\\mathcal V$, choose $\\kappa>0$ with $(1+\\kappa)^{2\\boldsymbol\\beta}<10$, and fix $c=(4C_n)^{-1}$ where $C_n$ radius-one caps cover the sphere. Scan increasing radii from $\\delta$ to $(1+\\kappa)^{-1}$ with consecutive ratio at most $1+\\kappa$. At each radius $r$, call a cap eligible if it contains at least $cNr^{\\boldsymbol\\beta}$ live labels. Take a maximal $\\kappa r$-separated net of eligible centers, enlarge their caps to radius $R=(1+\\kappa)r$, and remove their union from the live set. Each eligible cap lies in this union, so at subsequent stages every cap at an earlier radius has count below its threshold.",
+        "Use the live labels of each enlarged cap as its output. A test of radius $u<r/(1+\\kappa)$ rounds up to an earlier radius at most $(1+\\kappa)u$. Its count divided by the output population is therefore at most $(1+\\kappa)^{2\\boldsymbol\\beta}(u/R)^{\\boldsymbol\\beta}$. For larger $u$ this bound follows from the full output count. The enlarged caps have a bounded conflict degree by center separation. Keep one disjoint color by mass at each radius, retaining a fixed fraction of its removed labels.",
+        "If at least half the labels survive the scan, one radius-one cap holds at least $N/(2C_n)$ of them. Its small-radius tests round up to a scanned radius and the other tests use the full count, giving the same broadness bound. This also handles $\\delta>(1+\\kappa)^{-1}$ with no scan. In either case one of the $O_{\\boldsymbol\\beta}(1+\\log(1/\\delta))$ output radii retains the required count. Every selected cap has population $\\gtrsim R^{\\boldsymbol\\beta}N$ by eligibility or by the last radius-one choice."
+      ],
+      "why": "Scan globally saturated cap scales; deleting all eligible caps leaves the earlier count test available in every later cap."
+    }
+  ]
 }
