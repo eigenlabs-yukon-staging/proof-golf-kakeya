@@ -1,4 +1,140 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Short grains and two moves",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "slabWolffFactoring",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "findingSlabsLem",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecomposition",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "Unused result."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "with": [
+        "Let $d$ be the incidence fraction retained in the parent selection. At a point each old cap contributes to only $O(1)$ parent lists by endpoint comparison and phase packing; each parent sees $O(1)$ old caps. Drop lists below $c d\\nu$, costing $O(cd\\nu)$ per old cap and less than half the retained incidence for small $c$. Dividing the cap estimates by list size and using the relative slope map gives broadness $O(d^{-1})$. Total point count is $O(\\rho^{-\\boldsymbol\\beta}\\nu)$, which bounds the number of surviving parent lists by $O(d^{-1}\\rho^{-\\boldsymbol\\beta})$."
+      ],
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "Unused result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "Unused result."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:clipped-slab-stopping",
+        "kind": "proposition",
+        "label": "findingSlabsLem",
+        "statement": "Let a finite family of convex bodies in the unit ball have inradius at least $r$ and individual shade density at least $\\lambda$. For $H\\ge2$ there is a refinement keeping individual density at least $\\lambda/2$ and body volume $\\gtrsim\\lambda[1+\\log(2+\\#\\mathcal U/r)]^{-2}\\sum_U|U|$. Either its relative body-volume fraction in every strip of width $u\\le1$ is $O(Hu)$, or it has a partitioning cover by strips of width $O((\\lambda H)^{-1})$ whose assigned shade unions are disjoint.\\label{slabWolffFactoring} In dimension three, for fixed $d_0,\\eps>0$ and sufficiently small $\\eta>0$, if the original bodies are essentially distinct, have diameter at least $d_0$ and inradius at least $\\delta$, and entering density at least $\\delta^\\eta$, a refinement with disjoint group shade unions and a partitioning cover factors from below for the slab test at error $\\delta^{-\\eps}$ and retains $\\gtrsim\\delta^\\eps\\sum_U|U|$ shaded volume.",
+        "proof": [
+          "If $\\lambda H<4$, take one strip of width two containing the unit ball. Otherwise write $M=\\sum_U|U|$ and $L=1+\\log(2+\\#\\mathcal U/r)$. Take an active strip of width $s\\le1$ and score $q=s^{-1}\\sum_{U\\subset S}|U|$ at least half the maximum until the maximum falls below $\\lambda HM$. Record the contained bodies, clip other shades outside $S$, and peel those below density $\\lambda/2$. Lemma \\ref{ellipsoidLem} puts bodies cut in fraction $v$ in the width-$O(s/v)$ strip. Maximality for widths at most one and $q\\ge2M$ for larger widths bound their volume by $O(\\min(M,qs/v))$. Integrating costs $O(qsL)$; the remaining mass of a peeled body is at most its cumulative clipping loss, since it entered at density at least $\\lambda$. If the residue carries half the original shade mass, its volume is at least $\\lambda M/2$ and the stopping bound gives the first outcome.",
+          "Otherwise recorded volume is $\\gtrsim\\lambda M/L$ on widths $O((\\lambda H)^{-1})$. Keep one dyadic score range by volume. Its first maximum bounds the sum of selected body volumes in each strip by $O(qs)$, so the average containment degree by volume is bounded. Sample strips at a small constant rate, retaining a body only in its unique assigned sampled strip. Markov's inequality and independent sampling preserve a fixed share. Clipping gives disjoint shades.",
+          "For the second assertion, discard shades below $\\delta^\\eta/2$. Apply the first in every normalized node at $H=\\delta^{-\\eps/3}$, halving the density floor per level. Original inradii and lengths remain bounded below by $c\\delta$ and $c d_0$ since the inverse chart is bounded. John frames on $\\delta$-nets and essential distinctness give polynomial population. Stop at the first outcome: a positive slab's volume controls its width by the contained core midpoint. Otherwise recurse in the strip intersections. Their relative volumes are $O((\\lambda H)^{-1})\\le\\delta^{\\eps/4}$ and originals have volume $\\gtrsim\\delta^3$, bounding depth. The first differing split gives partition and shade disjointness. Thus retention costs less than $\\delta^\\eps$ for small $\\eta,\\delta$. At bounded-below $\\delta$ take one largest shade, whose normalized body contains the radius-$1/3$ ball and so has slab error at most one."
+        ]
+      },
+      "why": "Slab stopping."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0348",
+      "to": "b0348",
+      "with": [
+        "Use the empty cover for empty shades. Keep one small direction chart from a fixed finite atlas by total incidence. At an occupied point let $n$ be its retained direction count with repetitions. Repeatedly remove a smallest dyadic cube of side $s$ on the mesh stopped at $s\\sim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ of the surviving entries, until half the point list is removed. The chart root qualifies for small fixed $c$. Every strict descendant is below threshold, so a cap at radius $v\\in[\\delta,s]$ meets boundedly many comparable descendants and counts $O(nv^{\\boldsymbol\\beta})$ entries. This makes the removed list broad in its containing cap of radius $Cs\\in[\\delta,1]$, using its own total when $v\\sim s$. For bounded-below $\\delta$ use one cap from a fixed cover. Select a common cap radius $\\rho$ and dyadic list count $[\\nu,2\\nu)$ by incidence, and retain a residue color of the cells by incidence so their caps at any point have centers $100\\rho$ separated. Each list retains $\\gtrsim\\rho^{\\boldsymbol\\beta}n$ entries, so at most $O(\\rho^{-\\boldsymbol\\beta})$ lists occur per point. Call the selected fine shades $Y_2$."
+      ],
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "LemEiContainedInPlaneRescaled",
+      "why": "Unused result."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:short-grains",
+        "kind": "proposition",
+        "label": "grainsDecomposition",
+        "statement": "Let $\\omega>0,\\ \\sigma\\in(0,2/3]$, and $\\zeta\\in(0,\\omega/1000)$. Suppose that $\\cE(\\sigma,\\omega)$ is true. Then there exists $\\alpha,\\eta,\\kappa>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_\\delta$ be $\\delta^\\eta$ dense, with $\\CKT(\\tubes)\\leq\\delta^{-\\eta}$ and $\\FS(\\tubes)\\leq\\delta^{-\\eta}$. Then at least one of the following must hold.\n\\begin{itemize}\n\t\\item[(A)] \\itemizeEqnVSpacing\n\t\t\\[\n\t\t\t\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\geq \\kappa \\delta^{\\omega-\\alpha}(\\#\\tubes)|T|\\big((\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma}.\n\t\t\\]\n\t\\item[(B)]\nThere exist the following:\n\\begin{itemize}\n\t\\item Numbers $\\rho$ and $\\delta\\leq a\\leq b\\leq c\\leq 1$, with $\\rho=b / c$.\n\t\\item A $\\delta^{\\zeta}$ refinement $(\\tubes',Y')_\\delta$ of $(\\tubes,Y)_\\delta$.\n\t\\item A set $\\tubes_{\\rho}$ of $\\rho$ tubes.\n\t\\item A pair $(\\mathcal{G}, Y)_{a \\times b\\times c}$.\n\t\\end{itemize}\nThese objects have the following properties:\n\t\\begin{itemize}\n\t\\item[(i)] $(\\tubes',Y')_\\delta$  is $\\delta^{\\zeta}$ dense, $\\CKT(\\tubes')\\leq\\delta^{-\\zeta}$, and $\\FS(\\tubes')\\leq\\delta^{-\\zeta}$.\n\t\\item[(ii)] $\\tubes_{\\rho}$ is a balanced partitioning cover of $\\tubes'$ that factors $\\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\\delta^{-\\zeta}$.\n\t\\item[(iii)] $(\\mathcal{G}, Y)_{ a \\times  b\\times  c}$ is a robustly $\\delta^\\zeta$-dense two-scale grains decomposition of $(\\tubes',Y')_\\delta$ wrt $\\tubes_\\rho$.\n\t\\item[(iv)] $c\\ge\\delta/\\rho$.\n\t\\item[(v)] $\\delta^{1-\\omega/100}\\leq\\rho\\leq \\delta^{\\omega/100}$.\n\t\\item[(vi)] $\\CKT^{\\operatorname{loc}}(\\mathcal{G})\\leq \\delta^{-\\zeta}$.\n\t\\end{itemize}\n\\end{itemize}",
+        "proof": [
+          "An average shade gives (A) for bounded-below $\\delta$ or $\\omega\\ge8$, since $N\\delta^2\\lesssim\\delta^{-\\eta}$ for $N=\\#\\tubes$. Apply Corollary \\ref{coveringTubesBroadCor}, retaining incidence $\\gtrapprox_\\delta\\delta^\\eta N\\delta^2$. For $\\rho<\\delta^{1-\\omega/100}$ each parent contributes $O((\\rho/\\delta)^2)$ labels per point by packing. Since $\\boldsymbol\\beta\\le\\omega/100$, the parent count bounds total multiplicity by $\\lessapprox_\\delta\\delta^{-3\\omega/100}$. The retained incidence divided by this bound gives (A), using $N\\delta\\gtrsim\\delta^\\eta$ from the singleton slab test. If $\\rho$ exceeds a small fixed threshold, packing gives $O(1)$ parents; keep one by incidence and enlarge its radius to one. Relative broadness loses only a fixed factor.",
+          "Set $c=K\\delta/\\rho$ with $K$ large and $h=\\delta^\\gamma$ for $0<\\gamma<\\boldsymbol\\omega/400$, so $c\\ll h$. Trim the $2h$ endpoint neighborhoods of fine segments and drop point lists that lost more than half. The total cost is $O(hN\\delta^2)$ since discarded lists lost at least half. Take $\\eta\\ll\\gamma$; subpower broadness is preserved. For $\\rho\\ge\\delta^{1/4}$ every surviving point has distance at least $C c$ to the parent boundary, for any fixed $C$. Indeed let $p$ be its projection on the axis of an incident fine tube, $v$ the axis direction, and $I$ the parent segment. Both $p\\pm hv$ belong to that fine segment. The squared distance to $I$ is the sum of the transverse squared norm and a convex function of the axial coordinate. If the boundary is within $Cc$, averaging the distances of $p\\pm hv$ thus gives $h^2|v_\\perp|^2\\lesssim\\rho c$. The whole list lies in the two relative caps about the parent axis of radius $O(\\sqrt{c/\\rho}/h)$, a positive power of $\\delta$, contradicting broadness.",
+          "For $\\rho<\\delta^{1/4}$ trim the parent caps and axial endpoint collars of width $C(\\rho+c)$, costing $O((\\rho+c)N\\delta^2)$ since contained fine segments make angle $O(\\rho)$ with the parent. On the cylindrical part use the same transverse identity to obtain $h^2|v_\\perp|^2\\lesssim_K\\rho\\delta$ if a point lies within $C_K\\delta$ of the side. This also contradicts broadness since $\\sqrt{\\delta/\\rho}/h$ is a small power. The retained points thus have the axial margin $Cc$ and transverse margin $C_K\\delta$.",
+          "For each parent partition its directions into $O(1)$ sets of diameter at most $\\varepsilon_0\\rho$, where $\\varepsilon_0$ is a sufficiently small absolute constant. Keep the set carrying the largest incidence and discard lists in which it kept less than a sufficiently small fixed fraction of the labels. Each remaining list is broad with subpower error. Take an axis from the center of this small cap with angle at most $2\\rho$ to the parent axis. At radius one this includes every axis. Otherwise it is possible since the transverse displacement of each contained unit segment is at most $2\\rho$ and $\\arcsin(2\\rho)=2\\rho+O(\\rho^3)$; moving a representative direction toward the parent axis enlarges the required cap by only $O(\\rho^3)$.",
+          "In this frame partition space into cores of sides $\\delta,\\delta,c/10$. About each core center put a box of sides $K\\delta,K\\delta,c$. A box with a surviving incidence lies in the parent: its transverse projection has diameter $O_K(\\delta)$ and its axial extent is $O(c)$, so the preceding margins suffice. A fine label shaded in its core crosses both long-end faces with full sections, since its angle to the box axis is at most $2\\varepsilon_0\\rho$, its centerline meets the $\\delta$-neighborhood of the core, and the true segment extends by $h$ in both directions. Keep the best fixed residue class of core indices in each parent, with periods chosen so its enlarged boxes are disjoint. Only core points carry shading. This preserves whole point lists within surviving cores and implies $Y(T)\\cap P\\subset Y(P)$ on assigning each box the union of the retained fine shades in its core.",
+          "Join parents whose axes come within $C\\rho$ in the bounded ambient region and whose angle is below $C\\rho$, for a sufficiently large fixed $C$. The transverse intercept and direction differences are then $O(\\rho)$, so phase packing bounds the degree. Keep one color by incidence. A half-overlap of two boxes forces angle $O(\\rho)$, since a line in one long direction meets the other box for length at most its transverse diameter divided by the sine of the angle. Their parents then conflict at the intersection. Likewise a box eligible for two parents forces a conflict by Definition \\ref{twoScaleGrainsDecomp}(i). Thus the boxes are distinct and uniquely eligible.",
+          "Select a common dyadic interval $[\\mu,2\\mu)$ for list size by incidence. Drop unused parents and labels and select a common dyadic interval for the remaining parent loads. These choices cost only logarithmic factors and preserve surviving lists. If $I$ is the final incidence, its box union shades have total volume at least $I/(2\\mu)$. Each occupied core meets at least $\\mu$ labels, and a label meets $O(1/c)$ cores in its frame because over axial length $c$ it moves transversely by $O(\\delta)$, and its radius is $\\delta$. Thus the total box volume is $O(N'\\delta^2/\\mu)$, where $N'$ is the retained population. Density follows from $I\\gtrapprox_\\delta\\delta^\\eta N\\delta^2$. This bound also gives the fine density and a population fraction $\\gtrapprox_\\delta\\delta^\\eta$; use monotonicity of $\\CKT$ and this fraction in the slab tests. All these bounds meet the requested tolerance by choosing $\\eta$ small. The retained cover partitions and is balanced, and the list, shading, and exit properties give the asserted robust decomposition.",
+          "Use the identity as Move \\#1: the common (B) output is the input, with $c=b/\\rho\\ge\\delta/\\rho$. Then apply Lemmas \\ref{squareGrainsGetLonger} and \\ref{WiderGrainsSmallCKT} in order. An (A) ends the proof; on a (C) take its output and restart. After both lemmas give (B), their dimensions agree, so the scale bounds and local Katz--Tao bound hold.",
+          "The quantity $c\\rho^{\\boldsymbol\\omega/200}$ lies between $\\delta^{1+\\boldsymbol\\omega/200}$ and one. A restart from the first lemma increases it by at least $\\delta^{-\\boldsymbol\\omega/200}$ since $c$ grows by $\\delta^{-\\boldsymbol\\omega/100}$ and the radius can drop by at most $\\delta$. A restart from the second increases it by at least $\\delta^{-\\boldsymbol\\zeta\\boldsymbol\\omega/80000}$. Thus there is a fixed bound on the number of applications. Choose the final test parameters below, then choose earlier move tolerances backwards to meet each next input and have total loss below $e_0$. Absorb earlier population costs $q^{1-\\sigma}$ into half the gain of every volume exit.",
+          "Let $e_0$ bound the earlier losses. Choose $e_0\\ll e_1\\ll L\\min(1,\\boldsymbol\\beta,\\boldsymbol\\omega,\\boldsymbol\\beta\\boldsymbol\\omega)$, with $L\\ll\\zeta$. Keep labels with shade density at least $\\delta^{2e_0}$ and use Lemma \\ref{findingSlabsLem} at $H=\\delta^{-L}$ in each parent. The retained mass is $\\gtrapprox_\\delta\\delta^{O(e_0)}$ of the entering mass. Positive slab volume controls strip width by the contained core midpoint, so residual parents pass the lower slab test at error $O(\\delta^{-L})$. If these parents carry half the retained mass, use only them. Pick one dyadic list size and discard unused labels. Discard parents that keep less than $\\delta^{e_1}$ of their post-test population, costing $O(\\delta^{e_1}N\\delta^2)$ incidence. Balance the remaining loads dyadically. The lower test loses at most $\\delta^{-e_1}$, and Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}(A) gives the upper test. Intersect the old disjoint grain masks with the new union in each parent. If the old list size was $\\sim m$, the new shade volumes sum to at least the retained incidence divided by $O(m)$, and the old ones sum to the old incidence divided by $\\sim m$. The density, common new list size, local convex count and true exits then give (B).",
+          "Otherwise keep one pair of dyadic physical short dimensions $s,t$ by incidence in the strip branch. The final radius is small. The normalized strip normal has transverse component bounded below because the strip contains a core with bounded transverse speed and longitudinal component bounded below. The inverse chart makes its width $O(\\rho)$ times the normalized width. Thus $s\\lesssim\\rho\\delta^{L-O(e_0)}$, $t\\lesssim\\rho$. Regularize each retained shade by Lemma \\ref{everySetHasARegularShadingLem}. Alternately delete labels with active volume below $\\delta^{e_1}|T|$ and parent point lists below $\\delta^{e_1}$ of the entering count. Charging each label and point once costs $O(\\delta^{e_1}N|T|)$, and finitely many passes suffice because each incomplete pass removes a label. Keep the original regular subshades of the surviving labels for the union bound. At each surviving point broadness gives a partner from the same strip at angle at least $\\delta^{C e_1/\\boldsymbol\\beta}\\rho$. Their actual cores lie in the factor, so $t\\gtrsim\\delta^{C e_1/\\boldsymbol\\beta}\\rho$ and $s/t\\le\\delta^{L/2}$.",
+          "On each surviving stem keep a sign and a dyadic in-plane angle $q\\in[\\delta^{O(e_1/\\boldsymbol\\beta)}t,Ct]$ by shaded mass. Choose anchors spaced by $C_0\\delta/q$ along the stem with distinct partners, giving $J\\gtrapprox_\\delta\\delta^{e_1}q/\\delta$. Put $h=c_0\\delta/s$. Its partners have normal and planar speeds $O(s)$ and $O(q)$ relative to the stem, so the regular pieces in the $h$-balls at the anchors lie in a stem box of dimensions comparable to $\\delta,\\delta t/s,1$, containing the stem. Each piece has shaded volume $\\gtrapprox_\\delta\\delta^{O(e_0)}\\delta^2h$. Project the axes to the factor plane and write axial position as a function of the transverse coordinate. At an overlap the coordinate is $O(qh)$ and the axial intercepts differ by the anchor separation up to $O(\\delta/q)$ from the tube errors. The reciprocal slopes thus differ by $\\gtrsim |j-k|\\delta/(q^2h)$, giving angle $\\gtrsim |j-k|\\delta/h$. The overlaps are $O(\\delta^2h/|j-k|)$. Cauchy--Schwarz gives union $\\gtrapprox_\\delta\\delta^{O(e_0)}J\\delta^2h$ in the box, hence relative density $\\gtrapprox_\\delta\\delta^{O(e_1/\\boldsymbol\\beta)}$.",
+          "Apply Lemma \\ref{inflateTubesToSlabsLem} to the surviving stems with their regular shadings and $b=\\delta t/s\\ge\\delta^{1-L/2}$. The population retains a $\\gtrapprox_\\delta\\delta^{O(e_0)}$ fraction, so the convex and slab tests have error $\\delta^{-O(e_0)}$. Use inflation loss $L\\boldsymbol\\omega/8$ and take $e_1/\\boldsymbol\\beta$ below its density tolerance. The gain $(b/\\delta)^{\\boldsymbol\\omega}$ gives (A) after absorbing the earlier losses."
+        ]
+      },
+      "why": "Short grains."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "A single final slab test in the robust grains proof."
+    },
+    {
+      "op": "remove",
+      "unit": "WolffHairbrush",
+      "why": "The joint rate proof starts from an elementary estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "new:initial-grain-data",
+      "why": "The buffered grid now supplies the initial decomposition."
+    }
+  ]
 }
