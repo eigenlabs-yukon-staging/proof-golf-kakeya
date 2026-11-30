@@ -1,4 +1,194 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Scale factors",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-slice-containment",
+        "kind": "lemma",
+        "label": "ellipsoidLem",
+        "statement": "Let $U\\subset\\RR^n$ be convex with $0<|U|<\\infty$, let $H$ be a hyperplane, and let $s>0$. If $|U\\cap N_s(H)|=t|U|$ for $t>0$, then $U\\subset N_{C_ns/t}(H)$.",
+        "proof": [
+          "For $x\\in U$ at distance $d>0$ from $H$, the sets $v x+(1-v)(U\\cap N_s(H))$, $v\\in[0,1/2]$, lie in $U$ and have volume $\\ge2^{-n}t|U|$. Spacing $v$ by $3s/d$ gives $\\gtrsim 1+d/s$ copies with disjoint normal projections. Hence $d\\lesssim_n s/t$."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "cordobaLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cordoba-slab-overlap",
+        "kind": "lemma",
+        "label": "cordobaLem",
+        "statement": "Let $0<\\delta\\leq1$ and $\\lambda>0$. Let $\\mathcal S$ be a nonempty collection of convex bodies in $\\RR^n$ comparable to $\\delta\\times 1\\times\\cdots\\times 1$ slabs, allowing repetitions. If $Y$ is a $\\lambda$-dense shading on $\\mathcal S$ and $m=\\CKT(\\mathcal S)$, then\n\\begin{equation}\\label{cordobaEstimate}\n\\Big|\\bigcup_{S\\in\\mathcal S}Y(S)\\Big|\\gtrsim (1+|\\log\\delta|)^{-1}m^{-1}\\lambda^2\\sum_{S\\in\\mathcal S}|S|.\n\\end{equation}",
+        "proof": [
+          "Fix $S\\subset N_{C\\delta}(H)$. The slabs $V$ meeting $S$ lie in a ball $B$ of bounded radius. Those with $|V\\cap S|/|V|\\geq t>0$ are in $B\\cap N_{C_nC\\delta/t}(H)$ by Lemma \\ref{ellipsoidLem}. The convex test gives total volume $O(m\\min(1,\\delta/t))$. Integrate in $t\\in(0,1]$ to obtain $\\sum_V|V\\cap S|\\lesssim m|S|(1+|\\log\\delta|)$. Summing this controls the squared $L^2$ norm of $\\sum_S1_{Y(S)}$. Cauchy--Schwarz on its support gives \\eqref{cordobaEstimate}, since its integral is at least $\\lambda\\sum_S|S|$."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "slabWolffFactoring",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "why": "Prove the stated estimate.",
+      "unit": {
+        "id": "new:weighted-slab-selection",
+        "kind": "lemma",
+        "label": "findingSlabsLem",
+        "statement": "Let $\\mathcal U$ be a finite nonempty family of convex bodies in the unit ball, of volumes at least $v>0$, each with density at least $\\lambda>0$. Put $L=1+\\log(2+\\#\\mathcal U/v)$. There is a partitioning cover of a refinement by slabs $S_i=N_{s_i}(H_i)$ with $s_i\\leq1$. Each retained body has shade density at least $\\lambda/2$, and the group shade unions are disjoint. The retained body volume is $\\gtrsim_n\\lambda L^{-2}\\sum_U|U|$. The fraction of group body volume contained wholly in any width-$u$ strip is $O_n(u/s_i)$.",
+        "proof": [
+          "At each step choose $S_i$ with $q_i=s_i^{-1}\\sum_{U\\subset S_i}|U|$ at least half the current maximum. Assign the contained bodies, clip the remaining shadings outside $S_i$, and discard any below half the original density threshold. For a body with overlap fraction at least $t$ with $S_i$, Lemma \\ref{ellipsoidLem} puts it in $N_{C_ns_i/t}(H_i)$. The total volume of such bodies is $O_n(q_i s_i/t)$ by maximality, also for widths exceeding one by the centered unit-width test. Integrate its minimum with the total volume over $0<t\\leq1$. Since $q_i s_i\\geq v$, the clipped shading volume at this step is $O_n(Lq_i s_i)$. Charging removed bodies yields total assigned volume $\\gtrsim_n\\lambda L^{-1}\\sum_U|U|$. The assigned shading unions are already disjoint.",
+          "Keep one dyadic range of $q_i$ by assigned volume, retaining volume $M\\gtrsim_n\\lambda L^{-2}\\sum_U|U|$. There are $O_n(L)$ ranges, since $q_i\\geq v$ and $s_i\\gtrsim_n v$. All these assignments were present at the first selected step. Its maximal strip test bounds the total selected volume contained in any $S_i$ by $4q_i s_i$. Thus $\\sum_U d_U|U|\\leq4M$, where $d_U$ counts selected slabs containing $U$. Sample slabs independently with probability $p=1/8$. Retain a body when only its assigned slab is sampled among those containing it. The union bound gives expected retained volume at least $pM/2$. Subtract one quarter of the expected assigned volume in sampled slabs and fix a realization achieving that difference. Discard sampled groups below one quarter retention. At least $pM/4$ survives, with an actual partition and the prescribed density.",
+          "The first selected maximality test counts $O_n(q_i u)$ in every width-$u$ strip, while each surviving group has volume $\\gtrsim q_i s_i$."
+        ]
+      }
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:assigned-convex-factoring",
+        "label": "factoringConvexSetsProp",
+        "kind": "proposition",
+        "statement": "Fix $D\\ge1$. A nonempty family $\\mathcal U$ of convex bodies of comparable volume $v$ and inradius at least $\\delta$ in a fixed ball, of polynomial population in $1/\\delta$, has a refinement $\\mathcal U'$ retaining at least $c_D(1+\\log(1/\\delta))^{-4}$ of its labels, and a balanced partitioning cover $\\mathcal W$ by congruent rectangular boxes in a fixed ball, with subpower errors. The retention constant depends only on $D$ and the fixed geometric and polynomial bounds. The cover satisfies:\n\\begin{enumerate}[i)]\n\\item Each retained body is in only its assigned $D$-dilate.\n\\item Every box has load $\\gtrapprox_\\delta\\CKT(\\mathcal U')|W|/v$.\n\\item The cover factors from above for the Katz--Tao convex test and from below for the Frostman convex test.\n\\end{enumerate}\nRegular factors of unit tubes in the unit ball can have long side two; if those tubes lie in one $1/100$-tube, both short sides are at most one. For unit tubes in a centered $1/100$-tube whose unit segments are centered at their nearest axis points to the origin, the boxes have length two, dyadic short sides at most one, and lie in a fixed concentric dilation of any containing tube. Without padded uniqueness, for tubes in the unit ball with $\\CFC=1$ the ball may be the sole factor, and when $\\CKT=1$ the tubes may be the factors. The output factors can be made essentially distinct. For the regular John-box choice and a prescribed convex container holding the input bodies, the factors may be intersected with it, remaining comparable to the stated boxes and preserving the associated estimates and assigned loads.",
+        "proof": [
+          "Repeatedly maximize the remaining body count divided by convex test volume and assign and remove all bodies in a maximizing hull. These maxima decrease and have polynomial range by the inradius and the fixed containing ball. Take outer John boxes with rounded dyadic axes, changing volumes by a fixed factor. For unit tubes in the unit ball take the long interval of length two centered at the midpoint of the hull projections. The hull is in the ball and contains a unit segment, so the adjusted box lies in a fixed John dilation of the hull. In the narrow case the transverse diameter of the hull gives both short sides $O(1/100)$, hence at most one.",
+          "Select common box dimensions and a dyadic maximizing count-density range $[m,2m)$ by assigned count. There are $O(1+\\log(1/\\delta))$ bins for each of the three dimensions and the maximizing density. The first such suffix has at most $2m|Q|$ bodies in each convex test $Q$. For box volume $w$ the original assigned load is comparable to $mw$. Merge coincident boxes. The sum of padded containment degrees is $O(D^3)$ times the assigned count $M$.",
+          "Sample each box with probability a sufficiently small multiple of $D^{-3}$. At least half the labels have degree $O(D^3)$; for each, the probability that its assigned box is the only sampled dilate containing it is $\\gtrsim D^{-3}$. Fix a sample retaining this fraction. The assignment graph has one edge per retained body and $O(M/(mw))$ box vertices. Lemma \\ref{graphRefinementLemma} retains half the labels with load $\\gtrsim D^{-3}mw$ in each surviving box.",
+          "The suffix bound gives $\\CKT(\\mathcal U')\\lesssim mv$, hence (ii). Counting the disjoint assigned loads gives the upper box test. The suffix test inside each $W$, divided by its assigned load and normalized by volume, gives the lower relative test. The ball option uses $\\CFC=1$ and its full-family count density. The individual tube option uses $\\CKT=1$ and the normalized singleton test.",
+          "For bodies contained in a prescribed convex container, the maximizing hulls lie in that container. Intersect the output boxes with it after the selection. These intersections still contain their maximizing hulls, so each is comparable in John coordinates to its original box and keeps the assigned bodies. Use the John center of the maximizing hull for both dilations, so padded uniqueness persists. A convex test counting the intersections in a common box-volume class counts their original boxes in a fixed convex enlargement. Thus the upper test persists, and the relative lower test improves as the factor volume decreases. Merge coincident factors and use the upper test to color the half-overlap conflicts: all comparable conflicting factors lie in one fixed John enlargement by Lemma \\ref{ellipsoidLem}. Keep a color by assigned mass. This also gives essentially distinct outputs if there is no container restriction. Finally keep the largest assigned mass class of the actual densities $|W|^{-1}\\sum_{U\\mathrm{\\ assigned\\ to\\ }W}|U|$ in dyadic intervals. Their range has bounded ratio depending on $D$, by the suffix bound, minimum load and comparable volumes, so this gives balance with only a constant loss."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "factoringConvexSetsProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0602",
+      "to": "b0602",
+      "with": [
+        "For $R\\in\\tubes_\\rho$ put $M_R=\\sum_{T\\in\\tubes_1[R]}|Y_1(T)|$. Delete parents with $M_R<(2\\#\\tubes_\\rho)^{-1}\\sum_R M_R$, losing at most half of the shaded incidence. There are $O(1+\\log\\#\\tubes_\\rho)$ remaining dyadic ranges of $M_R$; keep one by incidence. Keep one fixed phase class of $\\rho$ tubes, chosen by subordinate shade mass, so their unit axes and endpoints are within $1/1000$ of the same segment. Their original radius is at most $\\delta^{\\omega/100}$, so for sufficiently small $\\delta$ they lie in a common $1/100$-tube. Apply Proposition \\ref{factoringConvexSetsProp} to its $\\rho$-tubes, using the regular rectangular-box factors $\\mathcal Z$. Keep the full fine family and its entire shading for each retained parent. The factoring selection retains a subpower fraction of the parents, so comparable $M_R$ implies a $\\approx_\\rho1$ fine refinement. Each retained parent still carries its entering normalized fine family and density. Denote the retained families and shades by $\\tubes_\\rho,\\tubes_1,Y_1$. The factors give both asserted Wolff tests with subpower errors and\n\\begin{equation}\\label{lotsOfUinWAppliedToTRho}\n\\#\\tubes_\\rho[Z]\\gtrapprox_\\rho \\CKT(\\tubes_\\rho)|Z||T_\\rho|^{-1} \\quad (Z\\in\\mathcal Z).\n\\end{equation}"
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0274",
+      "to": "b0275",
+      "with": [
+        "If (C) holds, the common $a\\times b\\times2$ cover has $a\\le\\delta^{\\zeta_2/100}b$ and the two convex Frostman tests and local Katz--Tao test in Proposition \\ref{aLLbProp}(B). Apply that proposition to the transported shades."
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "findingSlabsLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:partitioning-trichotomy",
+        "kind": "proposition",
+        "label": "tubeTricotProp",
+        "statement": "Fix $1\\ge\\zeta_1\\ge\\zeta_2\\ge\\zeta_3>0$. For $\\eta>0$ sufficiently small, a nonempty family $\\tubes$ of $\\delta$-tubes with $\\CFC(\\tubes)\\le\\delta^{-\\eta}$ admits centered tube models of a constant fraction of its labels in one narrow cap, containing the corresponding contracted tubes after a fixed similarity. A subpower refinement of these models satisfies one of the following, with $\\delta$ now the model radius. For sufficiently small input radius use the input directly if it is already centered in a cap of aperture $1/1000$ with centers in $B(0,1/1000)$.\n\\begin{enumerate}\n\\item[(A)] The refined family satisfies the every-scale Frostman convex tests at error $\\delta^{-\\zeta_1}$ in Definition \\ref{convexAtEveryScaleFromAssouadPaper}.\n\\item[(B)] There are $\\delta\\le\\tau\\le\\delta^{\\zeta_1/5}\\rho<\\rho\\le1$ and balanced partitioning covers $\\tubes_\\tau$ of the refinement and $\\tubes_\\rho$ of $\\tubes_\\tau$. Every $\\tau$ parent has relative fine error $\\CFC(\\tubes^{T_\\tau})\\lesssim\\delta^{-\\zeta_2}$. Every $\\rho$ parent has at least $\\delta^{\\zeta_2}(\\rho/\\tau)^2$ intermediate tubes and $\\CKT(\\tubes_\\tau^{T_\\rho})\\lesssim\\delta^{-\\zeta_2}$. The coarse family has $\\CFC(\\tubes_\\rho)\\lessapprox_\\delta\\delta^{-\\eta}$.\n\\item[(C)] For $\\delta\\le a<b\\le1$ and $a\\le\\delta^{\\zeta_2/100}b$, the refinement has an essentially distinct, $\\delta^{-\\zeta_3}$-balanced partitioning cover $\\mathcal W$ by congruent $a\\times b\\times2$ prisms. The cover factors it above and below for convex Frostman tests at error $O(\\delta^{-\\zeta_3})$, and $\\CKT(\\mathcal W[N_b(W)])\\lesssim\\delta^{-\\zeta_3}$ for each $W$.\n\\end{enumerate}",
+        "proof": [
+          "If the input radius lies above a fixed small cutoff depending on the tolerances, phase packing bounds the population. Keep one label, contract by $1/1000$, and center and extend its axis as below. For its model radius $d$, one enclosing $2d\\times1\\times2$ box gives (C), since $2d\\le d^{\\zeta_2/100}$. All its tests have bounded errors depending only on the cutoff.  Apply Lemma \\ref{centeredTubeModels} when normalization is required and use Lemma \\ref{balancedPhaseMesh} at the model radius with $M=N=\\lceil1/\\eta\\rceil$, writing its radii as $\\delta_i$.",
+          "Process the mesh from the fine tubes to the root. Factor each current normalized parent by Proposition \\ref{factoringConvexSetsProp} with that parent as container and fixed large padding. Mark its output Type 1 when some actual factor has normalized volume at least $\\delta^{\\zeta_1/2}$, and Type 2 otherwise. In Type 1 the selected congruent model boxes have comparable volume after clipping, so every retained factor has relative volume $\\gtrsim\\delta^{\\zeta_1/2}$. Sum the below-factor tests on the intersections with a test body, dividing by the total assigned load; this gives $\\CFC\\lessapprox_\\delta\\delta^{-\\zeta_1/2}$ on the retained parent family. If the Type 2 outputs hold at least half the retained leaf count, keep their actual factors and stop at this first failure. Otherwise take the Type 1 outputs and rebalance from fine to coarse. At each previous level, after the finer choices, discard nodes below a sufficiently small subpower share of their entering leaf count, then select one dyadic class. The cutoff costs at most that share times the old population by disjointness. Later deletions remove whole earlier nodes. The earlier lower tests lose only the inverse within-node retention. If every level passes, the balanced covers inherit the global upper Frostman bound. Their scale ratios and local lower tests give (A) by the margin over the Type 1 exponent.",
+          "Use the actual Type 2 factors of the failing level. Select common physical short John sides $a,b$ of the clipped factors and one dyadic class of assigned fine loads by fine count, retaining only parents with subpower relative retention and balancing by a dyadic class. Call the normalized surviving factors $\\mathcal W_{T_{\\delta_i}}$. Their lengths are comparable to one since they contain unit fine segments. The clipped factors are inside their parent and their padded rectangular boxes have comparable dimensions. Whole-factor selection preserves the local upper and lower tests and the retained loads. A half-overlap of clipped factors has diameter $\\gtrsim1$ by their short-side cross sections, forcing their parents' slope and intercept phases within $O(\\delta_i)$. Near-parent conflicts have bounded degree by essential distinctness and phase packing. Keep one color by fine count. Factors in a common parent are already essentially distinct by factoring. The physical union $\\mathcal W$ is therefore essentially distinct, and the failed volume test gives\n\\begin{equation}\\label{WMuchSmallerThanTauDeltaI}\n|W|\\lesssim\\delta^{\\zeta_1/2}|T_{\\delta_i}|.\n\\end{equation}",
+          "Since $\\mathcal{W}$ is a $\\approx_\\delta 1$ balanced cover of $\\tubes$, and $\\CFC(\\tubes)\\lessapprox_\\delta\\delta^{-\\eta}$, by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}(A) (Frostman Wolff Axioms are inherited upwards), we have $\\CFC(\\mathcal{W})\\lessapprox_\\delta\\delta^{-\\eta}$; we will select $\\eta>0$ sufficiently small so that $\\CFC(\\mathcal{W})\\lesssim\\delta^{-\\zeta_3}$. If $a\\le\\delta^{\\zeta_2/75}b$, use the following flat assembly. Enlarge both short sides to common sizes within the padding. Center the length-two interval at the extreme longitudinal projections of the assigned tube hull in the unit ball. Each old factor contains a unit tube, so this remains within fixed padding. Write $a,b$ for the final short sides; the $\\delta^{\\zeta_2/75}$ threshold absorbs fixed enlargement in the declared $\\delta^{\\zeta_2/100}$ margin. Same-parent half-overlap conflicts have bounded degree by the upper convex test on a fixed John dilate. A shared unit tube or half-overlap across parents forces nearby phases. At the current parent radius $r$ (first $\\delta_i$, later $\\rho$), color the parents by phase, then color the factors within each retained parent. Keep a fixed assigned mass fraction. Comparable dilations preserve the local relative tests, and balanced loads pass the fine Frostman test upwards. Padded uniqueness excludes other factors in the same parent, and the parent color excludes any shared tube across parents. Thus the final factors partition the retained labels. If a rectangular factor is in $N_b(W)$, with $W$ belonging to the $r$ parent $R$, its unit segment is within $O(r)$ of the axis line of $R$. Its original parent's slope and intercept then differ by $O(r)$, including boundedly many longitudinal positions. The essentially distinct parent packing leaves $O(1)$ possibilities. Sum their local upper convex tests on the restricted families, giving $\\CKT(\\mathcal W[N_b(W)])\\lessapprox_\\delta1$. This supplies (C).",
+          "If the factors are not flat, take $\\tau$ the least mesh radius at least $C b$ with $C$ fixed large. Equation \\eqref{WMuchSmallerThanTauDeltaI} and $a>\\delta^{\\zeta_2/75}b$ give $\\tau\\le\\delta^{\\zeta_1/5}\\delta_i$. Use the actual fine-label mesh cover at $\\tau$. Within one factor the axes of its assigned unit tubes have slope and transverse intercept separation $O(b)$, by comparing their two ends in that factor; for centered tubes these phases control the true endpoints. Separated $\\tau$ parents therefore put every retained factor's assigned fine labels in one $\\tau$ parent. Keep a dyadic range of actual fine loads per $\\tau$ parent by fine count, keeping its factors whole. At each larger mesh level select a dyadic range of actual $\\tau$-descendant counts by retention of whole subtrees. This discards only a subpower fraction and keeps each surviving factor\u2019s entire tested fine family. In a $\\tau$ parent's convex test $Q$, sum the lower Frostman tests on $Q\\cap W$ in all its assigned factors. The sum of their fine loads is its fine population and $|T_\\tau|/|W|\\lesssim\\delta^{-5\\zeta_2/75}$, so this proves (B.i). For any convex test $K$ counting these $\\tau$ parents in a $\\delta_i$ parent, choose one assigned factor for each counted $\\tau$ parent. These factors are distinct. Each has a unit fine tube contained in $K$ and lies within $O(b)$ of that tube's axis over a longitudinal interval of length $O(1)$. A fixed dilation of a John box for $K$ therefore contains each factor: both short dimensions of $K$ are $\\gtrsim\\tau$, and extrapolating the unit axis by $O(1)$ changes its projection on any box axis by at most a constant multiple of the corresponding side. The local upper factor test and the volume ratio give\n\\begin{equation}\\label{goodKatzTaoBoundTauInsideRhoI}\n\\CKT(\\tubes_\\tau[T_{\\delta_i}])\\lesssim\\delta^{-5\\zeta_2/75}.\n\\end{equation}",
+          "Write $n_r=\\#\\tubes_r$ for the balanced retained cover sizes. Write $D_r=(n_\\tau/n_r)(\\tau/r)^2$. Take the first mesh radius $\\rho\\in[\\delta_i,1]$ with $D_\\rho\\ge\\delta^{100\\eta}$, which exists by the inherited global Frostman test at $\\tau$ and the singleton test there. If $\\rho=\\delta_i$, the upper test just proved gives (B.ii), and the inherited upper Frostman test gives (B.iii). Otherwise the previous mesh radius $q=\\delta^{1/N}\\rho$ has $D_q<\\delta^{100\\eta}$, and phase packing gives $D_\\rho\\lesssim(\\rho/q)^2D_q$. Thus\n\\begin{equation}\\label{minimalCoverOfTubesByRhoUpperLower}\\label{minimalCoverOfTubesByRho}\n\\delta^{100\\eta}\\le D_\\rho\\le\\delta^{50\\eta}.\n\\end{equation} Fix $s_0=c(1+\\log(1/\\delta))^{-C}$ with $c$ small and $C$ large so that factoring in any $\\rho$ parent retains at least $10s_0$ of its fine tubes. If in at least half the $\\rho$ parents a restriction retains at least an $s_0$ fraction of their $\\tau$ tubes and satisfies\n\\begin{equation}\\label{goodFrostmanBoundTauInsideRho}\n\\CFC(\\tubes_\\tau^{T_\\rho})\\le\\delta^{-\\zeta_2/2},\n\\end{equation}\nkeep a dyadic range of their retained $\\tau$ loads, with their complete fine groups. The absolute tests are bounded by the relative error times $O(D_\\rho)$; the within-parent retention gives the required lower population. This gives (B.ii), and (B.iii) follows from the inherited upper Frostman test.",
+          "It remains to verify (C) in the remaining case, retaining the parents with no such subpower restriction. In each $\\rho$ parent $R$ apply Proposition \\ref{factoringConvexSetsProp} to its normalized fine family with the container and padding options. Pull the retained factors back and keep their actual assigned loads. Write $n$ for the balanced entering fine count per $\\tau$ tube, up to subpower factors. For testing at scale $\\tau$ mark the parents retaining at least an $s_0$ fraction of their entering fine count. The unmarked parents retain at most $s_0$ times the entering mass in $R$, so the marked parents retain at least $9s_0$ times the entering mass. Entering balance within two gives at least an $s_0$ fraction of marked $\\tau$ tubes in each $R$. Hence they are an eligible refinement in \\eqref{goodFrostmanBoundTauInsideRho}. At least half the parents have no eligible restriction meeting that bound, so their marked families fail the indicated test. Their marked count and the lower bound in \\eqref{minimalCoverOfTubesByRhoUpperLower} give Katz--Tao constant $m_R\\gtrapprox_\\delta\\delta^{-\\zeta_2/2+100\\eta}$. Each convex test on the marked $\\tau$ tubes contains their surviving fine descendants. Hence the fine Katz--Tao constant in $R$ is $\\gtrapprox_\\delta m_R n |T|/|T_\\tau|$. The assigned load of every actual factor $U$ is therefore $\\gtrapprox_\\delta m_R n|U|/|T_\\tau|$. By fine mass select common nominal short dimensions $s,t$ and one dyadic class of actual assigned fine loads, keeping whole groups. Since no factor carries more than all the fine tubes in $R$, entering balance and the upper count in \\eqref{minimalCoverOfTubesByRhoUpperLower} give $st\\lessapprox_\\delta\\delta^{\\zeta_2/2-50\\eta}\\rho^2$. By balance, each factor touches at least $\\gtrapprox_\\delta m_R st/\\tau^2$ of the entering $\\tau$ tubes, where touch means that the factor has an assigned fine descendant of that tube. Assume $s\\geq\\delta^{\\zeta_2/75}t$. If $t<\\tau$, endpoint comparison and phase packing make each factor touch only $O(1)$ entering $\\tau$ parents. The upper fine count in $U$ from each such parent is $\\lessapprox_\\delta\\delta^{-5\\zeta_2/75}n|U|/|T_\\tau|$ by its relative lower convex test at the selected radius, applied to the intersection with $U$. Their sum contradicts the factor load. Thus $t\\ge\\tau$. For the first admissible radius $t'\\ge t$, the bound on $st$ puts $t'$ below $\\rho$ with a fixed power margin. If $t'<\\delta_i$, a factor touches $\\tau$ tubes from only $O(1)$ old $\\delta_i$ parents by the phases of their unit descendants. All these touched $\\tau$ tubes lie in one rectangular test of sides $O(t'),O(t'),O(1)$ about the factor axis, by endpoint comparison. Sum the local estimates \\eqref{goodKatzTaoBoundTauInsideRhoI} in this test. This gives at most $\\lessapprox_\\delta\\delta^{-5\\zeta_2/75}(t'/\\tau)^2$ touched tubes, contradicting the load bound and $t'/t\\le\\delta^{-\\eta}$.",
+          "If $t'\\ge\\delta_i$, each factor touches at most $O(1)$ of the original $t'$ parents by the same phase count. A subpower fraction of those parents survives by leaf balance and retained fine mass. But disjoint fine loads give at most $\\lessapprox_\\delta\\delta^{\\zeta_2/2-100\\eta}(\\#\\tubes_\\tau)\\tau^2/(st)$ factors in total. Consequently $(\\#\\tubes_\\tau)/(\\#\\tubes_{t'})\\gtrapprox_\\delta\\delta^{-2\\zeta_2/5}(t'/\\tau)^2$, contradicting the minimality of $\\rho$. Here the original $t'$ parents refer to the regularized tree at the count comparison, before the factor selection. It follows that $s<\\delta^{\\zeta_2/75}t$. Apply the rectangular assembly of the flat branch with current parent radius $\\rho$, using the original padded box records of these fine factors. The subpower local tests and global loss meet the prescribed $\\zeta_3$ for sufficiently small input loss. This is (C)."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Direct estimate.",
+      "from": "b0202",
+      "to": "b0216",
+      "with": [
+        "Inside each $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd}, at $r=\\tilde b$. Assign the prism labels to the dilated net tubes. After fixed contraction, extend their axes to centered unit segments and keep a bounded conflict color by phase packing. Choose one local dyadic load $h_W$, retaining $n_W\\sim kh_W\\gtrapprox_a\\#\\mathcal P_1[W]$ labels on $k$ unit tubes of radius comparable to $r$ shaded by the contracted union at density $\\gtrsim a^{\\eta_1}$.",
+        "Put $v=|W|$, $p=|P|$ and $N=\\#\\mathcal P$. Inverse tests count the corresponding labels in fixed John dilates, giving $M=\\CKT(\\tubes_W)\\lesssim mvr^2/(h_Wp)$. Strips counting these tubes have width $\\gtrsim r$ and comparable capped volume. Pad by $O(r)$ to count the assigned prisms and use (B), losing the retained count fraction, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Also $n_W\\lesssim\\ell N\\sqrt v$ by a slab containing $W$ of thickness $O(\\sqrt v)$. Let $\\hat{\\mathcal P}$ be the pulled-back enclosures, of sides $a',b',1$ and volume $\\sim vr^2$, each containing its assigned load. The packing below gives\n\\begin{equation}\\label{needToControlPInsideHatP}h_W\\lesssim (D|\\hat P|/p)^2.\\end{equation}",
+        "Use $\\TcE$ with loss $\\eps/2$ if $r\\le a^{\\eps/5}$; otherwise one shade suffices, since $M\\gtrsim kr^2$ and $k\\lesssim r^{-4}$ bound the dimensionless tube factor. The normalized bound multiplied by $v$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega v r^{2-\\sigma}k^{1-\\sigma}M^{3\\sigma/2-1}$. Substitute the convex bound and $k\\sim n_W/h_W$. The remaining quotient is $(\\sqrt v\\,|\\hat P|/(n_W\\sqrt{h_W}))^\\sigma\\gtrsim(p/(D\\ell N))^\\sigma$, with coefficient $a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}p^{1-3\\sigma/2}n_W$. Sum using disjointness and $\\sum_Wn_W\\gtrapprox_a a^{\\eta_1/4+\\eta}N$."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:centered-phase-mesh",
+        "kind": "lemma",
+        "label": "centeredTubeModels",
+        "statement": "\\label{balancedPhaseMesh}\nEvery radius-$\\delta$ tube family in the unit ball has radius-$\\delta/1000$ centered models of a constant fraction of its labels, in a cap of aperture $1/1000$ with center norms at most $1/1000$, containing the corresponding tubes contracted by $1/1000$. Both convex errors and the Frostman slab error increase at most by constants. With those center and cap bounds, a family has, for fixed $M\\ge1$ and sufficiently small $\\delta$, a subpower refinement on the physical mesh $r_i=\\delta^{i/M}$ for $0\\le i\\le M$, with partitioning parent tubes of radius $r_i$, nested separated phase cells, and comparable branching at every level.",
+        "proof": [
+          "To construct the models, choose a cap of aperture $1/1000$ by count, contract by $1/1000$ and extend the contracted units about their nearest axis points to length one. This keeps their contracted tubes inside the models. A separated color of fine slope--intercept cells retains a constant fraction, since essential distinctness bounds repetitions in each cell by longitudinal packing. The model center norms are at most $1/1000$. Tests containing models contain their contracted original tubes. This gives the absolute and relative convex estimates by scaling and the retained count. A positive slab test contains a model center in the central ball, so its volume is comparable to the capped width. The inverse strip controls the clipped original test up to constants, proving the relative slab bound. Carry the contracted input shades.",
+          "For the mesh set $\\delta_i=r_i$ and $N=M$. Use the fine family at level $N$ and a common radius-one root at level zero. In the narrow direction cap write the axis as $(z,v+zu)$ and use its true unit segment centered at the point nearest the origin. At intermediate level $i$ take dyadic phase cells of mesh comparable to $c\\delta_i$, where $c>0$ is sufficiently small, with nested cell grids. A representative from each cell gives its centered radius-$\\delta_i$ parent. Select separated residue colors at the finitely many levels by fine-label count. The retained cells at each level are separated by more than $100\\delta_i$. Within a cell the true endpoints differ by $O(c\\delta_i)$, so parents contain their finer children; the phase separation excludes any additional parent. Balance the tree from the bottom by child-count classes, keeping whole assigned subtrees. This gives the balanced partitioning mesh with subpower loss. In each round parent chart, the endpoint phase bounds give relative dimensions comparable to the radius ratios and preserve the branching counts."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0196",
+      "to": "b0199",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix loss $\\eps>0$ and take $\\eta_1$ small for $\\TcE$ at loss $\\eps/4$. For $a\\ge a_0>0$ one average shade suffices by Remark \\ref{rmk: RHSF}. For smaller $a$, discard shades below density $a^\\eta/2$ and trim at $q=a^\\eta/100$ by the concentric $(1-q)$ homothety of each prism. The shell has volume at most $3q|P|$, so the retained density is $\\gtrsim a^\\eta$, and the margin is affine invariant. Choose $\\eta$ below half the input tolerance of Lemma \\ref{isolatePrismsBroad} at loss $\\eta_1/100$ and $a_0$ sufficiently small. Apply that lemma, giving $\\mathcal P_1,Y_1,\\mathcal W$. By (B) their relative slab errors are at most $a^{-\\eta_1/100}$ and by (E) the physical shade unions are disjoint. Use the entering $m,\\ell,D$ from \\eqref{defnOfD}."
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0265",
+      "to": "b0265",
+      "with": [
+        "At radii bounded below a single average shade and phase packing give the desired estimate with a tolerance-dependent constant, so take the input radius sufficiently small. Keep individually dense labels and use the centered models of Lemma \\ref{centeredTubeModels} on them, transporting their shades. The total selection retains $\\delta^{O(\\eta)}$ of the entering population. Its stated test comparison preserves the absolute convex bound and costs at most the inverse retained fraction in the relative slab test. The model volume estimate implies \\eqref{desiredOmegaOmegaPrimeVolumeBd} after undoing the contraction: the powers of count and convex error are $1-\\sigma>0$ and $3\\sigma/2-1\\le0$, so only the small count loss costs a power. Take half the gain proved below for the entering family, with its density and slab tolerance chosen small relative to that gain and the model tolerance. Now let $\\delta,\\tubes,Y,m$ denote the model radius, tubes, transported shades and their absolute convex error; prove the indicated gain on these models. Choose $\\zeta_1,\\ldots,\\zeta_5$ successively small and the entering losses smaller."
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "tubeTricotProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:nested-slab-factors",
+        "kind": "proposition",
+        "label": "slabWolffFactoring",
+        "statement": "Given $\\eps,d_0>0$, take $\\eta>0$ sufficiently small. Let $\\emptyset\\ne\\mathcal U$ consist of essentially distinct convex bodies in the three-dimensional unit ball, each of diameter at least $d_0$, containing a ball of radius $\\delta$, and shaded with density at least $\\delta^\\eta$. There is a refinement $(\\mathcal U',Y')$ retaining shaded volume $\\gtrsim\\delta^\\eps(1+\\log\\#\\mathcal U)^{-C}\\sum_U|U|$ and a partitioning cover $\\mathcal W$ with disjoint group shade unions and $\\FS(\\mathcal U'^W)\\le\\delta^{-\\eps}$ for every $W$.",
+        "proof": [
+          "Start at the unit ball. In each node $W$ apply Lemma \\ref{findingSlabsLem} in its John coordinates at density $2^{-j}\\delta^\\eta$ at depth $j$, with volume floor $c\\delta^3$. Use children $W\\cap\\phi_W^{-1}S$ for its partitioning slabs of widths $s$. First differing splits give literal partition and disjoint shading. Stop a child when $s\\ge c_1\\delta^{\\eps/2}$. Otherwise $|W\\cap\\phi_W^{-1}S|\\lesssim s|W|\\le\\delta^{\\eps/2}|W|$ for small $c_1$. Every node contains an input body, so depth is $O(1+1/\\eps)$. The lemma's retention and successive density halves give the required mass for small $\\eta$ and $\\delta$.",
+          "For a terminal child, the inverse John map into the parent has bounded norm. A positive slab test in child coordinates contains a segment of length $\\gtrsim d_0$, with midpoint a fixed distance inside the unit ball. Its capped strip width is comparable to its volume, and the inverse test is contained in a strip of comparable width. The relative strip estimate gives $\\FS\\lesssim_{d_0}1/s\\le\\delta^{-\\eps}$ for small $\\delta$.",
+          "At bounded-below $\\delta$ there are only boundedly many bodies: compactness in Hausdorff distance at uniform inradius implies nearby bodies overlap more than half. Use one body of largest shade as its own factor. Its John image contains the central radius-$1/3$ ball, and every slab containing that ball in the unit ball has volume greater than one. Bounded inverse John maps give $d_0\\gtrsim1$ for tubes and preserve essential distinctness."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    }
+  ]
 }
