@@ -1,4 +1,158 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct comparisons preserving the broad-cover and initializer theorems",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:interior-tangent-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "\\label{prismsWithTangentPlanes}\nLet $0<a\\le b\\le1$ and let $P_0$ and the bodies $P$ have John dimensions comparable to $a,b,1$. Let all shades $Y(P)\\subset P$ be regular at scales at least $a$ and have density at least $\\lambda$ in $P$. They lie in the $(1-q)$ homothety of $P$ about its John center, $0<q<1$, unless the bodies are rectangular, when take $q=1$. Put $U=\\bigcup_PY(P)$ and let $Y_0\\subset P_0\\cap U$ have measure at least $\\lambda|P_0|$. Suppose $a/b\\le\\theta\\le1$ and at every point of $Y_0$ there is a shaded partner making angle at least $\\theta-a/b$ from $\\Pi(P_0)$. Then\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\\label{nbhdMostlyFull}\n|N_{b\\theta}(P_0)\\cap U|\\gtrapprox_a q^6\\lambda^4|N_{b\\theta}(P_0)|.\n\\end{equation} For a member $P_0$ one may take $Y_0=Y(P_0)$ and replace $\\theta$ in the bound by $\\theta_{\\min}$ of Definition \\ref{thetaMinDefn}. An initial family with shade densities at least $\\Lambda/2$ can be prepared with margin $q=\\Lambda/100$ before the isolation of Lemma \\ref{isolatePrismsBroad}, at fixed-factor loss.",
+        "proof": [
+          "Put $h=b\\theta$. A dyadic class $\\gamma$ of $a/b$ plus the greatest incident angle carries a set $E\\subset Y_0$ of density $\\lambda_0\\gtrapprox_a\\lambda$. Set $d=c\\lambda_0h$, $r=d/\\gamma$. For $d<4a$ use $|E|$ since $h/a\\lesssim\\lambda_0^{-1}$. Otherwise $c$ small ensures $h\\gg a$, so the selected partners have angle comparable to $\\gamma$. Trim the outer $c_1\\lambda_0$ fraction of the reference body about its John center, losing at most half of $E$. Convexity supplies a translated $c_1\\lambda_0$ John ellipsoid at every remaining point. Its wide projection contains a disk of radius $\\gtrsim c_1\\lambda_0 b\\gg r$.",
+          "Divide the wide-plane projection into squares of side $r$ and choose a partner at angle comparable to $\\gamma$ at each reference point. Within each square retain a fixed angular sector of the tangential normals by mass, so a fixed planar direction $e$ has normal component $\\gtrsim\\gamma$. Restrict those partner shades to a ball of radius $Cr$ for large fixed $C$ about the square center in the middle plane. The restricted shades have normal excursion $O(a+d)\\le h$ from a reference point and project into $P_0$, so belong to $N_h(P_0)$ by the choice of small $c$. At each attachment the ball of radius $r$ contains volume $\\gtrsim q^3ar^2$ of the partner: convexity supplies a translated John ellipsoid at fraction $q$, and in the rectangular case use an inward box. Regularity gives local mass $\\gtrapprox_a q^3\\lambda ar^2$. The balls' projections have bounded overlap across the squares.",
+          "Scale tangential coordinates by $r^{-1}$ and the normal by $d^{-1}$, and put $t=a/d$. The partners are in a bounded ball and strips $|x_e-f(x_{e^\\perp})|\\le C't$ with bounded affine slopes. By Fubini an $e$-fiber meets the normalized reference set in length $\\ell\\gtrsim|\\widetilde E|/t$, since its transverse projection has area $O(t)$. Integrate the measurably chosen partner shades along that fiber. Two meeting strips attached at distance $s\\gg t$ have affine functions differing by $\\gtrsim s$ at the fiber and by $O(t)$ somewhere in the ball. The slope difference is $\\gtrsim s$, so the overlap is $O(t\\min(1,t/s))$ for all pairs. Thus the integrated first moment is $\\gtrapprox_a\\ell q^3\\lambda t$ and the second at most $O(\\ell t^2(1+\\log(1/t)))$ by integration in $s$. Cauchy--Schwarz gives union $\\gtrapprox_a q^6\\lambda^2|\\widetilde E|/t$. Undo the scaling and sum the squares, obtaining $\\gtrapprox_a q^6\\lambda^2(d/a)|E|\\gtrapprox_a q^6\\lambda^4|N_h(P_0)|$.",
+          "Take $Y_0=Y(P_0)$. At each incidence point some partner makes angle at least half the incident angular diameter from $\\Pi(P_0)$. Apply Lemma \\ref{OnePrismWithTangentPlanes} at $\\max(a/b,\\min(1,\\theta_{\\min}/2))$ and use neighborhood inclusion and volume comparability. The initial trim at $q=\\Lambda/100$ for individual density at least $\\Lambda/2$ costs only $3q|P|$ per label. Affine charts and further shade restrictions preserve the margin. For an entering thickness $a_*>0$ with $a\\gtrsim a_*$, if $q,\\lambda,\\theta_{\\min}\\gtrsim a_*^{t/100}$ for $t>0$, the full width neighborhood has density $\\gtrsim a_*^t$. Indeed, enlarging it to width $b$ costs at most the reciprocal of $\\min(1,\\theta_{\\min})$ in density, and the subpower loss is absorbed in the remaining exponent."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Use the weak estimate in its low slab-error regime, and the established zero-rate bound elsewhere.",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives both zero-rate assertions. For $\\eps>0$ and $\\sigma>0$, whenever the input meets the density and slab tests of Lemma \\ref{weakerPropEquivDE} at rate and loss $\\eps/2$, that lemma yields the $\\cE$ estimate at loss $\\eps$ since $\\ell\\gtrsim1$. Otherwise use the zero-rate theorem. Both assertions hold at all larger rates."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:direct-volume-comparisons",
+        "label": "refinedInductionOnScaleProp",
+        "kind": "proposition",
+        "statement": "\\begin{enumerate}\n\\item[(i)] \\label{replaceGrainsWLongerEnsureLargeC}\\label{squareGrainsGetLonger}\\label{WiderGrainsSmallCKT}\\label{bigVolOrFactorFrostmanSlabLem}\nFix $0\\le\\boldsymbol\\sigma\\le2/3$ and $\\boldsymbol\\omega>0$. For suitable $\\eta,\\kappa>0$, every $\\delta^\\eta$-dense tube family with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ satisfies \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\boldsymbol\\omega/2$.\nThus each Move satisfies its common (A), (B), (C) disjunction of Section \\ref{movesParallelStructureSec}, with its row of the table and $\\tilde c\\ge c$ and the original stronger $\\tilde\\rho\\ge\\delta^{-\\boldsymbol\\zeta/400}\\rho$ in Move 3(C). The slab alternative at loss $\\eps>0$ likewise gives (A), or a $\\delta^\\eps$ refinement factored above and below for the Frostman slab test with error $\\delta^{-\\eps}$ by a subset of the given balanced $\\rho$ cover. In each case (A) holds.\n\\item[(ii)] \\label{weakerPropEquivDE}For $0<\\sigma\\leq 2/3$ and every $\\omega>0$, $\\TcE(\\sigma,\\omega)$ holds.\n\\item[(iii)] \\label{PropALLbPropGen}For $\\omega,\\eps>0$ and $0<\\sigma\\le2/3$, take $\\eta>0$ sufficiently small for a $\\delta^\\eta$-dense family $(\\tubes,Y)_\\delta$. Let $\\delta\\le a\\le b\\le1$, $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$, $N=\\#\\tubes$ $u=|T|$ and $K=\\delta^{-\\eta}$.\n(A) Its shaded union has volume\n\\begin{equation}\\label{eq: 5.1}\n\\gtrsim \\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}Nu(m^{-3/2}\\ell N\\sqrt u)^{-\\sigma}.\n\\end{equation}\n\\label{aLLbProp}For $\\delta\\le\\rho\\le a$ and a cover $\\tubes_\\rho$ factoring the fine tubes below for slabs with error $\\ell^\\prime$, multiply the bound by $(\\ell^\\prime)^{-\\sigma}$. The identity case is $\\rho=\\delta$, $\\tubes_\\rho=\\tubes$.\n(B) If congruent, essentially distinct prisms $\\mathcal W$ of sides comparable to $a,b,1$ form a $K$-balanced, $K$-almost partitioning cover, factor the fine tubes above and below for the convex Frostman test with error $K$, and $\\CKT(\\mathcal W[N_b(W)])\\le K$ for each $W$, then the shaded volume is\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega(\\sqrt N u)^\\sigma .\n\\end{equation}\n\\end{enumerate}",
+        "proof": [
+          "For (i), the estimate is $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$.",
+          "For (ii), use $m,\\ell,N,u$ as in (iii). Discard the lightly shaded labels as specified by the sticky assertion of Theorem \\ref{stickyOutputVolume}. If their relative test permits its trichotomy and (A) occurs, that lemma gives volume $\\gtrsim\\delta^{\\omega/2}$. This suffices for $\\TcE$ since its tube factor is $O((\\sqrt N u)^\\sigma)=O(1)$ by $m\\gtrsim Nu$, $3\\sigma/2\\le1$ and phase packing.",
+          "In the remaining cases apply $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} to the entering family at loss $\\omega/2$. Taking $\\eta$ small, the slack absorbs $\\ell^{-\\sigma}$ and gives $\\TcE(\\sigma,\\omega)$.",
+          "For (A), $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} suffices since $\\delta b/a\\le1$ and $\\ell^\\prime\\gtrsim1$.",
+          "For (B), use Lemma \\ref{flatZeroVolume} with the stated $A(0)$ of Theorem \\ref{frostmanZero}. This is sufficient by phase packing and $\\delta b/a\\le1$."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "b0747",
+      "to": "b0756",
+      "with": [
+        "Use input tolerance $\\eta/2$. Set $s=\\delta^{2\\eta}$. Discard shade points whose axis projections are within $s$ of their true endpoints, costing $O(s\\delta^2\\#\\tubes)$. Discard points where less than half the original list remains, charging their remaining incidences to that loss. Broadness persists. Let $I$ be the axis segment of $T_1$ and $h=\\delta^{C_\\beta\\eta}$ for large $C_\\beta$. If $x$ is within $h$ of the boundary of $T_1$, its axis projection $a$ on any tube's segment satisfies $\\operatorname{dist}(a,I)\\geq1-h-\\delta$. Both $a\\pm sv$ lie in $T_1$ for its direction $v$. Convexity of the squared axial distance to $I$ and the transverse square identity give $s^2|v_\\perp|^2\\lesssim h+\\delta$. Thus at such a point all directions lie in the two caps of radius $O(\\sqrt{h+\\delta}/s)$ around the parent axis, contradicting broadness for large $C_\\beta$. Every shade point therefore has distance at least $h$ from the boundary and projects at least $h$ inside its true endpoints. Keep one dyadic level $[\\mu,2\\mu)$ of the surviving lists by incidence. Call the remaining shades $Y$ on the same tube set. Density is at least $\\delta^\\eta$ and broadness error at most $\\delta^{-\\eta}$, since the losses were logarithmic or constant.",
+        "Apply Lemma \\ref{grainsDecompBroad} at loss $\\eps_1$ and large $A$, obtaining parts $E_i$ with radius $r$. On each part restrict to its positive labels and apply Corollary \\ref{LemEiContainedInPlaneRescaled} at loss $\\eps_2/2$ with $\\nu=2\\mu$. The individual incidence floor and the complete retained lists give its density, multiplicity and broadness inputs. Choose $\\eps_1,C_\\beta\\eta$ below its tolerance. Use the identity for arbitrary families in the unit parent. In the rescaled use of Remark \\ref{remarkLongEndsExitSquareGrain}, use the actual contraction $A_\\rho$. Each physical unit direction $u$ has transverse part at most $2\\rho$ by its endpoints. Hence $|A_\\rho^{-1}u|^2\\le5$, and the normalized unit direction $v$ satisfies $|A_\\rho v|\\ge1/\\sqrt5$. This gives the required true physical exits.",
+        "In each output $G_i$ the retained mass is $\\gtrsim\\nu\\delta^{1+\\eps_2/2}c^2$, with $c=\\min(r,h/C_0)$. The output is contained in $T_1$ by the interior margin and all retained tubes exit its long ends. Select one common dyadic fine multiplicity $\\mu'$ on the union by incidence. Discard grains with less than a small reciprocal logarithmic fraction of their own plane mass remaining, losing at most half the selected incidence. For each surviving grain let $Y(G_i)$ be its retained local union and $Y_2(T)$ the union of selected fine subshades. Since each grain's multiplicity was $O(\\nu)$ before the last restrictions, $|Y(G_i)|\\gtrsim\\delta^{\\eps_2}|G_i|$. The entering mass per part is $O(\\nu\\delta^{1-\\eps_1}r^2)$ and $c/r\\gtrsim h$, so the total retained incidence is $\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_2)}$ of the input. The surviving grains $\\mathcal G$ have disjoint shades in the respective $E_i$.",
+        "Meeting $Y(G_i)$ certifies a chosen exiting label. Its other segments miss $G_i$ by $Ar$ separation, so $Y_2(T)\\cap G_i\\subset Y(G_i)$. Half-volume overlap bounds the normal angle by $O(\\delta/c)$ using the two thickness strips. Conflicting grains lie in a fixed dilate, and their disjoint dense shades bound the degree by $O(\\delta^{-\\eps_2})$. Retain one color by mass.",
+        "The retained mass and shrinking union give $\\mu'\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_2)}\\mu$ and $\\mu'\\lesssim\\mu$, so the broadness bound transfers. Finally $c\\gtrsim hr\\gtrapprox_\\delta\\delta^{\\eps_1+C_\\beta\\eta}\\mu'/(\\delta\\#\\tubes)$, using Lemma \\ref{grainsDecompBroad}. Choose $\\eps_2,\\eps_1,\\eta$ sufficiently small for the claimed tolerances and radius bound."
+      ],
+      "why": "Direct estimate."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:planar-brush-and-exits",
+        "kind": "lemma",
+        "label": "EiContainedInPlane",
+        "statement": "\\begin{enumerate}\n\\item[(i)] For $0<\\tau\\le1$, consider $n\\ge1$ radius-$\\tau$ neighborhoods of segments of length at least one, with all shades in one unit ball. Suppose these shades have incidence at least $pn\\tau^2$, multiplicity in $[p\\nu,\\nu]$ on their union, broadness with exponent $\\beta$ and error at most $p^{-1}$, and union $V$ of volume at most $p^{-1}\\tau$. For $0<p<1/2$ there is a slab of thickness $O(\\tau)$ in which a subfamily has incidence $\\gtrsim p^{C_\\beta}\\nu\\tau$ with axes within $O(\\tau)$ of its plane on the ball and directions within angle $O(\\tau)$ of it.\n\\item[(ii)] \\label{LemEiContainedInPlaneRescaled}Given $\\eps,\\beta,c_*>0$, take $\\eta,\\delta_0>0$ sufficiently small. In an $r$-ball, $\\delta\\leq r\\leq1$ and $\\delta\\leq\\delta_0$, suppose a nonempty tube family has shades of total incidence at least $\\delta^\\eta\\delta^2r(\\#\\tubes)$, multiplicity in $[\\delta^\\eta\\nu,\\nu]$, broadness with exponent $\\beta$ and error $\\delta^{-\\eta}$, and union volume at most $\\delta^{1-\\eta}r^2$. Assume their points project at least $h\\geq\\delta^\\eta$ inside the true endpoints. Put $c=\\min(r,h/C_0)$ for a fixed large $C_0$. For a prescribed axial contraction $A_\\rho$ of transverse ratio $\\rho\\in(0,1]$, assume $|A_\\rho v|\\ge c_*$ for all contributing unit directions. A physical prism of sides comparable to $\\rho\\delta,\\rho c,c$ has preimage of John dimensions $\\delta,c,c$ within $h/2$ of a retained point. It carries the $A_\\rho$ images of input subshades of incidence $\\gtrsim\\nu\\delta^{1+\\eps}c^2$ measured before $A_\\rho$, and their tubes exit its physical long faces. The input subshades also lie in a preimage prism of John dimensions comparable to $\\delta,r,r$.\n\\item[(iii)] \\label{grainsDecompBroad}For $\\eps,\\beta>0$ and $A\\ge100$ there are $K,\\eta,\\delta_0>0$ as follows for $0<\\delta\\leq\\delta_0$. Let $(\\tubes,Y)_\\delta$ be nonempty, $\\delta^\\eta$ dense and broad with error $\\delta^{-\\eta}$ and exponent $\\beta$, with pointwise multiplicity in $[\\mu,2\\mu)$ on its union. There is a $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ and a partition $E_1,\\ldots,E_N$ of its shaded union, with a radius $\\delta<r\\leq1$. The retained point lists have sizes in $[K^{-1}\\delta^\\eps\\mu,2\\mu]$. Its radius satisfies $r\\geq K^{-1}\\delta^\\eps\\mu/(\\delta\\#\\tubes)$.\n(b) Each $E_i$ lies in an $r$-ball and has volume at most $K\\delta r^2$.\n (c) The refinement is broad with error $K\\delta^{-\\eps}$ and exponent $\\beta$.\n (d) Each tube's retained shading lies in length-$r$ sub-tubes of that tube separated by $Ar$, with exactly one part label on the nonempty retained shading of each segment. Each retained tube-part incidence has shading volume at least $K^{-1}\\delta^\\eps\\delta^2r$.\n\\end{enumerate}",
+        "proof": [
+          "For (i), if $\\tau\\geq p^{C_\\beta'}$, keep a phase cell of mesh $\\tau$ in fixed slope and intercept charts by incidence. Its axes are that close in position and angle to a plane. The $O(\\tau^{-4})$ cells and $n\\ge p\\nu$ give this cell mass $\\gtrsim p^{O_\\beta(1)}n\\tau^2\\gtrsim p^{O_\\beta(1)}\\nu\\tau$.",
+          "Use acute axis angles and the broadness bound on two antipodal caps. For smaller $\\tau$ set $s=p^{3/\\beta}$ and $q=p^2s$. Hairs of retained volume at least $p\\tau^2/2$ carry half the mass. Broadness gives at least $c p\\nu$ transverse stems of angle $\\geq s$ per hair point. Average integrated intersections over stems. One stem meets $\\gtrsim \\nu sp^2/\\tau$ hairs, since each pair overlaps by $O(\\tau^3/s)$. Each hair loses at most $O(\\tau^2(q+\\tau)/s)$ inside distance $q$ of the stem axis. Thus its outside brush has incidence $I\\gtrsim\\nu sp^3\\tau$, and $\\nu\\lesssim n\\tau/(sp^2)$.",
+          "Round the azimuth of the stem--hair planes modulo $\\pi$ to a mesh of width $\\tau$. A hair is within $O(\\tau)$ of the rounded plane in position and angle. If two hairs meet outside distance $q$ of the stem, their labels differ by $O(1/q)$ mesh units. For largest bin size $n_*$ there are $O(nn_*/q)$ such pairs. By broadness, pairs below angle $\\vartheta=p^{C_\\beta''}$ contribute $O(p^{-1}\\vartheta^\\beta\\nu I)<I^2/(2|V|)$ to the brush's second moment for large $C_\\beta''<C_\\beta'$. The other pairs cost $O(\\tau^3/\\vartheta)$ and form triangles with the stem: a crossing beyond $q$ at angle $\\vartheta\\gg\\tau/q$ forces distinct stem contacts. Cauchy--Schwarz gives $n_*\\gtrsim q\\vartheta I^2/(n\\tau^3|V|)\\gtrsim p^{O_\\beta(1)}n$, since $n\\lesssim p^{-2}\\nu/\\tau$. The winning bin has mass $\\gtrsim p^{O_\\beta(1)}n\\tau^2$ in one $O(\\tau)$ slab. The mass is $\\gtrsim p^{O_\\beta(1)}\\nu\\tau$ by the upper bound on $\\nu$.",
+          "For (ii), scale the ball to radius one and put $\\tau=\\delta/r$, $p=\\delta^{2\\eta}$ and $n=\\#\\tubes$. The incidence is at least $pn\\tau^2$, broadness error is at most $p^{-1}$, and the union $V$ has measure at most $p^{-1}\\tau$. Part (i) yields a subfamily in a thin slab with incidence $\\gtrsim p^{C_\\beta}\\nu\\tau$ in the unit ball, hence $\\gtrsim p^{C_\\beta}\\nu\\delta r^2$ in the original ball.",
+          "Retain a sufficiently small fixed direction cap by incidence and rotate the selected thin plane by $O(\\delta/r)$ to contain one selected direction $v$. Let $R$ be the rotation whose first axis is along $A_\\rho v$ and whose first two axes span the image plane. The linear map $B=\\operatorname{diag}(1,\\rho^{-1},\\rho^{-1})R^{-1}A_\\rho$ has determinant of absolute value one and bounded norm: the transverse part of $A_\\rho$ is $O(\\rho)$, and its original axial direction makes sine at most $\\rho/c_*$ with the first axis of $R$. Hence $B^{-1}$ is bounded. In the $B$ chart the shades still lie in a thin plane-parallel slab of thickness $O(\\delta)$, and their small directional cap is about the first axis. Tile the two planar coordinates by $c$-cells and keep one by incidence, retaining a constant multiple of $(c/r)^2$ of the planar mass. Enlarge that cell's sides by fixed constants. Using the bounded slopes, place its axial faces with space for full cross-sections, at axial distance $O(c)$ from the retained points. The true endpoint clearance survives $B$ and suffices for these crossings on choosing $C_0$ large. The preimage is within $h/2$ of a retained point. Restoring the two transverse physical factors $\\rho$ gives the asserted rectangular shapes and preserves full-section exits. The ball estimate and cell fraction give the stated preimage incidence since $|\\det B|=1$. Physical incidence is $\\rho^2$ times this by $|\\det A_\\rho|=\\rho^2$. The retained subset of the $r$-ball lies in this same slab, giving the larger enclosure by the bounded chart.",
+          "For (iii), let $U$ be the shaded union, $n=\\#\\tubes$ and $M$ the incidence volume, so $M\\sim\\mu|U|\\gtrsim\\delta^{2+\\eta}n$. Set $\\eta=p>0$ with $(6+2/\\beta)p<\\eps$ and $p<\\min(1/10,\\beta/2)$. Apply Proposition \\ref{grainsDecompProp} at loss $p$ to an open enlargement of $U$ in the ball with excess $<(4K_p)^{-1}\\delta^p|U|$. For $H$ pieces put $r=\\max(2\\delta,H^{-1/3})\\sim H^{-1/3}$ by thickness. At least half the pieces meet $U$ in volume $\\gtrsim\\delta^p|U|/H$. The total tube-piece count is $O(\\delta^{-p}nH^{1/3})$, so one such piece meets $O(\\delta^{-p}nH^{-2/3})$ tubes. Each occupied point supplies $\\gtrsim\\mu^2$ broad pairs at angle at least $\\delta^{2p/\\beta}$, each with overlap $O(\\delta^{3-2p/\\beta})$. Comparing the pair count times this overlap with $\\mu^2\\delta^p|U|/H$ gives $H^{1/3}\\lesssim\\delta^{1-(4+2/\\beta)p}n/\\mu$ using $M\\sim\\mu|U|\\gtrsim\\delta^{2+p}n$.",
+          "Cut each piece on the same $r/100$ grid, giving $O(1)$ labels per piece. In a tube--cube pair let $m,j$ be its captured mass and label count. Its largest label has mass $\\ge m/j$. The partition captures $\\sum m\\gtrsim\\delta^p M$, with $m\\lesssim\\delta^2r$ and $\\sum j\\lesssim\\delta^{-p}n/r$. By Cauchy--Schwarz the chosen labels retain $\\gtrsim\\delta^{4p}M$, since $(\\sum m)^2\\le(\\sum m/j)(\\sum mj)$ and $\\sum mj\\lesssim\\delta^{-2p}M$. Keep one separated cube color by mass for $Ar$ separation of the segments.",
+          "Peel points below $c_1\\delta^{4p}\\mu$ and tube-part incidences below $\\delta^{6p}\\delta^2r$ until stable. Point losses total at most $c_1\\delta^{4p}\\mu|U|$. There are $O(n/r)$ labels since each tube meets $O(1/r)$ cubes and keeps one part per cube. Their deletions cost $O(\\delta^{6p}\\delta^2n)=O(\\delta^{5p}M)$, so small $c_1$ preserves $\\gtrsim\\delta^{4p}M$. The two thresholds give broadness and (d).",
+          "The grid cubes and Theorem \\ref{WonkewThm} give (b) using the bounded-degree zero sets at thickness $\\delta\\le r$."
+        ]
+      },
+      "why": "Physical exits and incidence."
+    },
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "squareGrainsGetLonger",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "WiderGrainsSmallCKT",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "LemEiContainedInPlaneRescaled",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "No proof needs a volume theorem for an entire semialgebraic grain."
+    }
+  ]
 }
