@@ -1,4 +1,65 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Interior tangent estimates with physical preparation and angular saturation",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Replace the multi-stage discrete brush count by local continuous strip averaging."
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "The same geometric theorem provides the family consequence."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:interior-tangent-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "\\label{prismsWithTangentPlanes}\nLet $0<a\\le b\\le1$ and let $P_0$ and a finite family of bodies $P$ have John dimensions comparable to $a,b,1$. Let all shades $Y(P)\\subset P$ be regular at scales at least $a$ and have density at least $\\lambda$ in $P$. They lie in the $(1-q)$ homothety of $P$ about its John center, $0<q<1$, unless the bodies are rectangular, when take $q=1$. Put $U=\\bigcup_PY(P)$ and let $Y_0\\subset P_0\\cap U$ have measure at least $\\lambda|P_0|$. Suppose $a/b\\le\\theta\\le1$ and at every point of $Y_0$ there is a shaded partner making angle at least $\\theta-a/b$ from $\\Pi(P_0)$. Then\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\\label{nbhdMostlyFull}\n|N_{b\\theta}(P_0)\\cap U|\\gtrapprox_a q^6\\lambda^4|N_{b\\theta}(P_0)|.\n\\end{equation} For a member $P_0$ one may take $Y_0=Y(P_0)$ and replace $\\theta$ in the bound by $\\theta_{\\min}$ of Definition \\ref{thetaMinDefn}. An initial family with shade densities at least $\\Lambda/2$ can be prepared with margin $q=\\Lambda/100$ before the isolation of Lemma \\ref{isolatePrismsBroad}, at fixed-factor loss.",
+        "proof": [
+          "Put $h=b\\theta$. A dyadic class $\\gamma$ of $a/b$ plus the greatest incident angle carries a set $E\\subset Y_0$ of density $\\lambda_0\\gtrapprox_a\\lambda$. Set $d=c\\lambda_0h$, $r=d/\\gamma$. For $d<4a$ use $|E|$ since $h/a\\lesssim\\lambda_0^{-1}$. Otherwise $c$ small ensures $h\\gg a$, so the selected partners have angle comparable to $\\gamma$. Trim the outer $c_1\\lambda_0$ fraction of the reference body about its John center, losing at most half of $E$. Convexity supplies a translated $c_1\\lambda_0$ John ellipsoid at every remaining point. Its wide projection contains a disk of radius $\\gtrsim c_1\\lambda_0 b\\gg r$.",
+          "Divide the wide-plane projection into squares of side $r$ and choose a partner at angle comparable to $\\gamma$ at each reference point. Within each square retain a fixed angular sector of the tangential normals by mass, so a fixed planar direction $e$ has normal component $\\gtrsim\\gamma$. Restrict those partner shades to a ball of radius $Cr$ for large fixed $C$ about the square center in the middle plane. The restricted shades have normal excursion $O(a+d)\\le h$ from a reference point and lie in the wide projection of $P_0$ by the reference trim. Lifting that projection to $P_0$ costs at most another $O(a)$ in normal distance, so the points belong to $N_h(P_0)$ by the choice of small $c$. At each attachment the ball of radius $r$ contains volume $\\gtrsim q^3ar^2$ of the partner: convexity inserts the centered translate of the $q$-scaled John ellipsoid, whose volume inside that ball is bounded below by the product of $\\min(r,qa),\\min(r,qb),\\min(r,q)$. In the rectangular case use an inward box. Regularity gives local mass $\\gtrapprox_a q^3\\lambda ar^2$. The balls' projections have bounded overlap across the squares.",
+          "Scale tangential coordinates by $r^{-1}$ and the normal by $d^{-1}$, and put $t=a/d$. The partners are in a bounded ball and strips $|x_e-f(x_{e^\\perp})|\\le C't$ with bounded affine slopes. By Fubini an $e$-fiber meets the normalized reference set in length $\\ell\\gtrsim|\\widetilde E|/t$, since its transverse projection has area $O(t)$. Integrate the measurably chosen partner shades along that fiber. Two meeting strips attached at distance $s\\gg t$ have affine functions differing by $\\gtrsim s$ at the fiber and by $O(t)$ somewhere in the ball. The slope difference is $\\gtrsim s$, so the overlap is $O(t\\min(1,t/s))$ for all pairs. Thus the integrated first moment is $\\gtrapprox_a\\ell q^3\\lambda t$ and the second at most $O(\\ell t^2(1+\\log(1/t)))$ by integration in $s$. Cauchy--Schwarz gives union $\\gtrapprox_a q^6\\lambda^2|\\widetilde E|/t$. Undo the scaling and sum the squares, obtaining $\\gtrapprox_a q^6\\lambda^2(d/a)|E|\\gtrapprox_a q^6\\lambda^4|N_h(P_0)|$.",
+          "Take $Y_0=Y(P_0)$. At each incidence point some partner makes angle at least half the incident angular diameter from $\\Pi(P_0)$. Apply Lemma \\ref{OnePrismWithTangentPlanes} at $\\max(a/b,\\min(1,\\theta_{\\min}/2))$ and use neighborhood inclusion and volume comparability. The initial trim at $q=\\Lambda/100$ for individual density at least $\\Lambda/2$ costs only $3q|P|$ per label. Affine charts and further shade restrictions preserve the margin. For an entering thickness $a_*>0$ with $a\\gtrsim a_*$, if $q,\\lambda,\\theta_{\\min}\\gtrsim a_*^{t/100}$ for $t>0$, the full width neighborhood has density $\\gtrsim a_*^t$. Indeed, enlarging it to width $b$ costs at most the reciprocal of $\\min(1,\\theta_{\\min})$ in density, and the subpower loss is absorbed in the remaining exponent."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "why": "Direct estimate.",
+      "from": "b0202",
+      "to": "b0216",
+      "with": [
+        "Inside each $W$ take a separated net of the neighborhoods in \\eqref{densityOfTildeBNbhd}, at $r=\\tilde b$. Assign the prism labels to the dilated net tubes. After fixed contraction, extend their axes to centered unit segments and keep a bounded conflict color by phase packing. Choose one local dyadic load $h_W$, retaining $n_W\\sim kh_W\\gtrapprox_a\\#\\mathcal P_1[W]$ labels on $k$ unit tubes of radius comparable to $r$ shaded by the contracted union at density $\\gtrsim a^{\\eta_1}$.",
+        "Put $v=|W|$, $p=|P|$ and $N=\\#\\mathcal P$. Inverse tests count the corresponding labels in fixed John dilates, giving $M=\\CKT(\\tubes_W)\\lesssim mvr^2/(h_Wp)$. Strips counting these tubes have width $\\gtrsim r$ and comparable capped volume. Pad by $O(r)$ to count the assigned prisms and use (B), losing the retained count fraction, to get $\\FS(\\tubes_W)\\lessapprox_a a^{-2\\eta_1}$. Also $n_W\\lesssim\\ell N\\sqrt v$ by a slab containing $W$ of thickness $O(\\sqrt v)$. Clip each pulled-back enclosure to the fixed input ball. This keeps every assigned prism, so the clipped enclosure $\\hat P$ has long dimension comparable to one. Its volume is at most $O(vr^2)$. Let $\\hat{\\mathcal P}$ be this local family, with $a',b'$ denoting the short sides of the enclosure under consideration. The packing below gives\n\\begin{equation}\\label{needToControlPInsideHatP}h_W\\lesssim (D|\\hat P|/p)^2.\\end{equation}",
+        "Use $\\TcE$ with loss $\\eps/2$ if $r\\le a^{\\eps/5}$; otherwise one shade suffices, since $M\\gtrsim kr^2$ and $k\\lesssim r^{-4}$ bound the dimensionless tube factor. The normalized bound multiplied by $v$ is $\\gtrapprox_a a^{\\eps/2+O(\\eta_1)}b^\\omega v r^{2-\\sigma}k^{1-\\sigma}M^{3\\sigma/2-1}$. Substitute the convex bound and $k\\sim n_W/h_W$. The remaining quotient is $(\\sqrt v\\,vr^2/(n_W\\sqrt{h_W}))^\\sigma\\gtrsim(p/(D\\ell N))^\\sigma$ by the packing bound and $|\\hat P|\\lesssim vr^2$, with coefficient $a^{\\eps/2+O(\\eta_1)}b^\\omega m^{3\\sigma/2-1}p^{1-3\\sigma/2}n_W$. Sum using disjointness and $\\sum_Wn_W\\gtrapprox_a a^{\\eta_1/4+\\eta}N$."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "b0196",
+      "to": "b0199",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix loss $\\eps>0$ and let $\\eta_E$ be the $\\TcE$ tolerance at loss $\\eps/2$ and take $\\eta_1\\ll\\eps\\eta_E$. For $a\\ge a_0>0$ one average shade suffices by Remark \\ref{rmk: RHSF}. For smaller $a$, discard shades below density $a^\\eta/2$ and trim at $q=a^\\eta/100$ by the concentric $(1-q)$ homothety of each prism. The shell has volume at most $3q|P|$, so the retained density is $\\gtrsim a^\\eta$, and the margin is affine invariant. Choose $\\eta$ below half the input tolerance of Lemma \\ref{isolatePrismsBroad} at loss $\\eta_1/1000$ and $a_0$ sufficiently small. Apply that lemma, giving $\\mathcal P_1,Y_1,\\mathcal W$. By (B) their relative slab errors are at most $a^{-\\eta_1/1000}$ and by (E) the physical shade unions are disjoint. Use the entering $m,\\ell,D$ from \\eqref{defnOfD}. Every retained shade $Y_1(P)$ is a restriction of the physical trim of $Y(P)$. Since John centers and their homotheties are affine invariant, its image in the actual isolated family $\\mathcal P_1^W$ lies in the $(1-q)$ copy of $P^W$. If $W$ has largest John semiaxis $L_W$, the image of the fixed input ball under $\\phi_W$ lies in a strip of width $O(1/L_W)$ containing the entire normalized family. Its relative slab bound gives $L_W\\lesssim a^{-\\eta_1/1000}$. Consequently $\\tilde a\\gtrsim a^{1+\\eta_1/1000}$, so all subpower losses at the normalized short width can be absorbed at scale $a$. Choose $\\eta$ sufficiently smaller than $\\eta_1/1000$ so the $q^6$ factor in Corollary \\ref{prismsWithTangentPlanes} and the regularity losses fit in the density exponent $\\eta_1$ below."
+      ],
+      "why": "Verify the homothetic margin in the actual physical isolation and its John charts before the kept neighborhood deduction."
+    },
+    {
+      "op": "patch",
+      "unit": "findingGoodBroadness",
+      "from": "b0342",
+      "to": "b0345",
+      "with": [
+        "Write $N=\\#\\mathcal V$, choose $\\kappa>0$ with $(1+\\kappa)^{2\\boldsymbol\\beta}<10$, and fix $c=(4C_n)^{-1}$ where $C_n$ radius-one caps cover the sphere. Scan increasing radii from $\\delta$ to $(1+\\kappa)^{-1}$ with consecutive ratio at most $1+\\kappa$. At each radius $r$, call a cap eligible if it contains at least $cNr^{\\boldsymbol\\beta}$ live labels. Take a maximal $\\kappa r$-separated net of eligible centers, enlarge their caps to radius $R=(1+\\kappa)r$, and remove their union from the live set. Each eligible cap lies in this union, so at subsequent stages every cap at an earlier radius has count below its threshold.",
+        "Use the live labels of each enlarged cap as its output. A test of radius $u<r/(1+\\kappa)$ rounds up to an earlier radius at most $(1+\\kappa)u$. Its count divided by the output population is therefore at most $(1+\\kappa)^{2\\boldsymbol\\beta}(u/R)^{\\boldsymbol\\beta}$. For larger $u$ this bound follows from the full output count. The enlarged caps have a bounded conflict degree by center separation. Keep one disjoint color by mass at each radius, retaining a fixed fraction of its removed labels.",
+        "If at least half the labels survive the scan, one radius-one cap holds at least $N/(2C_n)$ of them. Its small-radius tests round up to a scanned radius and the other tests use the full count, giving the same broadness bound. This also handles $\\delta>(1+\\kappa)^{-1}$ with no scan. In either case one of the $O_{\\boldsymbol\\beta}(1+\\log(1/\\delta))$ output radii retains the required count. Every selected cap has population $\\gtrsim R^{\\boldsymbol\\beta}N$ by eligibility or by the last radius-one choice."
+      ],
+      "why": "Scan globally saturated cap scales; deleting all eligible caps leaves the earlier count test available in every later cap."
+    }
+  ]
 }
