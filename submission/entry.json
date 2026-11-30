@@ -1,4 +1,15 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Volume alternative from zero rate",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0388",
+      "with": [
+        "Apply $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$, using its tolerance for the entering tests and shade density. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Use the zero-rate estimate for the original volume alternative."
+    }
+  ]
 }
