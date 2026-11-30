@@ -1,4 +1,147 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "The endpoint and planar overlap comparison",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "improvingProp",
+      "why": "The proof of the endpoint uses the zero-rate estimate directly."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "For $N=\\#\\tubes$, Theorem \\ref{frostmanZero} and Lemma \\ref{frostmanPrismEstimates} give $\\gtrsim\\delta^{\\eps/2+\\eta}N|T|$ by the upper convex test. The singleton slab test gives $N|T|^{1/2}\\gtrsim\\delta^\\eta$, so choosing $3\\eta<\\eps$ sufficiently small proves the claim."
+      ],
+      "why": "Use the stated estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "The direct grains volume bound bypasses the iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "LemEiContainedInPlaneRescaled",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No proof uses the former initialization."
+    },
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecomposition",
+      "why": "The proof of the endpoint uses the zero-rate estimate directly."
+    },
+    {
+      "op": "remove",
+      "unit": "squareGrainsGetLonger",
+      "why": "The direct grains volume bound bypasses the iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "The direct grains volume bound bypasses the iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "Use the accepted zero-rate volume estimate in this named implication."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "The direct volume proof no longer needs the preparatory grain iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "The direct volume proof no longer needs the preparatory grain iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "The direct volume proof no longer needs the preparatory grain iteration."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "The direct volume argument bypasses this preparatory estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "The direct volume argument bypasses this preparatory estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "WiderGrainsSmallCKT",
+      "why": "The direct grains volume bound bypasses the iteration."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Use the independent endpoint and a uniform shape estimate.",
+      "with": [
+        "It suffices to show $\\cE(\\sigma,\\omega)$. Write $u=|T|$, $N=\\#\\tubes$, $m=\\CKT(\\tubes)$ and $\\ell=\\FS(\\tubes)$. Clip a positive near-maximizing convex test to the unit ball and let $v$ be its volume. In its John box bin unit directions $d$ by a coordinate $j$ with $|d_j|\\ge1/\\sqrt3$. The direction components are bounded by the corresponding box widths up to constants, so width $j$ is $\\gtrsim1$. At the fixed planes $x_j=0,1$, the extrapolated intercepts thus occupy rectangles of area $O(v)$ and widths $\\gtrsim\\delta$. The pair of $\\delta$ meshes and bounded axial repetitions give $O((v/u)^2)$ tested labels, so $v\\gtrsim mu$. The thinnest containing slab gives $\\ell N\\sqrt v\\gtrsim mv/u$. Hence $m^{-3/2}\\ell N\\sqrt u\\gtrsim1$.",
+        "Theorem \\ref{cDAndcEAreTrue} gives $\\cE(0,0)$, and the uniform shape bound gives $\\cE(\\sigma,\\omega)$ for the stated range. The converse follows from the definitions."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Theorem \\ref{frostmanZero} with the arbitrary-error bound of Lemma \\ref{frostmanPrismEstimates} gives $\\cE(0,0)$. For $\\cD(0,0)$ at loss $\\eps$, use this estimate at loss $\\eps/2$ and choose $\\eta\\le\\eps/2$ below its density tolerance. The upper test $m\\le\\delta^{-\\eta}$ then gives volume $\\gtrsim\\delta^\\eps(\\#\\tubes)|T|$."
+      ],
+      "why": "Prove the two required assertions from the zero-rate endpoint."
+    },
+    {
+      "op": "patch",
+      "unit": "OnePrismWithTangentPlanes",
+      "from": "b0175",
+      "to": "b0176",
+      "why": "Bound the convex test by the overlap sum of slabs at distinct attachment points.",
+      "with": [
+        "Let $h=a/(b\\theta)$. Fubini gives a line $L$ parallel to $v'$ meeting $\\phi_Q(E')$ in length $\\gtrapprox_a\\lambda$, since its transverse area is $O(h)$. Take $N\\gtrapprox_a\\lambda/h$ points $y_i$ there separated by $C h$ for large fixed $C$. Write $P_{y_i}$ for the prism attached at $\\phi_Q^{-1}(y_i)$. Let $\\mathcal S$ be their normalized clipped slabs with the normalized local shades.",
+        "Use an ordinate along $L$. Each slab is within $O(h)$ of the graph of an affine function of the other two coordinates, with bounded slope by the common transverse normal component. For two slabs meeting in the bounded chart, the functions differ by $\\lesssim h$ there and by $|y_i-y_j|$ on $L$ up to $O(h)$. Their slopes therefore differ by $\\gtrsim|y_i-y_j|$. The set of common transverse coordinates has area $O(h/|y_i-y_j|)$ and the common fiber length is $O(h)$. The intersection is $O(h^2/|y_i-y_j|)$, giving essential distinctness by the choice of $C$. For any $k$ of these slabs in a convex test, separation gives total overlap $O(kh[1+\\log(1/h)])$. Cauchy--Schwarz bounds the test volume below by $\\gtrapprox_a kh$, since each slab has volume comparable to $h$. This gives the required Katz--Tao bound up to logarithmic loss."
+      ]
+    }
+  ]
 }
