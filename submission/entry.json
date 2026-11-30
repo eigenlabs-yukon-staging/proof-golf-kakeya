@@ -1,4 +1,60 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Tangent density with its physical preparation and small-error slab inflation",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Replace the multi-stage discrete brush count by local continuous strip averaging."
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "The same geometric theorem provides the family consequence."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:interior-tangent-prisms",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "\\label{prismsWithTangentPlanes}\nLet $0<a\\le b\\le1$ and let $P_0$ and the bodies $P$ have John dimensions comparable to $a,b,1$. Let all shades $Y(P)\\subset P$ be regular at scales at least $a$ and have density at least $\\lambda$ in $P$. They lie in the $(1-q)$ homothety of $P$ about its John center, $0<q<1$, unless the bodies are rectangular, when take $q=1$. Put $U=\\bigcup_PY(P)$ and let $Y_0\\subset P_0\\cap U$ have measure at least $\\lambda|P_0|$. Suppose $a/b\\le\\theta\\le1$ and at every point of $Y_0$ there is a shaded partner making angle at least $\\theta-a/b$ from $\\Pi(P_0)$. Then\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\\label{nbhdMostlyFull}\n|N_{b\\theta}(P_0)\\cap U|\\gtrapprox_a q^6\\lambda^4|N_{b\\theta}(P_0)|.\n\\end{equation} For a member $P_0$ one may take $Y_0=Y(P_0)$ and replace $\\theta$ in the bound by $\\theta_{\\min}$ of Definition \\ref{thetaMinDefn}. An initial family with shade densities at least $\\Lambda/2$ can be prepared with margin $q=\\Lambda/100$ before the isolation of Lemma \\ref{isolatePrismsBroad}, at fixed-factor loss.",
+        "proof": [
+          "Put $h=b\\theta$. A dyadic class $\\gamma$ of $a/b$ plus the greatest incident angle carries a set $E\\subset Y_0$ of density $\\lambda_0\\gtrapprox_a\\lambda$. Set $d=c\\lambda_0h$, $r=d/\\gamma$. For $d<4a$ use $|E|$ since $h/a\\lesssim\\lambda_0^{-1}$. Otherwise $c$ small ensures $h\\gg a$, so the selected partners have angle comparable to $\\gamma$. Trim the outer $c_1\\lambda_0$ fraction of the reference body about its John center, losing at most half of $E$. Convexity supplies a translated $c_1\\lambda_0$ John ellipsoid at every remaining point. Its wide projection contains a disk of radius $\\gtrsim c_1\\lambda_0 b\\gg r$.",
+          "Divide the wide-plane projection into squares of side $r$ and choose a partner at angle comparable to $\\gamma$ at each reference point. Within each square retain a fixed angular sector of the tangential normals by mass, so a fixed planar direction $e$ has normal component $\\gtrsim\\gamma$. Restrict those partner shades to a ball of radius $Cr$ for large fixed $C$ about the square center in the middle plane. The restricted shades have normal excursion $O(a+d)\\le h$ from a reference point and project into $P_0$, so belong to $N_h(P_0)$ by the choice of small $c$. At each attachment the ball of radius $r$ contains volume $\\gtrsim q^3ar^2$ of the partner: convexity supplies a translated John ellipsoid at fraction $q$, and in the rectangular case use an inward box. Regularity gives local mass $\\gtrapprox_a q^3\\lambda ar^2$. The balls' projections have bounded overlap across the squares.",
+          "Scale tangential coordinates by $r^{-1}$ and the normal by $d^{-1}$, and put $t=a/d$. The partners are in a bounded ball and strips $|x_e-f(x_{e^\\perp})|\\le C't$ with bounded affine slopes. By Fubini an $e$-fiber meets the normalized reference set in length $\\ell\\gtrsim|\\widetilde E|/t$, since its transverse projection has area $O(t)$. Integrate the measurably chosen partner shades along that fiber. Two meeting strips attached at distance $s\\gg t$ have affine functions differing by $\\gtrsim s$ at the fiber and by $O(t)$ somewhere in the ball. The slope difference is $\\gtrsim s$, so the overlap is $O(t\\min(1,t/s))$ for all pairs. Thus the integrated first moment is $\\gtrapprox_a\\ell q^3\\lambda t$ and the second at most $O(\\ell t^2(1+\\log(1/t)))$ by integration in $s$. Cauchy--Schwarz gives union $\\gtrapprox_a q^6\\lambda^2|\\widetilde E|/t$. Undo the scaling and sum the squares, obtaining $\\gtrapprox_a q^6\\lambda^2(d/a)|E|\\gtrapprox_a q^6\\lambda^4|N_h(P_0)|$.",
+          "Take $Y_0=Y(P_0)$. At each incidence point some partner makes angle at least half the incident angular diameter from $\\Pi(P_0)$. Apply Lemma \\ref{OnePrismWithTangentPlanes} at $\\max(a/b,\\min(1,\\theta_{\\min}/2))$ and use neighborhood inclusion and volume comparability. The initial trim at $q=\\Lambda/100$ for individual density at least $\\Lambda/2$ costs only $3q|P|$ per label. Affine charts and further shade restrictions preserve the margin. For an entering thickness $a_*>0$ with $a\\gtrsim a_*$, if $q,\\lambda,\\theta_{\\min}\\gtrsim a_*^{t/100}$ for $t>0$, the full width neighborhood has density $\\gtrsim a_*^t$. Indeed, enlarging it to width $b$ costs at most the reciprocal of $\\min(1,\\theta_{\\min})$ in density, and the subpower loss is absorbed in the remaining exponent."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "from": "ac000fdb7160ff97a",
+      "to": "ac000fdb7160ff97a",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix loss $\\eps>0$ and take $\\eta_1$ small for $\\TcE$ at loss $\\eps/4$. For $a\\ge a_0>0$ one average shade suffices by Remark \\ref{rmk: RHSF}. For smaller $a$, discard shades below density $a^\\eta/2$ and trim at $q=a^\\eta/100$ by the concentric $(1-q)$ homothety of each prism. The shell has volume at most $3q|P|$, so the retained density is $\\gtrsim a^\\eta$, and the margin is affine invariant. Choose $\\eta$ below half the input tolerance of Lemma \\ref{isolatePrismsBroad} at loss $\\eta_1/1000$ and $a_0$ sufficiently small. Apply that lemma, giving $\\mathcal P_1,Y_1,\\mathcal W$. By (B) their relative slab errors are at most $a^{-\\eta_1/1000}$ and by (E) the physical shade unions are disjoint. Use the entering $m,\\ell,D$ from \\eqref{defnOfD}. Every retained shade $Y_1(P)$ is a restriction of the physical trim of $Y(P)$. Since John centers and their homotheties are affine invariant, its image in the actual isolated family $\\mathcal P_1^W$ lies in the $(1-q)$ copy of $P^W$. Also $\\tilde a\\gtrsim a$ in the fixed ball. Choose $\\eta$ sufficiently smaller than $\\eta_1/1000$ so the $q^6$ factor in Corollary \\ref{prismsWithTangentPlanes} and the regularity losses fit in the density exponent $\\eta_1$ below."
+      ],
+      "why": "Verify the new margin for the actual isolated relative family before the retained tangent application, with enough slack for its loss."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "The retained application uses the original small fine Katz--Tao regime. Use the prism estimate at zero rate and a separate incidence estimate for that regime."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:small-kt-slab-inflation",
+        "kind": "lemma",
+        "label": "inflateTubesToSlabsLem",
+        "statement": "Let $\\omega>0$ and $0\\le\\sigma\\le2/3$. For each $\\eps>0$ take $\\eta>0$ sufficiently small. Suppose $(\\tubes,Y)_\\delta$ has $m=\\CKT(\\tubes)\\le\\delta^{-\\eta}$, write $\\ell=\\FS(\\tubes)$ and $N=\\#\\tubes$, and suppose each $T$ lies in a $\\delta\\times b\\times1$ prism $S(T)$ whose intersection with $U=\\bigcup_TY(T)$ has relative measure at least $\\delta^\\eta$, where $\\delta\\le b\\le1$. Then\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "From the plates $S(T)$ choose a maximal essentially distinct subset. Any unchosen plate overlaps one of the chosen plates in at least half of its comparable volume, so a fixed John dilation of the chosen plate contains it. Map the inner John ellipsoid of the intersection to the unit ball. Both bodies contain that ball and have bounded volume, so the cone from any point of either body to the central unit disk bounds its distance from the origin. Assign each tube to its plate representative and pad the representatives by this fixed factor. Two padded plates that overlap in half volume have their unpadded plates in a common fixed John chart with volume bounded below. A fixed compact net for convex bodies in that chart bounds the number of conflicting essentially distinct unpadded plates. Keep a conflict color and a dyadic assigned load $h$ by tube count. There are $k$ remaining essentially distinct padded plates, with $kh\\gtrapprox_\\delta N$. Their shades $S\\cap U$ have density $\\gtrsim\\delta^\\eta$. A convex test counting plates counts their disjoint original assignments and therefore their convex Frostman error is $O(m/(kh\\delta^2))$. The padded plates are in a fixed ball, so a fixed normalization preserves the estimate up to absolute constants. From $A(0)$ of Theorem~\\ref{frostmanZero} and the prism estimate of Lemma~\\ref{frostmanPrismEstimates}, $|U|\\gtrapprox_\\delta\\delta^{\\eps/2}N\\delta^2/m$.",
+          "Fix an original plate and let $n$ be its normal. Group fine tubes meeting it by dyadic $q\\asymp\\max(\\delta,|\\dir(T)\\cdot n|)$. Each such whole tube lies in a slab of width $O(q)$ about the plate plane, while its volume inside the original plate is at most $O(\\delta^3/q)$ by integrating along its axis. The slab test bounds that group's population by $O(\\ell Nq)$. Summation and the shade hypothesis give $\\delta^\\eta\\delta b\\lessapprox_\\delta\\ell N\\delta^3$. Consequently $m^{-1}\\ell N\\sqrt{|T|}\\gtrapprox_\\delta\\delta^{2\\eta}(b/\\delta)^{1/2}$. Since $b^\\omega\\le1$, the bound just proved for $|U|$ implies \\eqref{betterBoundPlanks} after spending the remaining loss. In the slab comparison of Lemma \\ref{bigVolOrFactorFrostmanSlabLem}, the fine Katz--Tao test is at a freely chosen small loss. Choose that input exponent smaller than the present $\\eta$ to apply the bound when the local shaded plates are available."
+        ]
+      },
+      "why": "Estimate the original incidence with the shaded plate by the slab error, so only the zero-rate prism estimate is needed."
+    }
+  ]
 }
