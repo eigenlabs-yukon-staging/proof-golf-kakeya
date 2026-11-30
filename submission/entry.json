@@ -1,4 +1,101 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Axial rate proof",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Use the quantitative split."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:quantitative-split",
+        "label": "refinedInductionOnScaleProp",
+        "kind": "proposition",
+        "statement": "Let $0<\\sigma\\le2/3$ and $\\omega,\\zeta>0$, and assume $\\cE(\\sigma,\\omega)$. There exist $\\alpha,\\eta,\\kappa>0$ such that every $\\delta^\\eta$-dense $(\\tubes,Y)_\\delta$ with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ has one of the following properties. (A) Its union satisfies \\begin{equation}\\label{conclusionArefinedInductionOnScaleProp}\\Big|\\bigcup_TY(T)\\Big|\\ge\\kappa\\delta^{\\omega-\\alpha}(\\#\\tubes)|T|((\\#\\tubes)|T|^{1/2})^{-\\sigma}.\\end{equation} (B) There is a $\\delta^\\zeta$ refinement $(\\tubes',Y')_\\delta$ of density $\\delta^\\zeta$, a radius $\\rho\\in[\\delta^{1-\\omega/100},\\delta^{\\omega/100}]$ and a balanced partitioning $\\rho$ cover factoring $\\tubes'$ above and below for both the Katz--Tao convex and Frostman slab axioms with error at most $\\delta^{-\\zeta}$.",
+        "proof": [
+          "Fix $L\\ll\\sigma\\zeta$, then $e_3$ small for the coarse volume tolerance at loss $L$, $e_2\\ll\\min(1,\\omega)e_3$, and finally $e_1$ and the input tolerance sufficiently small for the ensuing estimates. Apply Proposition \\ref{grainsDecomposition} at loss $e_1$. Its volume conclusion suffices; otherwise take the robust grains $\\mathcal G$ of length $c$ and parents $\\tubes_\\rho$. Discard parents of relative fine density below $\\delta^{3e_1}$, costing at most $\\delta^{2e_1}$ of the refined incidence. Apply Proposition \\ref{factoringConvexSetsProp} with fixed large padding to $\\tubes_\\rho$. Its subpower selection of balanced whole parents retains $\\gtrapprox_\\delta\\delta^{4e_1}$ of the input incidence. If $\\CKT(\\tubes_\\rho)\\le\\delta^{-\\zeta}$, keep the remaining fine family: the upper slab test passes by balance, the local tests are inherited, and the density and incidence meet (B).",
+          "Otherwise let $Z$ be the actual congruent factors of sides $t,\\theta,2$. Proposition \\ref{PropALLbPropGen}(A) at loss $e_2$ applied to the two assigned covers gives (A) unless $t\\ge\\delta^{e_3}\\theta$. The factor load bound gives at least $\\gtrapprox_\\delta\\delta^{e_3-\\zeta}(\\theta/\\rho)^2$ assigned $\\rho$ tubes per factor. Write $J=\\#\\mathcal Z$. Keep these factors, with their original assignments, as the coarse bodies. Half-overlap would put both factors in fixed mutual dilates by the three face-strip tests, excluded by padded uniqueness. Their convex bound is inherited, and their slab bound passes from the fine inputs by balance and count retention.",
+          "Use Lemma \\ref{unsaturatedGrainMask} on the retained fine family at mask loss $h\\ll e_2(\\omega+\\sigma)$ with $e_1$ sufficiently small. Its gain suffices for (A); else restrict complete fine lists to the mask $E$. This preserves the common fine count $\\mu_f$ in each $\\rho$ parent. The grain shades partition those lists, and some grain retains relative density $\\gtrapprox_\\delta\\delta^{O(e_1)}$. Its inradius test yields $a\\le\\delta^{1-e_2/10}$. In one sufficiently dense $\\rho$ parent, the relative round fine bodies have both inherited tests and $D\\lesssim\\sqrt{\\CKT}$. Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $e_2$ bound the fine multiplicity by\n\\[\n\\mu_f\\lessapprox_\\delta\\delta^{-O(e_2)+\\sigma\\zeta-\\sigma e_3}(\\delta/\\rho)^{-\\omega}\\big((N/J)\\delta\\rho/\\theta^2\\big)^\\sigma .\n\\]\nHere $N=\\#\\tubes$ and the population in this parent is comparable to the retained population divided by $\\#\\tubes_\\rho\\gtrapprox_\\delta\\delta^{e_3-\\zeta}(\\theta/\\rho)^2J$.",
+          "In each factor chart divide the two transverse axes by $\\theta$. A grain's exiting child bounds its angle to the axis by $O(\\theta)$. Its length remains comparable to $c$, its tangential area grows by $\\sim\\theta^{-1}$, and the determinant gives its thickness. Use congruent padded rectangular enclosures of sides comparable to $a/\\theta,\\rho c/\\theta,c$, contracted by a fixed factor. Half-overlap conflicts cost a bounded phase color by packing the original distinct grains in the common chart. Remove low-density grain shades by the inherited average density, and regularize the survivors with density $\\lambda=\\delta^{O(e_1)}$ using Lemma \\ref{everySetHasARegularShadingLem}. Apply Lemma \\ref{linkedNormalCells} with $g\\sim a/(\\rho c)$ and $A=\\min(1,C\\delta^{1-e_2}/(\\rho c))$, taking $e\\ll e_2(\\omega+\\sigma)$. When $A<1$, the witness pulls back to physical inradius $\\gtrsim\\delta^{1-e_2}$, so the mask verifies its density premise. The loss $(g/A)^3$ is a small power $\\delta^{O(e_2)}$.",
+          "In a cell of sides $gc,c,c$ the normalized second side is $r\\sim\\rho/\\theta$. Containment bounds a grain's long-axis normal component by $O(g)$, so the stretched long vector has tangential size comparable to one. The stretched middle vector, of tangential size $O(r)$, is within $O(r)$ of that line by the second-side bound. Its original thin component is therefore $O(grc)$. Thus grain normals lie in an $O(g)$ cap. Since physical normals have axial component $O(\\theta)$, the inverse normal map is uniformly Lipschitz there. Physical centers vary by $O(gc)$ normally and $O(c)$ tangentially. After a bounded finer subdivision the physical squares lie in twice one representative's square, giving cell convex bound $M\\lesssim\\delta^{-e_1}$.",
+          "Keep a common medium count $\\mu_m$ by actual incidence on the disjoint cell unions, taking entire surviving lists in each factor. One cell has relative density at least $\\delta^{O(e_2)}$ relative to its grain volumes. With volume $v$ and $n$ normalized grains, $\\FS\\lesssim M/(nv)$ and $D\\lesssim\\sqrt M$. Apply Proposition \\ref{EiffF} and Lemma \\ref{ambientRelativeVolume} at loss $e_3/2$ to obtain normalized union $\\gtrapprox_\\delta\\delta^{e_3/2+O(e_2)}r^{\\omega+\\sigma}nv$. Dividing its incidence by this bound yields $\\mu_m\\lessapprox_\\delta\\delta^{-2e_3}(\\rho/\\theta)^{-\\omega-\\sigma}$.",
+          "Coarsely shade each actual factor on its full sections at axial mesh $\\theta$ where fine incidence is at least a small constant times $\\delta^{C(e_1+e_2)}N|T|\\theta/J$. There are $O(J/\\theta)$ sections and the cutoff keeps a fixed share. Balance and axial capacity bound the incidence per factor section by $\\lesssim N|T|\\theta/J$, so the coarse shade is $\\delta^{O(e_1+e_2)}$ dense. Any coarse point sees original fine-union volume at least the incidence threshold divided by $\\mu_f\\mu_m$ in a comparable $\\theta$-ball. Integrating gives the factor $\\delta^{O(e_1+e_2)}N|T|/(J\\theta^2\\mu_f\\mu_m)$. Use Lemma \\ref{ambientRelativeVolume} on the contracted factors at loss $L$; their tests, $D\\lesssim\\sqrt{\\CKT}$ and $t\\ge\\delta^{e_3}\\theta$ give coarse union $\\gtrapprox_\\delta\\delta^{L+O(e_3)}\\theta^\\omega J\\theta^2(J\\theta)^{-\\sigma}$. Multiplication and the two multiplicity estimates give $\\gtrapprox_\\delta\\delta^{\\omega-\\sigma\\zeta+L+O(e_3)}N|T|(N\\delta)^{-\\sigma}$. Take $L,e_3$ small compared with $\\sigma\\zeta$. For bounded-below $\\delta$ a single average shade suffices."
+        ]
+      },
+      "why": "Retain incidence."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Use the joint proof."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "Use the joint proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-rates",
+        "kind": "theorem",
+        "label": "positiveRates",
+        "statement": "Both $\\cD(\\sigma,\\omega)$ and $\\cE(\\sigma,\\omega)$ hold for $0<\\sigma\\le2/3$ and $\\omega\\ge0$.",
+        "proof": [
+          "Fix $0<\\sigma\\le2/3$, $0<\\omega\\le2$ and assume $\\cE(\\sigma,\\omega)$. One shade and phase packing handle bounded scales. If no uniform gain is possible, take a sequence $\\delta\\to0$ with density and errors $\\delta^{o(1)}$ and $\\delta^{-o(1)}$, and volume at most $\\delta^{\\omega-o(1)}N|T|(N\\delta)^{-\\sigma}$, $N=\\#\\tubes$. Restrict to a fixed narrow cap and a $C\\delta$-separated slope--intercept class by incidence, losing only constant mass by phase packing and bounded longitudinal repetition. Contract by a fixed small factor and extend each axis to its centered unit segment. The old shades stay on these tubes. Convex tests pull back by containment and positive slab tests have volume comparable to capped width by the central midpoint. These fixed changes preserve the near-baseline sequence. Let $E$ be this fine union and $\\lambda$ the entering mean fine shade density. A fine tube meets $O(\\delta^{-1})$ grid cubes of side $\\delta$. Delete incidences in cubes of $E$-density below $c_*\\lambda$, for a small absolute $c_*$. This costs at most a quarter of the total incidence. Drop leaves retaining density below $\\lambda/4$, costing at most another quarter. Every surviving fine leaf has density at least $\\lambda/4=\\delta^{o(1)}$, and each of its shade points sees this order of original $E$-density in a comparable fine ball. Use these same fine shades on all surviving leaves throughout.",
+          "Use a tree of centered tubes from one root of radius $1$ to the retained leaves of radius $\\delta$, initially with only these two levels. At the first gap the entering tests hold by the normalization just proved. At each level axes are $C\\rho$-separated in phase at its radius $\\rho$; children lie in a small phase ball of radius $c\\rho$ about their parent. The phase coordinates control both true endpoints, giving actual containment and uniqueness for small ratios. Branching counts are in one dyadic class at each level, and the relative Katz--Tao and slab tests on siblings are subpower. When a selection retains $\\delta^d$ of the descendants, rebalance bottom-up by descendant mass: discard parents with fewer than $\\delta^{d'}$ of their former children, for $d'$ above the losses so far, then select a common dyadic count and keep whole balanced subtrees. Thin parents lose negligible retained mass since their original child capacities were comparable. The dyadic selections cost subpower factors and the reciprocals of the retained child proportions bound any deterioration of the slab tests. Convex tests are monotone. Split groups have descendant weights proportional to their old child counts.",
+          "In parent coordinates $(z,(x_\\perp-u_Pz-v_P)/\\rho)$ followed by a small fixed contraction, use centered unit models of each child's axis at radius comparable to the ratio $r$ of child to parent radii. They contain the transported central shades and retain separated phase coordinates. Both bodies contain a common central axial segment and a transverse disk of radius comparable to $r$, and lie in fixed dilates of their convex hull about the central axis point. Thus a fixed John dilation of a convex test containing one contains the other. A width-$u$ strip containing either body has $u\\gtrsim r$ and its normal component along the common child line is $O(u)$. Both segments lie on that line at bounded offset, so fixed width padding transfers the slab tests, whose positive volumes are comparable to capped widths by the central midpoint. The chart differs from orthogonal parent coordinates by bounded distortion.",
+          "Put $\\Phi(r,k)=r^{\\omega+2-\\sigma}k^{1-\\sigma}$ for a gap with branching $\\sim k$. For any fixed $L>0$, every half-incidence restriction of the shaded children of each parent has relative union volume at least $\\delta^L\\Phi(r,k)$ by the subpower density and tests. For $r<\\delta^{L/10}$ this is $\\cE$ with loss $L/4$ and the two relative tests. Otherwise one average shade suffices since $kr^2\\lesssim\\delta^{-o(1)}$ and $r^2\\geq\\delta^{L/5}$. Absorb fixed constants in the loss.",
+          "Divide each parent tube into axial sections of length comparable to its radius $\\rho$, including the caps in its end sections. These form cells of volume comparable to $\\rho^3$ and diameter $O(\\rho)$. Transfer the child shades back from their models and mark the cells where their union has density at least a small fixed multiple of $\\delta^L\\Phi(r,k)$. The low cells cannot carry half the incidence by the relative volume bound. A marked cell receives at most $O(\\rho)$ of the full child volume summed over the children, so shading the parent by the marked cells gives at least a fixed multiple of the entering average density. If the child points see the original union at density $\\Lambda$ in balls of the child radius, integrate their fine volume lower bound over the part of the child union in a marked cell. Fubini gives the parent points density $\\gtrsim\\Lambda\\delta^L\\Phi(r,k)$ in $O(\\rho)$-balls: a fine point is counted for centers in at most the finer ball volume. Construct the shades from the leaves to the root. The individual floor therefore holds at each successive level, up to one constant per lift, so the next parentwise estimate is applicable. The products of ratios and branchings are $\\delta$ and the retained leaf count, up to fixed factors. The same argument permits a higher marking threshold at a gap whenever those cells carry half the corresponding incidence.",
+          "Choose $q>0$ below one quarter of the tolerance of Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm} at loss $\\omega/2$. Split gaps with $r<\\delta^q$. At such a gap construct the ordinary shades below it. For each parent test instead the higher cell threshold $c_0r^{-\\alpha_j}\\Phi(r,k)$, using the actual $k$ of that parent, with $\\alpha_j$ from Proposition \\ref{refinedInductionOnScaleProp} at split tolerance $\\zeta_j$. If the high cells carry half, use them as marks. Otherwise apply that proposition to the low-cell restriction of the normalized child family. The low-cell restriction has at least half the entering density. Its model union is the contracted chart image of the low-cell child union, with relative volume at most a fixed multiple of $c_0r^{-\\alpha_j}\\Phi(r,k)$. Choose $c_0$ below the coefficient in the volume alternative, including this fixed distortion. The second output gives a balanced partitioning split retaining an $r^{\\zeta_j}$ share of the child incidence. Carry forward the whole old subtrees of all returned child labels. The entering density and the upper bound of one on each child shade density give a $\\delta^{O(\\zeta_j)+o(1)}$ share of its child labels. Balance and the individual fine density floor give at least this share, up to subpower factors, of old descendant incidence. Begin the next lift from these fixed fine shades.",
+          "Choose the case common to half the parents by descendant mass. In the high case keep these subtrees, build the high-cell shades for their parents, and rebalance above them before continuing the ordinary lifts. Each surviving high-cell shade retains the already proved density of the original fine union, and upper rebalancing discards only whole lower nodes. The product gains $r^{-\\alpha_j}\\ge\\delta^{-q\\alpha_j}$. In the split case choose a common dyadic scale $s$ and classes of the two split branching counts by retained descendant mass. Install an intermediate level of physical radius $C_1\\rho s$, centering each new tube on an assigned old child's axis. A unit segment in an $s$-tube has both endpoints within $O(s)$ of the corresponding parent endpoints by its length. Thus all assigned child phases are within $O(\\rho s)$ of the representative; choose $C_1$ to get the small phase margin. Each representative remains in the core of its old parent. Conflicting new phases within one old parent force the normalized split parents into a box of volume $O(s^2)$, since each contains a centered unit child. The upper convex test bounds the graph degree by $\\delta^{-O(\\zeta_j)}$. A phase neighborhood of a split center sees only boundedly many old parents by the old phase separation, and the same fixed-enlargement test applies within each. Keep a color of the global conflict graph by descendant mass. The new axis differs by $O(s)$ in the old chart, giving bounded shear and stretch in the narrowed chart. The convex and relative slab tests transfer by the comparison above. Balance again. Each resulting gap ratio lies in $[r^{1-\\omega/200},r^{\\omega/200}]$ by the split range and small $\\delta$.",
+          "Each insertion shrinks the logarithmic gap by a factor at most $1-\\omega/200$, so only boundedly many are needed. At a fixed split tolerance the high case contradicts the near-baseline volume, taking $JL\\ll q\\alpha_j$ for depth $J$. Thus the split case holds eventually at each fixed tolerance. Diagonalize along tolerances tending to zero, retaining subpower mass and local errors for the next insertion.",
+          "If no gap remains, each requested radius has an installed coarser radius within the sticky tolerance. In any descendant chain the phase jumps below radius $\\rho$ sum to at most $2c\\rho$, since all adjacent ratios are small. The endpoint comparison and separation give actual unique containment, and branching gives balance. Apply Lemma \\ref{KTWSubMultiplicativeTubes} successively to the actual levels, using the local tests transferred by affine invariance. Their global Katz--Tao constants are thus bounded by $\\delta^{-o(1)}$. The fine density floor meets the sticky density tolerance. The theorem gives volume $\\gtrsim\\delta^{\\omega/2+o(1)}N|T|$. Since $N\\sqrt{|T|}\\gtrsim\\delta^{o(1)}$ by the singleton slab test, this contradicts the near-baseline volume.",
+          "Fix $0<\\sigma\\le2/3$. One average shade gives $\\cE(\\sigma,2)$ by the tube case of Remark \\ref{rmk: RHSF}. It gives $\\cD(\\sigma,2)$ as well, since the ball and singleton slab tests bound the factor $N|T|(N\\delta)^{-\\sigma}$ by $O(\\delta^{-(1+\\sigma)\\eta})$. Take $(2+\\sigma)\\eta<\\eps$. The infimum $w\\le2$ of joint rates is attained by spending half of each loss just above it. If $w>0$, the volume improvement gives $\\cD(\\sigma,u)$ for some $0<u<w$. Lemma \\ref{weakerPropEquivDE} at $t=w-u$ and Proposition \\ref{EiffF} lower $\\cE$ to a rate below $w$. If this rate is below $u$, raise it to $u$ by monotonicity. Thus both assertions hold at a positive rate below $w$. This contradiction gives $w=0$."
+        ]
+      },
+      "why": "Lift through axial cells."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "For $\\sigma=0$ use $0<s<\\min(2/3,\\eps/2)$. Slabs are convex tests, so $m^{-3/2}\\ell(\\#\\tubes)\\sqrt{|T|}\\lesssim\\delta^{-1}$ using $m\\ge1$. Thus $\\cE(s,0)$ from Theorem \\ref{positiveRates}, at half loss, gives $\\cE(0,0)$ and the convex error is absorbed for $\\cD(0,0)$. For Corollary \\ref{maximalFnCor}, use $\\cE(0,0)$ at half loss when $\\lambda\\ge\\delta^\\eta$. Otherwise one shade has volume $\\gtrsim\\lambda\\delta^2$, which suffices for $K>1+2/\\eta$ by $m^{-1}(\\#\\tubes)|T|\\lesssim1$."
+      ],
+      "why": "Take the endpoint limit."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "with": [
+        "At positive shape both assertions hold by Theorem \\ref{positiveRates}. At shape zero they follow by monotonicity in $\\omega$ from Theorem \\ref{cDAndcEAreTrue}."
+      ],
+      "why": "Use the joint bounds."
+    },
+    {
+      "op": "patch",
+      "unit": "improvingProp",
+      "from": "b0702",
+      "to": "b0702",
+      "with": [
+        "Take $g(\\sigma,\\omega)=\\min(\\omega/2,\\sigma,1/2)$ for $\\sigma>0$, and $\\min(\\omega/2,1/2)$ at $\\sigma=0$. The target rate is positive. Theorem \\ref{positiveRates} gives $\\cD$ at that rate for $\\sigma>0$. Use Theorem \\ref{cDAndcEAreTrue} and monotonicity at $\\sigma=0$."
+      ],
+      "why": "Use the target rate."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Apply Theorem \\ref{positiveRates} at $\\sigma=1/2$ and $\\omega=0$."
+      ],
+      "why": "Take shape one half."
+    }
+  ]
 }
