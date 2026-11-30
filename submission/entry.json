@@ -1,4 +1,127 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Retire the unused grains construction after the direct volume estimates",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Direct estimate.",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives $\\cD(\\sigma,0)$ and $\\cE(0,0)$. For $\\sigma>0$, Lemma \\ref{weakerPropEquivDE} gives $\\TcE(\\sigma,\\omega)$ at every positive rate. Proposition \\ref{EiffF} transfers this to $\\cE(\\sigma,\\omega)$. For loss $\\eps$ take $\\omega=\\eps/2$ and spend the other half on the estimate to obtain $\\cE(\\sigma,0)$. This proves both assertions at all larger rates."
+      ]
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:direct-volume-comparisons",
+        "label": "refinedInductionOnScaleProp",
+        "kind": "proposition",
+        "statement": "\\begin{enumerate}\n\\item[(i)] \\label{replaceGrainsWLongerEnsureLargeC}\\label{squareGrainsGetLonger}\\label{WiderGrainsSmallCKT}\\label{bigVolOrFactorFrostmanSlabLem}\nFix $0\\le\\boldsymbol\\sigma\\le2/3$ and $\\boldsymbol\\omega>0$. For suitable $\\eta,\\kappa>0$, every $\\delta^\\eta$-dense tube family with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ satisfies \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\boldsymbol\\omega/2$.\nThus each Move satisfies its common (A), (B), (C) disjunction of Section \\ref{movesParallelStructureSec}, with its row of the table and $\\tilde c\\ge c$ and the original stronger $\\tilde\\rho\\ge\\delta^{-\\boldsymbol\\zeta/400}\\rho$ in Move 3(C). The slab alternative at loss $\\eps>0$ likewise gives (A), or a $\\delta^\\eps$ refinement factored above and below for the Frostman slab test with error $\\delta^{-\\eps}$ by a subset of the given balanced $\\rho$ cover. In each case (A) holds.\n\\item[(ii)] \\label{weakerPropEquivDE}For $0<\\sigma\\leq 2/3$ and every $\\omega>0$, $\\TcE(\\sigma,\\omega)$ holds.\n\\item[(iii)] \\label{PropALLbPropGen}For $\\omega,\\eps>0$ and $0<\\sigma\\le2/3$, take $\\eta>0$ sufficiently small for a $\\delta^\\eta$-dense family $(\\tubes,Y)_\\delta$. Let $\\delta\\le a\\le b\\le1$, $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$, $N=\\#\\tubes$ $u=|T|$ and $K=\\delta^{-\\eta}$.\n(A) Its shaded union has volume\n\\begin{equation}\\label{eq: 5.1}\n\\gtrsim \\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}Nu(m^{-3/2}\\ell N\\sqrt u)^{-\\sigma}.\n\\end{equation}\n\\label{aLLbProp}For $\\delta\\le\\rho\\le a$ and a cover $\\tubes_\\rho$ factoring the fine tubes below for slabs with error $\\ell^\\prime$, multiply the bound by $(\\ell^\\prime)^{-\\sigma}$. The identity case is $\\rho=\\delta$, $\\tubes_\\rho=\\tubes$.\n(B) If congruent, essentially distinct prisms $\\mathcal W$ of sides comparable to $a,b,1$ form a $K$-balanced, $K$-almost partitioning cover, factor the fine tubes above and below for the convex Frostman test with error $K$, and $\\CKT(\\mathcal W[N_b(W)])\\le K$ for each $W$, then the shaded volume is\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\gtrsim\\delta^{\\omega+\\eps}(b/a)^\\omega(\\sqrt N u)^\\sigma .\n\\end{equation}\n\\end{enumerate}",
+        "proof": [
+          "For (i), the estimate is $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$.",
+          "For (ii), use $m,\\ell,N,u$ as in (iii). Discard the lightly shaded labels as specified by the sticky assertion of Theorem \\ref{stickyOutputVolume}. If their relative test permits its trichotomy and (A) occurs, that lemma gives volume $\\gtrsim\\delta^{\\omega/2}$. This suffices for $\\TcE$ since its tube factor is $O((\\sqrt N u)^\\sigma)=O(1)$ by $m\\gtrsim Nu$, $3\\sigma/2\\le1$ and phase packing.",
+          "In the remaining cases apply $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} to the entering family at loss $\\omega/2$. Taking $\\eta$ small, the slack absorbs $\\ell^{-\\sigma}$ and gives $\\TcE(\\sigma,\\omega)$.",
+          "For (A), $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} suffices since $\\delta b/a\\le1$ and $\\ell^\\prime\\gtrsim1$.",
+          "For (B), use Lemma \\ref{flatZeroVolume} with the stated $A(0)$ of Theorem \\ref{frostmanZero}. This is sufficient by phase packing and $\\delta b/a\\le1$."
+        ]
+      },
+      "why": "Prove the stated estimate."
+    },
+    {
+      "op": "remove",
+      "unit": "refinedInductionOnScaleProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "squareGrainsGetLonger",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "WiderGrainsSmallCKT",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "Superseded argument."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "The direct volume proofs close the induction without constructing grains. No remaining proof invokes this result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "The direct volume proofs close the induction without constructing grains. No remaining proof invokes this result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "The direct volume proofs close the induction without constructing grains. No remaining proof invokes this result."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "The direct volume proofs close the induction without constructing grains. No remaining proof invokes this result."
+    }
+  ]
 }
