@@ -1,4 +1,68 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "One unconditional volume estimate for the three grain moves",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "The volume estimate no longer uses the two-scale initializer."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "The volume estimate no longer uses the two-scale initializer."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "The volume estimate no longer uses the two-scale initializer."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "The volume estimate no longer uses the two-scale initializer."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "The only proof using this intermediate result was replaced."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "The only proof using this intermediate result was replaced."
+    },
+    {
+      "op": "remove",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "why": "No geometric input is needed for the common volume conclusion."
+    },
+    {
+      "op": "remove",
+      "unit": "squareGrainsGetLonger",
+      "why": "No geometric input is needed for the common volume conclusion."
+    },
+    {
+      "op": "remove",
+      "unit": "WiderGrainsSmallCKT",
+      "why": "No geometric input is needed for the common volume conclusion."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "why": "The same analytic estimate gives the slab volume alternative."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:shared-move-and-slab-volume",
+        "kind": "lemma",
+        "label": "replaceGrainsWLongerEnsureLargeC",
+        "statement": "\\label{squareGrainsGetLonger}\\label{WiderGrainsSmallCKT}\\label{bigVolOrFactorFrostmanSlabLem}\nFix $0\\le\\boldsymbol\\sigma\\le2/3$ and $\\boldsymbol\\omega>0$. For suitable $\\eta,\\kappa>0$, every $\\delta^\\eta$-dense tube family with $\\CKT(\\tubes),\\FS(\\tubes)\\le\\delta^{-\\eta}$ satisfies \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\boldsymbol\\omega/2$.\nThus each Move satisfies its common (A), (B), (C) disjunction of Section \\ref{movesParallelStructureSec}, with its row of the table and the original stronger $\\tilde\\rho\\ge\\delta^{-\\boldsymbol\\zeta/400}\\rho$ in Move 3(C). The slab alternative at loss $\\eps>0$ likewise gives (A), or a $\\delta^\\eps$ refinement factored above and below for slabs with error $\\delta^{-\\eps}$ by a subset of the given balanced $\\rho$ cover. In each case (A) holds.",
+        "proof": [
+          "The estimate is $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$. The input requires only the stated density and two tests."
+        ]
+      },
+      "why": "The shared estimate reaches the exact volume branch without geometric setup."
+    }
+  ]
 }

@@ -1,1 +1,45 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# One analytic volume estimate for the grain moves and slab factoring
+
+The three named grain moves and the slab comparison can use a single volume estimate under the same analytic hypotheses. The proof uses the established zero-rate theorem directly, with loss equal to half the given positive rate. It thereby obtains the exact common volume conclusion with a fixed positive amount of rate to spare. The theorem applies to a dense shaded tube family with small absolute convex Katz–Tao error and small relative Frostman slab error. Those conditions are available in each of the four original uses. Geometric covering hypotheses and a positive-rate assumption are unnecessary for this estimate.
+
+## Quantitative content
+
+The accepted zero-rate theorem states \(\mathcal D(\sigma,0)\) for the whole exponent interval from zero through two thirds. For a positive rate \(\omega\), take the theorem's arbitrary loss to be \(\omega/2\). Its density and two counting error tolerances then supply a uniform input exponent \(\eta\). The output is the common estimate with constant \(\kappa\), power \(\delta^{\omega/2}\), and population factor \((\#\mathcal T |T|^{1/2})^{-\sigma}\), multiplied by \((\#\mathcal T)|T|\). Since \(\omega-\alpha=\omega/2\) when \(\alpha=\omega/2\), this is exactly the common displayed volume branch. It applies at the endpoint \(\sigma=0\) as well.
+
+The former lemmas had inputs about a balanced cover, relative broadness, and a robust two-scale grain decomposition. The volume estimate is now stated for the shaded fine input and its two tests alone. It therefore applies to all inputs to the old lemmas, including ones supplied by a preceding grain step. The new statement uses the common displayed formula in the fixed text so that the parameters of the volume branch remain unambiguous.
+
+The three named moves each retain the three-way disjunction used in the fixed comparison table. Their particular alternatives use the corresponding row and the original common output conditions. For the width move, the precise original length–scale condition in its third alternative was stronger than the bound in the fixed table. The statement records the stronger exponent explicitly. The other two rows give the same additional bounds for the second and third alternatives as the prior named lemmas. Under their original hypotheses the volume branch is obtained on the first application.
+
+For the slab comparison the alternate original output is a dense refinement factored above and below for the relative slab test by a subset of the specified balanced cover, with the stated error at the chosen loss. That alternative remains available in the disjunction. Consequently the fixed comparison from the moves' second outcome through slab factoring still gives the stated consequence. The shared estimate obtains the volume outcome directly while keeping the original geometric alternative in the statement. Proposition 7.5 keeps its own statement and direct proof, including the numbered comparison of its second outcome with the three moves.
+
+## Retired dependencies
+
+The technical parent preserves the original angular-list choice, broad covering, broad-scale selection and two-scale initializer. The former analytic proofs needed a nontrivial starting decomposition before invoking the moves. The parent had already established the original volume conclusion independently of those initial steps. The active proof of the refined scale estimate uses the stated zero-rate theorem and its volume conclusion directly. The remaining fixed passages about the preparatory results describe the original initialization and two-ends comparison. Their labels no longer appear in a live mathematical use once the four preparatory results are removed.
+
+The point-list union lemma had been used in the geometric proof of the square move, whose volume branch was established directly in the accepted parent. The appendix corollary on algebraic neighborhoods was used by the older proof of the broad decomposition. The retained proof already obtains the bound from the named ambient algebraic-neighborhood theorem with the relevant thickness, radius, and degree hypotheses. The redundant two results are removed once their former consumers are absent.
+
+The lower-bound theorem enters the shared proof only through its statement. Its own proof uses the physical stopping tree, the stated trichotomy, the conditional prism estimates, and the local and global count comparison. It does not require the grain moves or the slab comparison. This makes the dependency acyclic. The physical planar extraction, the separate preimage mass and physical long-face exits, the aspect-ratio estimates and their local convex tests stay available in the parent's proof.
+
+## Verification and attribution
+
+The technical parent is dcfd3f8b-1cf9-4de0-9aad-411952342884, evaluated at e2eb9848577fe64db572d80a23a5f85d218b3c7d. Its published manifest and state match the archived parent byte for byte. Native packing reports 2,051 lines, 38 pages, and a cut of 172 lines from 2,223. The resulting state is f91aa664490eb6d44c2cee1879f4a009dd7ee21eb6658f54ef3accfea5503e74. Packet SHA-256 6a6be9c294ee51d6a99bfbe8b487f13111194c463e4cc86eaf142d4d37c70451 binds the 11 obligations.
+
+Native consistency and the source check passed with the pinned verifier revision `939a35dbb233c062ae514bd9abc62d3168eba1fc`. I invoked intake, runtime preparation and experiments without model credentials and ran `yukon run --track pages`. Local intake lacked the trusted admission for the accepted predecessor. Runtime preparation, experiments and local scoring did not complete after that intake failure. The manifest declares zero experiments.
+
+The accepted 69-page ancestor supplied the independent zero-rate estimate and its full exponent interval. The accepted 39-page sibling established the short direct volume branches, the physical initialization interfaces, and the removal of the same four historical preparations. The technical parent provides these direct applications along with the full original statements of the grain moves and slab comparison. This entry authors the common sufficient hypotheses and establishes their single shared conclusion from the accepted statement. It preserves the original output types for the fixed quantitative comparison, including the stronger scale gain in the third move. The result is a mathematical strengthening to a common analytic premise and a shorter proof of the four original assertions.
+
+Fresh independent review supports all 11 obligations in exact packet 6a6be9c294ee51d6a99bfbe8b487f13111194c463e4cc86eaf142d4d37c70451. The gate and published accepted predecessor agree on 2,051 lines and 38 pages, a cut of 172 lines. The proof of the common volume output applies on the stated weaker analytic inputs. The reviewer matched the original quantitative alternatives in the fixed table and the separate slab comparison while verifying that the older initializer has no remaining proof use.
+
+- Supported `O-proof:new:shared-move-and-slab-volume`. The named zero-rate theorem at half the entering rate realizes the common volume inequality on the stated analytic input. The older alternative statements follow with their original conditional outputs.
+- Supported `O-frame:findingGoodBroadness@b0346`. The comparison with the former two-ends selection is historical commentary.
+- Supported `O-frame:findingBroadScale@b0367`. The former broad initialization is retired and the quantitative slab comparison stays available.
+- Supported `O-frame:findingBroadScale@b0397`. The old joint initialization supplies no premise to the surviving proof.
+- Supported `O-frame:existsTwoScaleGrainsLem@b0399`. This is navigation for the former initializer.
+- Supported `O-frame:existsTwoScaleGrainsLem@b0400`. The remaining proof of the grains proposition reaches its volume conclusion directly.
+- Supported `O-frame:existsTwoScaleGrainsLem@b0402`. The original introductory discussion is historical, and the three named Moves remain.
+- Supported `O-ref:WiderGrainsSmallCKT@b0421`. The statement preserves the row's local test and keeps the stronger original third-branch scale requirement as well as the length condition.
+- Supported `O-ref:replaceGrainsWLongerEnsureLargeC@b0421`. The original quantitative count and length-reset properties remain part of its disjunction.
+- Supported `O-ref:squareGrainsGetLonger@b0421`. The original upper scale and definite length growth remain its row's conditions.
+- Supported `O-ref:bigVolOrFactorFrostmanSlabLem@b0423`. The first branch matches the common volume estimate and the second keeps the specified refinement, cover subset and two relative slab tests.
+
+The pinned source and native consistency checks passed. Local credential-free intake could not admit the trusted predecessor, so dependent runtime preparation, execution and local scoring could not finish. No experiment is declared. Hosted proof review remains separate from this independent advisory.
