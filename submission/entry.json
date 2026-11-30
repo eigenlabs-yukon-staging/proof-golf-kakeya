@@ -1,4 +1,16 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "The weak equivalence from the zero-rate estimate",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "weakerPropEquivDE",
+      "from": "b0263",
+      "to": "a9e348e5fb93559e4",
+      "with": [
+        "Fix $\\alpha<\\min(t/2,\\omega/4)$ and put $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$, $N=\\#\\tubes$, $u=|T|$ and $U=\\bigcup_TY(T)$. Let the input be $\\delta^\\eta$ dense with $\\ell\\le\\delta^{-\\eta}$. Choose $\\zeta_1$ for Theorem \\ref{WZThm52} at loss $\\omega/2$, and smaller fixed $\\zeta_2,\\zeta_3$ for Proposition \\ref{tubeTricotProp}. If $\\delta$ is sufficiently small and the entering relative convex error is at most $\\delta^{-\\eta_0/2}$, where $\\eta_0$ is the trichotomy tolerance, drop labels below half the mean shade density. This keeps $\\gtrsim\\delta^\\eta N$ labels, so their relative test fits $\\eta_0$ for $\\eta\\ll\\eta_0$. Apply the trichotomy, keeping their full shades. In (A) use the sticky theorem, taking $\\eta$ below its density tolerance. The dimensionless tube factor in $\\TcE$ is $O((\\sqrt N u)^\\sigma)=O(1)$ since $m\\gtrsim Nu$, $\\sigma\\le2/3$ and phase packing gives $N\\lesssim\\delta^{-4}$. Thus the sticky volume at loss $\\omega/2$ suffices. Use the following bound in (B), (C), and for the rest of the inputs.",
+        "Choose a positive convex test achieving $m$ up to a fixed factor and intersect it with the unit ball. Enclose it in a comparable John box of volume $v$. The box has long side comparable to one. Choose an axial coordinate with absolute direction component at least $1/\\sqrt3$. Its box side is comparable to one, and the remaining widths $a,b$ satisfy $ab\\sim v$. At two fixed planes perpendicular to that coordinate a unit distance apart, the extrapolated intercepts lie in rectangles of sides $O(a),O(b)$, since the axis spans comparable axial distance in the box. Their $\\delta$-scale cells, with bounded longitudinal positions in each phase cell, give $O((v/u)^2)$ labels. Thus $mv/u\\lesssim(v/u)^2$ and $v\\gtrsim mu$. A slab of capped volume $O(\\sqrt v)$ contains the box by its shortest width, giving $\\ell N\\sqrt v\\gtrsim mv/u$. Hence $m^{-3/2}N\\sqrt u\\gtrsim1/\\ell\\gtrsim\\delta^\\eta$. Theorem \\ref{frostmanZero} and Lemma \\ref{frostmanPrismEstimates} give $|U|\\gtrsim\\delta^{\\eps/2}Nu/m$, which implies $\\TcE(\\sigma,\\omega'-\\alpha)$ for $\\eta$ sufficiently small compared with $\\eps$."
+      ],
+      "why": "Use the sticky case and a single convex test at the zero rate."
+    }
+  ]
 }
