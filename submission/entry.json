@@ -1,4 +1,178 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Volume bounds",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Apply Theorem \\ref{frostmanZero} at $\\sigma=0$ for both stated assertions."
+      ],
+      "why": "Use the stated volume bound."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Use the stated volume bound.",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives both zero-rate assertions. For $\\eps>0$ and $\\sigma>0$, whenever the input meets the density and slab tests of Lemma \\ref{weakerPropEquivDE} at rate and loss $\\eps/2$, that lemma yields the $\\cE$ estimate at loss $\\eps$ since $\\ell\\gtrsim1$. Otherwise use the zero-rate theorem. Both assertions hold at all larger rates."
+      ]
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives $\\cD(1/2,0)$."
+      ],
+      "why": "Use the stated volume bound."
+    },
+    {
+      "op": "patch",
+      "unit": "new:frostman-zero",
+      "from": "a1c67d8b869f19008",
+      "to": "a1c67d8b869f19008",
+      "with": [
+        "Fix $s>0$ with $A(s)$ as defined in Lemma \\ref{frostmanPrismEstimates}. Failure of a fixed power gain gives counterexample sequences of density $\\delta^{o(1)}$ and required errors $\\delta^{-o(1)}$, by taking the tolerance and lower-bound constant to zero. Bounded scales follow by packing and an average shade. In each original or round chart discard labels below half the mean shade density before applying Lemma \\ref{centeredTubeModels}. Its constant label fraction retains the individual density floor and its test comparisons allow the transported models. After a half-incidence refinement repeat the density cutoff. This retains a subpower count and preserves both test margins."
+      ],
+      "why": "Use the stated centered-model lemma after enforcing the individual shade floor."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:zero-rate-weak-tube",
+        "kind": "lemma",
+        "label": "weakerPropEquivDE",
+        "statement": "For every $0<\\sigma\\le2/3$, $\\TcE(\\sigma,0)$ holds.",
+        "proof": [
+          "For requested loss $\\eps>0$ apply the $\\cE(\\sigma,0)$ estimate of Theorem \\ref{frostmanZero} at loss $\\eps/2$. Its additional slab factor is $\\ell^{-\\sigma}\\ge\\delta^{\\sigma\\eta}$ under the entering small slab test. Take $\\eta$ below the density tolerance and require $\\sigma\\eta\\le\\eps/2$. This yields the claimed bound."
+        ]
+      },
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "PropALLbPropGen",
+      "from": "b0240",
+      "to": "b0244",
+      "with": [
+        "Use $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} with loss $\\eps$. The additional factors cost only a fixed constant since $(\\delta b/a)^\\omega\\le1$ and the nonempty local families give $\\ell^{\\prime}\\gtrsim1$ by the ambient slab test."
+      ],
+      "why": "Use the stated volume bound."
+    },
+    {
+      "op": "patch",
+      "unit": "tubeTricotProp",
+      "from": "b0303",
+      "to": "b0303",
+      "with": [
+        "By \\eqref{allWPrimeComeFromSameTube}, the local upper test is bounded by that of the one parent. By \\eqref{smallDiameterIntersectingRhoiTubes} a fine unit tube belongs to only one retained parent. Since the factors lie inside their parents, each factor incidence is counted by that parent's almost-partitioning bound. This supplies the containment-pair bound in (C). For the flat output of Step 5 use the same constant-loss separation and count with the $\\rho$-parents before selecting the flat cover."
+      ],
+      "why": "Count the actual containment degree from the original local factors."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "No remaining use."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:small-kt-slab-inflation",
+        "kind": "lemma",
+        "label": "inflateTubesToSlabsLem",
+        "statement": "Let $\\omega>0$ and $0\\le\\sigma\\le2/3$. For each $\\eps>0$ take $\\eta>0$ sufficiently small. Suppose $(\\tubes,Y)_\\delta$ has $m=\\CKT(\\tubes)\\le\\delta^{-\\eta}$, write $\\ell=\\FS(\\tubes)$ and $N=\\#\\tubes$, and suppose each $T$ lies in a $\\delta\\times b\\times1$ prism $S(T)$ whose intersection with $U=\\bigcup_TY(T)$ has relative measure at least $\\delta^\\eta$, where $\\delta\\le b\\le1$. Then\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "Choose a maximal essentially distinct subfamily of the original plates. An unchosen plate overlaps a chosen representative in at least half its volume up to constants. Apply Lemma \\ref{ellipsoidLem} to the three John coordinate strips of the representative. Each contains a constant fraction of the other plate, so that plate and its assigned tube lie in a fixed John dilation. Keep the representatives themselves and choose a dyadic load $h$ by count, giving $k$ plates with $kh\\gtrapprox_\\delta N$. Their original shades have density $\\gtrsim\\delta^\\eta$. If a convex test $K$ contains a plate, its fixed John dilation contains all those assigned tubes: the widths of the plate in any axis of the test box are bounded by the corresponding widths of $K$. Hence the relative convex error is $O(m/(kh\\delta^2))$.",
+          "After fixed contraction the essentially distinct plates have density $\\gtrsim\\delta^\\eta$ and relative error $F_S\\lesssim m/(kh\\delta^2)$. Apply Lemma \\ref{frostmanPrismEstimates} with $A(0)$ of Theorem \\ref{frostmanZero}. This gives $|U|\\gtrapprox_\\delta\\delta^{\\eps/2}N\\delta^2/m$ after taking $\\eta$ sufficiently small.",
+          "Place one plate in a strip of width $O(\\delta)$. By Lemma \\ref{ellipsoidLem}, tubes with overlap fraction at least $t$ lie in the concentric strip of width $O(\\delta/t)$. The slab count and integration in $t$ bound the shaded intersection with the plate by $\\lessapprox_\\delta\\ell N\\delta^3$. Hence $\\delta^\\eta\\delta b\\lessapprox_\\delta\\ell N\\delta^3$, giving $m^{-1}\\ell N\\sqrt{|T|}\\gtrapprox_\\delta\\delta^{2\\eta}(b/\\delta)^{1/2}$ because $m\\le\\delta^{-\\eta}$. Take $\\eta$ sufficiently small relative to $\\eps$ and use $b^\\omega\\le1$."
+        ]
+      },
+      "why": "Count the original plates."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:bounded-incidence-aspect",
+        "kind": "proposition",
+        "label": "aLLbProp",
+        "statement": "Let $\\omega>0,\\ 0<\\sigma\\leq 2/3$, and suppose $\\cE(\\sigma,\\omega)$ is true. Then for all $\\eps>0$, there exists $\\kappa,\\eta>0$ so that the following holds for all $\\delta>0$. Let $(\\tubes,Y)_{\\delta}$ be $\\delta^{\\eta}$ dense. Let $\\delta\\leq a\\leq b\\leq 1$, and let $\\mathcal{W}$ be a $\\delta^{-\\eta}$ balanced cover of $\\tubes$.\n\\medskip\n\\noindent (A)\nSuppose that $\\mathcal{W}$ consists of congruent copies of an $a\\times b\\times2$ prism and factors $\\tubes$ from below with respect to the Frostman Convex Wolff axioms and from above with respect to the Katz-Tao Convex Wolff axioms, both with with error $\\delta^{-\\eta}$. Suppose as well that $\\mathcal{W}$ is a $\\delta^{-\\eta}$-balanced, $\\delta^{-\\eta}$-almost partitioning  cover of $\\tubes$, and that\n$\\#\\tubes[W] \\geq  \\delta^{\\eta}\\CKT(\\tubes)\\frac{|W|}{|T|}$  for each $W\\in \\mathcal{W}$ (this condition is satisfied, for example, if $\\mathcal{W}$ is the output when Proposition \\ref{factoringConvexSetsProp} is applied to $\\tubes$). Then\n\\begin{equation}\\label{eq: 5.1}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\geq \\kappa \\delta^{\\omega+\\eps}\\Big(\\frac{b}{a}\\Big)^{\\omega} m^{-1}(\\#\\tubes)|T|\\big(m^{-3/2}\\ell (\\#\\tubes)|T|^{1/2}\\big)^{-\\sigma},\n\\end{equation}\nwhere $m = \\CKT(\\tubes)$ and $\\ell = \\FS(\\tubes)$.\n\\medskip\n\\noindent (B)\nSuppose that the members of $\\mathcal W$ have John dimensions comparable to $a,b,1$, and that $\\mathcal{W}$ factors $\\tubes$ from above and below with respect to the Frostman Convex Wolff Axioms, both with error $\\leq\\delta^{-\\eta}$. Suppose as well that the members of $\\mathcal W$ are essentially distinct, $\\sum_{W\\in\\mathcal W}\\#\\tubes[W]\\le\\delta^{-\\eta}\\#\\tubes$, and $\\mathcal{W}$ satisfies the Katz-Tao Convex Wolff axioms at scale $b$ in the following sense: for all $W\\in\\mathcal{W}$ we have $\\CKT(\\mathcal{W}[N_b(W)])\\leq\\delta^{-\\eta}$. Then\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\geq \\kappa \\delta^{\\omega+\\eps}\\Big(\\frac{b}{a}\\Big)^{\\omega}\\big((\\#\\tubes)^{1/2}|T|\\big)^{\\sigma}.\n\\end{equation}",
+        "proof": [
+          "For (A), apply $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\eps$, since $(\\delta b/a)^\\omega\\le1$. For (B) it suffices to prove $|U|\\gtrsim_\\eps\\delta^\\eps$ for $U=\\bigcup_TY(T)$, since phase packing gives $(\\sqrt{\\#\\tubes}|T|)^\\sigma\\lesssim1$.",
+          "Group the fine labels by containment in $W$. The pair bound gives incidence density at least $\\delta^{2\\eta}$, so dropping groups below half that density keeps half the shade mass. Take containing John rectangles of common sides comparable to $a,b,1$. The local relative tests transfer by intersecting tests with $W$ and comparing volumes. A half-overlap neighbor of a new rectangle lies in its fixed John dilation by Lemma \\ref{ellipsoidLem}. Its original body lies there and has comparable volume. In the normalized chart there are boundedly many such essentially distinct bodies, by compactness of convex bodies of positive bounded volume in a fixed ball. Keep a conflict color by shade mass. Balance thus retains a $\\delta^{O(\\eta)}$ fraction of boxes, and a test on the enlarged boxes counts their original bodies, transferring the outer relative error up to $\\delta^{-O(\\eta)}$.",
+          "Use Lemma \\ref{inducedFrostmanShade} on these congruent boxes with their assigned groups. Its subpower incidence share retains a subpower share of boxes by balance. On the fine groups their affine normalization gives widths comparable to $\\delta/b,\\delta/a,1$. On the outside the retained rectangles have widths comparable to $a,b,1$, dense induced shades and the preceding outer test. In both applications the fixed-ball prism bound of Lemma \\ref{frostmanPrismEstimates} at $A(0)$ of Theorem \\ref{frostmanZero} gives volume $\\gtrsim_\\eps\\delta^{\\eps/4}$ in the relevant chart. Use loss $\\eps/8$ below shortest width $\\delta^{\\eps/100}$, with $\\eta$ small enough for its density tolerance, and one average shade otherwise. The induced-shade product gives the required bound."
+        ]
+      },
+      "why": "Derive both aspect bounds through the zero-rate estimates."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "No remaining use."
+    },
+    {
+      "op": "patch",
+      "unit": "tubeTricotProp",
+      "from": "b0317",
+      "to": "b0317",
+      "with": [
+        "By \\eqref{lotsOfTauInsideTPrime}, $t'$ meets the lower threshold \\eqref{minimalCoverOfTubesByRho}. We have $t'\\ge\\delta_i$ by the preceding test and $t'\\le\\delta^{-\\eta}t<\\rho$ by the bound on $t$. This contradicts minimality and proves \\eqref{sSmall}."
+      ],
+      "why": "Use the lower threshold to contradict minimality."
+    },
+    {
+      "op": "patch",
+      "unit": "tubeTricotProp",
+      "from": "b0308",
+      "to": "b0309",
+      "with": [
+        "In the remaining case adjoin the radius-one root containing the mesh and let $\\rho$ be the first admissible radius in $[\\delta_i,1]$ with normalized load $(\\#\\tubes_\\tau/\\#\\tubes_\\rho)(\\tau/\\rho)^2$ at least $\\delta^{100\\eta}$. Such a radius exists by the upward Frostman test at the root. Across one mesh step the normalized load increases by at most $O(\\delta^{-4\\eta})$, since phase packing bounds the number of preceding tubes per parent. Hence\n\\begin{equation}\\label{minimalCoverOfTubesByRho}\\label{minimalCoverOfTubesByRhoUpperLower}\n\\delta^{100\\eta}(\\rho/\\tau)^2\\le\\#\\tubes_\\tau/\\#\\tubes_\\rho\\le\\delta^{50\\eta}(\\rho/\\tau)^2.\n\\end{equation}"
+      ],
+      "why": "Use the adjacent phase-packing bound at the first crossing."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Direct proof."
+    }
+  ]
 }
