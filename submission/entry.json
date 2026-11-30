@@ -1,4 +1,38 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Exact planar concentration for nonempty families and angular saturation",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Explicitly require the nonempty tube family needed for a positive volume conclusion."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:exact-planar-concentration",
+        "label": "EiContainedInPlane",
+        "kind": "lemma",
+        "statement": "Let $\\eps,\\beta>0$. Then there exists $\\kappa,\\eta>0$ so that the following holds.  Let $(\\tubes,Y)_\\delta$ be nonempty and $\\delta^\\eta$ dense and broad with error $\\leq \\delta^{-\\eta}$ (and exponent $\\beta$). Suppose that\n\\[\n\\Big|\\bigcup_{T\\in\\tubes}Y(T)\\Big| \\leq \\delta^{1-\\eta}.\n\\]\nThen there is a plane $\\Pi$ so that if we define $\\tubes'=\\{T\\in\\tubes\\colon T\\subset N_{2\\delta}(\\Pi)\\}$, then there is a shading $\\{Y'(T)\\colon T\\in\\tubes'\\}$ and a number $\\mu$ so that\n\\begin{itemize}\n\t\\item[(a)] $\\#\\tubes'_{Y'}(x)\\sim\\mu$ for each $x\\in\\bigcup_{T\\in\\tubes'}Y'(T)$.\n\\item[(b)]\n\t\\begin{equation}\\label{mostMassInPlane}\n\t\\sum_{T\\in\\tubes'}|Y'(T)|  \\geq \\kappa \\delta^{\\eps}\\sum_{T\\in\\tubes}|Y(T)|.\n\t\\end{equation}\n\\item[(c)]\n\\begin{equation}\\label{planeMostlyFull}\n\\Big|\\bigcup_{T\\in\\tubes'}Y'(T)\\Big| \\geq \\kappa\\delta^{1+\\eps},\n\\end{equation}\n\\end{itemize}",
+        "proof": [
+          "Put $M=\\sum_T|Y(T)|$. Select a dyadic multiplicity class retaining a fraction $\\gtrsim(1+\\log(2/\\delta))^{-1}$ of $M$, using the essentially distinct phase count. Each retained point keeps its entire list of incident tubes. Let $\\nu$ be the upper endpoint of the class. The original union bound gives $M\\lesssim\\nu\\delta^{1-\\eta}(1+\\log(2/\\delta))$. For $p=c_0\\delta^{2\\eta}$ with $c_0$ sufficiently small, the retained incidence is at least $p(\\#\\tubes)\\delta^2$ and the union at most $p^{-1}\\delta$. Their multiplicity is between $\\nu/2$ and $\\nu$ and their broadness error at most $p^{-1}$. Apply Lemma \\ref{unitPlanarBrush} at $\\tau=\\delta$. It gives incidence $\\gtrsim p^{C_\\beta}\\nu\\delta$ among axes within $O(\\delta)$ of a plane on the unit ball, with normal velocities $O(\\delta)$.",
+          "Keep a small fixed direction cap and an interval of length $\\delta/100$ for the normal velocity, by incidence. Rotate the plane by $O(\\delta)$ to contain a representative direction from that class. The cap radius can be taken sufficiently small that all retained velocities along the new unit normal have magnitude at most $\\delta/10$: the normal change is $O(\\delta)$ and each direction is close to the representative. The signed midpoint offsets from the rotated plane are still $O(\\delta)$. Keep one interval of length $\\delta/10$ for these offsets and translate the plane to its midpoint. The whole retained unit axes now lie within distance $\\delta$ of it. Hence their radius-$\\delta$ tubes lie in its $2\\delta$ neighborhood. These selections cost fixed factors.",
+          "Pigeonhole the new shade multiplicity and restrict the shades to its chosen class. The incidence is $\\gtrsim p^{C_\\beta}\\nu\\delta/(1+\\log(2/\\delta))$ and the multiplicity is at most $\\nu$, so the union has the required lower volume. The previous bound on $M$ also gives the required incidence relative to $M$, with both losses absorbed by taking $\\eta$ sufficiently small compared with $\\eps$ and $1/C_\\beta$. Assign empty shades to any other tubes contained in the same neighborhood.",
+          "For a nonempty tube family the density test in Corollary \\ref{LemEiContainedInPlaneRescaled} gives positive incidence. In its radius-$r$ local normalization the fine radius is $\\delta/r$ and volumes in the normalized coordinates are multiplied by $r^3$ to return to physical space. The incident mass fraction and multiplicity comparison have the same form in either chart, and $r^3(\\delta/r)^{1+\\eps}\\ge\\delta^{1+\\eps}r^2$."
+        ]
+      },
+      "why": "Use the incidence brush with actual planar phase selection and prove every quantitative shade output."
+    },
+    {
+      "op": "patch",
+      "unit": "findingGoodBroadness",
+      "from": "b0342",
+      "to": "b0345",
+      "with": [
+        "Write $N=\\#\\mathcal V$, choose $\\kappa>0$ with $(1+\\kappa)^{2\\boldsymbol\\beta}<10$, and fix $c=(4C_n)^{-1}$ where $C_n$ radius-one caps cover the sphere. Scan increasing radii from $\\delta$ to $(1+\\kappa)^{-1}$ with consecutive ratio at most $1+\\kappa$. At each radius $r$, call a cap eligible if it contains at least $cNr^{\\boldsymbol\\beta}$ live labels. Take a maximal $\\kappa r$-separated net of eligible centers, enlarge their caps to radius $R=(1+\\kappa)r$, and remove their union from the live set. Each eligible cap lies in this union, so at subsequent stages every cap at an earlier radius has count below its threshold.",
+        "Use the live labels of each enlarged cap as its output. A test of radius $u<r/(1+\\kappa)$ rounds up to an earlier radius at most $(1+\\kappa)u$. Its count divided by the output population is therefore at most $(1+\\kappa)^{2\\boldsymbol\\beta}(u/R)^{\\boldsymbol\\beta}$. For larger $u$ this bound follows from the full output count. The enlarged caps have a bounded conflict degree by center separation. Keep one disjoint color by mass at each radius, retaining a fixed fraction of its removed labels.",
+        "If at least half the labels survive the scan, one radius-one cap holds at least $N/(2C_n)$ of them. Its small-radius tests round up to a scanned radius and the other tests use the full count, giving the same broadness bound. This also handles $\\delta>(1+\\kappa)^{-1}$ with no scan. In either case one of the $O_{\\boldsymbol\\beta}(1+\\log(1/\\delta))$ output radii retains the required count. Every selected cap has population $\\gtrsim R^{\\boldsymbol\\beta}N$ by eligibility or by the last radius-one choice."
+      ],
+      "why": "Scan globally saturated cap scales; deleting all eligible caps leaves the earlier count test available in every later cap."
+    }
+  ]
 }
