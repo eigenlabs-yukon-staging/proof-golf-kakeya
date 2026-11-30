@@ -1,4 +1,98 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Volume bounds",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "new:frostman-zero",
+      "from": "a1c67d8b869f19008",
+      "to": "a1c67d8b869f19008",
+      "with": [
+        "Fix $s>0$ with $A(s)$ as defined in Lemma \\ref{frostmanPrismEstimates}. Failure of a fixed power gain gives counterexample sequences of density $\\delta^{o(1)}$ and required errors $\\delta^{-o(1)}$, by taking the tolerance and lower-bound constant to zero. Bounded scales follow by packing and an average shade. In each original or round chart discard labels below half the mean shade density before applying Lemma \\ref{centeredTubeModels}. Its constant label fraction retains the individual density floor and its test comparisons allow the transported models. After a half-incidence refinement repeat the density cutoff. This retains a subpower count and preserves both test margins."
+      ],
+      "why": "Use the stated centered-model lemma after enforcing the individual shade floor."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:small-kt-slab-inflation",
+        "kind": "lemma",
+        "label": "inflateTubesToSlabsLem",
+        "statement": "Let $\\omega>0$ and $0\\le\\sigma\\le2/3$. For each $\\eps>0$ take $\\eta>0$ sufficiently small. Suppose $(\\tubes,Y)_\\delta$ has $m=\\CKT(\\tubes)\\le\\delta^{-\\eta}$, write $\\ell=\\FS(\\tubes)$ and $N=\\#\\tubes$, and suppose each $T$ lies in a $\\delta\\times b\\times1$ prism $S(T)$ whose intersection with $U=\\bigcup_TY(T)$ has relative measure at least $\\delta^\\eta$, where $\\delta\\le b\\le1$. Then\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "Choose a maximal essentially distinct subfamily of the original plates. An unchosen plate overlaps a chosen representative in at least half its volume up to constants. Apply Lemma \\ref{ellipsoidLem} to the three John coordinate strips of the representative. Each contains a constant fraction of the other plate, so that plate and its assigned tube lie in a fixed John dilation. Keep the representatives themselves and choose a dyadic load $h$ by count, giving $k$ plates with $kh\\gtrapprox_\\delta N$. Their original shades have density $\\gtrsim\\delta^\\eta$. If a convex test $K$ contains a plate, its fixed John dilation contains all those assigned tubes: the widths of the plate in any axis of the test box are bounded by the corresponding widths of $K$. Hence the relative convex error is $O(m/(kh\\delta^2))$.",
+          "After fixed contraction the plate family has relative convex error $F_S\\lesssim m/(kh\\delta^2)$ and density $\\gtrsim\\delta^\\eta$. Theorem \\ref{frostmanZero} and Proposition \\ref{EiffF} give $\\cF(\\sigma_0,\\sigma_0)$ for any $0<\\sigma_0\\le2/3$. Its bracket in Definition \\ref{defnOfD} is at most $\\delta^{-C}$ for an absolute $C$: the absolute convex test is at least one, positive slab tests contain a whole plate, $D\\le\\sqrt k$, and rounding centers and orientations gives polynomial population for essentially distinct plates. Take $(C+1)\\sigma_0<\\eps/4$ and apply the estimate at loss $\\eps/4$, choosing the density tolerance accordingly. Since $b\\ge\\delta$ and the leading ratio is $F_S^{-1}$, it gives $|U|\\gtrapprox_\\delta\\delta^{\\eps/2}N\\delta^2/m$.",
+          "Place one plate in a strip of width $O(\\delta)$. By Lemma \\ref{ellipsoidLem}, tubes with overlap fraction at least $t$ lie in the concentric strip of width $O(\\delta/t)$. The slab count and integration in $t$ bound the shaded intersection with the plate by $\\lessapprox_\\delta\\ell N\\delta^3$. Hence $\\delta^\\eta\\delta b\\lessapprox_\\delta\\ell N\\delta^3$, giving $m^{-1}\\ell N\\sqrt{|T|}\\gtrapprox_\\delta\\delta^{2\\eta}(b/\\delta)^{1/2}$ because $m\\le\\delta^{-\\eta}$. Take $\\eta$ sufficiently small relative to $\\eps$ and use $b^\\omega\\le1$."
+        ]
+      },
+      "why": "Count the original plates."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Use the stated bounds.",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives both zero-rate assertions. For $\\eps>0$ and $\\sigma>0$, whenever the input meets the density and slab tests of Lemma \\ref{weakerPropEquivDE} at rate and loss $\\eps/2$, that lemma yields the $\\cE$ estimate at loss $\\eps$ since $\\ell\\gtrsim1$. Otherwise use the zero-rate theorem. Both assertions hold at all larger rates."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "No remaining use."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives $\\cD(1/2,0)$."
+      ],
+      "why": "Use the stated bounds."
+    },
+    {
+      "op": "patch",
+      "unit": "aLLbProp",
+      "from": "b0237",
+      "to": "b0237",
+      "with": [
+        "For (A) apply $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} to the entering shades at loss $\\eps$, since $(\\delta b/a)^\\omega\\le1$."
+      ],
+      "why": "Use the stated bounds."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:zero-rate-weak-tube",
+        "kind": "lemma",
+        "label": "weakerPropEquivDE",
+        "statement": "For every $0<\\sigma\\le2/3$, $\\TcE(\\sigma,0)$ holds.",
+        "proof": [
+          "For requested loss $\\eps>0$ apply the $\\cE(\\sigma,0)$ estimate of Theorem \\ref{frostmanZero} at loss $\\eps/2$. Its additional slab factor is $\\ell^{-\\sigma}\\ge\\delta^{\\sigma\\eta}$ under the entering small slab test. Take $\\eta$ below the density tolerance and require $\\sigma\\eta\\le\\eps/2$. This yields the claimed bound."
+        ]
+      },
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Apply Theorem \\ref{frostmanZero} at $\\sigma=0$ for both stated assertions."
+      ],
+      "why": "Use the stated bounds."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "No remaining use."
+    }
+  ]
 }
