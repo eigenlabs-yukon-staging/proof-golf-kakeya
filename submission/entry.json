@@ -1,4 +1,158 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Volume bounds",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "improvingProp",
+      "from": "b0702",
+      "to": "b0702",
+      "with": [
+        "For $\\sigma>0$ choose $\\alpha$ from Proposition \\ref{refinedInductionOnScaleProp} at $\\zeta=\\omega/2000$ under the assumed $\\cE(\\sigma,\\omega)$. Take $\\eta<\\omega/8$ below the input tolerances. If the all-scale Katz--Tao test of Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm} holds at its tolerance, use it at loss $\\omega/2$. The singleton slab test gives $(\\#\\tubes)\\sqrt{|T|}\\gtrsim\\delta^\\eta$, and $\\omega/2+\\sigma\\eta<7\\omega/8$. Otherwise apply the refined proposition, giving gain $\\alpha$ in its volume case. In the remaining case and for $\\sigma=0$ apply $\\cD(\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\omega/2$. Take $g=\\min(\\alpha,\\omega/8,1/4)$, omitting $\\alpha$ for $\\sigma=0$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "equivDE",
+      "from": "b0286",
+      "to": "b0287",
+      "why": "Use the zero-rate theorem.",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives both zero-rate assertions. For $\\eps>0$ and $\\sigma>0$, whenever the input meets the density and slab tests of Lemma \\ref{weakerPropEquivDE} at rate and loss $\\eps/2$, that lemma yields the $\\cE$ estimate at loss $\\eps$ since $\\ell\\gtrsim1$. Otherwise use the zero-rate theorem. Both assertions hold at all larger rates."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "weakerPropEquivDE",
+      "why": "Prove the zero-rate tube estimate directly."
+    },
+    {
+      "op": "patch",
+      "unit": "new:frostman-zero",
+      "from": "a1c67d8b869f19008",
+      "to": "a1c67d8b869f19008",
+      "with": [
+        "Fix $s>0$ with $A(s)$. Failure of a fixed power gain gives counterexample sequences of density $\\delta^{o(1)}$ and required errors $\\delta^{-o(1)}$, by taking the tolerance and lower-bound constant to zero. Bounded scales follow by packing and an average shade. In each original or round chart discard labels below half the mean shade density before applying Lemma \\ref{centeredTubeModels}. Its constant label fraction retains the individual density floor and its test comparisons allow the transported models. After a half-incidence refinement repeat the density cutoff. This retains a subpower count and preserves both test margins."
+      ],
+      "why": "Use the stated centered-model lemma after enforcing the individual shade floor."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "No remaining use."
+    },
+    {
+      "op": "patch",
+      "unit": "replaceGrainsWLongerEnsureLargeC",
+      "from": "b0434",
+      "to": "b0434",
+      "with": [
+        "Apply $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$. The original entering tests and shade density meet its tolerance. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Theorem \\ref{frostmanZero} gives $\\cD(1/2,0)$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "grainsDecomposition",
+      "from": "b0424",
+      "to": "b0429",
+      "with": [
+        "Use $\\cD(\\sigma,0)$ from Theorem \\ref{frostmanZero} at loss $\\omega/2$. Its input tolerance gives (A) with $\\alpha=\\omega/2$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "refinedInductionOnScaleProp",
+      "from": "b0599",
+      "to": "b0625",
+      "with": [
+        "Use Theorem \\ref{frostmanZero} in the form $\\cD(\\sigma,0)$ at loss $\\omega/2$. Its entering tolerance and constant give (A) with $\\alpha=\\omega/2$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "PropALLbPropGen",
+      "from": "b0240",
+      "to": "b0244",
+      "with": [
+        "Use $\\cE(\\sigma,0)$ of Theorem \\ref{frostmanZero} with loss $\\eps$. The additional factors cost only a fixed constant since $(\\delta b/a)^\\omega\\le1$ and the nonempty local families give $\\ell^{\\prime}\\gtrsim1$ by the ambient slab test."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "cDAndcEAreTrue",
+      "from": "b0038",
+      "to": "b0039",
+      "with": [
+        "Apply Theorem \\ref{frostmanZero} at $\\sigma=0$ for both stated assertions."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "No remaining use."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "No remaining use."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:zero-rate-weak-tube",
+        "kind": "lemma",
+        "label": "weakerPropEquivDE",
+        "statement": "For every $0<\\sigma\\le2/3$, $\\TcE(\\sigma,0)$ holds.",
+        "proof": [
+          "For requested loss $\\eps>0$ apply the $\\cE(\\sigma,0)$ estimate of Theorem \\ref{frostmanZero} at loss $\\eps/2$. Its additional slab factor is $\\ell^{-\\sigma}\\ge\\delta^{\\sigma\\eta}$ under the entering small slab test. Take $\\eta$ below the density tolerance and require $\\sigma\\eta\\le\\eps/2$. This yields the claimed bound."
+        ]
+      },
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0388",
+      "with": [
+        "Apply $\\cD(\\boldsymbol\\sigma,0)$ of Theorem \\ref{frostmanZero} at loss $\\boldsymbol\\omega/2$, using its tolerance for the entering tests and shade density. This gives (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "Use the zero-rate theorem."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "No remaining use."
+    }
+  ]
 }
