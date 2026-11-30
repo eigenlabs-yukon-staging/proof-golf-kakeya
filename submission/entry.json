@@ -1,4 +1,110 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "A direct gain from occupied cells",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0350",
+      "to": "b0350",
+      "with": [
+        "Let $d$ be the incidence fraction retained in the parent selection. At a point each old cap contributes to only $O(1)$ parent lists by endpoint comparison and phase packing; each parent sees $O(1)$ old caps. Drop lists below $c d\\nu$, costing $O(cd\\nu)$ per old cap and less than half the retained incidence for small $c$. Dividing the cap estimates by list size and using the relative slope map gives broadness $O(d^{-1})$. Total point count is $O(\\rho^{-\\boldsymbol\\beta}\\nu)$, which bounds the number of surviving parent lists by $O(d^{-1}\\rho^{-\\boldsymbol\\beta})$."
+      ],
+      "why": "Direct proof."
+    },
+    {
+      "op": "patch",
+      "unit": "coveringTubesBroadCor",
+      "from": "b0348",
+      "to": "b0348",
+      "with": [
+        "Use the empty cover for empty shades. Keep one small direction chart from a fixed finite atlas by total incidence. Apply Lemma \\ref{findingGoodBroadness} at each occupied point to its retained direction list, of size $n$ at that point. For bounded-below $\\delta$ use one cap from a fixed cover. Select a common cap radius $\\rho$ and dyadic list count $[\\nu,2\\nu)$ by incidence, and retain a residue color of the cells by incidence so their caps at any point have centers $100\\rho$ separated. Each list retains $\\gtrsim\\rho^{\\boldsymbol\\beta}n$ entries, so at most $O(\\rho^{-\\boldsymbol\\beta})$ lists occur per point. Call the selected fine shades $Y_2$."
+      ],
+      "why": "Direct proof."
+    },
+    {
+      "op": "patch",
+      "unit": "WolffHairbrush",
+      "from": "b0760",
+      "to": "b0761",
+      "with": [
+        "Use the $\\cD(1/2,0)$ conclusion of Theorem \\ref{cDAndcEAreTrue}."
+      ],
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessAcrossScales",
+      "why": "Unused."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Use the joint proof."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "Use the joint proof."
+    },
+    {
+      "op": "patch",
+      "unit": "improvingProp",
+      "from": "b0702",
+      "to": "b0702",
+      "with": [
+        "For $0<\\sigma\\le2/3$ and $0<\\omega\\le1$ use Proposition \\ref{positiveScaleGain}, taking $g$ no larger than half the entering rate. For $\\sigma=0$ or $\\omega>1$, Theorem \\ref{cDAndcEAreTrue} supplies the conclusion by monotonicity. Take $g(0,\\omega)=\\omega/2$ for $0<\\omega\\le1$ and extend $g$ by $1/2$ to $\\omega>1$."
+      ],
+      "why": "Transmit a gain through occupied cells or split the physical gap."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Unused."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:angular-lists",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "In a fixed small direction chart let $\\mathcal V$ be a nonempty finite list of $n$ directions, allowing repetitions. For $\\delta$ small, one can assign at least half its entries to disjoint lists of radii $s\\in[\\delta,1]$ taken from one dyadic mesh up to a fixed factor. Each list lies in an $s$-cap, has at least $cns^{\\boldsymbol\\beta}$ entries, and is broad inside the cap with constant error and exponent $\\boldsymbol\\beta$ at scales at least $\\delta$. One radius class with disjoint containing caps retains $\\gtrsim[1+\\log(1/\\delta)]^{-1}n$ entries.",
+        "proof": [
+          "Write $n=\\#\\mathcal V$ and work in the direction chart. Repeatedly remove a smallest dyadic cube of side $s$ on the mesh stopped at $s\\sim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ of the surviving entries, until half the point list is removed. The chart root qualifies for small fixed $c$. Every strict descendant is below threshold, so a cap at radius $v\\in[\\delta,s]$ meets boundedly many comparable descendants and counts $O(nv^{\\boldsymbol\\beta})$ entries. This makes the removed list broad in its containing cap of radius $Cs\\in[\\delta,1]$, using its own total when $v\\sim s$. ",
+          "A single dyadic radius class retains a share $\\gtrsim[1+\\log(1/\\delta)]^{-1}$ of the original entries. A fixed residue color then gives disjoint containing caps at that radius with the same order of retention."
+        ]
+      },
+      "why": "Use multiset direction lists at one point."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:positive-scale-gain",
+        "kind": "proposition",
+        "label": "positiveScaleGain",
+        "statement": "If $0<\\sigma\\le2/3$, $0<\\omega\\le1$ and $\\cE(\\sigma,omega)$ holds, then there is $0<g\\le\\omega/2$ for which $\\cD(\\sigma,\\omega-g)$ holds.",
+        "proof": [
+          "Fix $0<\\sigma\\le2/3$ and $0<\\omega\\le1$, and assume $\\cE(\\sigma,\\omega)$. One shade and phase packing handle bounded scales. If no uniform gain is possible, take a sequence $\\delta\\to0$ with density and errors $\\delta^{o(1)}$ and $\\delta^{-o(1)}$, and volume at most $\\delta^{\\omega-o(1)}N|T|(N\\delta)^{-\\sigma}$, $N=\\#\\tubes$. Restrict to a fixed narrow cap and a $C\\delta$-separated slope--intercept class by incidence, losing only constant mass by phase packing and bounded longitudinal repetition. Contract by a fixed small factor and extend each axis to its centered unit segment. The old shades stay on these tubes. Convex tests pull back by containment and positive slab tests have volume comparable to capped width by the central midpoint. These fixed changes preserve the near-baseline sequence. Let $E$ be this fine union and $\\lambda$ the entering mean fine shade density. A fine tube meets $O(\\delta^{-1})$ grid cubes of side $\\delta$. Delete incidences in cubes of $E$-density below $c_*\\lambda$, for a small absolute $c_*$. This costs at most a quarter of the total incidence. Drop leaves retaining density below $\\lambda/4$, costing at most another quarter. Every surviving fine leaf has density at least $\\lambda/4=\\delta^{o(1)}$, and each of its shade points sees this order of original $E$-density in a comparable fine ball. Use these same fine shades on all surviving leaves throughout.",
+          "Use a tree of centered tubes from one root of radius $1$ to the retained leaves of radius $\\delta$, initially with only these two levels. At the first gap the entering tests hold by the normalization just proved. At each level axes are $C\\rho$-separated in phase at its radius $\\rho$; children lie in a small phase ball of radius $c\\rho$ about their parent. The phase coordinates control both true endpoints, giving actual containment and uniqueness for small ratios. Branching counts are in one dyadic class at each level, and the relative Katz--Tao and slab tests on siblings are subpower. When a selection retains $\\delta^d$ of the descendants, rebalance bottom-up by descendant mass: discard parents with fewer than $\\delta^{d'}$ of their former children, for $d'$ above the losses so far, then select a common dyadic count and keep whole balanced subtrees. Thin parents lose negligible retained mass since their original child capacities were comparable. The dyadic selections cost subpower factors and the reciprocals of the retained child proportions bound any deterioration of the slab tests. Convex tests are monotone. Split groups have descendant weights proportional to their old child counts.",
+          "In parent coordinates $(z,(x_\\perp-u_Pz-v_P)/\\rho)$ followed by a small fixed contraction, use centered unit models of each child's axis at radius comparable to the ratio $r$ of child to parent radii. They contain the transported central shades and retain separated phase coordinates. Both bodies contain a common central axial segment and a transverse disk of radius comparable to $r$, and lie in fixed dilates of their convex hull about the central axis point. Thus a fixed John dilation of a convex test containing one contains the other. A width-$u$ strip containing either body has $u\\gtrsim r$ and its normal component along the common child line is $O(u)$. Both segments lie on that line at bounded offset, so fixed width padding transfers the slab tests, whose positive volumes are comparable to capped widths by the central midpoint. The chart differs from orthogonal parent coordinates by bounded distortion.",
+          "Put $\\Phi(r,k)=r^{\\omega+2-\\sigma}k^{1-\\sigma}$ for a gap with branching $\\sim k$. For any fixed $L>0$, every half-incidence restriction of the shaded children of each parent has relative union volume at least $\\delta^L\\Phi(r,k)$ by the subpower density and tests. For $r<\\delta^{L/10}$ this is $\\cE$ with loss $L/4$ and the two relative tests. Otherwise one average shade suffices since $kr^2\\lesssim\\delta^{-o(1)}$ and $r^2\\geq\\delta^{L/5}$. Absorb fixed constants in the loss.",
+          "Divide each parent tube into axial sections of length comparable to its radius $\\rho$, including the caps in its end sections. These form cells of volume comparable to $\\rho^3$ and diameter $O(\\rho)$. Transfer the child shades back from their models and mark the cells where their union has density at least a small fixed multiple of $\\delta^L\\Phi(r,k)$. The low cells cannot carry half the incidence by the relative volume bound. A marked cell receives at most $O(\\rho)$ of the full child volume summed over the children, so shading the parent by the marked cells gives at least a fixed multiple of the entering average density. If the child points see the original union at density $\\Lambda$ in balls of the child radius, integrate their fine volume lower bound over the part of the child union in a marked cell. Fubini gives the parent points density $\\gtrsim\\Lambda\\delta^L\\Phi(r,k)$ in $O(\\rho)$-balls: a fine point is counted for centers in at most the finer ball volume. Construct the shades from the leaves to the root. The individual floor therefore holds at each successive level, up to one constant per lift, so the next parentwise estimate is applicable. The products of ratios and branchings are $\\delta$ and the retained leaf count, up to fixed factors. The same argument permits a higher marking threshold at a gap whenever those cells carry half the corresponding incidence.",
+          "Choose $q>0$ below one quarter of the tolerance of Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm} at loss $\\omega/2$. Split gaps with $r<\\delta^q$. At such a gap construct the ordinary shades below it. For each parent test instead the higher cell threshold $c_0r^{-\\alpha_j}\\Phi(r,k)$, using the actual $k$ of that parent, with $\\alpha_j$ from Proposition \\ref{refinedInductionOnScaleProp} at split tolerance $\\zeta_j$. If the high cells carry half, use them as marks. Otherwise apply that proposition to the low-cell restriction of the normalized child family. The low-cell restriction has at least half the entering density. Its model union is the contracted chart image of the low-cell child union, with relative volume at most a fixed multiple of $c_0r^{-\\alpha_j}\\Phi(r,k)$. Choose $c_0$ below the coefficient in the volume alternative, including this fixed distortion. The second output gives a balanced partitioning split retaining an $r^{\\zeta_j}$ share of the child incidence. Carry forward the whole old subtrees of all returned child labels. The entering density and the upper bound of one on each child shade density give a $\\delta^{O(\\zeta_j)+o(1)}$ share of its child labels. Balance and the individual fine density floor give at least this share, up to subpower factors, of old descendant incidence. Begin the next lift from these fixed fine shades.",
+          "Choose the case common to half the parents by descendant mass. In the high case keep these subtrees, build the high-cell shades for their parents, and rebalance above them before continuing the ordinary lifts. Each surviving high-cell shade retains the already proved density of the original fine union, and upper rebalancing discards only whole lower nodes. The product gains $r^{-\\alpha_j}\\ge\\delta^{-q\\alpha_j}$. In the split case choose a common dyadic scale $s$ and classes of the two split branching counts by retained descendant mass. Install an intermediate level of physical radius $C_1\\rho s$, centering each new tube on an assigned old child's axis. A unit segment in an $s$-tube has both endpoints within $O(s)$ of the corresponding parent endpoints by its length. Thus all assigned child phases are within $O(\\rho s)$ of the representative; choose $C_1$ to get the small phase margin. Each representative remains in the core of its old parent. Conflicting new phases within one old parent force the normalized split parents into a box of volume $O(s^2)$, since each contains a centered unit child. The upper convex test bounds the graph degree by $\\delta^{-O(\\zeta_j)}$. A phase neighborhood of a split center sees only boundedly many old parents by the old phase separation, and the same fixed-enlargement test applies within each. Keep a color of the global conflict graph by descendant mass. The new axis differs by $O(s)$ in the old chart, giving bounded shear and stretch in the narrowed chart. The convex and relative slab tests transfer by the comparison above. Balance again. Each resulting gap ratio lies in $[r^{1-\\omega/200},r^{\\omega/200}]$ by the split range and small $\\delta$.",
+          "Each insertion shrinks the logarithmic gap by a factor at most $1-\\omega/200$, so only boundedly many are needed. At a fixed split tolerance the high case contradicts the near-baseline volume, taking $JL\\ll q\\alpha_j$ for depth $J$. Thus the split case holds eventually at each fixed tolerance. Diagonalize along tolerances tending to zero, retaining subpower mass and local errors for the next insertion.",
+          "If no gap remains, each requested radius has an installed coarser radius within the sticky tolerance. In any descendant chain the phase jumps below radius $\\rho$ sum to at most $2c\\rho$, since all adjacent ratios are small. The endpoint comparison and separation give actual unique containment, and branching gives balance. Apply Lemma \\ref{KTWSubMultiplicativeTubes} successively to the actual levels, using the local tests transferred by affine invariance. Their global Katz--Tao constants are thus bounded by $\\delta^{-o(1)}$. The fine density floor meets the sticky density tolerance. The theorem gives volume $\\gtrsim\\delta^{\\omega/2+o(1)}N|T|$. Since $N\\sqrt{|T|}\\gtrsim\\delta^{o(1)}$ by the singleton slab test, this contradicts the near-baseline volume."
+        ]
+      },
+      "why": "Establish a positive-rate gain on the split theorem’s domain."
+    },
+    {
+      "op": "patch",
+      "unit": "new:complete-scale-closure",
+      "from": "a30c16daa29b395bf",
+      "to": "a30c16daa29b395bf",
+      "with": [
+        "Fix $0<\\sigma\\le2/3$. One average shade gives $\\cE(\\sigma,2)$ by the tube case of Remark \\ref{rmk: RHSF}. For $s\\ge\\delta$ a stem has $O(\\CKT s^2/\\delta^2)$ intersecting tubes at angles $\\lesssim s$ by containment in its $O(s)$ neighborhood. Dyadic pair overlaps $O(\\delta^3/s)$, Cauchy--Schwarz and the singleton slab test give $\\cD(\\sigma,1)$. The infimum $w$ of joint rates is attained by spending half of each loss just above it. If $w>0$, obtain $\\cD(\\sigma,u)$ with $u=1$ when $w>1$ and with $0<u<w$ by Proposition \\ref{positiveScaleGain} otherwise. Lemma \\ref{weakerPropEquivDE} at $t=w-u$ and Proposition \\ref{EiffF} lower $\\cE$ to a positive rate at least $u$, so $\\cD$ persists. This contradiction gives $w=0$."
+      ],
+      "why": "Iterate only the positive-parameter implication before taking the endpoint."
+    }
+  ]
 }
