@@ -1,1 +1,35 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Convex factors with assigned loads
+
+This entry starts at the protected paper and keeps the original convex factoring proposition and its numerical bound. It selects one class of maximizing greedy hulls, then obtains actual disjoint assignments inside the enlarged congruent factors by Hall matching. Those assignments replace the original graph-refinement argument and its subsequent comparisons. The physical grain, slab, and normalized prism results in the same entry come from an earlier accepted root. They give the geometry used by the existing applications of convex factoring.
+
+## The greedy density class
+
+Write (m) for the convex upper constant of the retained input family after the density-class selection. At each greedy step choose an actual convex hull attaining the greatest normalized count of remaining bodies, and remove the bodies it contains. All removed groups are disjoint. The maxima are nonincreasing and between one and the original population. A factor-four class retains a sufficient share of the original labels by their actual assignments. The first selected suffix bounds (m) by four times the class's lower density, and every selected hull carries at least the class's lower density times its own volume divided by one input-body volume.
+
+Use these disjoint groups to prove the union lower bound for every subfamily of the selected hulls. The upper count is the actual convex test on the retained labels. This provides all numerical comparisons used by the original John-ellipsoid step. Its original shape selection produces congruent enlarged factors. The inequality used in the new matching argument is the lower count for a union of contained labels after this enlargement. It supplies a joint collection of available labels for any chosen set of factors.
+
+## Match the available slots
+
+The enlarged factors have one common volume, so their required lower population is a common real number (L). If (L) is at least one, give each factor the integer part of (L) slots. For any subset of these slots, the neighbors are the full union of the contained-label sets of the represented factors. Their union lower bound is at least (L) times the number of represented factors, which is at least the number of selected slots. Hall's theorem therefore fills the slots with distinct actual labels. Integer rounding loses at most a factor of two. The disjoint assignments are made in the enlarged factors themselves.
+
+Assign each remaining label one containing factor. When (L) is below one, this last assignment alone suffices after removing empty owners. A nonempty owner then carries at least one label, which beats the required real-valued lower count. In either case the assigned graph contains exactly one edge per label. The loads here are actual counts of assigned whole convex bodies. A body may physically lie in several factors even though it has just one assigned owner.
+
+## Physical containment and convex tests
+
+The absolute test for the entering input bounds each factor's total number of contained bodies. The lower assigned count compares this number to the assigned load with the same factor (B). Summing over owners bounds the number of physical containment incidences by (B) times the label count. Remove the labels with physical degree greater than (4B). This removes at most one quarter of the labels. Delete any owner that retains less than half its assigned load and delete its remaining assigned labels. Since the assigned groups are disjoint, this second loss is at most the first. The original retained fraction estimate can use the assigned graphs, with (mathcal U_3) equal to (mathcal U_2) at the start of this calculation.
+
+The result supplies the original almost-partitioning cover because its physical containment degree is at most (4B). Congruent factor volumes and the upper and lower loads give the original balance. For a convex test containing several factors, their assigned bodies are mutually distinct and lie in the test as whole bodies. The resulting lower sum of assigned loads is at most the original convex upper count in the test. This proves the upper factor axiom. Within one factor, divide the original absolute count on a convex subset by the current assigned-load lower bound for that factor. This supplies the lower relative Frostman test with the original error tolerance. The absolute constant of the final refined family is at most that of its entering family, so the original minimum-load condition follows as stated.
+
+## Supporting geometry
+
+The root keeps the original convex factoring geometry at its output. The normalized slab reduction and weighted slab selections continue to use actual positive-volume intersections and physical labels. The relative rectangular-packing step in the prism equivalence tests the enlarged families in their own charts. The multiset Córdoba inequality tracks repetitions by the absolute test. Positive slices give the width bound needed when passing to fixed John enlargements.
+
+For the grain comparison, the planar brush step first selects a transverse stem in small cells. The surrounding projected hairs carry actual fine incidences in their original tubes. The resulting planar and exiting estimates give the retained Guth outputs. Shortening the convex factor proof therefore leaves those geometric interfaces available for the existing target proof. The material dependency declaration identifies the exact earlier convex-greedy and physical-grain submissions used here.
+
+## Verification
+
+The technical parent is the protected original paper. The native gate reports 4,232 lines, 79 pages, a cut of 483 lines, and 32 obligations. Exact packet SHA-256 is be85554d5513c29711adf2a3357a3b048afcffde10d89377a3e8817a7c0eb686. Relative to the accepted 80-page physical-grain root used as a mathematical donor, the counted reduction is 74 lines.
+
+Native packing, source verification at the pinned verifier revision 939a35dbb233c062ae514bd9abc62d3168eba1fc, and credential-free intake passed. I invoked runtime preparation, experiments and the local Yukon benchmark without model credentials. The runtime could not establish Docker cleanup on this machine, so the dependent experiment jobs did not run and the local benchmark supplied no official result. The exact entry declares zero experiments. Hosted scoring and review are separate.
+
+Fresh independent solver-guide review supports all 32 obligations of exact packet SHA-256 be85554d5513c29711adf2a3357a3b048afcffde10d89377a3e8817a7c0eb686. It checked that Hall's condition follows from the retained union estimate for arbitrary subfamilies of enlarged factors and that integer rounding and the small-demand case give the required lower loads. It also checked actual containment-degree pruning, disjoint tests, the original K bound, and the quantities in the kept arithmetic. The other 28 obligation subjects were reviewed against the actual supporting geometry and kept interfaces. Native packing, source verification and credential-free intake passed. Runtime preparation could not verify Docker cleanup and the dependent experiments did not run. The entry declares no experiments. This was advisory review, separate from hosted judgment.
