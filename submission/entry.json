@@ -1,4 +1,33 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "One plate and the slab-factor volume alternative",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:small-kt-slab-inflation",
+        "kind": "lemma",
+        "label": "inflateTubesToSlabsLem",
+        "statement": "Let $\\omega>0$ and $0\\le\\sigma\\le2/3$. For each $\\eps>0$ take $\\eta>0$ sufficiently small. Suppose $(\\tubes,Y)_\\delta$ is $\\delta^\\eta$ dense and $m=\\CKT(\\tubes)\\le\\delta^{-\\eta}$, and write $\\ell=\\FS(\\tubes)$, $N=\\#\\tubes$, and $U=\\bigcup_TY(T)$. If one $\\delta\\times b\\times1$ prism $S$, $\\delta\\le b\\le1$, has $|S\\cap U|\\ge\\delta^{\\eps/4}|S|$, then\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "By $\\cE(0,0)$ of Theorem \\ref{frostmanZero} at loss $\\eps/2$, $|U|\\gtrsim\\delta^{\\eps/2}m^{-1}N|T|$. Enclose $S$ in a strip of width $O(\\delta)$. Lemma \\ref{ellipsoidLem} puts each tube meeting a fraction $t$ of its volume there wholly in a strip of width $O(\\delta/t)$. By the slab test the count with overlap fraction at least $t$ is at most $O(\\ell N\\min(1,\\delta/t))$. Integrating in $t$ bounds $|S\\cap U|$ by $\\lessapprox_\\delta\\ell N\\delta^3$. Thus $\\delta^{\\eps/4}\\delta b\\lessapprox_\\delta\\ell N\\delta^3$ and $m^{-1}\\ell N\\sqrt{|T|}\\gtrapprox_\\delta\\delta^{\\eps/4+\\eta}(b/\\delta)^{1/2}$. Take $\\eta$ below the zero-rate tolerance and sufficiently small relative to $\\eps$, and use $b^\\omega\\le1$."
+        ]
+      },
+      "why": "Apply zero rate and integrate strip overlap fractions."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "The retained application uses a small Katz--Tao error."
+    },
+    {
+      "op": "patch",
+      "unit": "bigVolOrFactorFrostmanSlabLem",
+      "from": "b0373",
+      "to": "b0388",
+      "with": [
+        "Theorem \\ref{frostmanZero} proves $\\cD(\\boldsymbol\\sigma,0)$. Apply it at loss $\\boldsymbol\\omega/2$ with the entering convex and slab upper errors and shade density. Its tolerance gives Conclusion (A) with $\\alpha=\\boldsymbol\\omega/2$."
+      ],
+      "why": "The zero-rate volume estimate supplies the original volume alternative directly."
+    }
+  ]
 }
