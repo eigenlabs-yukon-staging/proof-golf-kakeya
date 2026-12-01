@@ -1,4 +1,120 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Indexed local stopping without the former grain branch",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "aa25e5b18e431aecc",
+      "to": "aa25e5b18e431aecc",
+      "with": [
+        "For physical short widths $\\theta a,\\theta b$, packing the two short coordinates of the axes at two fixed separated longitudinal heights counts $O((ab/d^2)^2)$ labels per factor in the middle chart. Its owned load $\\gtrapprox_\\delta mab/d^2$ gives $b\\gtrapprox_\\delta d\\sqrt m>d^{1-e\\prime}$ for $e\\prime\\ll c$. In each $x_0$ parent, summing owned relative tests on intersections with the boxes gives error $\\lessapprox_\\delta x_0^2/(ab)$. Robustness at $x_0$ therefore implies $ab\\lessapprox_\\delta \\delta^w x_0^2$."
+      ],
+      "why": "Use the individual factor widths in the endpoint packing estimate."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "a94c226d367d0619f",
+      "to": "a94c226d367d0619f",
+      "with": [
+        "For $\\cE(\\sigma,0)$ choose a test within a fixed factor of $m=\\CKT(\\tubes)$. Its clipped John box of widths $a,b,1$ counts $k\\gtrsim mab/\\delta^2$ labels. Endpoint packing gives $m^{1/2}\\lesssim b/\\delta$, and the thin slab test gives $mb/\\delta\\lesssim\\FS(\\tubes)N\\delta$. Thus $m^{3/2}\\lesssim\\FS(\\tubes)N\\delta$, so $A(0)$ gives \\eqref{defnCEEstimate}. The fixed implications yield $\\cD(\\sigma,0)$ and $\\TcE(\\sigma,0)$ on their stated ranges, and monotonicity gives the equivalence. For the common volume alternative \\eqref{volumeLowerBoundConclusionA}, use its entering density and two error bounds in $\\cD(\\sigma,0)$ at loss $\\omega/2$. This gives (A) with $\\alpha=\\omega/2$ before choosing any cover."
+      ],
+      "why": "Use the same endpoint packing for the global convex test and supply the common volume alternative directly."
+    }
+  ]
 }
