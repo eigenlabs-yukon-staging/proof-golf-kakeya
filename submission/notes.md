@@ -1,1 +1,45 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Volume products with owned round hosts
+
+This entry uses the accepted localized convex factorization, normalized phase mesh, and induced shades. It proves the scale estimates separately from the signed gain argument. The positive rate is an explicit hypothesis. The occupied-profile result also assumes the large-error improvement it needs. Neither statement assumes that the limiting zero rate is already known.
+
+## Arbitrary convex errors
+
+The copy bound produces essentially distinct centered models with small relative convex error. Apply the definition of the admissible positive rate in that normalized ball. The moved union has volume at most the number of copies times the original union. Dividing by the copies gives the lower bound for an arbitrary Frostman error. The exponents in the density tolerance absorb logarithmic losses.
+
+The same estimate has the endpoint form of the weak shape inequality for tubes. The shape calibration gives the estimate at small positive shape exponent as well. Proposition 5.14 transfers it to the prism family. The prism expression has at most a fixed polynomial loss in its short width, using the convex upper bound, the minimum volume of a positive slab test, and packing in the John coordinate charts. Taking the shape exponent sufficiently small spends an arbitrarily small fraction of the width loss. This yields the stated arbitrary-error bound with the middle width raised to the original positive rate.
+
+## The prism product with round hosts
+
+The entering fine labels are assigned by containment to boxes and, inside each box, to whole round hosts. Fine loads per host and host counts per box are balanced. The relative convex error for the hosts is small. The actual fine group and the outer boxes may instead have arbitrary relative errors. The estimate retains the inverses of both arbitrary errors and the same product of the two shape scales.
+
+Select one grid density class of the original fine union by retained fine incidence. The grid and labelled multiplicity have polynomial size. This follows by discretizing outer John ellipsoids and applying compactness to the full-dimensional original bodies in each common chart. Essential distinctness bounds the number within a chart. The sufficiently small density classes have negligible fine incidence. Trim low-density groups, enclose the retained bodies in congruent boxes and take a bounded conflict color. These steps preserve ownership and transfer both relative tests by intersecting a test with the original body.
+
+The same grid density controls the union inside every retained box. A box meets a number of grid cubes bounded by a constant times its volume divided by the cube volume, since the grid side is the shorter width. The local prism estimate on the actual fine tube family therefore bounds the selected grid density below. It uses the true affine round images with middle width comparable to the fine radius divided by the shorter box width. When the shorter box width is bounded below by the specified power, one retained box already gives the required global lower bound. This also removes the need to invoke induced shading on hosts whose radius is too large to absorb a polynomial bound at the fine scale.
+
+In smaller boxes mark each host's axial cells that meet a retained fine shade. A cell can hold only its axial length times the fine cross-sectional area of incidence from any one fine label. The balanced fine loads then give a mean shade floor on the hosts. Every marked point has an actual fine witness nearby. Apply the induced shade estimate to the hosts with their retained convex tests. Its output points remain near the selected fine witnesses and hence see the selected original fine-union density. Integrating those densities recovers the lower bound for the real fine union. Apply the outer prism estimate to the induced shades and multiply. Taking each fine tube as its own host gives the existing aggregate form. The generalized form works at every nonnegative rate supplied by the tube estimate.
+
+## Normalized occupied profile
+
+The profile argument cuts the fine tube shades into separated intermediate spatial cells. A phase representative contains the assigned short pieces inside a cell. Selecting one representative's heaviest shade after leveling populations and mean densities retains a subpower fraction of the entering incidences. The convex factors retain these local label assignments, so the induced shades still refer back to the original shaded union in each cell.
+
+Apply the common prism product to the cell using each fine representative as its own host and the original upper test to convert the outer relative error into factor volume. The two width parameters of a factor determine actual mesh scales. Fine axes in the factor are close in endpoint phase at the coarser of these scales. The shorter-scale parent sections fit into a fixed enlargement of the factor, with the stated mesh comparison. Many distinct parent–cell pairs survive because the original fine count can be divided by the balanced fine load. Sections associated to separated cells have bounded overlap along an elongated parent. Their density thus survives in the normalized groups. This lets the proof apply the relative volume estimate to actual parent sections.
+
+If either relevant mesh scale falls inside the occupied range, the occupied populations or the high local error give a fixed gain. The assumed large-error improvement is invoked only after checking its scale and density tolerances in the normalized chart. If neither scale lies inside the range, the direct Frostman count on a prolonged box estimates the volume of the factors. The endpoint scale comparison then gives the needed fixed power gain. This supplies the conditional occupied-profile theorem with its two regimes and leaves the signed population improvement for a later entry.
+
+## Translated sticky structure
+
+The translated tree uses a fixed cell scale and counts the shifts that retain one phase cell for each parent. A probability argument chooses translations that preserve many complete branches. At each level the resulting affine charts keep the assigned whole label and the contracted original shade. The sticky comparison then uses the published all-scale volume theorem with those transported shades. Undoing the contractions costs the controlled translation count. This is a deterministic proof of the lower bound after choosing good translations.
+
+## Evidence
+
+The formal prior result is the accepted physical factorization and weighted planar brush entry. Separate Yukon dependencies credit the earlier conditional profile and the earlier retained-leaf stopping argument and the use of round hosts to transport fine density. The protected packer measures the line cut on the exact accepted parent. The independent review reads the packet itself. The entry declares zero experiments. The local validation record reports the attempted pinned source, intake, runtime and experiment phases separately from the configured hosted review.
+
+The tube-rate hypothesis is stated for nonempty families. This is needed because its volume conclusion is positive even at exponent zero, whereas the relative convex upper test and averaged shading-density condition alone allow the empty family. The arbitrary-error conclusion also assumes a nonempty family, so its normalization by the relative error is defined. The aggregate product is applied to nonempty collections of bodies with nonempty groups.
+
+The normalized prism estimate is needed only for boxes and affine images of round tubes. Both families have finitely many bounded shape parameters. Quantizing their centers, ellipsoid matrices and segment vectors, or their edge vectors, at the shortest width produces a polynomial packing bound. Distinct bodies cannot lie in the same parameter cell because the common inradius makes their overlap greater than half. This supplies the population estimate used to absorb the shape factor. The outer groups in the aggregate prism product are first enlarged to rectangles, so its stated scope for entering convex bodies is preserved.
+
+The gap algorithm tests the last balanced tree. On selecting a long gap it removes entire qualifying coarse parents. Every surviving coarse parent retains exactly its own tested middle subtrees and their fine loads. Consequently the robust failure is quantified against the actual leaves at the returned parent, even when the overall tree lost a larger power over several earlier splits. This local identity supports later choices of whole middle subtrees.
+
+The protected packer counts 4,586 lines and 85 pages, a cut of 67 lines from the accepted 87-page parent. The exact reviewed packet has SHA-256 55b64096571f3f47ea1bb938f80e7388bebc480ed0cbc788329bae977229b708.
+
+The native and pinned source checks passed. The credential-free local intake attempted to resolve the formal parent and the local verifier reported submission references disabled. The dependent runtime and experiment phases consequently had no trusted local intake. No experiments are declared. Hosted validation resolves the accepted parent through its configured reference source.
