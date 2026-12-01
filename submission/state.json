@@ -1,10 +1,935 @@
 {
-"added": {},
+"added": {
+"new:grains": {
+"kind": "lemma",
+"label": "grainVolume",
+"title": "Lemma N3.1"
+},
+"new:indexed-transverse": {
+"kind": "lemma",
+"label": "OnePrismWithTangentPlanes",
+"title": "Lemma N2.6"
+},
+"new:owned-factors-with-extremes": {
+"kind": "proposition",
+"label": "assignedFactoring",
+"title": "Proposition N3.3"
+},
+"new:phase-mesh-and-gaps": {
+"kind": "lemma",
+"label": "centeredModels",
+"title": "Lemma N2.7"
+},
+"new:prism-bound": {
+"kind": "lemma",
+"label": "prismBound",
+"title": "Lemma N2.4"
+},
+"new:rectangular-product": {
+"kind": "lemma",
+"label": "prismProduct",
+"title": "Lemma N2.5"
+},
+"new:signed": {
+"kind": "theorem",
+"label": "signed",
+"title": "Theorem N3.2"
+},
+"new:translate": {
+"kind": "lemma",
+"label": "findingGoodRotationManyFamilies",
+"title": "Lemma N2.3"
+},
+"new:translated-tree": {
+"kind": "proposition",
+"label": "factorizationProp",
+"title": "Proposition N2.2"
+}
+},
 "base": "31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202",
-"blocks": {},
-"depth": 0,
-"ml": 4715000,
-"texts": {},
-"units": {},
+"blocks": {
+"a03a408eb5340b94a": {
+"c": [],
+"l": [
+"findingGoodRotationManyFamilies",
+"favorableCKTBd",
+"favorableCKTBdInsideRho"
+],
+"ml": 11500,
+"r": "statement",
+"u": "new:translate",
+"x": []
+},
+"a05563bcd1d015e98": {
+"c": [],
+"l": [],
+"ml": 8000,
+"r": "proof",
+"u": "new:translate",
+"x": [
+"favorableCKTBd"
+]
+},
+"a058a1845a1ae52e8": {
+"c": [],
+"l": [],
+"ml": 11000,
+"r": "proof",
+"u": "new:prism-bound",
+"x": []
+},
+"a2d816013c6de150d": {
+"c": [],
+"l": [],
+"ml": 10000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"a3065a87dcbca48ae": {
+"c": [],
+"l": [
+"prismBound"
+],
+"ml": 6000,
+"r": "statement",
+"u": "new:prism-bound",
+"x": []
+},
+"a32e1bd069707fc23": {
+"c": [],
+"l": [],
+"ml": 8000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"a3565a7fd4588cfad": {
+"c": [],
+"l": [
+"signed",
+"zeroRate",
+"weakerPropEquivDE",
+"cDAndcEAreTrue",
+"tubeTricotProp",
+"WolffHairbrush",
+"equivDE"
+],
+"ml": 10000,
+"r": "statement",
+"u": "new:signed",
+"x": [
+"convexGaps",
+"prismBound"
+]
+},
+"a3f342890bbb21771": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:rectangular-product",
+"x": [
+"prismBound"
+]
+},
+"a420220fc6deb82af": {
+"c": [],
+"l": [
+"factorizationProp"
+],
+"ml": 6000,
+"r": "statement",
+"u": "new:translated-tree",
+"x": []
+},
+"a46505c9b6f2a025b": {
+"c": [],
+"l": [
+"grainVolume",
+"grainsDecomposition",
+"refinedInductionOnScaleProp",
+"replaceGrainsWLongerEnsureLargeC",
+"squareGrainsGetLonger",
+"WiderGrainsSmallCKT",
+"bigVolOrFactorFrostmanSlabLem",
+"cSuffBig",
+"improvingProp"
+],
+"ml": 14000,
+"r": "statement",
+"u": "new:grains",
+"x": [
+"movesParallelStructureSec",
+"volumeLowerBoundConclusionA"
+]
+},
+"a47aa79ad91ec73a8": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"a48629b3f2d89e65f": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"prismProduct"
+]
+},
+"a4b5fd045950bba64": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "KTWSubMultiplicativeTubes",
+"x": []
+},
+"a5040ee67084a9a88": {
+"c": [],
+"l": [],
+"ml": 12000,
+"r": "proof",
+"u": "new:owned-factors-with-extremes",
+"x": [
+"graphRefinementLemma"
+]
+},
+"a5189f72f8bc15a9f": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:translated-tree",
+"x": [
+"findingGoodRotationManyFamilies"
+]
+},
+"a580f55af95f30367": {
+"c": [],
+"l": [],
+"ml": 10000,
+"r": "proof",
+"u": "new:translated-tree",
+"x": [
+"KTWSubMultiplicativeTubes"
+]
+},
+"a5a973d328893dd0e": {
+"c": [],
+"l": [],
+"ml": 10000,
+"r": "proof",
+"u": "new:indexed-transverse",
+"x": []
+},
+"a5ee6afb1e0c34e57": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:prism-bound",
+"x": [
+"OnePrismWithTangentPlanes"
+]
+},
+"a6aa859b364b832a2": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:indexed-transverse",
+"x": []
+},
+"a6ebbe9a3479921b7": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"centeredModels"
+]
+},
+"a7bdca0c164ab8beb": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:phase-mesh-and-gaps",
+"x": [
+"KTWSubMultiplicativeTubes"
+]
+},
+"a7d3aa7e3efa9f96a": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:indexed-transverse",
+"x": []
+},
+"a84604c99c4c3dd29": {
+"c": [],
+"l": [
+"centeredModels",
+"phaseMesh",
+"convexGaps"
+],
+"ml": 14000,
+"r": "statement",
+"u": "new:phase-mesh-and-gaps",
+"x": []
+},
+"a88d8cc899e27f2d6": {
+"c": [],
+"l": [],
+"ml": 8000,
+"r": "proof",
+"u": "new:rectangular-product",
+"x": [
+"prismBound"
+]
+},
+"a88f841b88c61b3af": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"a8b33fb392d24e448": {
+"c": [],
+"l": [],
+"ml": 2000,
+"r": "proof",
+"u": "new:grains",
+"x": [
+"zeroRate"
+]
+},
+"a96914d704f696079": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:translated-tree",
+"x": [
+"centeredModels"
+]
+},
+"a9caa9a6c22d36961": {
+"c": [],
+"l": [],
+"ml": 8000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"a9e46ba523a7d211b": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "katzTaoEveryScaleStickyKakeyaThm",
+"x": [
+"WZThm52",
+"factorizationProp"
+]
+},
+"a9f82ada80c1a6aca": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"prismProduct"
+]
+},
+"aa25e5b18e431aecc": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"aa2a0bf14ed047774": {
+"c": [],
+"l": [],
+"ml": 10000,
+"r": "proof",
+"u": "new:prism-bound",
+"x": []
+},
+"aa69aa2c47956bfaf": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"aad576c32c22c40bc": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"aaec8470e3fc2ca56": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:phase-mesh-and-gaps",
+"x": []
+},
+"ab394dc39601b8072": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:prism-bound",
+"x": [
+"everySetHasARegularShadingLem"
+]
+},
+"ab68d3c06a0583d6c": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"ab7bcde80bca087a5": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"WZThm52",
+"convexGaps",
+"katzTaoEveryScaleStickyKakeyaThm"
+]
+},
+"ab93020305f7e9b3d": {
+"c": [],
+"l": [],
+"ml": 6750,
+"r": "proof",
+"u": "katzTaoEveryScaleStickyKakeyaThm",
+"x": [
+"katzTaoEveryScaleStickyKakeyaIneq"
+]
+},
+"abd314733a0928825": {
+"c": [],
+"l": [],
+"ml": 6000,
+"r": "proof",
+"u": "new:rectangular-product",
+"x": [
+"prismBound"
+]
+},
+"ad2e7fb7d5bf2edb0": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:phase-mesh-and-gaps",
+"x": [
+"FrostmanWolffInheritedUpwardsDownwards"
+]
+},
+"adef83b5b918c5687": {
+"c": [],
+"l": [],
+"ml": 13000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"WZThm52",
+"convexGaps"
+]
+},
+"ae004634b10aa3a61": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"ae66bec42e6e63f62": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"aeb12833fc9756d0c": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"assignedFactoring",
+"convexGaps"
+]
+},
+"aef0f74be02abe1bc": {
+"c": [],
+"l": [
+"prismProduct"
+],
+"ml": 9000,
+"r": "statement",
+"u": "new:rectangular-product",
+"x": [
+"prismBound"
+]
+},
+"af17004154d395243": {
+"c": [],
+"l": [],
+"ml": 9000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"af3a13d2acf014477": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"assignedFactoring",
+"prismProduct"
+]
+},
+"af3dd56b71448734f": {
+"c": [],
+"l": [],
+"ml": 7000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"af9826b7a1d17b2f3": {
+"c": [],
+"l": [],
+"ml": 4000,
+"r": "proof",
+"u": "new:phase-mesh-and-gaps",
+"x": []
+},
+"afa60716d2f082b2d": {
+"c": [],
+"l": [],
+"ml": 2000,
+"r": "proof",
+"u": "new:signed",
+"x": []
+},
+"afa6528f76513a48f": {
+"c": [],
+"l": [],
+"ml": 5000,
+"r": "proof",
+"u": "new:signed",
+"x": [
+"defnCEEstimate",
+"prismBound",
+"volumeLowerBoundConclusionA"
+]
+},
+"afce6acef32e5e78b": {
+"c": [],
+"l": [
+"OnePrismWithTangentPlanes",
+"nbhdMostlyFullOnePrism",
+"prismsWithTangentPlanes",
+"nbhdMostlyFull"
+],
+"ml": 21250,
+"r": "statement",
+"u": "new:indexed-transverse",
+"x": [
+"regularShading",
+"thetaMinDefn"
+]
+},
+"afeaeacc5711b2361": {
+"c": [],
+"l": [
+"assignedFactoring",
+"factoringConvexSetsProp"
+],
+"ml": 8000,
+"r": "statement",
+"u": "new:owned-factors-with-extremes",
+"x": []
+}
+},
+"depth": 4,
+"ml": 1385250,
+"texts": {
+"a03a408eb5340b94a": [
+"statement",
+"\\label{findingGoodRotationManyFamilies}\nFor $\\eps>0$, $0<\\delta\\le\\rho\\le1$, consider $K\\le\\delta^{-10}$ families $\\tubes_j$ of at most $M\\ge1$ $\\delta$ tubes in $B(0,4)$. There are $\\lceil\\rho^2/(M\\delta^2)\\rceil$ translations $\\mathcal A$ of length at most $\\rho/4$ satisfying\n\\begin{equation}\\label{favorableCKTBd}\n\\CKT(\\bigsqcup_A A(\\tubes_j))\\lesssim_\\eps\\delta^{-\\eps}\\CKT(\\tubes_j).\n\\end{equation} If the lists partition $\\tubes$ under essentially distinct $\\rho$ parents, for each parent $R$,\n\\begin{equation}\\label{favorableCKTBdInsideRho}\\CKT((\\bigsqcup_A A(\\tubes))[N_{3\\rho}(R)])\\lesssim_\\eps\\delta^{-\\eps}\\CKT(\\tubes).\\end{equation}"
+],
+"a05563bcd1d015e98": [
+"proof",
+"Put $N=\\lceil\\rho^2/(M\\delta^2)\\rceil$, using the identity if $N=1$. Otherwise take independent uniform shifts in $B(0,\\rho/4)$, with $NM\\le2\\rho^2/\\delta^2$. In a box $Q$ of sides $a\\le b\\le c$ counting a tube, $c\\gtrsim1$. Each shifted count $Z_i\\le H=\\CKT(\\tubes_j)|Q|/|T|$. The midpoint must project onto the $a\\times b$ face, so projected density $O(\\rho^{-2})$ gives $\\sum_i\\mathbb EZ_i\\lesssim NMab/\\rho^2\\lesssim H$. Chernoff gives $\\mathbb P(\\sum_i Z_i>LH)\\lesssim e^{-c_0L}$. Enclose each convex test intersected with the ball of all translates by a John box. Its sides are $\\gtrsim\\delta$ if it counts a tube. Round the center, dilated sides, and rotation on $\\delta$-nets to maintain containment and comparable volume. There are $\\delta^{-O(1)}$ boxes. Union bound over the boxes and $K$ families with $L=C\\log(2/\\delta)$ proves \\eqref{favorableCKTBd}. Endpoint comparison through the translated child gives $O(1)$ contributing parents by phase packing. Sum their bounds."
+],
+"a058a1845a1ae52e8": [
+"proof",
+"Otherwise the unflagged anchors have pointwise normal diameter at most $2\\theta$ by the triangle inequality. Finite shifted grids for the normal projection matrices put each such list in one cell of diameter $O(\\theta)$ in at least one grid. Keep one grid by incidence and retain lists in single cells; their shaded unions are disjoint across cells. Each body has normal extent $O_t(\\theta)$ in its bin, so one shifted strip residue of width $O_t(\\theta)$ retains a constant incidence share in disjoint strips containing their whole labels. In the strip rescale that normal by $\\theta^{-1}$ and translate its offset to zero. This chart remains bounded. On every plane whose normal is in the bin the map and its inverse restricted to the image have bounded norm, since the component along the representative normal is $O(\\theta)$ on that plane. The transformed thickness is $O_t(a_j/\\theta)=O_t(b)$, so the two long widths stay comparable to $b,1$. The determinant scales volume by $\\theta^{-1}$, giving shortest width comparable to $a_{j+1}$. The constants accumulated at at most $O(1/t)$ steps are harmless, and retained incidence in original units is at least a logarithmic fraction of the input, less the discarded $O_t(\\Delta^{2\\eta})$ share of original label volume per step."
+],
+"a2d816013c6de150d": [
+"proof",
+"Let the three nested round levels have common radii within each level. Suppose the relative lower bounds $b_i$ hold for arbitrary child shadings of density at least $c\\lambda$, where $c$ is a small constant and $\\lambda$ the fine shade floor. In a radius-$R$ parent put the caps into the end cells, and mark axial length-$R$ cells with child union density at least $c_1b_i$. The unmarked cells cannot carry half the child incidence, by the local hypothesis for small $c_1$. A child contributes at most $O(R)$ of its volume to each cell. Hence the marked cells form a parent shade of density at least a fixed fraction of the current mean. At the first level each marked point already sees the fine union at density $\\gtrsim b_i$ in an $O(R)$ ball. At later levels integrate the child ball witnesses over the child union in a marked cell. The common child-ball volume bounds the reverse multiplicity, giving parent-ball density at least the old witness density times $\\gtrsim b_i$. Take $c$ below the accumulated fixed density loss. A root witness gives $|U|\\gtrsim\\prod_i b_i$ for the fine union $U$."
+],
+"a3065a87dcbca48ae": [
+"statement",
+"\\label{prismBound}\nFor $s\\ge0$ let $A(s)$ mean that for each $\\eps>0$ suitable $\\eta,\\kappa>0$ give volume $\\ge\\kappa\\delta^{s+\\eps}/F$ on nonempty $\\delta^\\eta$-dense tube families of arbitrary relative convex Frostman error $F$. Under $A(s)$, fix $C>0$. For each $\\eps>0$ and suitably small $\\eta>0$, an indexed nonempty $\\Delta^\\eta$-dense family of at most $\\Delta^{-C}$ affine round tubes or boxes of John dimensions $a,b,1$ in a fixed ball, $0<\\Delta\\lesssim a\\le b\\lesssim1$, has shaded volume $\\gtrsim\\Delta^\\eps b^s/F$ at arbitrary relative convex error $F$."
+],
+"a32e1bd069707fc23": [
+"proof",
+"A critical sequence with $F\\ge\\delta^{-p}$ on a subsequence for some $p>0$ can be thinned to subpower absolute error by drawing $\\lceil N/M\\rceil$ labels without replacement. Its sampled average shade density is at least half the original mean $\\lambda$ with probability at least $\\lambda/2$. Round John boxes for positive convex tests to polynomially many boxes of comparable volume, using their side lengths $\\gtrsim\\delta$. A rounded test has expected sample count at most $2|Q|/|T|$. Hypergeometric Chernoff bounds yield absolute error $O(\\log(2/\\delta))$ except on probability below $\\lambda/2$. Thus $D'\\sim1/F$, and $F'|U'|\\le\\delta^{-o(1)}F|U|$ by $M'=\\delta^{-o(1)}$. Applying $A(s)$ shows the sample is critical, contrary to the low sign. Hence $F$ is subpower on every critical sequence. If $M$ has a positive exponent then $D\\sim M/F$ does also, contrary to the high sign."
+],
+"a3565a7fd4588cfad": [
+"statement",
+"\\label{signed}\n\\label{zeroRate} \\label{weakerPropEquivDE}The estimate $A(0)$ of Lemma \\ref{prismBound} holds. At $0\\le\\sigma\\le2/3$ both $\\cE(\\sigma,0)$ and $\\cD(\\sigma,0)$ hold. In particular, \\label{cDAndcEAreTrue}$\\cD(0,0),\\cE(0,0)$ hold. For $0<\\sigma\\le2/3$ also $\\TcE(\\sigma,0)$ holds. \\label{tubeTricotProp}Under $A(s)$ with $0<s\\le2$, fix small $c,e>0$ and $e'\\ll\\min(c,e)$. For a sequence with subpower entering Frostman error, along a subsequence there are the subpower refinements of Lemma \\ref{convexGaps}, yielding (A) its every-scale tests or its three gaps. In the latter case either (B) with common middle load $n$ up to subpowers and radius ratio $d$, the normalized population $D=nd^2$ is at most $d^{-c+o(1)}$, or (C) in every middle parent, every shading above a prescribed subpower density floor has a further flat rectangular factorization giving relative volume $\\gtrsim d^s\\delta^{-h}$ for some $h>0$. The gain $h$ is uniform on that floor along the retained sequence. \\label{WolffHairbrush}In particular $\\cD(1/2,0)$ holds. \\label{equivDE}For $0\\le\\sigma\\le2/3$ and $\\omega\\ge0$, $\\cD(\\sigma,\\omega)$ and $\\cE(\\sigma,\\omega)$ are equivalent."
+],
+"a3f342890bbb21771": [
+"proof",
+"Every induced point sees the original $U$-density $\\gtrsim\\Lambda$ in an $O(a)$ ball, using the retained cell of a fine witness for its mark. Reverse the incidence integral to obtain $|U|\\gtrsim\\Lambda$ times the induced box shade union. The dilated boxes have outer relative error bounded by the same test divided by the retained fraction, since each contains its entering box. Lemma \\ref{prismBound} at precision $\\delta$ and loss $\\eps/16$ gives induced union volume $\\gtrsim\\delta^{\\eps/4}b^s/F_{\\rm out}$. Use $w$ sufficiently small for this last prism application, then take $\\eta$ below the earlier input tolerances."
+],
+"a420220fc6deb82af": [
+"statement",
+"\\label{factorizationProp}\nFor $\\eps>0$ and sufficiently small $\\delta$, let a nonempty set $\\tubes$ of $\\delta$ tubes in the unit ball satisfy the Katz--Tao Convex Wolff axioms at every scale with sufficiently small error exponent. At most $O_\\eps(\\delta^{-\\eps}/((\\#\\tubes)|T|))$ translates, contracted by $1/1000$, supply a nonempty family of $\\delta/1000$ tubes in the unit ball with Frostman Convex Wolff error $O_\\eps(\\delta^{-\\eps})$ at every scale. Each output tube contains one contracted input tube from these translates."
+],
+"a46505c9b6f2a025b": [
+"statement",
+"\\label{grainVolume}\n\\label{grainsDecomposition}\\label{refinedInductionOnScaleProp}\\label{replaceGrainsWLongerEnsureLargeC}\\label{squareGrainsGetLonger}\\label{WiderGrainsSmallCKT}\\label{bigVolOrFactorFrostmanSlabLem}\nFix $0\\le\\sigma\\le2/3$, $\\omega>0$ and $\\zeta>0$. For suitable $\\eta,\\kappa>0$, every $\\delta^\\eta$-dense tube shading with $\\CKT,\\FS\\le\\delta^{-\\eta}$ has conclusion (A) below. In particular it satisfies the following structural disjunction.\n\\begin{enumerate}\n\\item[(A)] The volume satisfies \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\omega/2$.\n\\item[(B)] A $\\delta^\\zeta$ refinement $(\\tubes',Y')_\\delta$ and its $\\rho$-cover $\\tubes_\\rho$ carry $(\\mathcal G,Y)_{a\\times b\\times c}$, where $\\delta\\le a\\le b\\le c\\le1$ and $\\rho=b/c$. The density and grain requirements (i), (iii) of the common conclusion (B) in Section \\ref{movesParallelStructureSec} hold with $\\eps=\\zeta$. (ii) The balanced partitioning cover factors above and below for the slab test at error $\\delta^{-\\zeta}$; in the refined induction alternative the same holds for the absolute convex test. The remaining requirements are (iv) \\label{cSuffBig}$c\\ge\\delta^\\zeta(\\rho/\\delta)(\\#\\tubes_\\rho/\\#\\tubes_\\delta)$ on the original fine population, (v) $\\rho\\in[\\delta^{1-\\omega/100},\\delta^{\\omega/100}]$, and (vi) local grain $\\CKT\\le\\delta^{-\\zeta}$.\n\\end{enumerate}\nThe volume conclusion also supplies (A) for each move with the common setup and its row of the table, for the slab alternative with the entering balanced broad cover, and for the refined induction estimate with its entering density and two tests. In particular, \\label{improvingProp} $\\cD(\\sigma,\\omega-g(\\sigma,\\omega))$ holds with $g(\\sigma,\\omega)=\\min(1,\\omega/2)$."
+],
+"a47aa79ad91ec73a8": [
+"proof",
+"The logarithmic population is the sum of the gap logarithmic populations, by balance. Since the long middle gap has length at least $e$, it must have signed exponent at least $\\xi_*/2$ in its own ratio on choosing the entering exponent close enough to the supremum. This excludes (B) in the high case, and its (C) gains via marked cells. In the low case use the flat factor argument below. Thus neither signed critical class has a positive population exponent."
+],
+"a48629b3f2d89e65f": [
+"proof",
+"Thus in (C) the factors have $b/a\\ge\\delta^{-w/4}$. After the common middle chart they fit boxes of widths comparable to $a,b,1$. Balance the owned loads. Their outer relative test follows by counting owned labels in a padded test, and the inner tests from intersecting with the original boxes. The errors and density losses are subpower. Lemma \\ref{prismProduct} with identity hosts and loss below $sw/16$ gives (C), since $(b/a)^s\\ge\\delta^{-sw/4}$."
+],
+"a4b5fd045950bba64": [
+"proof",
+"For bounded convex $W$ put $B=B(0,C\\rho)$. By Brunn--Minkowski, $(1_W*1_B)^{1/3}$ is concave on $W+B$. Integrate on a half homothety about a maximum to get $\\sup(1_W*1_B)\\lesssim |W||B|/|W+B|$. A parent $R$ of any fine tube in $W$ lies in $W+B$ by endpoint comparison. Cover $R$ by $O(\\rho^{-1})$ translates of $B$, giving $|R\\cap W||W+B|\\lesssim\\rho^2|W|$. Sum the local convex tests on $R\\cap W$ over parents counted in $W+B$."
+],
+"a5040ee67084a9a88": [
+"proof",
+"For rectangles successively peel hulls maximizing remaining tube volume divided by hull volume. Since each has length comparable to one, pigeonhole just the two short John widths and decreasing maximizing density, all dyadically. The density lies in $[1,N]$, so the selected class owns at least a fraction $1/O((1+\\log(N/\\delta))^3)$ of the labels. At its first removal the remaining labels have absolute error at most $m$, twice the bottom of the density class. Enclose the hulls in equal-size John rectangles of common volume $w$, each a fixed dilation enlargement of its hull and hence lying in a fixed John dilate of $R$. Each owns $\\gtrsim mw/v$ labels. Merge coincident rectangles. The ownership graph has disjoint label groups and $O(N_1v/(mw))$ boxes for $N_1$ owned labels. Lemma \\ref{graphRefinementLemma} retains half its edges with every surviving box owning $\\gtrsim mw/v$ labels. All loads are also at most $mw/v$ by the entering upper test, and $\\CKT(\\tubes')\\le m$. A test containing rectangles counts their disjoint loads and gives their absolute bound. Inside one rectangle the same test divided by its owned load in John coordinates gives the relative bound. If $\\CFC=1$, then $\\CKT=Nv$ and the ball owns $N\\sim\\CKT|B(0,1)|/v$ labels. If $\\CKT=1$, each singleton owns one label."
+],
+"a5189f72f8bc15a9f": [
+"proof",
+"Write $k_j$ for the common branching up to constants. A parent test gives $k_j\\lesssim\\delta^{-\\eta}(r_{j-1}/r_j)^2$. Simultaneously translate sibling lists by Lemma \\ref{findingGoodRotationManyFamilies} at loss $\\eta$, using $A_j=\\lceil r_{j-1}^2/(M_jr_j^2)\\rceil$ shifts for maximum load $M_j\\sim k_j$. Recenter axes after translation. This costs only constant factors in convex tests, by padding axially, so their absolute error is $\\lessapprox_\\delta\\delta^{-2\\eta}$. For large fixed $C_0$, select a phase color with separation greater than $100C_0r_j$ at each list. The convex test of an $O(r_j)$ phase cluster bounds conflicts by $\\lessapprox_\\delta\\delta^{-2\\eta}$. The surviving sibling counts are at least $\\gtrapprox_\\delta\\delta^{2\\eta}(r_{j-1}/r_j)^2$ and at most $\\lessapprox_\\delta\\delta^{-\\eta}(r_{j-1}/r_j)^2$."
+],
+"a580f55af95f30367": [
+"proof",
+"Use radius $C_0r_j$ at intermediate nodes and the fine model radius at leaves. Shifts along a path sum to less than $1/2$, so the centered output models lie in the unit ball and the fine models contain the contracted original translated segments with their radius neighborhoods. A child differs from its parent by $O(r_{j-1})$ in phase, so large fixed $C_0$ gives containment. The larger separation of distinct parents also separates their child lists. Transfer the absolute sibling tests by fixed padding to these larger models. Lemma \\ref{KTWSubMultiplicativeTubes} bounds the local fine absolute tests by $\\lessapprox_\\delta\\delta^{-2J\\eta}$. The lower branching bounds give local populations at least $\\gtrapprox_\\delta\\delta^{2J\\eta}$ times normalized radius capacity, and balance costs $\\lessapprox_\\delta\\delta^{-3J\\eta}$. This gives the local Frostman tests at every mesh level, and the mesh misses any radius by at most $O(\\delta^{-2/J})$. The copy count $\\prod_j A_j\\lessapprox_\\delta\\delta^{-J\\eta}/((\\#\\tubes)|T|)$ follows by multiplying the upper population bounds and the original balanced branching. Take $\\eta_0$ small relative to $\\eps,J$."
+],
+"a5a973d328893dd0e": [
+"proof",
+"Divide the normal coordinate by $h$ and the two tangential coordinates by $r$ in a cube. The anchors now lie in thickness $t=a/h$. The confined companion portions lie in $O(t)$-thick slabs of bounded extent; each slab's unit normal has an order-one component along one of the two reference tangent axes, by $\\varphi r=h$. Keep one such axis by anchor measure. An anchor mass $L$ gives $\\gtrsim L/t^2$ anchors spaced by $t$ along a parallel line, by Fubini. For anchors $i,j$ along that line, two overlapping slabs have acute normal angle $\\gtrsim |i-j|t$ when $|i-j|$ exceeds a fixed constant. Subtract their signed normal distances at an overlapping point and use the transverse component and bounded diameter. The intersection volume is $O(t/|i-j|)$ by the two normal coordinates, and $O(t)$ for nearby indices. Thus the sum of pair intersections per slab is $O(t(1+|\\log t|))$. Cauchy--Schwarz on the companion portions gives chart union $\\gtrapprox_a\\lambda^2L/t$. Summing the physical cubes with bounded overlap gives volume $\\gtrapprox_a\\lambda^2(h/a)(\\lambda abc/H)\\gtrapprox_a\\lambda^4 b\\theta bc$."
+],
+"a5ee6afb1e0c34e57": [
+"proof",
+"Pad the rectangular enclosures to congruent ones and regularize there before the stopping test. Stop if their width ratio is at least $\\theta/100$, since one shade fills a fraction $\\gtrsim_t\\Delta^{2\\eta}\\theta$ of its $b$-neighborhood. Otherwise stop when at least half the incidence sees a partner at angle at least $\\theta$. Keep those anchors as reference shades and discard the references below the stated density floor. Use the whole indexed companion list with its regular shades. Lemma \\ref{OnePrismWithTangentPlanes}, at partner and reference floor $\\Delta^{3\\eta}$ and angle $\\theta$, fills a fraction $\\gtrapprox_\\Delta\\Delta^{12\\eta}\\theta$ of each retained $b$-neighborhood. Its constants allow a fixed contraction in the chart, and $a_j\\gtrsim\\Delta$ absorbs its logarithmic loss."
+],
+"a6aa859b364b832a2": [
+"proof",
+"For the family conclusion at each reference anchor, the triangle inequality supplies a companion normal at angle at least $(\\theta_{\\min}-a/b)/2$ from the reference. Apply the estimate with $\\theta$ comparable to $\\theta_{\\min}$, specifically $\\max(a/b,\\min(1,\\theta_{\\min}/2))$. The neighborhoods have comparable volumes, and the thicker neighborhood includes the one estimated."
+],
+"a6ebbe9a3479921b7": [
+"proof",
+"For a fine family let $N=\\#\\tubes$, $D=N\\delta^2$, $M=\\CKT(\\tubes)$, $F=\\CFC(\\tubes)$ and $U=\\bigcup_TY(T)$. For $A(s)$, call a sequence $\\delta\\to0$ critical if its density is subpower and $\\log(1/(F|U|))/\\log(1/\\delta)\\to s$. The absolute normalization is equivalent to dividing the union by $D$ when the absolute error is subpower, since $M\\sim FD$. Phase packing bounds either population exponent by $2+o(1)$. Retain an individual subpower shade floor and use Lemma \\ref{centeredModels}; restricting by count, fixed chart padding, and carrying the contracted shades preserve the critical property by $A(s)$."
+],
+"a7bdca0c164ab8beb": [
+"proof",
+"At most $1/(ee')+1$ splits occur. Compose absolute tests by Lemma \\ref{KTWSubMultiplicativeTubes}, and relative tests by also dividing by the product of intermediate population-volumes. If every gap is short, the next installed scale gives the every-scale bound. Otherwise choose a long unsplit gap. For some fixed $w>0$, at no interior radius can a $\\delta^{2w}$ leaf share of middle parents choose $\\delta^{2w}$ of their leaves passing at error $\\delta^{-2w}$. Otherwise diagonalize such tests with $w\\to0$ to split the gap. The subpower number of radii makes the combined exceptional share $\\delta^{2w-o(1)}$. Remove these middle parents and compose outside the gap; the stronger thresholds absorb subpower balancing losses in the stated obstruction."
+],
+"a7d3aa7e3efa9f96a": [
+"proof",
+"The angular condition uses a nonempty companion set at each reference shade point, and gives a partner normal at angle at least $\\theta/2$ when $\\theta>2a/b$. Write $H=1+|\\log a|$ and $h=c_0\\lambda b\\theta/H$ for a small absolute $c_0$. If $h\\lesssim a$, the reference shade suffices. Otherwise choose companions at angles at least $\\theta/2$, then keep one dyadic angular class $\\varphi$ with anchor mass $\\gtrsim\\lambda abc/H$. Set $r=h/\\varphi$. The $3r$ collars of the tangential reference faces cost $O(ra(b+c))$, less than half this mass by the choice of $c_0$. Partition the remainder into cubes of side $r/100$. Each anchor's companion shade in its $r$-ball stays within the reference tangential faces and has normal displacement $O(h)$. By the inward rectangular intervals and regularity it has volume $\\gtrapprox_a\\lambda ar^2$."
+],
+"a84604c99c4c3dd29": [
+"statement",
+"\\label{centeredModels}\nFor a fixed $C>100$, every radius-$\\delta$ tube family in the unit ball has radius-$\\delta/1000$ centered models of a constant share of its labels, with cap aperture and center norms at most $1/1000$. They contain the corresponding tubes contracted by $1/1000$, with both convex errors increased by at most constants. Write the axes as $(z,p+zu)$ in this cap. \\label{phaseMesh}For each fixed positive integer $L$, a centered family with these cap and center bounds and fine radius $\\delta$ has, for small enough $\\delta$, a subpower refinement in a balanced partitioning round mesh of radii $r_i=\\delta^{i/L}$, $0\\le i\\le L$, with $Cr_i$-separated phases $(p,u)$ at each level.\n\\label{convexGaps} On sequences of these centered families with subpower absolute or relative convex error take $1\\ll L\\ll\\log(1/\\delta)$, where subpower means $\\delta^{o(1)}$. Fix $0<e'<e<1/20$. Along a subsequence retain a subpower share of leaves with either the corresponding every-scale tests at $\\delta^{-e+o(1)}$ error, or three balanced round gaps at radii $1,\\theta,\\tau,\\delta$ with subpower local errors of that kind and $d=\\tau/\\theta\\le\\delta^e$. In the latter case some $w>0$ works in each middle parent for every selection of whole $\\tau$ subtrees retaining $\\delta^w$ of its leaves. At each inherited relative radius in $[d^{1-e'},d^{e'}]$, the occupied ancestors have absolute error above $\\delta^{-w}$ for the absolute test, or some ancestor has retained child relative error above $\\delta^{-w}$ for the relative test."
+],
+"a88d8cc899e27f2d6": [
+"proof",
+"Mark each host's axial $\\rho$-cells meeting retained fine shade. A fine tube contributes at most $O(\\rho\\delta^2)$ in one cell, so the balance assumptions give mean marked length fraction $\\gtrapprox_\\delta\\delta^{O(\\eta)}$. Widen the hosts to radius $Ca$ and shade the corresponding axial intervals with full widened sections. They stay within $O(a)$ of their marks. In the $W$ chart their John widths are $a/b,1,1$: the scaled direction has an order-one component off the short axis, the $a$-ball spans the short axis, and the volume is comparable to $a/b$. Every test counting widened indexed hosts counts their original hosts, so their relative error remains small. Lemma \\ref{prismBound} at precision $\\delta$ gives union density $\\gtrsim\\delta^w$ for any fixed $w>0$ at sufficiently small $\\eta$. The widened shades lie in a fixed dilate of the box."
+],
+"a88f841b88c61b3af": [
+"proof",
+"Let $q_i$ be the gap ratios and $D_i=n_iq_i^2$ their balanced population-volumes, so $D=\\delta^{o(1)}\\prod_i D_i$. Uniformly over the local parents, $F_i=\\delta^{o(1)}$ in the high sign and $F_i=\\delta^{o(1)}/D_i$ in the low sign, by $M_i\\sim F_iD_i$. Consequently $F=\\delta^{o(1)}\\prod_i\\sup F_i$. Taking the infimum of $F_i|U_i|$ over the local parents and all shadings above the marked-cell floor in gap $i$, the product gives $F|U|\\gtrsim\\delta^{o(1)}$ times the product of those infima. Each is at least $\\gtrsim q_i^{s+\\eps}$ by $A(s)$ at any fixed $\\eps>0$ on gaps of positive limiting length. On a vanishing gap, packing and one average shade give a subpower lower bound."
+],
+"a8b33fb392d24e448": [
+"proof",
+"Apply $\\cD(\\sigma,0)$ of Theorem \\ref{zeroRate} at loss $\\omega/2$ for the volume outcome. Monotonicity in the rate gives the concluding assertion."
+],
+"a96914d704f696079": [
+"proof",
+"Let $\\eta_0$ be the input error exponent. Center the models by Lemma \\ref{centeredModels} and take its balanced mesh $r_j\\sim\\delta^{j/J}$ with $2/J<\\eps/2$. At any mesh level assign each representative through a fine descendant to an original covering tube of radius $r_j\\lesssim q\\lesssim r_j\\delta^{-\\eta_0}$. A cover owns $O((q/r_j)^4)$ representatives by phase packing. The assigned covers of a convex test fit its John box padded by $O(q)$ in the short directions and a fixed factor axially, by endpoint comparison after undoing the fixed contraction. The volume ratio is $O((q/r_j)^2)$, so the canonical absolute tests cost $O(\\delta^{-5\\eta_0})$, including at the fine radius. Put $\\eta=6\\eta_0$."
+],
+"a9caa9a6c22d36961": [
+"proof",
+"At a radius $x$ a sufficiently large multiple of $b$, each factor meets the occupied phase cells of only boundedly many $x$ parents through its owned labels; keep its largest group. Its box lies in a fixed enlargement of the chosen parent since it is within $O(b\\theta)$ of each owned label throughout the unit length. Summing owned relative tests bounds the fine error in each $x$ parent by $\\lessapprox_\\delta x^2/(ab)$. When the boxes have subpower absolute error, a test counting occupied $x$ parents counts distinct attached boxes after fixed dilation, giving absolute parent error $\\lessapprox_\\delta x^2/(ab)$. These comparisons also hold for factors of round models by the fixed centered dilations. If $b/a<\\delta^{-w/4}$ in the high case, the next suitably larger mesh radius is interior since $b^2\\lessapprox_\\delta\\delta^{3w/4}x_0^2$. The resulting relative error is below $\\delta^{-w}$, contradicting robustness."
+],
+"a9e46ba523a7d211b": [
+"proof",
+"Choose $e<\\eps/4$ below half the tolerance of Theorem \\ref{WZThm52} at loss $\\eps/2$. Apply Proposition \\ref{factorizationProp} at loss $e$ and call its shifts $\\mathcal A$. Each output tube $R$ contains $A(T)/1000$ for some $A\\in\\mathcal A$. Use $A(Y(T))/1000$ as its shade $\\tilde Y(R)$. Its volume is $10^{-9}|Y(T)|\\gtrsim \\delta^{2\\eta}|R|$. For the theorem tolerance $\\eta_W$, take $2\\eta<\\eta_W$. Then at radius $d=\\delta/1000$ the shades have density at least $d^{\\eta_W}$ and the error $O_e(\\delta^{-e})$ is at most $d^{-\\eta_W}$ for small $\\delta$."
+],
+"a9f82ada80c1a6aca": [
+"proof",
+"The factoring proposition gives subpower inner relative tests for the owned $\\rho$ hosts after padding. Keep a dyadic host-count class of boxes and the inherited balanced fine loads per host. Each padded box contains its hosts and their descendants. For $J$ of these boxes and $N_f$ retained fine labels, the outer relative error is $\\lessapprox_\\delta(Jab)^{-1}$. The inner relative errors are $\\lessapprox_\\delta M_fabJ/(N_fd^2)$ by balance and the entering fine absolute error $M_f$. Lemma \\ref{prismProduct} with the middle scale product $db/a$ gains a fixed power over $d^sN_fd^2/M_f$. Lost labels and density cost only subpowers, uniformly on the entering floor."
+],
+"aa25e5b18e431aecc": [
+"proof",
+"For physical short widths $\\theta a,\\theta b$, each factor owns $\\gtrapprox_\\delta mab/d^2$ labels. They lie in one $O(b\\theta)$ phase cluster, with at most $O((b/d)^4)$ labels. Since $a\\gtrsim d$, this yields $b\\gtrapprox_\\delta dm^{1/3}>d^{1-e'}$ for $e'\\ll c$. In each $x_0$ parent, summing owned relative tests on intersections with the boxes gives error $\\lessapprox_\\delta x_0^2/(ab)$. Robustness at $x_0$ therefore implies $ab\\lessapprox_\\delta \\delta^w x_0^2$."
+],
+"aa2a0bf14ed047774": [
+"proof",
+"In each terminal chart with Jacobian $J$, contract by a fixed factor and enclose the reference neighborhoods in padded unit round models at radius comparable to $b$. Assign each model to a representative from a maximal essentially distinct subfamily. Half-overlap forces angle $O(b)$ by the pair intersection bound $O(b^3/\\sin\\gamma)$ at angle $\\gamma$. Intersection and the common unit length put each assigned model in a fixed dilate of its representative. Keep a dyadic class representing $n$ original labels with common load. Each representative carries its own actual neighborhood shade. A convex test counts the assigned originals inside a fixed dilation pulled back to the original chart, giving relative error $\\lesssim_t FN/(Jn)$. If $b\\le \\Delta^{\\eps/16}$, use $A(s)$ at loss $\\eps/4$ with $t,\\eta$ below its density tolerance on this range. For larger $b$ a single representative shade suffices by $b^2\\ge \\Delta^{\\eps/8}$ and the relative error bounded below. Divide the volume by $J$ to obtain $\\gtrapprox_\\Delta \\Delta^{\\eps/2}b^s n/(FN)$. The disjoint terminal unions and the surviving reference count give the result."
+],
+"aa69aa2c47956bfaf": [
+"proof",
+"If some gap of positive limiting logarithmic length has signed exponent strictly above $\\xi_*$ in its own radius ratio, it has a uniform gain for all its retained parents and all shadings above the marked-cell floor. Otherwise choose successively a parent and shading with $F_i|U_i|\\le q_i^{s-h}$ for $h\\downarrow0$ on a subsequence tending to zero. Their density and entering test remain subpower in $q_i$, so $A(s)$ makes this a critical sequence at the forbidden signed exponent. Multiply the resulting fixed gain by the two other $A(s)$ bounds as above, taking $\\varepsilon$ smaller than the gain times the limiting logarithmic length. This contradicts criticality of the starting sequence."
+],
+"aad576c32c22c40bc": [
+"proof",
+"Round $a,q$ upward on the mesh at subpower loss. Since $a\\lesssim R$ and $q\\gtrsim\\delta/R$, missing the interior for both would give $a\\lesssim\\delta^{1-\\nu/2}$ and $q\\gtrsim\\delta^{\\nu/2}$. Each box's assigned original unit tubes fit a test of volume $O(|V|R^{-3})$ by prolonging its contained pieces from the cell. The global relative test counts their pairs and gives $\\sum_V|V|\\gtrsim\\delta^{o(1)}R^2$, contradicting the upper bound because $s(1-\\nu)>2\\nu$."
+],
+"aaec8470e3fc2ca56": [
+"proof",
+"Take nested dyadic phase cells of mesh comparable to $c r_i$ for small fixed $c$ and center radius-$r_i$ parents on representative axes in their cells. At level zero use one common root and at the last level the fine models. In a cell the centered unit endpoints differ by $O(c r_i)$, while the next radius is $o(r_i)$. This gives literal containment. Separate the cells by $Cr_i$ using finitely many residue colors per level and select by descendant count. The same endpoint bound excludes other parents. Dyadic balancing by the numbers of children costs $(C'\\log(1/\\delta))^{O(L)}$ over the mesh."
+],
+"ab394dc39601b8072": [
+"proof",
+"Let $N$ be the entering indexed label count and $F$ its relative convex Frostman error. For bounded-below $\\Delta$ one average shade suffices. Set $\\theta=\\Delta^t$ with $t$ small. In bounded depth-$j$ charts enclose the actual bodies in common rectangles of widths comparable to $a_j=a\\theta^{-j},b,1$. Carry each label shade and regularize it on its rectangular enclosure by Lemma \\ref{everySetHasARegularShadingLem}. Before regularizing and after taking reference shades, discard densities below $\\Delta^{2\\eta}$. Each such discard costs $O_t(\\Delta^{2\\eta})$ of the entering total label volume."
+],
+"ab68d3c06a0583d6c": [
+"proof",
+"Put $R=\\delta^\\nu$. Tile space by $R$-cubes and keep the part of each fine shade in each cube. Its axis segment incident to that cube supplies an indexed centered model of width comparable to $\\delta/R$ in its enlarged unit chart. A tube meets $O(R^{-1})$ cubes and contributes at most $O(R\\delta^2)$ of shade to each, so deleting pair shades below a sufficiently smaller subpower density leaves $\\delta^{o(1)}N/R$ pairs."
+],
+"ab7bcde80bca087a5": [
+"proof",
+"The signed exponent is $\\pm\\log D/\\log(1/\\delta)$, with plus for subpower $F$ and minus for subpower $M$. For either sign let $\\xi_*$ be the supremum of the positive signed population exponents of critical families with the corresponding subpower entering error. If $\\xi_*>0$, choose a critical exponent sufficiently close to it. Choose $e$ below the two sticky tolerances at loss $s/2$, $c<\\xi_*/4$ and $e'\\ll\\min(e,c)$. Apply Lemma \\ref{convexGaps}, using the Frostman trichotomy in the high case. The every-scale alternative gains by Theorem \\ref{WZThm52} or Theorem \\ref{katzTaoEveryScaleStickyKakeyaThm}."
+],
+"ab93020305f7e9b3d": [
+"proof",
+"Since these shades lie in the contracted shifted unions,\n\\begin{equation*}\n \\kappa\\delta^{\\eps/2}\\le\\Big|\\bigcup_R\\tilde Y(R)\\Big|\\le10^{-9}\\#\\mathcal A\\Big|\\bigcup_TY(T)\\Big|.\n\\end{equation*}\nNow $\\#\\mathcal A(\\#\\tubes)|T|\\lesssim_e\\delta^{-e}$. Hence \\eqref{katzTaoEveryScaleStickyKakeyaIneq} holds since $\\eps/2+e<\\eps$. At bounded-below $\\delta$ use one shade and packing."
+],
+"abd314733a0928825": [
+"proof",
+"Let $U$ be the fine shaded union. Discard boxes below half the aggregate density. Balance gives a $\\gtrsim\\delta^{O(\\eta)}$ fraction above the cutoff. In any such box $W$, every half-incidence restriction has relative volume at least $\\Lambda\\gtrsim\\delta^{\\eps/4}(\\delta/a)^s/F_{\\rm in}$: use Lemma \\ref{prismBound} at precision $\\delta$ and loss $\\eps/16$ on the affine tubes in the $W$ chart, of John widths comparable to $\\delta/b,\\delta/a,1$. Partition each $W$ into cells with sides comparable to $a$. Keep fine shades in cells where their union density is at least $\\Lambda/2$. They retain at least half the incidence, since the other cells would otherwise contradict the local lower bound."
+],
+"ad2e7fb7d5bf2edb0": [
+"proof",
+"For sequences choose $L$ growing sufficiently slowly by diagonalizing those fixed-depth estimates, keeping $L=o(\\log(1/\\delta)/\\log\\log(2/\\delta))$. Split a long gap at an interior radius if a subpower share of qualifying parents admits subpower choices of whole subtrees passing the proposed local test with subpower error. Rebalance using the same mesh estimate. The other half inherits by restriction for the absolute test and by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards} in the relative case. Old tests survive because the loads before and after selection are balanced."
+],
+"adef83b5b918c5687": [
+"proof",
+"Take $s=\\inf\\{t:A(t)\\}$, finite by packing at rate $2$. The arbitrary-loss definition gives $A(s)$. If $s>0$, diagonal counterexamples to $A(s-h)$ with $h\\downarrow0$ and density exponents tending to zero give a critical sequence. The preceding exclusions make both its errors subpower. Center the critical sequence as above and run the relative case of Lemma \\ref{convexGaps} with $e$ below the sticky tolerance at loss $s/2$ and $e'<\\nu/2$, where $\\nu=s/(20(1+s))$. The short-gap case gains by Theorem \\ref{WZThm52}. Inside each $v$ ancestor the retained fine children have local relative error at most $Fv^2N/N_{\\rm local}$ up to constants, by testing in the global middle chart of error $F$. Balanced loads $N_{\\rm local}\\sim N/N_v$ up to subpowers give error at most $F D_v\\delta^{o(1)}$, where $D_v=N_vv^2$. Robust failure makes $D_v\\ge\\delta^{-w+o(1)}$ throughout the interior. If no middle sequence were critical at the prescribed subpower shade floor, diagonal selection as above gives a uniform gain there. The relative normalized product with $A(s)$ on the other gaps would contradict criticality. Relabel such a middle sequence by its own fine radius $\\delta$, retaining $N,F,M,U$ for its count, errors and union. This gap has fixed positive logarithmic length, so the entering relative error, shade floor and adjacent mesh ratios are subpower in that radius. Its occupied population $D_v$ is bounded below by a fixed negative power of $\\delta$ at all mesh radii in $[\\delta^{1-\\nu/2},\\delta^{\\nu/2}]$."
+],
+"ae004634b10aa3a61": [
+"proof",
+"All owned pieces of a box have mutual position separation $O(b)$ in its cell and direction separation $O(q)$, so only boundedly many $q$ parents can have those pieces as descendants. For each owned piece mark the axial section of length comparable to $R$ of its actual $a$ parent near that cell. The section lies in a padded copy of $V$ by the $a$-phase endpoint bound. The marked sections have bounded overlap on each axis, since their cells are on the fixed grid and within $O(R)$ of that axis segment. The balanced fine loads give at least $\\delta^{o(1)}N_a/R$ different marked parent--cell pairs. The coarse mean shade density is therefore subpower, and a subpower share of $q$ parents have at least half that mean."
+],
+"ae66bec42e6e63f62": [
+"proof",
+"Use the common shear in each such $q$ parent on all its inherited separated $a$ models, with empty shades allowed. The summed physical volume of their shades' unions is bounded by $\\delta^{o(1)}\\sum_V|V|$, by the box charge bound. Thus some retained $q$ parent has normalized union $|U_P|\\le\\delta^{o(1)}(a/q)^s/D_q$. A normalized convex test of volume $z$ counting $k$ models contains their actual fine descendants in a padded physical test of volume $O(q^2 z)$. The global test then gives $k\\le\\delta^{o(1)}N_aq^2 z$ and the local relative error satisfies $F_P\\le\\delta^{o(1)}D_q$. Now $A(s)$ gives $F_P\\ge\\delta^{o(1)}D_q$ and makes this a critical local sequence. Its absolute error is $\\delta^{o(1)}F_P D_a/D_q=\\delta^{o(1)}D_a$. At least one of $a,q$ lies in the occupied interior, contradicting the exclusion of fixed-power errors on critical sequences."
+],
+"aeb12833fc9756d0c": [
+"proof",
+"For the Frostman trichotomy use Lemma \\ref{convexGaps}. Its every-scale alternative is (A). Otherwise put $d=\\tau/\\theta$ and $D=nd^2$ for the common middle load $n$ up to subpowers. If $D\\le d^{-c+o(1)}$, this is (B). In the other case choose the largest interior mesh radius $x_0\\le d^{e'}$. Write $w$ for the obstruction exponent and take a subpower $\\lambda$ below one hundredth of the entering density floor. In each middle parent discard shades below half the mean, then $x_0$ groups below load $\\lambda^2 n x_0^4$. This second deletion costs $O(\\lambda^2 n)$ over $O(x_0^{-4})$ groups. Factor each remaining group by Proposition \\ref{assignedFactoring} and keep a common width class by population. Their local absolute errors satisfy $m\\gtrapprox_\\delta\\lambda^2D x_0^2$ and the retained leaf share is subpower."
+],
+"aef0f74be02abe1bc": [
+"statement",
+"\\label{prismProduct}\nAssume $A(s)$ of Lemma \\ref{prismBound} for $s\\ge0$. Given $\\eps>0$ take $\\eta>0$ sufficiently small. Nonempty indexed rectangular boxes of comparable sides $a,b,1$, $\\delta\\lesssim a\\le b\\lesssim1$, in a fixed ball have outer relative error $F_{\\rm out}$. Each box contains a nonempty group of indexed fine $\\delta$-tubes of local relative error at most $F_{\\rm in}$. Their total fine shade incidence is positive, with aggregate density at least $\\delta^\\eta$ and partition into round hosts of common radius $\\rho\\lesssim a$ contained in their boxes, with relative host error at most $\\delta^{-\\eta}$. Host counts per box and fine loads per host are balanced to within $\\delta^{-\\eta}$. Then the original fine shaded union has volume $\\gtrsim_\\eps\\delta^\\eps(\\delta b/a)^s/(F_{\\rm in}F_{\\rm out})$. The total number of indexed fine label--box incidences is polynomial in $1/\\delta$, allowing a label in different boxes. If $F_{\\rm in}\\le\\delta^{-\\eta}$ one can use each fine tube as its own host."
+],
+"af17004154d395243": [
+"proof",
+"In a physical $\\theta$ parent use $(z,y)\\mapsto(z,(y-p-zu)/\\theta)$ for its axis $(z,p+zu)$, with determinant $\\theta^{-2}$. In the chart, old containment bounds each child axis's distance from its relative radius-$v$ ancestor axis at two separated heights by $O(v)$; their centered unit endpoints then differ by $O(v)$. After a common small contraction use radius-$Kv$ round models on the centered unit segments of the transformed axes. Fixed dilations compare them in both directions with the carried bodies of short widths comparable to $v$. Choose fixed $K$ above twice the endpoint bound. Since adjacent ratios tend to zero, the child radius plus displacement fits inside $Kv$. The initially prescribed phase separation excludes extra parents and half-overlapping models after both charts, with $C$ large relative to their fixed constants. Fixed padding transfers the convex tests and the assigned hosts with the same loads."
+],
+"af3a13d2acf014477": [
+"proof",
+"Factor the indexed cell models by Proposition \\ref{assignedFactoring}, selecting common physical widths $a,b$ by retained pair weight. For the resulting physical boxes $V$, use identity hosts in Lemma \\ref{prismProduct}. Each cell has subpower inner relative errors and inverse outer error at least its total normalized box volume up to subpowers. The carried unions in distinct cubes have disjoint original parts, so with $q=b/R$ this gives $|U|\\ge\\delta^{o(1)}(\\delta q/a)^s\\sum_V|V|$. Criticality gives $\\sum_V|V|\\le\\delta^{o(1)}(a/q)^s$."
+],
+"af3dd56b71448734f": [
+"proof",
+"For the low sign use $d$ and $D=nd^2\\le d^{\\xi_*/2+o(1)}$ in the middle chart. Take $\\rho$ at the next mesh radius above $d^{1-2e'}$ up to the mesh subpower loss. Keep an individual subpower shade floor, balance loads and factor the round models of the occupied $\\rho$ parents. The transferred tests and the ownership bound give factors $V$ of common normalized widths $a,b,1$ with $\\sum_V|V|\\lessapprox_\\delta D(\\rho/d)^2$. If $b/a<\\delta^{-w/2}$, this implies $b^2\\lessapprox_\\delta\\delta^{-w/2}d^{\\xi_*/2-4e'}\\ll d^{2e'}$, after shrinking $w\\ll e\\xi_*$ and $e'\\ll\\xi_*$. Also $b\\gtrsim\\rho$. Attach at a suitably larger interior mesh radius $x$ comparable to $b$ up to subpowers. The absolute test is at most $\\delta^{-w/2-o(1)}$, contradicting robustness because density pruning and load choices keep more than $\\delta^w$ of original leaves. Thus $b/a\\ge\\delta^{-w/2}$."
+],
+"af9826b7a1d17b2f3": [
+"proof",
+"Keep one narrow cap by count. Contract and use unit axes centered at their points nearest the origin. Fixed intervals on the original axes and essential distinctness bound the number of original labels per fine phase cell. Retain a separated residue class and one label slot per cell. Each new model contains its original contracted tube, so its tests inherit by scaling and the constant retained count; carry the contracted shades."
+],
+"afa60716d2f082b2d": [
+"proof",
+"This rules out a critical middle sequence. The marked-cell argument then rules out the critical sequence at the least admissible rate, so $s=0$."
+],
+"afa6528f76513a48f": [
+"proof",
+"For $\\cE(\\sigma,0)$ choose a test within a fixed factor of $m=\\CKT(\\tubes)$. Its clipped John box of widths $a,b,1$ counts $k\\gtrsim mab/\\delta^2$ labels. Endpoint packing gives $m^{1/2}\\lesssim b/\\delta$, and the thin slab test gives $mb/\\delta\\lesssim\\FS(\\tubes)N\\delta$. Thus $m^{3/2}\\lesssim\\FS(\\tubes)N\\delta$, so $A(0)$ of Lemma \\ref{prismBound} gives \\eqref{defnCEEstimate}. The fixed implications yield $\\cD(\\sigma,0)$ and $\\TcE(\\sigma,0)$ on their stated ranges, and monotonicity gives the equivalence. Under the entering density and two tests, $\\cD(\\sigma,0)$ at loss $\\omega/2$ gives \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\omega/2$ before any cover is chosen."
+],
+"afce6acef32e5e78b": [
+"statement",
+"\\label{OnePrismWithTangentPlanes}\nLet $0<a\\leq b\\leq c$ with $b\\leq100$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $\\mathcal P$ index finitely many $a\\times b\\times c$ prisms and their shades, with repetitions allowed. Write $\\mathcal P_Y(x)$ for the indices whose shade contains $x$, taking the supremum over an empty list to be $-\\infty$. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nLet $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}\n\\label{prismsWithTangentPlanes}Under the same hypotheses on the family and its shades, for each reference in the indexed family, and with the family-wide $\\theta_{\\min}$ from Definition \\ref{thetaMinDefn} computed over its indexed lists, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}"
+],
+"afeaeacc5711b2361": [
+"statement",
+"\\label{assignedFactoring}\nFor a nonempty indexed family of $N$ round $\\delta$-tubes of common volume $v$ in the unit ball, put $K=C(1+\\log(N/\\delta))^3$ for a dimensional $C$. A refinement $\\tubes'$ of at least $N/K$ labels has a cover by congruent rectangles $\\mathcal W$ of long width comparable to one, with each whole label assigned to a containing rectangle. The owned loads are $K$-balanced and at least $K^{-1}\\CKT(\\tubes')|W|/v$. The cover has absolute convex error at most $K$ and the owned groups have relative convex error at most $K$ in their factor charts. The rectangles stay in a fixed John dilate of any convex body $R$ containing the input. \\label{factoringConvexSetsProp}For a set of round tubes, keep all labels and use the ambient ball as the cover when $\\CFC=1$, or use the singleton tubes when $\\CKT=1$."
+]
+},
+"units": {
+"EiContainedInPlane": [],
+"EiffF": [],
+"GuthGrainsProp": [],
+"KTWSubMultiplicativeTubes": [
+"b0133",
+"a4b5fd045950bba64"
+],
+"LemEiContainedInPlaneRescaled": [],
+"OnePrismWithTangentPlanes": [],
+"PropALLbPropGen": [],
+"WiderGrainsSmallCKT": [],
+"WolffHairbrush": [],
+"aLLbProp": [],
+"bigVolOrFactorFrostmanSlabLem": [],
+"bigVolumeOrFineDivisions": [],
+"bigVolumeOrKatzTaoAllScales": [],
+"broadnessAcrossScales": [],
+"broadnessUnion": [],
+"cDAndcEAreTrue": [],
+"corFactoringSingleScale": [],
+"corOfInflateTubesToSlabsLem": [],
+"cordobaLem": [],
+"coveringTubesBroadCor": [],
+"ellipsoidLem": [],
+"equivDE": [],
+"existsTwoScaleGrainsLem": [],
+"factoringConvexSetsProp": [],
+"factorizationProp": [],
+"findingBroadScale": [],
+"findingGoodBroadness": [],
+"findingGoodRotationManyFamilies": [],
+"findingSlabsLem": [],
+"frostmanSlabTransitiveUnderCovers": [],
+"grainsDecompBroad": [],
+"grainsDecompFromBroadCor": [],
+"grainsDecompProp": [],
+"grainsDecomposition": [],
+"improvingProp": [],
+"inflateTubesToSlabsLem": [],
+"isolatePrismsBroad": [],
+"katzTaoEveryScaleStickyKakeyaThm": [
+"b0629",
+"b0632",
+"a9e46ba523a7d211b",
+"ab93020305f7e9b3d"
+],
+"new:grains": [
+"a46505c9b6f2a025b",
+"a8b33fb392d24e448"
+],
+"new:indexed-transverse": [
+"afce6acef32e5e78b",
+"a7d3aa7e3efa9f96a",
+"a5a973d328893dd0e",
+"a6aa859b364b832a2"
+],
+"new:owned-factors-with-extremes": [
+"afeaeacc5711b2361",
+"a5040ee67084a9a88"
+],
+"new:phase-mesh-and-gaps": [
+"a84604c99c4c3dd29",
+"af9826b7a1d17b2f3",
+"aaec8470e3fc2ca56",
+"ad2e7fb7d5bf2edb0",
+"a7bdca0c164ab8beb"
+],
+"new:prism-bound": [
+"a3065a87dcbca48ae",
+"ab394dc39601b8072",
+"a5ee6afb1e0c34e57",
+"a058a1845a1ae52e8",
+"aa2a0bf14ed047774"
+],
+"new:rectangular-product": [
+"aef0f74be02abe1bc",
+"abd314733a0928825",
+"a88d8cc899e27f2d6",
+"a3f342890bbb21771"
+],
+"new:signed": [
+"a3565a7fd4588cfad",
+"a2d816013c6de150d",
+"af17004154d395243",
+"aeb12833fc9756d0c",
+"aa25e5b18e431aecc",
+"a9caa9a6c22d36961",
+"a48629b3f2d89e65f",
+"a6ebbe9a3479921b7",
+"ab7bcde80bca087a5",
+"a88f841b88c61b3af",
+"aa69aa2c47956bfaf",
+"a47aa79ad91ec73a8",
+"af3dd56b71448734f",
+"a9f82ada80c1a6aca",
+"a32e1bd069707fc23",
+"adef83b5b918c5687",
+"ab68d3c06a0583d6c",
+"af3a13d2acf014477",
+"aad576c32c22c40bc",
+"ae004634b10aa3a61",
+"ae66bec42e6e63f62",
+"afa60716d2f082b2d",
+"afa6528f76513a48f"
+],
+"new:translate": [
+"a03a408eb5340b94a",
+"a05563bcd1d015e98"
+],
+"new:translated-tree": [
+"a420220fc6deb82af",
+"a96914d704f696079",
+"a5189f72f8bc15a9f",
+"a580f55af95f30367"
+],
+"prismsWithTangentPlanes": [],
+"refinedInductionOnScaleProp": [],
+"replaceGrainsWLongerEnsureLargeC": [],
+"slabWolffFactoring": [],
+"squareGrainsGetLonger": [],
+"tubeTricotProp": [],
+"weakerPropEquivDE": [],
+"wonkewCor": []
+},
 "v": 1
 }
