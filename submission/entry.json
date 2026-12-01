@@ -1,4 +1,53 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct conditional volume for prisms",
+  "ops": [
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:direction-caps",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "A finite nonempty direction multiset has selected lists broad inside their caps at scales $\\geq\\delta$ with constant error. The cap radius $\\rho$ comes from a fixed $O(1+|\\log\\delta|)$-point mesh in $[\\delta,1]$, and their centers are $100\\rho$ separated. Each list contains $\\gtrsim\\rho^{\\boldsymbol\\beta}$ of the input, and together they retain a logarithmic fraction.",
+        "proof": [
+          "In a small chart retaining fixed mass, remove a smallest dyadic cube of side $s\\gtrsim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ surviving entries, repeatedly until half the chart mass is removed, where $n$ is the input count and $c$ is fixed small. The root qualifies. Every strict descendant is below threshold, and a smaller cap meets $O(1)$ descendants of comparable side. For radii comparable to $s$ use the full list. Select a side by removed mass and a residue color. Use caps of radius $Cs$ with fixed $C$ for all charts, choosing the charts small enough and the residue spacing large enough for the stated radius and separation. For bounded-below $\\delta$, use one unit cap from a fixed cover."
+        ]
+      },
+      "why": "Restore the directional broadness lemma referred to in the fixed two-ends remark."
+    },
+    {
+      "op": "patch",
+      "unit": "new:prism-bound",
+      "from": "a45939d2364f43cab",
+      "to": "a45939d2364f43cab",
+      "with": [
+        "Write $N=\\#\\mathcal P$ and let $U$ be the entering shaded union. Enter at one fixed ball containing all labels. At every node, shades are subsets of the entering shades on labels wholly contained in that node. Apply Lemma \\ref{everySetHasARegularShadingLem} to rectangular envelopes. Fix a small exponent $L>0$ and then $\\gamma>0$. In an occupied convex node $W$ use its John chart. Choose a common dyadic pair of short widths by current shade incidence and place the normalized bodies in rectangular envelopes with exactly common sides $a_W,b_W,c_W$ in those dyadic ranges, increasing the long side to a common bounded constant. The bounded inverse chart gives $a_W\\gtrsim a$ and $b_W\\gtrsim b$, and bounds the original long sides below in the new chart. The envelope volume is therefore comparable to the normalized body volume. By a common contraction take $c_W$ and all center norms small constants. Repeated identical envelopes have bounded multiplicity: their original bodies have uniformly bounded inradii in the envelope chart, so a constant-size Hausdorff net and essential distinctness bound their number. Keep the largest shade for each envelope and regularize it inside that rectangle. Use regularity at scales at least the short side. The shade remains a subset of the actual original body.",
+        "If the smaller short width is at least $a^\\gamma$, stop at $W$. Otherwise classify points of the current shades by whether their incident rectangle normals, viewed up to sign, have diameter at most $a^\\gamma$. If these points carry at least half the incidence, split. A shifted grid of side $C a^\\gamma$ on the matrices $nn^{\\mathsf T}$, where $n$ is the unit normal, captures the entire list of a fixed such point in one cell with probability at least $3/4$ for a fixed large $C$. In each cell use a representative normal and bin the center offsets of its rectangles on that normal with an independently shifted grid of width $C' a^\\gamma$. At a narrow point these offsets have span $O(C a^\\gamma)$, so the whole list is captured with probability at least $3/4$ for $C'$ large. Fix grids retaining a constant fraction of the narrow incidence. Each label has one cell and one bin. The corresponding padded strip contains its whole original body, since the narrow side is below $a^\\gamma$ and angles to the representative are $O(C a^\\gamma)$. Intersect with $W$ to get the next node in physical space. Retain only captured point lists; the child shade unions are disjoint. Child volumes are at most $a^{\\gamma/2}|W|$ for small $a$, and each child contains a body of volume $\\gtrsim a^2$. The depth is therefore at most $D=O(1/\\gamma)$.",
+        "If broad points carry half the incidence, stop at $W$ with these broad points as anchors. At any anchor of a rectangle one of the current regular companion rectangles has normal making angle at least $a^\\gamma/2$ with its normal. Companions keep their regular shades from before the anchor restriction. If the short ratio $a_W/b_W$ is below $a^\\gamma/10$, apply Lemma \\ref{OnePrismWithTangentPlanes} to the rectangle with its anchor shade at angle comparable to $a^\\gamma$. The resulting neighborhood fits in a round tube of radius $O(b_W)$, and its volume is at least a constant times $a^\\gamma b_W^2$. When the ratio is larger, the anchor shade itself suffices. Thus, if both the anchor density and regular companion densities are $\\gtrsim a^{2\\eta}$, a round model of radius comparable to $b_W$ carries the union of actual shades in it at density $\\gtrsim a^{\\gamma+9\\eta}$, absorbing the logarithmic losses. At a stop with $a_W\\ge a^\\gamma$, the anchor shades alone give a density bounded below by a constant times $a^{\\gamma+2\\eta}$, since $b_W$ is bounded above. In all cases use a common length, extending about the closest point on the representative axis after a fixed contraction of the chart. The round models lie in the unit ball, and contain their rectangles and the marked neighborhoods.",
+        "At any preparation step or anchor restriction discard a label whose available shade is below $a^{2\\eta}$ times its body volume. Regularization loses at most a constant factor. The total cost of the low-density deletions is $O(D a^{2\\eta}\\sum_P |P|)$, since each label belongs to one node at each depth. The incidence retained by all the other choices through depth $D$ is a fraction at least a fixed inverse power of $1+|\\log a|$, including the selections of common widths; thus these deletions preserve terminal incidence $\\gtrsim a^{\\eta+o(1)}\\sum_P|P|$. Empty nodes can be discarded.",
+        "At a stop, net the axes of the round models at scale comparable to $b_W$, after selecting a fixed direction cap. Use separated phase cells and a range of comparable cell loads to keep $n_W$ actual anchored labels. This costs at most logarithmic factors. The original population is polynomial in $1/a$, since the centers, axes and ellipsoid data of affine tubes, or edge data of boxes, have bounded parameters and an $O(a)$ net with sufficiently small constant separates bodies that can be essentially distinct. A common fixed enlargement of the model radius within each class covers all its original rectangular labels. Fix the initial chart contraction small enough to leave all the enlarged patterns in the unit ball. Take the shade in each model from the actual node union. The models are essentially distinct after retaining a separated color. For a convex test containing some models, their assigned original labels are contained in its physical inverse image. Their equal loads therefore bound the model relative convex error $F_W$ by $C FN |W|/n_W$; constants allow the common chart contraction and the comparable original volumes. Also $F_W\\gtrsim1$. The count satisfies $\\sum_W n_W\\gtrsim a^{\\eta+o(1)}N$ by the terminal incidence and the volume of an original label.",
+        "When $b_W\\le a^L$ use $A(s)$ on the round models at loss $\\eps/4$. Choose $\\gamma\\ll L$ times its entering density tolerance, and then $\\eta\\ll\\gamma$. Since $b_W\\gtrsim a$, the scale loss in this estimate is bounded below by a constant times $a^{\\eps/4}$. In the other case a single shade supplies the same relative lower bound $a^{\\eps/2}b_W^s/F_W$ for $L\\ll\\eps$, since its volume is $\\gtrsim a^{\\gamma+9\\eta}b_W^2$ and $F_W\\gtrsim1$. Multiplying by $|W|$ and using $b_W\\gtrsim b$ gives a physical lower bound $\\gtrsim a^{\\eps/2}b^s n_W/(FN)$ on the actual node union. Sum the disjoint terminal unions, which are subsets of $U$, and take $\\eta$ below the remaining loss. For $a$ bounded below, one average shade suffices."
+      ],
+      "why": "Prove the relative estimate by an angular stopping tree and actual round tube shadows."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "The direct round-to-prism bound has no need of this ancillary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "The direct round-to-prism bound has no need of this ancillary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:slab-factors",
+      "why": "The direct round-to-prism bound has no need of this ancillary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:weighted-slabs",
+      "why": "The direct round-to-prism bound has no need of this ancillary result."
+    }
+  ]
 }
