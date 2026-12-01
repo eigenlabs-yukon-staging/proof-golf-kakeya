@@ -1,4 +1,117 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct volume bounds without the former grain branch",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:aspect-family",
+        "kind": "proposition",
+        "label": "aLLbProp",
+        "statement": "Fix $\\omega>0$, $0<\\sigma\\le2/3$ and $\\eps>0$. For suitable $\\eta,\\kappa>0$, take nonempty $\\delta^\\eta$-dense $(\\tubes,Y)_\\delta$, and put $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$.\n(A) For $\\delta\\le a\\le b\\le1$,\n\\begin{equation}\\label{eq: 5.1}\n\\Big|\\bigcup_T Y(T)\\Big|\\ge\\kappa\\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}(\\#\\tubes)|T|\n(m^{-3/2}\\ell(\\#\\tubes)|T|^{1/2})^{-\\sigma}.\n\\end{equation}\n\\label{PropALLbPropGen}With $\\delta\\le\\rho\\le a$ and $\\ell'\\ge1/100$, the same bound holds with the additional factor $(\\ell')^{-\\sigma}$. Part (A) is its specialization to $\\rho=\\delta$ and the singleton local slab bound.\n(B) Let $\\delta\\lesssim a\\le b\\lesssim1$. A nonempty family $\\mathcal W$ of essentially distinct boxes of comparable widths $a,b,1$ carries nonempty assigned groups of whole fine labels from $\\tubes$, balanced to within $\\delta^{-\\eta}$, with local and outer relative errors at most $\\delta^{-\\eta}$ and aggregate shade density at least $\\delta^{2\\eta}$. This includes the full groups of a balanced cover with those tests, at most $\\delta^{-\\eta}\\#\\tubes$ containment pairs, and $\\CKT(\\mathcal W[N_b(W)])\\le\\delta^{-\\eta}$ for all $W\\in\\mathcal W$. Then\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\Big|\\bigcup_T Y(T)\\Big|\\ge\\kappa\\delta^{\\omega+\\eps}(b/a)^\\omega\n((\\#\\tubes)^{1/2}|T|)^\\sigma.\n\\end{equation} \\label{inflateTubesToSlabsLem} Independently, the following indexed-container consequence holds. Let $\\omega>0$, $0\\le\\sigma\\le2/3$ and $\\eps>0$, and take $\\eta>0$ sufficiently small. Set $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$, $N=\\#\\tubes$ and $U=\\bigcup_TY(T)$ for nonempty $(\\tubes,Y)_\\delta$. For a common $\\delta\\le b\\le1$, each $T$ has a container $S(T)\\supset T$ with $|S(T)\\cap U|\\ge\\delta^\\eta|S(T)|$. The containers are prisms of dimensions comparable to $\\delta,b,1$. \\label{corOfInflateTubesToSlabsLem}The following estimate also holds when the containers are all radius-$b$ tubes.\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation}",
+        "proof": [
+          "For the general (A) estimate use $\\cE(\\sigma,0)$ from Theorem \\ref{zeroRate} at loss $\\eps$. The remaining factor $(\\delta b/a)^\\omega(\\ell')^{-\\sigma}$ is bounded. A local slab bound has the required lower floor by its ambient test, and at singleton scale one may use $\\ell'=1$. In (B) every original fine label occurs in a full cover, so the containment-pair bound gives the assigned mean density. Use $A(0)$ from Theorem \\ref{zeroRate} and identity hosts in Lemma \\ref{prismProduct} at tolerance $2\\eta$, giving $\\gtrsim_\\eps\\delta^\\eps$. Now $(\\delta b/a)^\\omega\\lesssim1$ and phase packing bounds $(\\#\\tubes)^{1/2}|T|$.",
+          "Give each indexed container its shade $S(T)\\cap U$. A convex test $Q$ clipped to their containing ball and counting $j$ indices contains their distinct fine tubes, so $j\\lesssim m|Q|/|T|$ and $j\\lesssim\\ell Nu$ by its thinnest John slab of width $u$. Either shape has its two long widths at least constant multiples of $b,1$, so $|Q|\\gtrsim ub$. By comparable container volumes their relative error is $\\lesssim\\min(m/(N|T|),\\ell/b)$. Both John shapes have widths at least $\\delta$ and $N\\lesssim\\delta^{-4}$. Lemma \\ref{prismBound} at precision $\\delta$ with $A(0)$ of Theorem \\ref{zeroRate} gives $|U|\\gtrsim\\delta^\\eps\\max(N|T|/m,b/\\ell)$ after decreasing the input tolerance. Interpolate with weights $1-\\sigma,\\sigma$ and use $b\\ge\\sqrt{\\delta b}$ and $b^\\omega\\le1$."
+        ]
+      },
+      "why": "Supply the stated result."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cover",
+        "kind": "lemma",
+        "label": "findingBroadScale",
+        "statement": "Every shaded $\\delta$-tube family admits a balanced partitioning cover with relative broadness $O(1)$. \\label{existsTwoScaleGrainsLem} Under the entering hypotheses of Proposition \\ref{grainsDecomposition}, for each loss $\\eps$ and suitably small input tolerance, either (A) its volume conclusion holds with $\\alpha=\\omega/2$, or (C) its two-scale grains conclusion (B) holds at loss $\\eps$ with relative broadness error $\\delta^{-\\eps}$.",
+        "proof": [
+          "The singleton cover partitions because the tubes are distinct and have equal volume. Its width-one lists are broad. Theorem \\ref{zeroRate} excludes tightness under the stated tolerances. Apply (A) of Lemma \\ref{grainVolume} for the second assertion."
+        ]
+      },
+      "why": "Supply the stated result."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    }
+  ]
 }

@@ -1,1 +1,31 @@
-The paper as published: no operation. It prints 4715 lines, 88 pages at the standard format.
+# Direct volume bounds and the physical-grain branch
+
+This submission applies the critical spatial profile and physical-grain framework already established in its formal parent. It collects the aspect and indexed-container consequences of the established zero-rate bound and retires the unused former grain branch. The protected fixed text remains in place, including its discussion of physical exits and algebraic grain decomposition. The protected line gate counts the full resulting document.
+
+## The shared transverse lemma
+
+The parent already supplies the exact fourth-power transverse neighborhood estimate, together with its use in the conditional rectangular recursion. No active proof now calls the older general Córdoba statement. The fixed discussion records its applications in the former argument, while the surviving proof estimates overlaps on a line of actual reference anchors.
+
+## Indexed plates and narrower fixed interfaces
+
+Assign one physical containing plate to each distinct fine tube, keeping the index even where several plate geometries agree. A positive convex test on plates therefore counts the same number of distinct original fine tubes. It can be controlled either by the absolute convex test or by the thinnest slab of a John box. The presence of a whole plate bounds the two longer dimensions of the clipped test. These two comparisons bound the relative error directly; the indexed prism theorem at rate zero gives the union-volume conclusion. Interpolation supplies the exact assessment exponent. The same test works on indexed round containers. Their two longer John dimensions are comparable to those of the plate class, so they have the same relative convex error estimate. The arbitrary-precision prism theorem already admits round models as well as boxes. It applies directly to the round-container shades without an intermediate azimuthal plate selection.
+
+The generic aspect estimates are only needed at the surviving scopes in the proof. The assessment volume branch follows from the zero-rate assertion with the stated exponent losses. The branch with a balanced family of rectangular hosts uses the retained conditional product, with whole-label assignments and the measured aggregate shade density. Supplied convex and slab tests have their stated lower floors. The singleton broad cover is partitioning, and the volume consequence supplies the applicable positive-rate alternative. No new factorization in a missing branch is used as an input elsewhere.
+
+## Removing the unused slab-isolation branch
+
+The zero-rate proof already yields the assessment volume outcome under the entering hypotheses. Its surviving conditional rectangular recursion uses assigned local densities, relative tests, and a thin-strip continuation inside the same chart. None of its calls uses the standalone clipped slab partition or the auxiliary broad-isolation result. The narrower structural statements still used by the proof retain their own labels. The remaining fixed passages discussing clipped partitions and broad isolation describe the former route into the prism equivalence or the former Move 2. The current derivation uses the zero-rate volume alternative there. In particular, the rectangular product estimate invokes the retained conditional prism theorem, which handles the actual enclosures without calling either deleted result.
+
+The conditional prism proof still invokes the published convex width implication for its own thin-strip step. Its direct transverse estimate already lives in the formal parent. Thus the two local geometric mechanisms actually used by the rectangular proof remain available.
+
+## Retiring the historical physical grain branch
+
+The zero-rate conclusion meets the entering volume requirements of the retained conditional move statements. It also excludes tightness at a fixed positive rate and sufficiently small loss. In the target proof, the resulting volume outcome replaces the need to construct the two-scale grain branch. The underlying proof of zero rate uses the slow phase mesh, the signed gaps, and the indexed rectangular product. It has no call to polynomial grains, the planar-subset result, physical long-face exits, or the corollary packaging those exits into broad two-scale grains. The fixed material describes these results in the prior arrangement of the argument. It neither supplies an estimate used to close the new signed proof nor imposes an extra input on the direct volume outcome.
+
+The terminal entry can therefore remove the Guth grain proposition, the broad-shading consequence, the earlier planar and algebraic auxiliary results, and the clipped slab-isolation branch. These are mathematical deletions made possible by the unconditional volume consequence. The active conditional rectangular estimates, geometric definitions and the introductory zero-rate consequences remain. The aspect and the indexed-container statements now appear together because both apply the same zero-rate result through explicit convex tests, with the conditional product retained for the balanced aspect case.
+
+## Provenance and evaluation
+
+The formal parent is the accepted critical-profile and physical-grain state identified in the native manifest. The accepted 31-page submission 7907b59a-5924-4dbf-9f29-0e33c5ded8aa supplies the retained indexed plate interpolation and associated scope reductions. The accepted 29-page submission 22b5177b-15db-46c6-a290-c166951b938b supplies the difference between indexed container counting and the former standalone slab-isolation branch. Retiring the physical-grain results is the new scope reduction in this submission. The direct line second moment is already in its formal ancestry. The independent critique checks the exact native packet against the protected rules and selected policies. The configured hosted review separately decides its acceptance and reports the official score.
+
+The protected line gate reports 1451 lines, 27 pages, a cut of 633 lines, and 48 proof obligations. Packet SHA-256 `ca85d89910e2c6cc42d702bdfbb8faf4065c02e4ad111e4c0f16e48c52dc801b`. Native reconstruction, pinned source checking, and public policy preflight passed. Credential-free local intake could not authenticate the prior result, so local runtime preparation and experiment execution had no trusted intake to consume. No experiment is declared. The exact packet was sent to a fresh independent referee before upload.
