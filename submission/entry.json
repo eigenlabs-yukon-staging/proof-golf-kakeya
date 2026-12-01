@@ -1,4 +1,115 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Retire the former branches after the zero-rate theorem",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "patch",
+      "unit": "new:prism-bound",
+      "from": "a06d6df8bba7ee229",
+      "to": "a06d6df8bba7ee229",
+      "with": [
+        "If $a_j/b\\ge\\theta/100$, one shade fills a fraction $\\gtrsim_t\\Delta^{2\\eta}\\theta$ of its $b$-neighborhood. Also stop if at least half the incidence sees a partner at angle at least $\\theta$, keeping these references above the density floor. Cut each reference by an aligned grid of side $b$ and scale by $b^{-1}$. Its anchors lie in thickness $d=a_j/b$. At each anchor take a regular companion portion of volume $\\gtrapprox_\\Delta\\Delta^{2\\eta}d$ inside its unit ball by the inward rectangular intervals. Keep one reference tangent axis along which the companion normals have component $\\gtrsim\\theta$, retaining a fixed share of anchor mass $L$. Fubini gives $\\gtrsim L/d^2$ anchors on a parallel line spaced by $d$. At a common point of slabs from indices $i,j$, subtract the signed normal distances, orienting the normals acutely. Thus their angle is $\\gtrsim\\theta |i-j|d$ when $|i-j|\\gg1/\\theta$. Their intersection has volume $O(d/(\\theta|i-j|))$ by two normal coordinates, and nearby pairs cost $O(d)$. The harmonic sum and Cauchy--Schwarz give union $\\gtrapprox_\\Delta\\Delta^{4\\eta}\\theta L/d$. Undo scaling and sum over the boundedly overlapping cubes to fill a fraction $\\gtrapprox_\\Delta\\Delta^{6\\eta}\\theta$ of the reference $N_{Cb}$."
+      ],
+      "why": "Apply the direct indexed angular stopping argument."
+    },
+    {
+      "op": "patch",
+      "unit": "new:prism-bound",
+      "from": "ae41d36376a0c1a28",
+      "to": "ae41d36376a0c1a28",
+      "with": [
+        "In each terminal chart with Jacobian $J$, contract by a fixed factor and enclose the reference neighborhoods in padded unit round models at radius comparable to $b$. Assign each model to a representative from a maximal essentially distinct subfamily. Half-overlap forces angle $O(b)$ by the pair intersection bound $O(b^3/\\sin\\gamma)$ at angle $\\gamma$. Intersection and the common unit length put each assigned model in a fixed dilate of its representative. Keep a dyadic class representing $n$ original labels with common load. Each representative carries its own actual neighborhood shade. A convex test counts the assigned originals inside a fixed dilation pulled back to the original chart, giving relative error $\\lesssim_t FN/(Jn)$. If $b\\le \\Delta^{\\eps/16}$, use $A(s)$ at loss $\\eps/4$ with $t,\\eta$ below its density tolerance on this range. For larger $b$ a single representative shade suffices by $b^2\\ge \\Delta^{\\eps/8}$ and the relative error bounded below. Divide the volume by $J$ to obtain $\\gtrapprox_\\Delta \\Delta^{\\eps/2}b^s n/(FN)$. The disjoint terminal unions and the surviving reference count give the result."
+      ],
+      "why": "Use actual round overlap to prove representative containment."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "No active proof invokes this historical auxiliary result."
+    }
+  ]
 }
