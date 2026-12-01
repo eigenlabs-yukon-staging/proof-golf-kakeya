@@ -1,4 +1,151 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "One crossing",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "GuthGrainsProp",
+      "from": "b0747",
+      "to": "b0756",
+      "with": [
+        "Apply Lemma \\ref{interior} at tolerance $\\eta/2$, retaining $Y$ with margin $h$ and multiplicity in $[\\mu,2\\mu)$.",
+        "Apply Lemma \\ref{grainsDecompBroad} at loss $\\eps_1$ and large $A$, obtaining parts $E_i$ with radius $r$. On each part restrict to its positive labels and apply Corollary \\ref{LemEiContainedInPlaneRescaled} at loss $\\eps_2/2$ with $\\nu=2\\mu$. The part incidence floor and the complete retained lists give its density, multiplicity and broadness inputs. Choose $\\eps_1,C_\\beta\\eta$ below its tolerance. Use $A_1=I$ in the unit parent and $A_\\rho$ in Remark \\ref{remarkLongEndsExitSquareGrain}. Each physical unit direction $u$ has transverse part at most $2\\rho$ by its endpoints. Hence $|A_\\rho^{-1}u|^2\\le5$, and the normalized unit direction $v$ satisfies $|A_\\rho v|\\ge1/\\sqrt5$. This gives the required true physical exits.",
+        "Each output $G_i$ lies in $T_1$ by the interior margin, and its exiting labels furnish mass $\\gtrsim\\nu\\delta^{1+\\eps_2/2}c^2$, with $c=\\min(r,h/C_0)$. Level the fine multiplicity globally to one dyadic range about $\\mu'$, losing only a logarithm. Remove grains with remaining local incidence below $\\nu\\delta^{\\eps_2}|G_i|$; the sum of these thresholds is $O(\\delta^{\\eps_2/2})$ of the entering mass. Define $Y(G_i)$ as the surviving local union and $Y_2(T)$ as the union of surviving fine subshades. Local multiplicity is $O(\\nu)$, so $|Y(G_i)|\\gtrsim\\delta^{\\eps_2}|G_i|$. These mutually disjoint shades lie in the $E_i$. The retained fine mass is $\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_2)}$ of the entering mass, since each retained part entered with at most $O(\\nu\\delta r^2)$ incidence and $c/r\\gtrsim h$.",
+        "Meeting $Y(G_i)$ certifies a chosen exiting label. Its other segments miss $G_i$ by $Ar$ separation, so $Y_2(T)\\cap G_i\\subset Y(G_i)$. By Lemma \\ref{ellipsoidLem}, conflicting grains lie in a fixed John dilate. Their disjoint dense shades bound the degree by $O(\\delta^{-\\eps_2})$. Retain one color by mass.",
+        "The retained mass and shrinking union give $\\mu'\\gtrapprox_\\delta\\delta^{O(\\eps_1+\\eps_2)}\\mu$ and $\\mu'\\lesssim\\mu$, so the broadness bound transfers. Finally $c\\gtrsim hr\\gtrapprox_\\delta\\delta^{\\eps_1+C_\\beta\\eta}\\mu'/(\\delta\\#\\tubes)$, using Lemma \\ref{grainsDecompBroad}. Choose $\\eps_2,\\eps_1,\\eta$ sufficiently small for the claimed tolerances and radius bound."
+      ],
+      "why": "Use planar exits."
+    },
+    {
+      "op": "remove",
+      "unit": "LemEiContainedInPlaneRescaled",
+      "why": "Use planar exits."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the broad cover."
+    },
+    {
+      "op": "remove",
+      "unit": "wonkewCor",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "remove",
+      "unit": "EiContainedInPlane",
+      "why": "Use planar exits."
+    },
+    {
+      "op": "remove",
+      "unit": "tubeTricotProp",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:planes",
+        "kind": "lemma",
+        "label": "LemEiContainedInPlaneRescaled",
+        "statement": "\\begin{enumerate}\n\\item[(i)] Given $\\eps,\\beta,c_*>0$, take $\\eta,\\delta_0>0$ sufficiently small. In an $r$-ball, $\\delta\\leq r\\leq1$ and $\\delta\\leq\\delta_0$, suppose a nonempty tube family has shades of total incidence at least $\\delta^\\eta\\delta^2r(\\#\\tubes)$, multiplicity in $[\\delta^\\eta\\nu,\\nu]$, broadness with exponent $\\beta$ and error $\\delta^{-\\eta}$, and union volume at most $\\delta^{1-\\eta}r^2$. Assume their points project at least $h\\geq\\delta^\\eta$ inside the true endpoints. Put $c=\\min(r,h/C_0)$ for a fixed large $C_0$. For a prescribed axial contraction $A_\\rho$ of transverse ratio $\\rho\\in(0,1]$, assume $|A_\\rho v|\\ge c_*$ for all contributing unit directions. A physical prism of sides comparable to $\\rho\\delta,\\rho c,c$ has preimage of John dimensions $\\delta,c,c$ within $h/2$ of a retained point. It carries the $A_\\rho$ images of input subshades of incidence $\\gtrsim\\nu\\delta^{1+\\eps}c^2$ measured before $A_\\rho$, and their tubes exit its physical long faces. The input subshades also lie in a preimage prism of John dimensions comparable to $\\delta,r,r$.\n\\item[(ii)] \\label{grainsDecompBroad}For $\\eps,\\beta>0$ and $A\\ge100$ there are $K,\\eta,\\delta_0>0$ as follows for $0<\\delta\\leq\\delta_0$. Let $(\\tubes,Y)_\\delta$ be nonempty, $\\delta^\\eta$ dense and broad with error $\\delta^{-\\eta}$ and exponent $\\beta$, with pointwise multiplicity in $[\\mu,2\\mu)$ on its union. There is a $\\delta^\\eps$ refinement $(\\tubes',Y')_\\delta$ and a partition $E_1,\\ldots,E_N$ of its shaded union, with a radius $\\delta<r\\leq1$. The retained point lists have sizes in $[K^{-1}\\delta^\\eps\\mu,2\\mu]$. Its radius satisfies $r\\geq K^{-1}\\delta^\\eps\\mu/(\\delta\\#\\tubes)$.\n(b) Each $E_i$ lies in an $r$-ball and has volume at most $K\\delta r^2$.\n (c) The refinement is broad with error $K\\delta^{-\\eps}$ and exponent $\\beta$.\n (d) Each tube's retained shading lies in length-$r$ sub-tubes of that tube separated by $Ar$, with exactly one part label on the nonempty retained shading of each segment. Each nonempty tube--part shade has volume $\\ge K^{-1}\\delta^\\eps\\delta^2r$.\n\\end{enumerate}\\label{EiContainedInPlane} At unit radius, the conclusion of Lemma \\ref{unitBrush} holds under its hypotheses.",
+        "proof": [
+          "For (i), scale the ball to radius one and put $\\tau=\\delta/r$, $p=\\delta^{2\\eta}$ and $n=\\#\\tubes$. The incidence is at least $pn\\tau^2$, broadness error is at most $p^{-1}$, and the union $V$ has measure at most $p^{-1}\\tau$. Lemma \\ref{unitBrush} yields a subfamily in a thin slab with incidence $\\gtrsim p^{C_\\beta}\\nu\\tau$ in the unit ball, hence $\\gtrsim p^{C_\\beta}\\nu\\delta r^2$ in the original ball.",
+          "Retain a sufficiently small fixed direction cap by incidence and rotate the selected thin plane by $O(\\delta/r)$ to contain one selected direction $v$. Let $R$ be the rotation whose first axis is along $A_\\rho v$ and whose first two axes span the image plane. The linear map $B=\\operatorname{diag}(1,\\rho^{-1},\\rho^{-1})R^{-1}A_\\rho$ has determinant of absolute value one and bounded norm: the transverse part of $A_\\rho$ is $O(\\rho)$, and its original axial direction makes sine at most $\\rho/c_*$ with the first axis of $R$. Hence $B^{-1}$ is bounded. In the $B$ chart the shades still lie in a thin plane-parallel slab of thickness $O(\\delta)$, and their small directional cap is about the first axis. Tile the two planar coordinates by $c$-cells and keep one by incidence, retaining a constant multiple of $(c/r)^2$ of the planar mass. Enlarge that cell's sides by fixed constants. Using normal slopes $O(\\delta/r)$, place its axial faces with space for full cross-sections, at axial distance $O(c)$ from the retained points. The true endpoint clearance survives $B$ and suffices for these crossings on choosing $C_0$ large. The preimage is within $h/2$ of a retained point. Scaling the transverse coordinates by $\\rho$ gives the physical sides and exits. The ball estimate and cell fraction give the stated preimage incidence since $|\\det B|=1$. The retained subset of the $r$-ball lies in this same slab, giving the larger enclosure by the bounded chart.",
+          "For (ii), let $U$ be the shaded union, $n=\\#\\tubes$ and $M$ the incidence volume, so $M\\sim\\mu|U|\\gtrsim\\delta^{2+\\eta}n$. Set $\\eta=p>0$ with $(6+2/\\beta)p<\\eps$ and $p<\\min(1/10,\\beta/2)$. Apply Proposition \\ref{grainsDecompProp} at loss $p$ to an open enlargement of $U$ in the ball with excess $<(4K_p)^{-1}\\delta^p|U|$. For $H$ pieces put $r=\\max(2\\delta,H^{-1/3})\\sim H^{-1/3}$ by thickness. At least half the pieces meet $U$ in volume $\\gtrsim\\delta^p|U|/H$. The total tube-piece count is $O(\\delta^{-p}nH^{1/3})$, so one such piece meets $O(\\delta^{-p}nH^{-2/3})$ tubes. Each occupied point supplies $\\gtrsim\\mu^2$ broad pairs at angle at least $\\delta^{2p/\\beta}$, each with overlap $O(\\delta^{3-2p/\\beta})$. Comparing the pair count times this overlap with $\\mu^2\\delta^p|U|/H$ gives $H^{1/3}\\lesssim\\delta^{1-(4+2/\\beta)p}n/\\mu$ using $M\\sim\\mu|U|\\gtrsim\\delta^{2+p}n$.",
+          "Cut each piece on the same $r/100$ grid, giving $O(1)$ labels per piece. In a tube--cube pair let $m,j$ be its captured mass and label count. Its largest label has mass $\\ge m/j$. The partition captures $\\sum m\\gtrsim\\delta^p M$, with $m\\lesssim\\delta^2r$ and $\\sum j\\lesssim\\delta^{-p}n/r$. By Cauchy--Schwarz the chosen labels retain $\\gtrsim\\delta^{4p}M$, since $(\\sum m)^2\\le(\\sum m/j)(\\sum mj)$ and $\\sum mj\\lesssim\\delta^{-2p}M$. Keep a separated cube color by mass. Each kept projection interval fits in a length-$r$ segment, using the tube endpoint segment at an endpoint, and the segments are $Ar$ separated.",
+          "Delete points of multiplicity below $c_1\\delta^{4p}\\mu$ and positive tube--part shades below $\\delta^{6p}\\delta^2r$ until neither deletion applies. Point losses cost at most $c_1\\delta^{4p}\\mu|U|$. Each tube has $O(1/r)$ labelled pairs and a pair is deleted only once, so pair losses cost $O(\\delta^{6p}\\delta^2 n)=O(\\delta^{5p}M)$. The surviving floors give broadness and the incidence bound.",
+          "The grid cubes and Theorem \\ref{WonkewThm} give (b) using the bounded-degree zero sets at thickness $\\delta\\le r$."
+        ]
+      },
+      "why": "Prove planar exits."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrKatzTaoAllScales",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:factor",
+        "label": "factoringConvexSetsProp",
+        "kind": "proposition",
+        "statement": "For every input of Proposition \\ref{assignedFactoring}, there is a congruent cover satisfying its conclusions (i)--(iv) at its exact $K$, including both stated special cases.",
+        "proof": [
+          "Use the congruent option of Proposition \\ref{assignedFactoring}, whose degree pruning is Lemma \\ref{graphRefinementLemma}."
+        ]
+      },
+      "why": "Use assigned factors."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompBroad",
+      "why": "Use planar exits."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:tricho",
+        "kind": "proposition",
+        "label": "tubeTricotProp",
+        "statement": "Let $1\\ge\\zeta_1\\ge\\zeta_2\\ge\\zeta_3>0$ and take $\\eta>0$ sufficiently small with $\\eta^{-1}$ integral. At small $\\delta$ consider a nonempty $\\delta$-tube family with relative convex error $\\le\\delta^{-\\eta/2}$. Use the centered models of Lemma \\ref{centeredModels}, with $\\delta$ now their radius. An already centered family at small radius needs no modeling. A subpower refinement satisfies one of the following.\n\\begin{enumerate}\n\\item[(A)] The family has Frostman convex error $\\delta^{-\\zeta_1}$ at every scale in Definition \\ref{convexAtEveryScaleFromAssouadPaper}.\n\\item[(B)] There are subpower-balanced partitioning round covers at $\\tau,\\rho$ with $\\delta\\le\\tau\\le\\delta^{\\zeta_1/5}\\rho$ and $\\rho\\le1$. The relative fine error inside each $\\tau$ tube and the absolute intermediate error inside each $\\rho$ tube are $O(\\delta^{-\\zeta_2})$. Each $\\rho$ tube contains at least $\\delta^{\\zeta_2}(\\rho/\\tau)^2$ intermediate tubes. The coarse relative error is $\\lessapprox_\\delta\\delta^{-\\eta}$.\n\\item[(C)] The refined labels are assigned in whole groups to essentially distinct containing boxes with common John dimensions comparable to $a,b,1$, where $\\delta\\lesssim a\\le b\\lesssim1$. The local relative errors of these groups, the outer relative error and the load balance are all $O(\\delta^{-\\zeta_3})$ when $a/b\\le\\delta^{\\zeta_2/100}$, or all $O(\\delta^{-2\\eta})$ when $a/b\\le\\delta^{\\zeta_3/2000}$.\n\\end{enumerate}",
+        "proof": [
+          "In each mesh parent $R$, use the localized rectangular option of Proposition \\ref{assignedFactoring} on its actual congruent labels. Write $m_R$ for the absolute error of the retained local family. A factor $V$ lies in a fixed John dilation of $R$, with owned load $k_V\\gtrapprox_\\delta m_R|V|/|S|$ for input label $S$. Its long width is comparable to one and its short widths are $O(\\operatorname{rad}R)$.",
+          "For flat outputs choose common dyadic widths and owned fine loads by population. Half-overlap conflicts inside each $R$ have bounded degree by the upper factor test in fixed John dilates. Across parents half-overlap would place their unit axes within $O(\\operatorname{rad}R)$ in endpoint phase, contrary to large fixed separation. Keep a conflict color by population. A convex test containing any chosen boxes contains their disjoint assigned fine groups. Divide its fine-label count by the common load, and use subpower population retention and comparable volumes to get the outer relative error $\\lessapprox_\\delta\\delta^{-\\eta}$.",
+          "Set $\\gamma=\\zeta_3/1000$ and choose $\\eta$ sufficiently small compared with $\\gamma$. Use the actual separated mesh of Lemma \\ref{phaseMesh}, with spacing exponent $\\eta$, including a unit root. Use its centered models when needed; the constant increase in error is absorbed by $\\delta^{-\\eta}$. At each level restrict to a bounded-degree phase color at any larger fixed separation needed below, and balance by whole subtrees. Scan from fine to coarse. Use all passing fibers of relative error at most $\\delta^{-\\zeta_1/2}$ if at least half the parents pass. Otherwise factor the fine families in the bad parents as above and choose common dyadic widths $a,b$ by owned mass. If $ab\\gtrsim\\delta^{\\zeta_1/2}r_i^2$ at the current radius $r_i$, the sum of local intersection tests gives relative error $\\lessapprox_\\delta\\delta^{-\\zeta_1/2}$ in each retained fiber: sum over the assigned labels, whose loads add. This is another pass.",
+          "After a pass retaining fine fraction $f\\gtrapprox_\\delta1$, go bottom-up; at each level delete fibers now below $\\alpha$ times their pre-pass load, then retain a dyadic class of child counts by fine population. At the passing level use its just-certified loads. With $M$ levels and at most $D=1+\\lceil\\log_2\\#\\tubes\\rceil$ classes, $\\alpha=f/(4MD^M)$ bounds total deletion costs by $M\\alpha$ of the entering leaves while the class selections keep at least $1/D$ each. Later changes remove entire completed fibers. Thus branching stays balanced and every retained certified fiber keeps its relative test up to subpower loss. If every level passes, the next mesh radius within a factor $\\delta^{-\\eta}$ supplies (A).",
+          "Otherwise $ab\\lesssim\\delta^{\\zeta_1/2}r_i^2$. If $a\\le\\delta^\\gamma b$, use these boxes with the fine labels assigned by the factorization. Their local assigned tests are subpower, and $a/b\\le\\delta^{\\gamma/2}$ after fixed rounding of the width comparison.",
+          "In the remaining case take the first mesh radius $\\tau$ above a large fixed multiple of $b$; then $\\tau\\le\\delta^{\\zeta_1/5}r_i$ and $\\tau^2/(ab)\\lesssim\\delta^{-2\\gamma}$. A box's owned fine labels have phases within $O(b)$ of its axis and hence have $O(1)$ actual $\\tau$ ancestors. Keep its largest owned group in one such ancestor. Prune low-load ancestors against the pre-factor mesh and rebalance above and at $\\tau$, keeping subpower retention by the same bottom-up argument. The original loads of boxes attached to each surviving $\\tau$ ancestor sum to at most a subpower multiple of its retained fine load. A convex test inside that actual parent counts fine labels by summing their attached box tests on the intersections. This gives below-$\\tau$ relative error $L\\lessapprox_\\delta\\tau^2/(ab)$. For a convex test counting whole $\\tau$ parents inside an $r_i$ parent, charge each counted tube a distinct attached box. Endpoint comparison places that box inside a fixed John dilation of the test. Hence the local absolute $\\tau$ error is also $\\lessapprox_\\delta\\tau^2/(ab)$.",
+          "For (B), phase separation supplies true partitioning covers, and the whole retained fine groups and subpower intermediate load floors preserve balance and give the coarse test by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}.",
+          "Take $\\rho$ to be the first mesh radius $r\\ge r_i$ with $(n_\\tau/n_r)(\\tau/r)^2\\ge\\delta^{100\\eta}$ for the surviving mesh counts $n_r$. The root qualifies by Remark \\ref{FrostmanWolffInheritedUpwardsDownwards}. If $\\rho=r_i$, the preceding local tests give (B). Otherwise phase packing bounds the previous branching by $O(\\delta^{-4\\eta})$, and minimality gives $n_\\tau/n_\\rho\\le\\delta^{50\\eta}(\\rho/\\tau)^2$.",
+          "Factor the actual $\\tau$ labels in each $\\rho$ parent $R$, using the localized owned boxes above, and carry their whole fine fibers. If at least half the parents have retained intermediate family of relative error $\\le\\delta^{-\\zeta_2/2}$, use these families for (B). Each keeps a subpower share of the entering $\\tau$ count, which by balance is comparable to $n_\\tau/n_\\rho$. The relative upper bound times the entering normalized count is $\\lesssim\\delta^{-\\zeta_2/2+50\\eta}$. The lower crossing inequality gives the required count with power slack. Otherwise keep bad parents. For each, the upper error $m$ of its retained intermediate family is $\\gtrapprox_\\delta\\delta^{-\\zeta_2/2+100\\eta}$. Each factor of sides $s,t$ owns $\\gtrapprox_\\delta mst/\\tau^2$ labels. Thus $s\\gtrsim\\tau$ and, by failed relative error and the total local count, $st\\lessapprox_\\delta\\delta^{\\zeta_2/2}\\rho^2$.",
+          "If $s\\ge\\delta^{\\zeta_2/75}t$, take the first mesh radius $t'$ above a large fixed multiple of $t$. The volume bound gives $t'<\\rho$. The owned $\\tau$ labels have phases within $O(t)$ of the factor axis, so only $O(1)$ actual $t'$ ancestors carry them. One has $\\gtrapprox_\\delta\\delta^{-47\\zeta_2/100}(t'/\\tau)^2$ such descendants. Below $r_i$ this contradicts the local $\\tau$ upper test, by testing with that ancestor in its $r_i$ parent. At or above $r_i$ the balanced mesh before this factoring contradicts the definition of the first crossing.",
+          "In the remaining case $s/t\\le\\delta^{\\zeta_2/75}$, use the common-width selection with $a/b\\le\\delta^{\\zeta_2/100}$. Give each chosen box the union of the full fine fibers of its owned $\\tau$ parents. Each such parent belongs to that box, and the owned parents have absolute error at most $m$ in $R$'s physical scale. The fine absolute test in a parent is $\\lesssim L n(\\delta/\\tau)^2$, where $n$ is its balanced fine load and $L\\lessapprox_\\delta\\delta^{-2\\gamma}$ the preceding relative error. Lemma \\ref{KTWSubMultiplicativeTubes} bounds the absolute error of the owned fine group by the product, using the actual partitioning parent cover. Its relative error follows by dividing by the ambient count $nk_V$ times $|T|/|V|$, since $k_V\\gtrapprox_\\delta m|V|/\\tau^2$. This gives the stated strong local relative test."
+        ]
+      },
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "remove",
+      "unit": "bigVolumeOrFineDivisions",
+      "why": "Use the volume bound."
+    },
+    {
+      "op": "remove",
+      "unit": "factoringConvexSetsProp",
+      "why": "Use assigned factors."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cover",
+        "kind": "lemma",
+        "label": "findingBroadScale",
+        "statement": "Every shaded $\\delta$-tube family admits a balanced partitioning cover with relative broadness $O(1)$.",
+        "proof": [
+          "Use the fine tubes as the radius-$\\delta$ singleton cover: distinct equal-volume tubes cannot contain one another, and singleton lists meet the relative broadness test at relative radius one. For tight $\\cE(\\boldsymbol\\sigma,\\boldsymbol\\omega)$ with $\\boldsymbol\\omega>0$, the singleton slab test and $m\\gtrsim1$ bound the two dimensionless factors from above in the tight upper volume estimate. Thus $|\\bigcup_TY(T)|\\lesssim\\delta^{\\boldsymbol\\omega-o(1)}(\\#\\tubes)|T|$. With the entering density tolerance the cover gives the two-scale decomposition by Corollary \\ref{grainsDecompFromBroadCor} at a fixed loss below $\\boldsymbol\\omega$. The penultimate level of Lemma \\ref{phaseMesh} for centered families gives $\\rho=\\delta^{1-1/M}$ and error $\\delta^{-\\boldsymbol\\beta/M}$ by the whole-list count."
+        ]
+      },
+      "why": "Direct proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the broad cover."
+    }
+  ]
 }
