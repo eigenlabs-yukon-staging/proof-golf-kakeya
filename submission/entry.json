@@ -1,4 +1,38 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Weighted plane extraction and dyadic direction cells",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "EiContainedInPlane",
+      "from": "b0738",
+      "to": "b0742",
+      "with": [
+        "Choose a dyadic multiplicity class by shade incidence with upper count $\\nu$ and lower count comparable to $\\nu$. This loses at most a logarithm and retains the entering broadness. Put $p=\\delta^{10\\eta}$ and $n=\\#\\tubes$; the refined incidence is at least $pn\\delta^2$ and the union $V$ has volume at most $p^{-1}\\delta$. Each point has multiplicity between $p\\nu$ and $\\nu$ and broadness error at most $p^{-1}$. Write $\\tau=\\delta$.",
+        "Choose $C_\\beta'$ large and $10\\eta C_\\beta'<1$, so $\\tau<p^{C_\\beta'}$. Below take $\\delta$ sufficiently small in terms of $\\eta,\\beta$, so $p$ is also small.",
+        "Use acute axis angles and the broadness bound on two antipodal caps. Set $s=p^{3/\\beta}$ and $q=p^2s$. Hairs of retained volume at least $p\\tau^2/2$ carry half the mass. Broadness gives at least $c p\\nu$ transverse stems of angle $\\geq s$ per hair point. Average integrated intersections over stems. One stem meets $\\gtrsim \\nu sp^2/\\tau$ hairs, since each pair overlaps by $O(\\tau^3/s)$. Each hair loses at most $O(\\tau^2(q+\\tau)/s)$ inside distance $q$ of the stem axis. Thus its outside brush has incidence $I\\gtrsim\\nu sp^3\\tau$, and $\\nu\\lesssim n\\tau/(sp^2)$.",
+        "Round the azimuth of the stem--hair planes modulo $\\pi$ to a mesh of width $\\tau$. A hair is within $O(\\tau)$ of the rounded plane in position and angle. If two hairs meet outside distance $q$ of the stem, their labels differ by $O(1/q)$ mesh units. For largest bin size $n_*$ there are $O(nn_*/q)$ such pairs. By broadness, pairs below angle $\\vartheta=p^{C_\\beta''}$ contribute $O(p^{-1}\\vartheta^\\beta\\nu I)<I^2/(2|V|)$ to the brush's second moment for large $C_\\beta''<C_\\beta'$. The other pairs cost $O(\\tau^3/\\vartheta)$. Cauchy--Schwarz gives $n_*\\gtrsim q\\vartheta I^2/(n\\tau^3|V|)\\gtrsim p^{O_\\beta(1)}n$, since $n\\lesssim p^{-2}\\nu/\\tau$. The winning bin has mass $\\gtrsim p^{O_\\beta(1)}n\\tau^2$ in one $O(\\tau)$ slab. The mass is $\\gtrsim p^{O_\\beta(1)}\\nu\\tau$ by the upper bound on $\\nu$.",
+        "From the selected slab keep a small fixed cap of projected directions by incidence. Its axes have normal slopes $O(\\delta)$. Bin those slopes at mesh $\\delta/100$ and tilt the plane by the chosen slope along the cap center; choosing the cap sufficiently narrow makes the residual directional normal component at most $\\delta/10$. Bin the axis midpoints in the tilted normal coordinate at mesh $\\delta/10$ and shift the plane to the selected midpoint level. All the selected full axes are now within $\\delta$ of it, so the tubes lie in its $2\\delta$ neighborhood. These choices have a bounded number of classes and retain a constant fraction of the slab incidence.",
+        "Choose one further dyadic multiplicity class in the selected shades. Its mass is $\\gtrapprox_\\delta p^{O_\\beta(1)}\\nu\\delta$, and its point multiplicity is at most $\\nu$, so its union has volume $\\gtrapprox_\\delta p^{O_\\beta(1)}\\delta$. The initial multiplicity-class refinement shows that the original incidence is $\\lessapprox_\\delta\\nu\\delta^{1-\\eta}$. Thus density and volume have the required exponents for $\\eta$ sufficiently small. Use empty shades on additional tubes lying in the same plane neighborhood. For $\\delta$ bounded below, choose a tube with at least its share of the entering incidence, and a plane through its axis. The population is bounded by phase packing, so its shade gives both lower bounds and multiplicity one, after decreasing $\\kappa$."
+      ],
+      "why": "Prove the original thin-plane estimate by transverse weighted incidence."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use smallest qualifying dyadic direction cells."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:dyadic-heavy-direction-cubes",
+        "kind": "lemma",
+        "label": "findingGoodBroadness",
+        "statement": "A finite nonempty direction multiset has selected lists broad inside their caps at scales $\\geq\\delta$ with constant error. The cap radius $\\rho$ comes from a fixed $O(1+|\\log\\delta|)$-point mesh in $[\\delta,1]$, and their centers are $100\\rho$ separated. Each list contains $\\gtrsim\\rho^{\\boldsymbol\\beta}$ of the input, and together they retain a logarithmic fraction.",
+        "proof": [
+          "In a small chart retaining fixed mass, remove a smallest dyadic cube of side $s\\gtrsim\\delta$ containing at least $cns^{\\boldsymbol\\beta}$ surviving entries, repeatedly until half the chart mass is removed, where $n$ is the input count and $c$ is fixed small. The root qualifies. Every strict descendant is below threshold, and a smaller cap meets $O(1)$ descendants of comparable side. For radii comparable to $s$ use the full list. Select a side by removed mass and a residue color. Use caps of radius $Cs$ with fixed $C$ for all charts, choosing the charts small enough and the residue spacing large enough for the stated radius and separation. For bounded-below $\\delta$, use one unit cap from a fixed cover."
+        ]
+      },
+      "why": "The smallest heavy descendant gives the relative broadness tests."
+    }
+  ]
 }
