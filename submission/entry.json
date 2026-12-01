@@ -1,4 +1,56 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "One actual factor at the first crossing",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "OnePrismWithTangentPlanes",
+      "why": "Use weighted transverse slab incidence."
+    },
+    {
+      "op": "remove",
+      "unit": "prismsWithTangentPlanes",
+      "why": "Use the angular diameter of the incident planes."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:weighted-transverse-prisms",
+        "label": "OnePrismWithTangentPlanes",
+        "kind": "lemma",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$ and let $\\lambda>0$. Let $P_0$ be a $a\\times b\\times c$ prism with shading $Y_0(P_0)$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that $|Y_0(P_0)|\\geq\\lambda|P_0|$; $|Y(P)|\\geq\\lambda|P|$ for each $P\\in\\mathcal{P}$; and each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}.\nLet $\\theta\\in[\\frac{a}{b}, 1]$, and suppose that\n\\[\n\\theta \\leq \\theta_{\\operatorname{min}}:= \\frac{a}{b} + \\inf_{x\\in Y_0(P_0)} \\sup_{P\\in \\mathcal{P}_Y(x)} \\angle\\big(\\Pi(P_0),\\Pi(P)\\big).\n\\]\nThen\n\\begin{equation}\\label{nbhdMostlyFullOnePrism}\n\\Big|N_{b \\theta}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "The finite angular lower bound requires $E_0=Y_0(P_0)\\subset\\bigcup_PY(P)$. Put $H=1+|\\log a|$, and $h=c_0\\lambda b\\theta/H$. If $h\\lesssim a$, use $\\lambda a\\gtrapprox_a\\lambda^4 b\\theta$. Otherwise choose partners at angles at least $\\theta/2$ and keep a dyadic class $\\varphi$ of anchor mass $\\gtrsim\\lambda abc/H$. Put $r=h/\\varphi\\in[a,\\min(1,b/100)]$. The $3r$ tangential face collars cost $O(ra(b+c))$, less than half this mass for small $c_0$.",
+          "Partition the anchors into cubes of side $r/100$. At each anchor choose a partner of angle comparable to $\\varphi$ and take its shade in the $r$-ball. This portion is inside $N_{b\\theta}(P_0)$ since its tangential coordinates stay between the reference faces and its normal displacement is $O(a+\\varphi r)$. In one cube divide normal and tangential coordinates by $h$ and $r$ respectively. The anchors now lie in a bounded $t\\times1\\times1$ box with $t=a/h$. Each companion portion lies in a slab of this size, and regularity gives it volume $\\gtrapprox_a\\lambda t$. The rescaled slab normals have uniformly positive tangential projection because $r\\varphi=h$.",
+          "Select one fixed small cap of partner normals by anchor mass. Fubini along a direction in the reference plane transverse to their slab faces gives a line containing anchor length $\\gtrsim M/t$ if the normalized entering mass is $M$: the perpendicular projection has area $O(t)$. Pick $\\gtrsim M/t^2$ anchors spaced by $t$ there. Use one $O(t)\\times1\\times1$ enclosing slab per chosen partner containing its anchor. A convex test containing $j$ such slabs contains their anchor span and one full slab face, hence has volume $\\gtrsim jt$ by transversality, also for $j=1$. Lemma \\ref{cordobaLem} yields normalized union $\\gtrapprox_a\\lambda^2 M/t$. Undo the chart and sum: the enlarged physical cubes overlap boundedly, so the volume is $\\gtrapprox_a \\lambda^2(h/a)(\\lambda abc/H)\\gtrapprox_a\\lambda^4 b\\theta bc$."
+        ]
+      },
+      "why": "Apply the slab overlap bound to spaced reference points."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-prism-family",
+        "label": "prismsWithTangentPlanes",
+        "kind": "corollary",
+        "statement": "Let $0<a\\leq b\\leq c\\leq 1000$, $\\lambda>0$. Let $(\\mathcal{P},Y)_{a\\times b\\times c}$ be a set of prisms and their associated shading. Suppose that each shading $Y(P)$ is regular, in the sense of Definition \\ref{regularShading}, and satisfies $|Y(P)|\\geq\\lambda|P|$.\nThen for each $P_0\\in\\mathcal{P}$, we have\n\\begin{equation}\\label{nbhdMostlyFull}\n\\Big|N_{b \\theta_{\\operatorname{min}}}(P_0) \\cap \\bigcup_{P\\in\\mathcal{P}}Y(P)\\Big| \\gtrapprox_a \\lambda^4|N_{b \\theta_{\\operatorname{min}}}(P_0)|.\n\\end{equation}",
+        "proof": [
+          "For each shaded point of $P_0$, one member of the pair attaining the angular diameter makes angle at least half that diameter with $P_0$. Thus Lemma \\ref{OnePrismWithTangentPlanes} applies with $\\theta=\\max(a/b,\\min(1,\\theta_{\\operatorname{min}}/3))$. Its neighborhood is contained in the one in the claim and has comparable volume."
+        ]
+      },
+      "why": "Recover the tangent diameter conclusion from one transverse witness."
+    },
+    {
+      "op": "patch",
+      "unit": "new:tube-trichotomy",
+      "from": "a2b0af96cda4f47de",
+      "to": "a9cbe9531e4ea9d98",
+      "with": [
+        "Write $n_q=\\#\\tubes_q$ for the retained mesh counts. Let $\\rho$ be the first mesh radius in $[\\delta_i,1]$ with $(n_\\tau/n_\\rho)(\\tau/\\rho)^2\\ge\\delta^{100\\eta}$. The root qualifies by upward Frostman inheritance. If $\\rho=\\delta_i$, the preceding local bounds give (B). Otherwise the previous mesh fails, and phase packing bounds its branching by $O(\\delta^{-4\\eta})$, giving the upper bound $\\delta^{50\\eta}$ for the normalized ratio at $\\rho$. Factor the actual $\\tau$ tubes in each $\\rho$ parent with fixed large padding and its parent as container. Keep the full fine groups. Each output retains a subpower fraction there. If at least half the entering parents have factored $\\tau$ family of relative error at most $\\delta^{-\\zeta_2/2}$, retain those parents and a dyadic class of their loads. The crossing bounds give the required local count and upper error, and upward inheritance gives the coarse Frostman bound. This gives (B).",
+        "Otherwise simultaneously retain the bad parents and a common dyadic class of physical factor sides $s,t$ by load. In each bad parent the upper convex error of its factored family is $\\gtrapprox_\\delta\\delta^{-\\zeta_2/2+100\\eta}$ by the crossing lower count and the relative failure. Each surviving factor $V$ counts at least $\\gtrapprox_\\delta\\delta^{-\\zeta_2/2+100\\eta}st/\\tau^2$ intermediate tubes, by the minimum load in Proposition \\ref{factoringConvexSetsProp}. Comparing this with the crossing upper count gives $st\\lessapprox_\\delta\\delta^{\\zeta_2/2-50\\eta}\\rho^2$, and $s\\gtrsim\\tau$ by containment.",
+        "If $s\\ge\\delta^{\\zeta_2/75}t$, take the first mesh scale $t'$ above a large fixed multiple of $t$. It is below $\\rho$ by the volume bound. The intermediate tubes counted by one $V$ have phases within $O(t)$, so their actual $t'$ ancestors have phases within $O(t')$ and there are only $O(1)$ by phase packing. Some actual $t'$ ancestor thus carries $\\gtrapprox_\\delta\\delta^{-47\\zeta_2/100}(t'/\\tau)^2$ intermediate tubes. For $t'<\\delta_i$, test with this tube in its $\\delta_i$ ancestor to contradict \\eqref{goodKatzTaoBoundTauInsideRhoI}. Otherwise the balanced intermediate loads before the $\\rho$ factoring give $(n_\\tau/n_{t'})(\\tau/t')^2\\ge\\delta^{100\\eta}$, contradicting the first crossing.",
+        "The remaining factors are flat, with room for fixed enlargement to common boxes. Use the rectangular assembly with $\\rho$ parents and full fine groups. If a fine tube lies in a final box, its $\\tau$ parent is in the old factor's fixed padded dilate by endpoint comparison and $s\\gtrsim\\tau$. Padded uniqueness thus supplies the fine partition inside each $\\rho$ parent. In a factor of volume $v$ with $k$ intermediate tubes of balanced fine load $n$, the absolute test on the intermediate tubes is $\\lessapprox_\\delta k|T_\\tau|/v$. The upper test on their normalized fine groups is $\\lessapprox_\\delta\\delta^{-5\\gamma}n|T|/|T_\\tau|$. Lemma \\ref{KTWSubMultiplicativeTubes} multiplies these, giving relative fine error $\\lessapprox_\\delta\\delta^{-5\\gamma}$. The assembly supplies the other errors with only subpower losses and entering error $\\delta^{-\\eta}$, giving the second flat case."
+      ],
+      "why": "Inspect the actual factoring output and use one overloaded factor to contradict the first crossing."
+    }
+  ]
 }
