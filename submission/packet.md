@@ -2,17 +2,1210 @@
 
 Written by the protected gate from the protected paper and the declared entry. Block ids `b....` are text of the paper as published; ids `a....` are text added by entries; NEW marks text this entry adds.
 
-- entry: Baseline: the paper as published, nothing changed
+- entry: Signed gains
 - paper (base): 31c54299484d31d0e6d8ab09fb42114c606dd9440cc55c504bf86ddab46f8202
-- builds on: the paper as published (state 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c), 4715 lines, 88 pages
-- resulting state: 994ac66da28ada2e8656c8a733613acdb32c965ed64e4a8514c28940366ac32c (depth 0), 4715 lines, 88 pages
-- cut: 0 lines (an entry must cut at least 54, one page)
-- obligations: 0
+- builds on: accepted state 80264d46acee0cd20ecd91e9cfb48ff6c35a2ac701dcc488589aa4797ed0ee0e (depth 2), 4588 lines, 85 pages
+- resulting state: 6492878768687888c3fc693f7e22b129d4e32e3afa908b050d3f68cb4d2eaf7c (depth 3), 2866 lines, 54 pages
+- cut: 1722 lines (an entry must cut at least 54, one page)
+- obligations: 30
 
 ## Operations
 
+### Operation 1: add `new:prism-product` (Lemma N3.1)
+
+Submitter's reason (a hint, never evidence): Direct proof.
+
+New lemma, label `prismProduct`, printed as Lemma N3.1.
+
+[NEW a82292a7dc955dcf7]
+\label{prismProduct}
+Assume $A(s)$ of Lemma \ref{prismBound} for some $0\le s\le2$. For each $\eps>0$ take $\eta>0$ sufficiently small. Let $\delta\lesssim a\le b\lesssim1$ and let a nonempty family of essentially distinct coarse convex bodies with comparable John widths $a,b,1$ lie in a fixed ball. Give each body a nonempty group of contained essentially distinct fine $\delta$-tubes. Suppose their counts are comparable to each other to within $\delta^{-\eta}$, their total shade incidence is at least $\delta^\eta$ times their total label volume, and the coarse and local relative convex Frostman errors are at most $\delta^{-\eta}$. Then the fine shaded union has volume $\gtrsim_\eps\delta^\eps(\delta b/a)^s$. A fine label may belong to several groups.
+
+[NEW a3d529a8888d77625]
+Keep groups of average density at least $\delta^\eta/2$. Their label volume is at least $\delta^\eta/2$ of the total, and balance gives a $\delta^{O(\eta)}$ share of the bodies. Restriction only costs the reciprocal fraction in the outer test. Enclose the bodies in congruent rectangles of comparable widths, with shortest width at least $\delta$. If a rectangle overlaps another by half, Lemma \ref{ellipsoidLem} puts the intersecting rectangles in a fixed John dilation of the first. Their input bodies have comparable positive volume in that chart and are essentially distinct. There are only boundedly many by compactness of bounded convex bodies for Hausdorff distance and continuity of volume on this uniformly full-dimensional class. Choose a conflict color by count. The constant population share and comparable enlargements transfer the outer test. Each kept rectangle takes its original fine group, whose inner error transfers by intersection with its original body.
+
+[NEW a54d3ce320ec63950]
+Apply Lemma \ref{inducedShade} to the resulting congruent boxes. Balance preserves a subpower share of boxes and yields induced density $\gtrapprox_\delta\delta^{O(\eta)}$. Their relative outer error and the error of every retained subshade group remain $\lessapprox_\delta\delta^{-O(\eta)}$. The mapped unit axis, transverse disk and determinant give inner John widths comparable to $\delta/b,\delta/a,1$. Use Lemma \ref{prismBound} at loss $\eps/16$ in each chart with shortest width at most $\delta^{\eps/100}$, taking $\eta$ sufficiently small. In other charts one average shade gives volume $\gtrapprox_\delta\delta^{\eps/50+O(\eta)}$ in the normalized chart since the two short sides are at least $\delta^{\eps/100}$ up to constants. The inner and outer volume bounds are $\gtrsim_\eps\delta^{\eps/3}(\delta/a)^s$ and $\gtrsim_\eps\delta^{\eps/3}b^s$. The induced shade volume product gives the assertion.
+
+
+### Operation 2: patch `grainsDecomposition` (Proposition 7.5)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed by this operation (6 blocks):
+
+[REMOVED b0424]
+\begin{proof}[Proof of Proposition~\ref{grainsDecomposition}]
+We proceed as follows. Let $\eta_0<\eta_1<\ldots<\eta_N$ be a sequence of numbers that we will determine below. Let $(\tubes,Y)_\delta$ be $\delta^{\eta_0}$ dense, with $\CKT(\tubes)\leq\delta^{-\eta_0}$ and $\FS(\tubes)\leq\delta^{-\eta_0}$. If $\eta_0$ is sufficiently small depending on $\eta_1$, then we can apply the iteration base case, Lemma \ref{existsTwoScaleGrainsLem}, with $\eta_1$ in place of $\eps$. If Conclusion (A) of Lemma \ref{existsTwoScaleGrainsLem} holds, then Conclusion (A) of Proposition \ref{grainsDecomposition} holds, and we are done.
+
+[REMOVED b0425]
+Suppose instead that Conclusion (B) of Lemma \ref{existsTwoScaleGrainsLem} holds. The output of Conclusion (B) is precisely the set of objects required for the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses}, with $\eta_1$ in place of $\eta$.
+
+[REMOVED b0426]
+We now repeatedly apply Moves \#1, \#2, \#3, with $\eta_{j+1}$ in place of $\eps$ at stage $j$. We may do so, provided $\eta_j$ is sufficiently small compared to $\eta_{j+1}$.
+
+[REMOVED b0427]
+\begin{itemize}
+	\item If Conclusion (A) occurs at any point, then Conclusion (A) of Proposition \ref{grainsDecomposition} holds, and we halt.
+	\item If Conclusion (B) occurs for Move \# i, for some $i=1,2,3$,  then we switch to a different move.
+	\item If Conclusion (B) occurs for all three moves in succession, then Items (i), (iii), and (iv) of Conclusion (B) of Proposition \ref{grainsDecomposition} hold. We halt and apply Lemma~\ref{bigVolOrFactorFrostmanSlabLem} to show either Conclusion (B), Item (ii) holds, or else Conclusion (A) holds. We conclude that at least one of Conclusion (A) or Conclusion (B) of Proposition \ref{grainsDecomposition} holds.
+	\item If Conclusion (C) occurs for Move \# i, then at least one of the following must occur:
+		\begin{itemize}
+			\item $c$ does not decrease, and $\rho$ becomes larger by $\delta^{-\boldsymbol{\zeta}/1000}$; this can occur at most $1000/\boldsymbol{\zeta}$ times in a row.
+			\item $c$ becomes larger by $\min\{\delta^{-\boldsymbol{\zeta}}, \delta^{-\boldsymbol{\omega}/100}\}$. This can occur at most $1/\boldsymbol{\zeta}+100/ \boldsymbol{\omega}$ times total.
+		\end{itemize}
+\end{itemize}
+In particular, the iterative process described above must halt after at most $N = \frac{1000}{\boldsymbol{\zeta}}\big(\frac{2}{\boldsymbol{\zeta}}+\frac{100}{\boldsymbol{\omega}}\big)$ steps. We will choose  $\eta_{N+1}$ below, and then select each of $\eta_N,\eta_{N-1},\ldots,\eta_0$ in turn. Finally, we define $\eta$ (the quantity from Proposition \ref{grainsDecomposition} ) by $\eta  = \eta_0$.
+
+[REMOVED b0428]
+The refinement $(\tubes',Y')_\delta$, the set $\tubes_{\rho}$, and the pair $(\mathcal{G},Y)_{a\times b\times c}$ satisfy all of the conclusions of Proposition \ref{grainsDecomposition}, Conclusion (B), except that for Item (ii), we have not yet shown that $\tubes_\rho$ factors $\tubes'$ from below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\zeta}$. However, since $(\tubes',Y')_\delta$ is broad with respect to $\tubes_\rho$, we can apply Lemma \ref{bigVolOrFactorFrostmanSlabLem} and conclude that either either this is indeed the case (after replacing $(\tubes',Y')_\delta$, $\tubes_\rho$, and $(\mathcal{G},Y)_{a\times b\times c}$  by a suitable refinement), or else Conclusion (A) of Proposition \ref{grainsDecomposition} holds.
+
+[REMOVED b0429]
+This completes the proof of Proposition \ref{grainsDecomposition}, except that we have not proved Moves \#1, \#2, \#3. We shall do so in the next section.
+\end{proof}
+
+
+### Operation 3: add `new:aspect-scale` (Proposition N3.2)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+New proposition, label `PropALLbPropGen`, printed as Proposition N3.2.
+
+[NEW a4e6e5ffb2ec0f926]
+\label{PropALLbPropGen}
+Let $\omega>0$, $0<\sigma\le2/3$, and $\eps>0$. For suitable $\eta,\kappa>0$, suppose $(\tubes,Y)_\delta$ is nonempty and $\delta^\eta$ dense, $0<\delta\le\rho\le a\le b\le1$ and $\ell'\ge1/100$. With $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$ the union has volume at least
+\[
+\kappa\delta^{\omega+\eps}(b/a)^\omega\,\frac{(\#\tubes)|T|}{m}
+\big(m^{-3/2}\ell\ell'(\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+\]
+
+[NEW ab1c6788f9daf94e0]
+Theorem \ref{zeroRate} gives $\cE(\sigma,0)$ at loss $\eps$. The factor $(\delta b/a)^\omega(\ell')^{-\sigma}$ is bounded, yielding the claim. For an actual local slab bound the ambient slab test gives the required lower bound on $\ell'$. In particular the singleton scale $\rho=\delta$ permits a fixed $\ell'$.
+
+
+### Operation 4: remove `broadnessUnion` (Lemma 7.12)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 0 proof blocks (4 lines).
+
+[REMOVED b0360]
+\begin{lem}\label{broadnessUnion}
+Let $\delta>0$, let $B\subset S^{n-1}$ be a disk, and let $\mathcal{V}_i$, $i=1,\ldots,N$ be sets of unit vectors in $B$. Suppose that each set $\mathcal{V}_i$ is broad with error $K$ at scales $\geq\delta$ inside $B$. Then the multi-set $\bigsqcup_{i=1}^N \mathcal{V}_i$ is broad with error $K$ at scales $\geq\delta$ inside $B$.
+\end{lem}
+
+
+### Operation 5: remove `bigVolOrFactorFrostmanSlabLem` (Lemma 7.14)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 16 proof blocks (98 lines).
+
+[REMOVED b0368]
+\begin{lem}\label{bigVolOrFactorFrostmanSlabLem}
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true, and let $\eps>0$. Then there exists $\alpha,\eta,\kappa>0$ so that the following holds for all $0<\delta\leq\rho\leq 1$. Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced cover of $\tubes$, and suppose $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to the cover $\tubes_\rho$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionBigVolumeInFactorFrostmanSlab}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\boldsymbol{\omega}-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\boldsymbol{\sigma}}.
+\end{equation}
+
+\item[(B)] There exists a $\delta^{\eps}$ refinement $(\tubes',Y')_\delta$ and a set $\tubes_\rho'\subset\tubes_\rho$, so that $\tubes_\rho'$ factors $\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\eps}$.
+\end{itemize}
+\end{lem}
+
+
+### Operation 6: remove `PropALLbPropGen` (Proposition 5.2)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 5 proof blocks (48 lines).
+
+[REMOVED b0141]
+\begin{prop}\label{PropALLbPropGen}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $0<\delta\leq\rho\leq a\leq b\leq 1$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense and let $\tubes_\rho$ be a $\delta^{-\eta}$ balanced cover of $\tubes$. Let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes_\rho$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+Suppose that $\tubes_\rho$ factors $\tubes$ from below with respect to the Frostman Slab Wolff Axioms with error $\ell'$. Suppose that $\mathcal{W}$ factors $\tubes_\rho$ from above with respect to the Katz-Tao Convex Wolff axioms and from below with respect to the Frostman Convex Wolff axioms, both with error $\delta^{-\eta}$. Then
+\begin{equation}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell \ell' (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\end{prop}
+
+
+### Operation 7: remove `refinedInductionOnScaleProp` (Proposition 9.1)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 27 proof blocks (163 lines).
+
+[REMOVED b0598]
+\begin{prop}\label{refinedInductionOnScaleProp}
+Let $\omega,\zeta>0$ and $\sigma\in(0,2/3]$, and suppose that $\cE(\sigma,\omega)$ is true. Then there exists
+$\alpha,\eta,\kappa>0$
+so that the following holds for all $\delta>0$.
+Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, and suppose that $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionArefinedInductionOnScaleProp}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+\end{equation}
+\item[(B)] There exists a refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$ that is $\delta^{\zeta}$ dense, a number $\rho\in [\delta^{1-\omega/100},\delta^{\omega/100}]$, and a set $\tubes_\rho$ that factors $\tubes'$ above and below with respect to both the Katz-Tao Convex Wolff Axioms and the Frostman Slab Wolff Axioms, both with error $\leq\delta^{-\zeta}$.
+\end{itemize}
+\end{prop}
+
+
+### Operation 8: add `new:signed` (Proposition N3.3)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+New proposition, label `signed`, printed as Proposition N3.3.
+
+[NEW a1cef2c3e3a90f412]
+\label{signed}
+Fix $0<s\le2$ with $A(s)$ as in Lemma \ref{prismBound}. Given $\xi>0$, there are $h,\eta,\kappa>0$ such that the following holds for nonempty families of $\delta^\eta$-dense $\delta$-tubes in the unit ball. Put $D=(\#\tubes)\delta^2$. If $\CFC(\tubes)\le\delta^{-\eta}$ and $D\ge\delta^{-\xi}$, their shaded union has volume at least $\kappa\delta^{s-h}$. If $\CKT(\tubes)\le\delta^{-\eta}$ and $D\le\delta^\xi$, it has volume at least $\kappa\delta^{s-h}D$.
+
+[NEW ab22d562ee41156ee]
+For a fixed power gain, failure at every tolerance and constant yields a sequence with density $\delta^{o(1)}$ and required entering errors $\delta^{-o(1)}$. Bounded scales follow by packing and an average shade. Discard labels below half the average density, and apply Lemma \ref{centeredModels} by count. The subset has an individual floor and contains the contracted shades in its new models. The convex tests transfer by containment and fixed volume ratios. Fixed factors in the thresholds are absorbed by the strict exponent margins below. Use the same normalization for round charts after half-incidence restrictions, retaining labels above half their new average density.
+
+[NEW a840377702ee6e74c]
+Use Lemma \ref{phaseMesh} for the mesh and Lemma \ref{roundProduct} for the volume product. If a normalized shortest side is $\ge\delta^L$, a single average shade costs at most a factor $\delta^{2L}$ times its density, since $b^s/F\lesssim1$. In the other charts take the entering errors below $L$ times the corresponding relative tolerances, with $L$ smaller than the power gains.
+
+[NEW ac204f4ac1de28a44]
+The common admissible upper interval contains $(2,\infty)$ by phase packing and the single tube volume. Suppose its infimum $\xi_0$ is positive. Choose $e$ below the two all-scale tolerances at loss $s/2$ and $c,e'\ll\min(e,\xi_0)$ with $e'\ll c$. Take $\xi_0<\xi'<\xi''<(1+e/4)\xi_0$ with common gain $h\le s/4$ at $\xi'$. Choose $\ell\ll e\xi_0$ and the stopping losses below the threshold margins, $\ell h$, and $\ell$ times the input tolerance at $\xi'$.
+
+[NEW af18a81fdf61352cd]
+Use Proposition \ref{tubeTricotProp} for high $D$ and the upper case of Lemma \ref{convexGaps} for low $D$. Their every-scale options give the gain by Theorem \ref{WZThm52} or Theorem \ref{katzTaoEveryScaleStickyKakeyaThm}, respectively. In (C), the balanced assigned boxes allow Lemma \ref{prismProduct} at loss below $s\eta_{j+1}/32$, taking $\eta_j$ below its relative tolerances. This gives a middle volume gain for the marked-cell product with its other two round bounds.
+
+[NEW a31bd1bf254d4af93]
+In the remaining three-gap case write $r_i,k_i$ for the radius ratios and branching counts up to subpower factors, $D_i=k_i r_i^2$ and $t_i=\log(r_i)/\log(\delta)$. Nesting gives $\sum_i t_i=1$, and retention gives $|\log_{1/\delta}(\prod_iD_i/D)|=O(J_0u+\eta)+o(1)$. Put $\iota=1$ in the high case and $\iota=-1$ in the low case. If some endpoint has $t_i\ge\ell$ and $D_i^\iota\ge r_i^{-\xi''}$, apply the gain at $\xi'$ there, preserving the strict slack in half-incidence refinements. Use the arbitrary-error estimate on the other gaps with the local relative tests in the high case, or small upper errors $M_i$ and $1/F_i\sim D_i/M_i$ in the low case. Use the marked-cell product with $L\ll\ell h$, gaining $\delta^{-\ell h}$ before the small test and near-unit losses. Otherwise both end contributions to $\log_{1/\delta}(D_i^\iota)$ sum to at most $(1-t_2)\xi''+4\ell+o(1)$ by phase packing and the singleton volume bound in the near-unit cases. For small losses and $\xi$ close to $\xi_0$, the middle contribution is at least $t_2\xi_0/4$. For high $D$ this contradicts the small middle population in (B), since $c\ll\xi_0$. For low $D$ it gives $D_2\le r_2^{\xi_0/4}$.
+
+[NEW ab39fa98655eff802]
+Write $r=r_2$. The stopping rule gives the robust high upper test on the interior mesh. Choose a mesh scale $\rho$ within a factor $\delta^{-O(1/M)}$ of $r^{1-2e'}$, where $e'\ll \xi_0$ is the interior margin. Choose a dyadic $\tau$-load class at $\rho$ by $\tau$ count and apply Proposition \ref{assignedFactoring}. Enlarge comparable boxes to common sides. Constant volume ratios preserve both tests, the upper one also by containment. Color half-overlap conflicts using that upper test in fixed John dilates, retaining full groups by load. Their assigned loads give $a^2\lesssim\sum_V|V|\lessapprox_r D_2(\rho/r)^2$ for the short sides $a\le b$ of the length-one factors. Hence $a\lesssim r^{\xi_0/10}$ for small $e'$ and mesh error. If $b\geq r^{2e'}$, this gives a fixed eccentricity power. Otherwise choose the next larger mesh scale $b'$ bigger than a fixed multiple of $b$. It remains in the admissible interior since $b\gtrsim\rho$ and the mesh is sufficiently fine. Keep whole assigned $\tau$ subtrees: their subpower share of the balanced retained leaves exceeds $\delta^u$. Each $b'$ parent contains its attached rectangular factors after a fixed dilation: all fine axes in a factor have endpoint phases within $O(b)$, while distinct $b'$ parents have separated phases. Charge one factor per nonempty parent, with $O(1)$ charges per factor. The upper convex test on these factors bounds the $b'$ parent Katz--Tao constant by $\lessapprox_r b'^2/(ab)$. The robust high test at $b^\prime$ is at least $\delta^{-\eta_{j+1}/4}$, hence $b/a\ge\delta^{-\eta_{j+1}/8}$ by taking the mesh error sufficiently small. Use the eccentric volume product at this middle gap. The $\rho$ families in each factor have small convex Frostman error. Select an original union density class $B$ on physical $a$-cubes by retained incidence. Drop groups of negligible retained density and balance loads by incidence. In each $\rho$ tube the selected fine shades induce a dense shade on $\rho$ axial cells, by the fine incidence capacity per cell. Its points lie near the retained fine witnesses at distance $O(\rho)\leq O(a)$. Apply Lemma \ref{inducedShade} to these $\rho$ shades. The dense factor shades are within $O(a)$ of the $\rho$ shades and thus of the fine witnesses. If there are $J$ factors, their convex Frostman error is at most $\lessapprox_r(Jab)^{-1}$. The normalized fine family in each factor has arbitrary convex Frostman error at most $\lessapprox_r M_{\rm fine}ab/(N_{\rm fine}r^2/J)$ by its absolute upper test and balanced loads. The product of the two errors is at most a subpower multiple of $M_{\rm fine}/(N_{\rm fine}r^2)$. Apply the two prism estimates of Lemma \ref{prismBound} and integrate over the induced coarse union. Each $V$ meets $O(|V|/a^3)$ cubes, so the selected local fine union is at most $O(B|V|)$. Its prism lower bound therefore bounds $B$ below. Every induced coarse point has original fine density $\gtrsim B$ in an $O(a)$ ball; Fubini yields the product. The product of middle scales is $rb/a$, which gives the required power gain at this gap. Choose each $\eta_j$ below the next gain and the relative prism input tolerances. Multiplication gives the low-population gain, so both gains hold at the same $\xi<\xi_0$, a contradiction.
+
+
+### Operation 9: remove `replaceGrainsWLongerEnsureLargeC` (Lemma 8.1)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 1 proof blocks (18 lines).
+
+[REMOVED b0433]
+\begin{lem}\label{replaceGrainsWLongerEnsureLargeC}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+\begin{itemize}
+	\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+	\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)]
+				\itemizeEqnVSpacing
+				\begin{equation}
+				 c \geq \delta^{\boldsymbol{\zeta}} \frac{\rho}{\delta}\frac{\#\tubes_\rho}{\#\tubes_\delta}.
+				\end{equation}
+		\end{itemize}
+
+	\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde a=\delta,$ $\tilde\rho=\rho$, and $\tilde c\geq \delta^{-\boldsymbol{\zeta}}c$.
+	\end{itemize}
+\end{itemize}
+\end{lem}
+
+
+### Operation 10: add `new:grains` (Lemma N3.4)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+New lemma, label `grainVolume`, printed as Lemma N3.4.
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+[NEW a5eb13cd9333bed90]
+Apply $\cD(\boldsymbol\sigma,0)$ of Theorem \ref{zeroRate} at loss $\boldsymbol\omega/2$. The required density tolerance and the two entering convex and slab tests are exactly the ones in that assertion.
+
+
+### Operation 11: remove `broadnessAcrossScales` (Lemma 7.13)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 3 proof blocks (26 lines).
+
+[REMOVED b0362]
+\begin{lem}\label{broadnessAcrossScales}
+Let $0<\delta<\rho\leq 1$. Let $\mathcal{U}$ be a set of unit vectors in $\RR^n$. For each $u\in\mathcal{U}$, let $\mathcal{V}_u\subset B(u,\rho)\subset S^{n-1}$ be contained in the disk of radius $\rho$ centered at $u$.
+Suppose that $\mathcal{U}$ is broad with error $K_1$ at scales $\geq\rho$, and that each set $\mathcal{V}_u$ is broad with error $K_2$ at scales $\geq\delta$ inside $B(u,\rho)$.
+Suppose furthermore that each set $\mathcal{V}_u$ has comparable cardinality (up to a factor of 2).
+Then the multi-set $\bigsqcup_{u\in\mathcal{U}}\mathcal{V}_u$ is broad with error $O(K_1K_2)$ at scales $\geq\delta$.
+\end{lem}
+
+
+### Operation 12: add `new:zero` (Theorem N3.5)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+New theorem, label `zeroRate`, printed as Theorem N3.5.
+
+[NEW a90897b5f44d527f6]
+\label{zeroRate}
+\label{weakerPropEquivDE}The estimate $A(0)$ of Lemma \ref{prismBound} holds. At $0\le\sigma\le2/3$ both $\cE(\sigma,0)$ and $\cD(\sigma,0)$ hold. In particular, \label{WolffHairbrush}$\cD(1/2,0)$ holds, and \label{cDAndcEAreTrue}$\cD(0,0),\cE(0,0)$ hold. For $0<\sigma\le2/3$ also $\TcE(\sigma,0)$ holds.
+
+[NEW abebe9b9c49dacc94]
+Fix $0<s\le2$ with $A(s)$. For fixed gains take counterexample sequences of density $\delta^{o(1)}$ and required errors $\delta^{-o(1)}$. Bounded scales follow by packing. Keep labels above half average density in each original or round chart and use Lemma \ref{centeredModels}. The individual floors preserve the transported density, and the stated constant test losses are absorbed.
+
+[NEW a133e4f6b0e02e6a4]
+Use both signed gains of Proposition \ref{signed}. At a fixed threshold $\max(F,M)\ge\delta^{-\theta}$, choose $p<\theta/4$ below the upper-test tolerance for the signed low-population gain at $\theta/2$. If $M\ge\delta^{-p}$, Lemma \ref{copyGain} gives population at least $\delta^{-p/2}$ up to constants at sufficiently small entering losses. The copy density and relative error meet the signed tolerances. Apply the high-population gain at $p/3$ and divide by the $O(F)$ copies. Otherwise $D\asymp M/F\lesssim\delta^{3\theta/4}$, so the low-population gain and $M\gtrsim1$ give the improvement over $\delta^s/F$. Thus the large-error hypothesis of Proposition \ref{profile} holds.
+
+[NEW a81cf8833f00242c3]
+Put $\nu=s/(20(1+s))$. Choose $e$ below half the all-scale tolerance of Theorem \ref{WZThm52} at loss $s/2$ and $0<e'<\min(e,\nu/2)$. Run the Frostman case of Lemma \ref{convexGaps} with initial density and global error sufficiently small. The short-gap alternative is Theorem \ref{WZThm52}. In a long gap $d=\tau/\theta$, rotate to the $\theta$ axis; transverse dilation scales both phase coordinates by $1/\theta$. Keep a narrow cap by count, contract, and extend about the nearest axis points, padding to round radii comparable to the inherited ones. The phase cell diameters and separated radius ratios give containment; fixed phase colors exclude other parents. Balance whole $\tau$ subtrees bottom-up. The old and new balanced $\theta$ loads give local retention above $\delta^u$. On the corresponding physical mesh the global test $F\lessapprox_\delta\delta^{-O(J_0\eta_j)}$ and comparable descendant loads bound each local relative error by $\lessapprox_\delta F N_v v^2$. These models preserve the occupied counts $N_v$, carry the chart shades and transfer $F$ up to constants. The robust failure gives $N_v v^2\gtrapprox_\delta\delta^{-\eta_{j+1}/8}\ge d^{-\eta_{j+1}/8}$ if $\eta_j\ll\eta_{j+1}$. Apply Proposition \ref{profile} at exponent $\eta_{j+1}/16$ using $A(s)$ and the large-error gain, then Lemma \ref{roundProduct} across the other gaps. In relative scales at least $\delta^L$, use an average shade at cost $\delta^{2L}$ times its density, with $L$ below the gain. On smaller scales take the entering losses below $L$ times the relative tolerances. Their arbitrary-error bounds multiply the scale powers to $\delta^s$ and cost only small relative error powers. Choose $\eta_j$ backwards: apply the profile calculation at exponent $\eta_{j+1}/16$, writing its gain as $d^{-h_j}\ge\delta^{-e h_j}$. Take $\eta_j$ small compared to $e h_j/J_0$ and to $e$ times the input tolerance in that calculation. Take $1/M\ll\min_j(\eta_{j+1},e h_j)$, so the gain survives multiplication. This proves $A(s-g)$ for some $g>0$, choosing $g<s/2$. The admissible rates in $[0,2]$ include $2$ by one average shade and contain their infimum by spending half the arbitrary loss on a rate within that distance of it. Its infimum is therefore zero. The arbitrary-error bound of Lemma \ref{prismBound} and the uniform shape bound of Lemma \ref{copyGain} give $\cE(\sigma,0)$, hence $\cD(\sigma,0)$. The fixed implication $\cE\Rightarrow\TcE$ in Section \ref{tubesVsPrismsSubSec} gives the weak assertion.
+
+
+### Operation 13: remove `squareGrainsGetLonger` (Lemma 8.2)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 63 proof blocks (420 lines).
+
+[REMOVED b0437]
+\begin{lem}\label{squareGrainsGetLonger}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+
+
+\begin{itemize}
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\rho\leq \delta^{\boldsymbol{\omega}/100}$.
+		\end{itemize}
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c$.
+	\end{itemize}
+
+
+\end{itemize}
+\end{lem}
+
+
+### Operation 14: remove `weakerPropEquivDE` (Lemma 6.4)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 22 proof blocks (159 lines).
+
+[REMOVED b0262]
+\begin{lem}\label{weakerPropEquivDE}
+Let $0<\sigma\leq 2/3$. For all $\omega,t>0$, there exists $\alpha>0$ so that the following holds for all $\omega'\geq \omega+t$.  Suppose $\cD(\sigma,\omega)$ and $\cE(\sigma,\omega')$ are true. Then $\TcE(\sigma, \omega'-\alpha)$ is true.
+\end{lem}
+
+
+### Operation 15: remove `WiderGrainsSmallCKT` (Lemma 8.3)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed: the statement below and its 93 proof blocks (669 lines).
+
+[REMOVED b0502]
+\begin{lem}\label{WiderGrainsSmallCKT}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true and let $\eps>0$. Then there exists $\alpha,\eta,c>0$ so that the following holds for all $0<\delta\leq \rho\leq 1$, and all $\delta\leq a\leq b\leq c$ with $b/c=\rho$.
+
+Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced partitioning cover of $\tubes$, and suppose that $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to $\tubes_\rho$. Let $(\mathcal{P},Y)_{a \times b\times c}$ be a robustly $\delta^\eta$-dense two-scale grains decomposition of $(\tubes,Y)_\delta$ wrt $\tubes_\rho$.
+
+Then at least one of the following must hold.
+
+\begin{itemize}
+
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+
+
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$.
+		\end{itemize}
+
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq c$, $\delta^{-\boldsymbol{\zeta}/400}\rho\leq \tilde\rho\leq 1$.
+	\end{itemize}
+
+\end{itemize}
+\end{lem}
+
+
+### Operation 16: remove `tubeTricotProp` (Proposition 6.3)
+
+Submitter's reason (a hint, never evidence): Use the volume bound.
+
+Removed: the statement below and its 30 proof blocks (210 lines).
+
+[REMOVED b0259]
+\begin{prop}\label{tubeTricotProp}
+Let $\zeta_1\geq\zeta_2\geq\zeta_3>0$. Then there exists $\eta>0$ such that the following holds for all $\delta>0$. Let $\tubes$ be a set of $\delta$-tubes satisfying the Frostman Convex Wolff Axioms with error $\leq\delta^{-\eta}$. Then after replacing $\tubes$ by a $\approx_\delta 1$ refinement, at least one of the following is true.
+
+\begin{enumerate}
+	\item[(A)] $\tubes$ satisfies the Frostman Convex Wolff Axioms at every scale with error $\delta^{-\zeta_1},$ in the sense of Definition \ref{convexAtEveryScaleFromAssouadPaper}.
+
+	\item[(B)] There exists $\delta\leq\tau<\rho\leq 1$, with $\tau\leq\delta^{\zeta_1/5}\rho;$ a balanced partitioning cover $\tubes_{\tau}$ of $\tubes$; and a balanced partitioning cover $\tubes_{\rho}$ of $\tubes_{\tau}$ such that the following is true:
+	\begin{enumerate}
+		\item[(i)] $\CFC(\tubes^{T_\tau})\lesssim \delta^{-\zeta_2}$ for each $T_\tau\in\tubes_\tau$.
+		\item[(ii)] $\CKT(\tubes_\tau^{T_\rho})\lesssim \delta^{-\zeta_2}$ and $\#\tubes_\tau^{T_\rho}\geq\delta^{\zeta_2}(\rho/\tau)^2$ for each $T_\rho\in\tubes_\rho$.
+		\item[(iii)] $\CFC(\tubes_\rho) \lessapprox_{\delta} \delta^{-\eta}. $
+	\end{enumerate}
+
+	\item[(C)] There exists $\delta\leq a<b\leq 1$ with $a\leq\delta^{\zeta_2/100}b$, and a set $\mathcal{W}$ of $a\times b\times 1$ prisms that satisfies the hypotheses of Proposition \ref{aLLbProp}(B): $\mathcal{W}$ factors $\tubes$ above and below with respect to the Frostman Convex Wolff Axioms, with error $O(\delta^{-\zeta_3})$. And for each $W\in\mathcal{W}$, we have $\CKT(\mathcal{W}[N_b(W)])\lesssim\delta^{-\zeta_3}$.
+\end{enumerate}
+\end{prop}
+
+
+### Operation 17: add `new:tricho` (Proposition N3.6)
+
+Submitter's reason (a hint, never evidence): Direct proof.
+
+New proposition, label `tubeTricotProp`, printed as Proposition N3.6.
+
+[NEW a93225f6b881e5bcf]
+\label{tubeTricotProp}
+Let $e,c>0$ be small, $0<e'\ll\min(e,c)$, and use the losses and the physical mesh of Lemma \ref{convexGaps}, with $\eta_j$ small compared with $c$. At small $\delta$, take a nonempty unit-ball $\delta$-tube family with convex Frostman error $\le\delta^{-\eta_0/2}$. Use Lemma \ref{centeredModels} when needed, with $\delta$ now the model radius. The resulting family has a refinement with one of these outcomes.
+\begin{enumerate}
+\item[(A)] It satisfies the every-scale relative tests of Lemma \ref{convexGaps}.
+\item[(B)] It has the three balanced gaps $1,\theta,\tau,\delta$ of that lemma, with middle ratio $d\le\delta^e$ and middle population at most $d^{-c}$ up to constants. The middle absolute convex error in each parent chart is at most $\lesssim\delta^{-c-O(J_0\eta_j)}$.
+\item[(C)] It has the same three gaps. In every middle parent, any $\delta^w$-dense shading of its actual $\tau$-labels, $0<w\ll u$, admits assigned groups of covered round models in essentially distinct boxes of common comparable chart dimensions $a,b,1$, with $b/a\ge\delta^{-\eta_{j+1}/16}$. Each retained model carries its shade with an individual floor $\gtrsim\delta^w$. The group sizes are subpower balanced, the inner and outer relative convex errors are $\lessapprox_\delta\delta^{-O(J_0\eta_j)}$, and the construction retains a $\delta^{O(w)}$ share up to subpower loss.
+\end{enumerate}
+
+[NEW ad335fb36eb6edd66]
+Apply the Frostman variant of Lemma \ref{convexGaps}. Its every-scale alternative is (A). Otherwise let $d=\tau/\theta$ and take a common middle population $D\sim nd^2$ by balance, where $n$ is a parent load. If $D\le d^{-c}$, multiply the relative error by $nd^2$ to get (B). Otherwise work in each middle parent, put $q=\eta_{j+1}/4$, and let $x_0$ be the last relative mesh radius at most $d^{e'}$. Carry whole fine subtrees, using the retained leaf counts of the robust test.
+
+[NEW aba62d53441ac7b36]
+Remove children below half the entering shade mean, keeping at least $\delta^w n/2$ labels each with density $\gtrsim\delta^w$. Factor their actual $x_0$-groups by the localized rectangular option of Proposition \ref{assignedFactoring} and select common dyadic widths by owned population. There are $O(x_0^{-4})$ ancestors by phase packing. Discard those with fewer than $\delta^{2w}n x_0^4$ retained labels, losing $O(\delta^{2w} n)$. Each remaining factorization family thus has absolute error $m\gtrsim\delta^{2w}D x_0^2$ by its ambient test. The subpower selections and the individual shade floor preserve more than $\delta^u$ of the fine leaves and incidence.
+
+[NEW abd303a7e0d691905]
+Write $a,b$ for the physical widths divided by $\theta$. An owned factor has $\gtrapprox_\delta m ab/d^2$ labels. Its labels lie in one $O(b\theta)$ phase cluster, giving $O((b/d)^4)$ labels. Since $a\gtrsim d$, this forces $b\gtrapprox_\delta d m^{1/3}>d^{1-e'}$ using $x_0\ge d^{2e'}$, $d\le\delta^e$ and the chosen losses. For a convex test inside a parent at $x_0$, sum the relative tests on the intersections with the owned boxes, multiplying each by its load. The resulting parent error is $\lessapprox_\delta x_0^2/(ab)$. The robust failure at $x_0$ forces $ab\lessapprox_\delta\delta^q x_0^2$.
+
+[NEW a242a187752bae3d5]
+If $b/a<\delta^{-q/4}$, the first mesh radius $x$ larger than a large fixed multiple of $b$ lies in $[d^{1-e'},x_0)$. A box has $O(1)$ occupied $x$-ancestors because its labels' phases are within $O(b\theta)$ of its axis. Keep the largest owned group in one such ancestor. The resulting factor tests cost a fixed factor. Their loads add in each $x$-parent, so summing the convex intersection tests there gives relative error $\lessapprox_\delta x^2/(ab)\le\delta^{-q}$. This violates the robust failure at $x$.
+
+[NEW a7a8e514e499a4364]
+The $\theta$-chart expands transverse widths by $\sim\theta^{-1}$ after quotienting by the unit axis, whose transverse component is $O(\theta)$. It gives boxes of comparable widths $a,b,1$ and comparable radius-$d$ tubes. Use padded round models carrying the original chart shades, inside enlarged boxes of the same comparable widths. A phase color avoids duplicates at constant cost. For half-overlap of enlarged boxes, Lemma \ref{ellipsoidLem} puts originals in fixed John dilates. Their upper test bounds conflicts inside each parent, and fixed phase separation excludes conflicts across parents. Keep a color and a dyadic load class by count. A test of boxes counts the disjoint original labels, giving the outer relative bound, while intersections with the original boxes give the inner bounds.
+
+
+### Operation 18: remove `WolffHairbrush` (Proposition 1.8)
+
+Submitter's reason (a hint, never evidence): Use the endpoint theorem.
+
+Removed: the statement below and its 2 proof blocks (39 lines).
+
+[REMOVED b0035]
+\begin{prop}\label{WolffHairbrush}
+$\cD(1/2,0)$ is true.
+\end{prop}
+
+
+### Operation 19: remove `cDAndcEAreTrue` (Theorem 1.9)
+
+Submitter's reason (a hint, never evidence): Use the endpoint theorem.
+
+Removed: the statement below and its 2 proof blocks (12 lines).
+
+[REMOVED b0037]
+\begin{thm}\label{cDAndcEAreTrue}
+The statements $\cD(0,0)$ and $\cE(0,0)$ are true.
+\end{thm}
+
+
+### Operation 20: patch `equivDE` (Proposition 1.6)
+
+Submitter's reason (a hint, never evidence): Direct.
+
+Removed by this operation (2 blocks):
+
+[REMOVED b0286]
+\begin{proof}[Proof of Proposition \ref{equivDE}]
+Let $0\leq\sigma\leq 2/3,\ \omega\geq 0,$ and suppose that Assertion $\cD(\sigma,\omega)$ is true. Fix $t>0$ and let $\alpha=\alpha(\sigma, \omega,t)>0$ be the output of
+ Lemma \ref{weakerPropEquivDE}. Since a $\delta$-tube has volume $\sim\delta^2$, we always have that $\cE(\sigma, 2)$ is true. Now suppose that $\cE(\sigma, \omega')$ is true for some $\omega'\in [\omega+t,2]$. Applying Lemma \ref{weakerPropEquivDE} followed by Proposition \ref{EiffF}, we have
+ \[
+\cE(\sigma, \omega')\implies \TcE(\sigma, \omega'-\alpha)\implies \cE(\sigma, \omega'-\alpha).
+ \]
+ Iterating the above argument, we conclude that $\cE(\sigma, \omega'')$ is true for some $\omega''\leq\omega+t$, so in particular $\cE(\sigma, \omega+t)$ is true.
+
+[REMOVED b0287]
+However, $t>0$ was arbitrary, and by the definition of  $\cE$, it is clear that the set
+ \[
+ \{\omega'\in [\omega,2]\colon \cE(\sigma, \omega')\ \textrm{is true}\}
+ \]
+ is a closed interval. We conclude that $\cE(\sigma,\omega)$ is true.
+\end{proof}
+
+
+### `grainsDecomposition` (Proposition 7.5) after this entry, in full
+
+[b0332]
+\begin{prop}\label{grainsDecomposition}
+Let $\omega>0,\ \sigma\in(0,2/3]$, and $\zeta\in(0,\omega/1000)$. Suppose that $\cE(\sigma,\omega)$ is true. Then there exists $\alpha,\eta,\kappa>0$ so that the following holds for all $\delta>0$. Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+\begin{itemize}
+	\item[(A)] \itemizeEqnVSpacing
+		\[
+			\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+		\]
+
+
+	\item[(B)]
+There exist the following:
+\begin{itemize}
+	\item Numbers $\rho$ and $\delta\leq a\leq b\leq c\leq 1$, with $\rho=b / c$.
+	\item A $\delta^{\zeta}$ refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$.
+	\item A set $\tubes_{\rho}$ of $\rho$ tubes.
+	\item A pair $(\mathcal{G}, Y)_{a \times b\times c}$.
+	\end{itemize}
+These objects have the following properties:
+	\begin{itemize}
+	\item[(i)] $(\tubes',Y')_\delta$  is $\delta^{\zeta}$ dense, $\CKT(\tubes')\leq\delta^{-\zeta}$, and $\FS(\tubes')\leq\delta^{-\zeta}$.
+	\item[(ii)] $\tubes_{\rho}$ is a balanced partitioning cover of $\tubes'$ that factors $\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\zeta}$.
+	\item[(iii)] $(\mathcal{G}, Y)_{ a \times  b\times  c}$ is a robustly $\delta^\zeta$-dense two-scale grains decomposition of $(\tubes',Y')_\delta$ wrt $\tubes_\rho$.
+	\item[(iv)] \itemizeEqnVSpacing
+		\begin{equation}\label{cSuffBig}
+				 c \geq \delta^{\zeta} \frac{\rho}{\delta}\frac{\#\tubes_\rho}{\#\tubes_\delta}.
+		\end{equation}
+	\item[(v)] $\delta^{1-\omega/100}\leq\rho\leq \delta^{\omega/100}$.
+	\item[(vi)] $\CKT^{\operatorname{loc}}(\mathcal{G})\leq \delta^{-\zeta}$.
+	\end{itemize}
+\end{itemize}
+\end{prop}
+
+[NEW a30d1596302faff0a]
+Use $\cD(\sigma,0)$ from Theorem \ref{zeroRate} at loss $\omega/2$. Its input tolerance gives (A) with $\alpha=\omega/2$.
+
+
+### `equivDE` (Proposition 1.6) after this entry, in full
+
+[b0030]
+\begin{prop}\label{equivDE}
+Let $0\leq\sigma\leq 2/3,\ \omega\geq 0$. Then $\cE(\sigma,\omega) \Longleftrightarrow \cD(\sigma,\omega).$
+\end{prop}
+
+[NEW aeea9bdb328b218eb]
+Theorem \ref{weakerPropEquivDE} supplies both assertions at rate zero. Their monotonicity in the rate gives both at every $\omega\ge0$, proving the equivalence.
+
+
 ## Obligations
+
+### O-proof:new:prism-product
+
+Is the proof of the new unit `new:prism-product` (operation above) a complete and correct proof of its statement?
+
+### O-patch:grainsDecomposition
+
+Is the proof of `grainsDecomposition` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-proof:new:aspect-scale
+
+Is the proof of the new unit `new:aspect-scale` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:signed
+
+Is the proof of the new unit `new:signed` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:grains
+
+Is the proof of the new unit `new:grains` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:zero
+
+Is the proof of the new unit `new:zero` (operation above) a complete and correct proof of its statement?
+
+### O-proof:new:tricho
+
+Is the proof of the new unit `new:tricho` (operation above) a complete and correct proof of its statement?
+
+### O-patch:equivDE
+
+Is the proof of `equivDE` printed above under "after this entry, in full" a complete and correct proof of its statement?
+
+### O-ref:WolffHairbrush@b0036
+
+The kept passage below (block b0036 of `frame:1.3`) refers to `WolffHairbrush`. That label was defined by text this entry removes and is now defined by the new block a90897b5f44d527f6 of `new:zero`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `WolffHairbrush`:
+
+[REMOVED b0035]
+\begin{prop}\label{WolffHairbrush}
+$\cD(1/2,0)$ is true.
+\end{prop}
+
+New text of `WolffHairbrush`:
+
+[NEW a90897b5f44d527f6]
+\label{zeroRate}
+\label{weakerPropEquivDE}The estimate $A(0)$ of Lemma \ref{prismBound} holds. At $0\le\sigma\le2/3$ both $\cE(\sigma,0)$ and $\cD(\sigma,0)$ hold. In particular, \label{WolffHairbrush}$\cD(1/2,0)$ holds, and \label{cDAndcEAreTrue}$\cD(0,0),\cE(0,0)$ hold. For $0<\sigma\le2/3$ also $\TcE(\sigma,0)$ holds.
+
+Kept passage:
+
+[b0036]
+Beginning with Proposition \ref{WolffHairbrush} and then iterating Propositions \ref{equivDE} and \ref{improvingProp}, we conclude the following.
+
+
+### O-ref:cDAndcEAreTrue@b0040
+
+The kept passage below (block b0040 of `frame:1.3`) refers to `cDAndcEAreTrue`. That label was defined by text this entry removes and is now defined by the new block a90897b5f44d527f6 of `new:zero`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `cDAndcEAreTrue`:
+
+[REMOVED b0037]
+\begin{thm}\label{cDAndcEAreTrue}
+The statements $\cD(0,0)$ and $\cE(0,0)$ are true.
+\end{thm}
+
+New text of `cDAndcEAreTrue`:
+
+[NEW a90897b5f44d527f6]
+\label{zeroRate}
+\label{weakerPropEquivDE}The estimate $A(0)$ of Lemma \ref{prismBound} holds. At $0\le\sigma\le2/3$ both $\cE(\sigma,0)$ and $\cD(\sigma,0)$ hold. In particular, \label{WolffHairbrush}$\cD(1/2,0)$ holds, and \label{cDAndcEAreTrue}$\cD(0,0),\cE(0,0)$ hold. For $0<\sigma\le2/3$ also $\TcE(\sigma,0)$ holds.
+
+Kept passage:
+
+[b0040]
+\noindent The conclusion of Theorem  \ref{cDAndcEAreTrue} can be rephrased as follows
+
+
+### O-ref:PropALLbPropGen@b0142
+
+The kept passage below (block b0142 of `frame:5`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a4e6e5ffb2ec0f926 of `new:aspect-scale`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `PropALLbPropGen`:
+
+[REMOVED b0141]
+\begin{prop}\label{PropALLbPropGen}
+Let $\omega>0,\ 0<\sigma\leq 2/3$, and suppose $\cE(\sigma,\omega)$ is true. Then for all $\eps>0$, there exists $\kappa,\eta>0$ so that the following holds for all $0<\delta\leq\rho\leq a\leq b\leq 1$. Let $(\tubes,Y)_{\delta}$ be $\delta^{\eta}$ dense and let $\tubes_\rho$ be a $\delta^{-\eta}$ balanced cover of $\tubes$. Let $\mathcal{W}$ be a $\delta^{-\eta}$ balanced cover of $\tubes_\rho$ consisting of congruent copies of an $a\times b\times 2$ prism.
+
+Suppose that $\tubes_\rho$ factors $\tubes$ from below with respect to the Frostman Slab Wolff Axioms with error $\ell'$. Suppose that $\mathcal{W}$ factors $\tubes_\rho$ from above with respect to the Katz-Tao Convex Wolff axioms and from below with respect to the Frostman Convex Wolff axioms, both with error $\delta^{-\eta}$. Then
+\begin{equation}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| \geq \kappa \delta^{\omega+\eps}\Big(\frac{b}{a}\Big)^{\omega} m^{-1}(\#\tubes)|T|\big(m^{-3/2}\ell \ell' (\#\tubes)|T|^{1/2}\big)^{-\sigma},
+\end{equation}
+where $m = \CKT(\tubes)$ and $\ell = \FS(\tubes)$.
+\end{prop}
+
+New text of `PropALLbPropGen`:
+
+[NEW a4e6e5ffb2ec0f926]
+\label{PropALLbPropGen}
+Let $\omega>0$, $0<\sigma\le2/3$, and $\eps>0$. For suitable $\eta,\kappa>0$, suppose $(\tubes,Y)_\delta$ is nonempty and $\delta^\eta$ dense, $0<\delta\le\rho\le a\le b\le1$ and $\ell'\ge1/100$. With $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$ the union has volume at least
+\[
+\kappa\delta^{\omega+\eps}(b/a)^\omega\,\frac{(\#\tubes)|T|}{m}
+\big(m^{-3/2}\ell\ell'(\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+\]
+
+Kept passage:
+
+[b0142]
+Proposition \ref{aLLbProp}(A) is the special case of Proposition \ref{PropALLbPropGen} where $\rho=\delta$ and $\tubes_\rho=\tubes$.
+
+
+### O-ref:PropALLbPropGen@b0143
+
+The kept passage below (block b0143 of `frame:5`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a4e6e5ffb2ec0f926 of `new:aspect-scale`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `PropALLbPropGen`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0143]
+The main goal of Section \ref{factoringTubesSection} is to prove Propositions \ref{aLLbProp} and \ref{PropALLbPropGen}. A second goal is to introduce two cousins of the estimate $\cE(\sigma,\omega),$ and to show that these three estimates are equivalent. The first estimate is (formally) weaker: it is the special case of the estimate $\cE(\sigma,\omega)$ when $\ell$ has size about 1.
+
+
+### O-ref:PropALLbPropGen@b0239
+
+The kept passage below (block b0239 of `frame:5.4`) refers to `PropALLbPropGen`. That label was defined by text this entry removes and is now defined by the new block a4e6e5ffb2ec0f926 of `new:aspect-scale`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `PropALLbPropGen`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0239]
+\subsection{Proof of Proposition \ref{PropALLbPropGen}: Factoring at two scales}
+
+
+### O-ref:tubeTricotProp@b0260
+
+The kept passage below (block b0260 of `frame:6`) refers to `tubeTricotProp`. That label was defined by text this entry removes and is now defined by the new block a93225f6b881e5bcf of `new:tricho`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `tubeTricotProp`:
+
+[REMOVED b0259]
+\begin{prop}\label{tubeTricotProp}
+Let $\zeta_1\geq\zeta_2\geq\zeta_3>0$. Then there exists $\eta>0$ such that the following holds for all $\delta>0$. Let $\tubes$ be a set of $\delta$-tubes satisfying the Frostman Convex Wolff Axioms with error $\leq\delta^{-\eta}$. Then after replacing $\tubes$ by a $\approx_\delta 1$ refinement, at least one of the following is true.
+
+\begin{enumerate}
+	\item[(A)] $\tubes$ satisfies the Frostman Convex Wolff Axioms at every scale with error $\delta^{-\zeta_1},$ in the sense of Definition \ref{convexAtEveryScaleFromAssouadPaper}.
+
+	\item[(B)] There exists $\delta\leq\tau<\rho\leq 1$, with $\tau\leq\delta^{\zeta_1/5}\rho;$ a balanced partitioning cover $\tubes_{\tau}$ of $\tubes$; and a balanced partitioning cover $\tubes_{\rho}$ of $\tubes_{\tau}$ such that the following is true:
+	\begin{enumerate}
+		\item[(i)] $\CFC(\tubes^{T_\tau})\lesssim \delta^{-\zeta_2}$ for each $T_\tau\in\tubes_\tau$.
+		\item[(ii)] $\CKT(\tubes_\tau^{T_\rho})\lesssim \delta^{-\zeta_2}$ and $\#\tubes_\tau^{T_\rho}\geq\delta^{\zeta_2}(\rho/\tau)^2$ for each $T_\rho\in\tubes_\rho$.
+		\item[(iii)] $\CFC(\tubes_\rho) \lessapprox_{\delta} \delta^{-\eta}. $
+	\end{enumerate}
+
+	\item[(C)] There exists $\delta\leq a<b\leq 1$ with $a\leq\delta^{\zeta_2/100}b$, and a set $\mathcal{W}$ of $a\times b\times 1$ prisms that satisfies the hypotheses of Proposition \ref{aLLbProp}(B): $\mathcal{W}$ factors $\tubes$ above and below with respect to the Frostman Convex Wolff Axioms, with error $O(\delta^{-\zeta_3})$. And for each $W\in\mathcal{W}$, we have $\CKT(\mathcal{W}[N_b(W)])\lesssim\delta^{-\zeta_3}$.
+\end{enumerate}
+\end{prop}
+
+New text of `tubeTricotProp`:
+
+[NEW a93225f6b881e5bcf]
+\label{tubeTricotProp}
+Let $e,c>0$ be small, $0<e'\ll\min(e,c)$, and use the losses and the physical mesh of Lemma \ref{convexGaps}, with $\eta_j$ small compared with $c$. At small $\delta$, take a nonempty unit-ball $\delta$-tube family with convex Frostman error $\le\delta^{-\eta_0/2}$. Use Lemma \ref{centeredModels} when needed, with $\delta$ now the model radius. The resulting family has a refinement with one of these outcomes.
+\begin{enumerate}
+\item[(A)] It satisfies the every-scale relative tests of Lemma \ref{convexGaps}.
+\item[(B)] It has the three balanced gaps $1,\theta,\tau,\delta$ of that lemma, with middle ratio $d\le\delta^e$ and middle population at most $d^{-c}$ up to constants. The middle absolute convex error in each parent chart is at most $\lesssim\delta^{-c-O(J_0\eta_j)}$.
+\item[(C)] It has the same three gaps. In every middle parent, any $\delta^w$-dense shading of its actual $\tau$-labels, $0<w\ll u$, admits assigned groups of covered round models in essentially distinct boxes of common comparable chart dimensions $a,b,1$, with $b/a\ge\delta^{-\eta_{j+1}/16}$. Each retained model carries its shade with an individual floor $\gtrsim\delta^w$. The group sizes are subpower balanced, the inner and outer relative convex errors are $\lessapprox_\delta\delta^{-O(J_0\eta_j)}$, and the construction retains a $\delta^{O(w)}$ share up to subpower loss.
+\end{enumerate}
+
+Kept passage:
+
+[b0260]
+\noindent We will defer the proof of Proposition \ref{tubeTricotProp} to Section \ref{tubeTricotProp}.
+
+
+### O-ref:tubeTricotProp@b0261
+
+The kept passage below (block b0261 of `frame:6`) refers to `tubeTricotProp`. That label was defined by text this entry removes and is now defined by the new block a93225f6b881e5bcf of `new:tricho`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `tubeTricotProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0261]
+Using Proposition \ref{tubeTricotProp}, we will prove the following weaker form of Proposition \ref{equivDE}; recall that $\TcE$ is defined in Definition \ref{TCEDefn}.
+
+
+### O-ref:weakerPropEquivDE@b0285
+
+The kept passage below (block b0285 of `frame:6`) refers to `weakerPropEquivDE`. That label was defined by text this entry removes and is now defined by the new block a90897b5f44d527f6 of `new:zero`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `weakerPropEquivDE`:
+
+[REMOVED b0262]
+\begin{lem}\label{weakerPropEquivDE}
+Let $0<\sigma\leq 2/3$. For all $\omega,t>0$, there exists $\alpha>0$ so that the following holds for all $\omega'\geq \omega+t$.  Suppose $\cD(\sigma,\omega)$ and $\cE(\sigma,\omega')$ are true. Then $\TcE(\sigma, \omega'-\alpha)$ is true.
+\end{lem}
+
+New text of `weakerPropEquivDE`:
+
+[NEW a90897b5f44d527f6]
+\label{zeroRate}
+\label{weakerPropEquivDE}The estimate $A(0)$ of Lemma \ref{prismBound} holds. At $0\le\sigma\le2/3$ both $\cE(\sigma,0)$ and $\cD(\sigma,0)$ hold. In particular, \label{WolffHairbrush}$\cD(1/2,0)$ holds, and \label{cDAndcEAreTrue}$\cD(0,0),\cE(0,0)$ hold. For $0<\sigma\le2/3$ also $\TcE(\sigma,0)$ holds.
+
+Kept passage:
+
+[b0285]
+\noindent We  now use Lemma \ref{weakerPropEquivDE} to prove Proposition \ref{equivDE}.
+
+
+### O-ref:tubeTricotProp@b0288
+
+The kept passage below (block b0288 of `frame:6`) refers to `tubeTricotProp`. That label was defined by text this entry removes and is now defined by the new block a93225f6b881e5bcf of `new:tricho`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `tubeTricotProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0288]
+This concludes the proof of Proposition \ref{equivDE}, except that we must still prove Proposition \ref{tubeTricotProp}. We do this below.
+
+
+### O-ref:tubeTricotProp@b0289
+
+The kept passage below (block b0289 of `frame:6.1`) refers to `tubeTricotProp`. That label was defined by text this entry removes and is now defined by the new block a93225f6b881e5bcf of `new:tricho`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `tubeTricotProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0289]
+\subsection{Proof of Proposition \ref{tubeTricotProp}: A factoring trichotomy}$\phantom{1}$\\
+
+
+### O-ref:WiderGrainsSmallCKT@b0421
+
+The kept passage below (block b0421 of `frame:7.5`) refers to `WiderGrainsSmallCKT`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `WiderGrainsSmallCKT`:
+
+[REMOVED b0502]
+\begin{lem}\label{WiderGrainsSmallCKT}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true and let $\eps>0$. Then there exists $\alpha,\eta,c>0$ so that the following holds for all $0<\delta\leq \rho\leq 1$, and all $\delta\leq a\leq b\leq c$ with $b/c=\rho$.
+
+Let $(\tubes,Y)_\delta$ be $\delta^\eta$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced partitioning cover of $\tubes$, and suppose that $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to $\tubes_\rho$. Let $(\mathcal{P},Y)_{a \times b\times c}$ be a robustly $\delta^\eta$-dense two-scale grains decomposition of $(\tubes,Y)_\delta$ wrt $\tubes_\rho$.
+
+Then at least one of the following must hold.
+
+\begin{itemize}
+
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+
+
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$.
+		\end{itemize}
+
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq c$, $\delta^{-\boldsymbol{\zeta}/400}\rho\leq \tilde\rho\leq 1$.
+	\end{itemize}
+
+\end{itemize}
+\end{lem}
+
+New text of `WiderGrainsSmallCKT`:
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+Kept passage:
+
+[b0421]
+\begin{center}
+\begin{tabular}{ | m{0.9cm} | m{1.9cm} | m{6cm}| m{6cm}| }
+ \hline
+{\bf Move} & {\bf Lemma} & {\bf Conclusion (B), Item (iv)} & {\bf Conclusion (C), Item (v)} \\
+\hline
+\#1 & \ref{replaceGrainsWLongerEnsureLargeC} & $c \geq \delta^{\boldsymbol{\zeta}} (\rho/\delta)\ (\#\tubes_\rho / \#\tubes_\delta)$ & $\tilde c\geq \delta^{-\boldsymbol{\zeta}}c$, $\tilde a=\delta,$ and $\tilde\rho=\rho$ \\
+\hline
+\#2 & \ref{squareGrainsGetLonger}  & $\rho\leq \delta^{\boldsymbol{\omega}/100}$ & $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c $ \\
+\hline
+\#3 & \ref{WiderGrainsSmallCKT}  & $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$ & $\tilde\rho\geq \delta^{-\boldsymbol{\zeta}/1000}\rho $ and $\tilde c\geq c$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+### O-ref:replaceGrainsWLongerEnsureLargeC@b0421
+
+The kept passage below (block b0421 of `frame:7.5`) refers to `replaceGrainsWLongerEnsureLargeC`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `replaceGrainsWLongerEnsureLargeC`:
+
+[REMOVED b0433]
+\begin{lem}\label{replaceGrainsWLongerEnsureLargeC}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+\begin{itemize}
+	\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+	\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)]
+				\itemizeEqnVSpacing
+				\begin{equation}
+				 c \geq \delta^{\boldsymbol{\zeta}} \frac{\rho}{\delta}\frac{\#\tubes_\rho}{\#\tubes_\delta}.
+				\end{equation}
+		\end{itemize}
+
+	\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde a=\delta,$ $\tilde\rho=\rho$, and $\tilde c\geq \delta^{-\boldsymbol{\zeta}}c$.
+	\end{itemize}
+\end{itemize}
+\end{lem}
+
+New text of `replaceGrainsWLongerEnsureLargeC`:
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+Kept passage:
+
+[b0421]
+\begin{center}
+\begin{tabular}{ | m{0.9cm} | m{1.9cm} | m{6cm}| m{6cm}| }
+ \hline
+{\bf Move} & {\bf Lemma} & {\bf Conclusion (B), Item (iv)} & {\bf Conclusion (C), Item (v)} \\
+\hline
+\#1 & \ref{replaceGrainsWLongerEnsureLargeC} & $c \geq \delta^{\boldsymbol{\zeta}} (\rho/\delta)\ (\#\tubes_\rho / \#\tubes_\delta)$ & $\tilde c\geq \delta^{-\boldsymbol{\zeta}}c$, $\tilde a=\delta,$ and $\tilde\rho=\rho$ \\
+\hline
+\#2 & \ref{squareGrainsGetLonger}  & $\rho\leq \delta^{\boldsymbol{\omega}/100}$ & $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c $ \\
+\hline
+\#3 & \ref{WiderGrainsSmallCKT}  & $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$ & $\tilde\rho\geq \delta^{-\boldsymbol{\zeta}/1000}\rho $ and $\tilde c\geq c$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+### O-ref:squareGrainsGetLonger@b0421
+
+The kept passage below (block b0421 of `frame:7.5`) refers to `squareGrainsGetLonger`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `squareGrainsGetLonger`:
+
+[REMOVED b0437]
+\begin{lem}\label{squareGrainsGetLonger}
+We assume the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} from Section \ref{movesParallelStructureSec}. Then at least one of the following must hold.
+
+
+
+
+\begin{itemize}
+\item[(A)] Conclusion (A) of the common setup for Moves \#1, \#2, \#3.
+\item[(B)] Conclusion (B) of the common setup for Moves \#1, \#2, \#3. In addition,
+		\begin{itemize}
+			\item[(iv)] $\rho\leq \delta^{\boldsymbol{\omega}/100}$.
+		\end{itemize}
+
+\item[(C)] Conclusion (C) of the common setup for Moves \#1, \#2, \#3. In addition,
+	\begin{itemize}
+		\item[(v)] $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c$.
+	\end{itemize}
+
+
+\end{itemize}
+\end{lem}
+
+New text of `squareGrainsGetLonger`:
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+Kept passage:
+
+[b0421]
+\begin{center}
+\begin{tabular}{ | m{0.9cm} | m{1.9cm} | m{6cm}| m{6cm}| }
+ \hline
+{\bf Move} & {\bf Lemma} & {\bf Conclusion (B), Item (iv)} & {\bf Conclusion (C), Item (v)} \\
+\hline
+\#1 & \ref{replaceGrainsWLongerEnsureLargeC} & $c \geq \delta^{\boldsymbol{\zeta}} (\rho/\delta)\ (\#\tubes_\rho / \#\tubes_\delta)$ & $\tilde c\geq \delta^{-\boldsymbol{\zeta}}c$, $\tilde a=\delta,$ and $\tilde\rho=\rho$ \\
+\hline
+\#2 & \ref{squareGrainsGetLonger}  & $\rho\leq \delta^{\boldsymbol{\omega}/100}$ & $\tilde c\geq \delta^{-\boldsymbol{\omega}/100}c $ \\
+\hline
+\#3 & \ref{WiderGrainsSmallCKT}  & $\CKT^{\operatorname{loc}}(\mathcal{P}')\leq \delta^{-\boldsymbol{\zeta}}$ & $\tilde\rho\geq \delta^{-\boldsymbol{\zeta}/1000}\rho $ and $\tilde c\geq c$ \\
+\hline
+\end{tabular}
+\end{center}
+
+
+### O-ref:bigVolOrFactorFrostmanSlabLem@b0423
+
+The kept passage below (block b0423 of `frame:7.5`) refers to `bigVolOrFactorFrostmanSlabLem`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `bigVolOrFactorFrostmanSlabLem`:
+
+[REMOVED b0368]
+\begin{lem}\label{bigVolOrFactorFrostmanSlabLem}
+Suppose that $\cE(\boldsymbol{\sigma},\boldsymbol{\omega})$ is true, and let $\eps>0$. Then there exists $\alpha,\eta,\kappa>0$ so that the following holds for all $0<\delta\leq\rho\leq 1$. Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, with $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Let $\tubes_\rho$ be a balanced cover of $\tubes$, and suppose $(\tubes,Y)_\delta$ is broad with error $\delta^{-\eta}$ relative to the cover $\tubes_\rho$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionBigVolumeInFactorFrostmanSlab}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\boldsymbol{\omega}-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\boldsymbol{\sigma}}.
+\end{equation}
+
+\item[(B)] There exists a $\delta^{\eps}$ refinement $(\tubes',Y')_\delta$ and a set $\tubes_\rho'\subset\tubes_\rho$, so that $\tubes_\rho'$ factors $\tubes'$ above and below with respect to the Frostman Slab Wolff Axioms with error $\delta^{-\eps}$.
+\end{itemize}
+\end{lem}
+
+New text of `bigVolOrFactorFrostmanSlabLem`:
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+Kept passage:
+
+[b0423]
+\begin{itemize}
+	\item Conclusion (A) for Moves \#1, \#2, \#3 matches Conclusion (A) of Proposition \ref{grainsDecomposition}.
+	\item Conclusion (B), Items (i) and (iii) for Moves \#1, \#2, \#3 matches Conclusion (B), Items (i) and (iii), respectively, of  Proposition \ref{grainsDecomposition}.
+	\item Conclusion (B), Item (ii) for Moves \#1, \#2, \#3, plus Lemma \ref{bigVolOrFactorFrostmanSlabLem} either yields Conclusion (A), or Conclusion (B), Item (ii) of  Proposition \ref{grainsDecomposition}.
+	\item Conclusion (B), Item (iv) for Move \#1 matches Conclusion (B), Item (iv) of Proposition \ref{grainsDecomposition}.
+	\item Conclusion (B), Item (iv) for Move \#2, plus the hypothesis $\rho\geq\delta^{1-\boldsymbol{\omega}/100}$, matches Conclusion (B), Item (v) of  Proposition \ref{grainsDecomposition}.
+	\item Conclusion (B), Item (v) for Move \#3 matches Conclusion (B), Item (vi) of  Proposition \ref{grainsDecomposition}.
+\end{itemize}
+
+
+### O-ref:refinedInductionOnScaleProp@b0630
+
+The kept passage below (block b0630 of `frame:10`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+Old text of `refinedInductionOnScaleProp`:
+
+[REMOVED b0598]
+\begin{prop}\label{refinedInductionOnScaleProp}
+Let $\omega,\zeta>0$ and $\sigma\in(0,2/3]$, and suppose that $\cE(\sigma,\omega)$ is true. Then there exists
+$\alpha,\eta,\kappa>0$
+so that the following holds for all $\delta>0$.
+Let $(\tubes,Y)_\delta$ be $\delta^{\eta}$ dense, and suppose that $\CKT(\tubes)\leq\delta^{-\eta}$ and $\FS(\tubes)\leq\delta^{-\eta}$. Then at least one of the following must hold.
+
+\begin{itemize}
+\item[(A)]\itemizeEqnVSpacing
+\begin{equation}\label{conclusionArefinedInductionOnScaleProp}
+\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\omega-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}.
+\end{equation}
+\item[(B)] There exists a refinement $(\tubes',Y')_\delta$ of $(\tubes,Y)_\delta$ that is $\delta^{\zeta}$ dense, a number $\rho\in [\delta^{1-\omega/100},\delta^{\omega/100}]$, and a set $\tubes_\rho$ that factors $\tubes'$ above and below with respect to both the Katz-Tao Convex Wolff Axioms and the Frostman Slab Wolff Axioms, both with error $\leq\delta^{-\zeta}$.
+\end{itemize}
+\end{prop}
+
+New text of `refinedInductionOnScaleProp`:
+
+[NEW a8a14c950f56796ab]
+\label{grainVolume}
+\label{refinedInductionOnScaleProp}\label{replaceGrainsWLongerEnsureLargeC}\label{squareGrainsGetLonger}\label{WiderGrainsSmallCKT}\label{bigVolOrFactorFrostmanSlabLem}
+Fix $0\le\boldsymbol\sigma\le2/3$ and $\boldsymbol\omega>0$. For suitable $\eta,\kappa>0$, every $\delta^\eta$-dense tube family with $\CKT(\tubes),\FS(\tubes)\le\delta^{-\eta}$ satisfies \eqref{volumeLowerBoundConclusionA} with $\alpha=\boldsymbol\omega/2$. 
+Under the common setup of Section \ref{movesParallelStructureSec}, this is conclusion (A) for each move with its row of the table. For every $\eps>0$ the same estimate gives (A) of the slab alternative for any balanced $\rho$ cover with the entering broadness. In particular, each of the three move disjunctions and the slab factorization disjunction holds via its volume branch. For every $\zeta>0$ and $0<\sigma\le2/3$, this also gives the volume alternative of the refined induction estimate under the same entering two tests, with $\alpha=\omega/2$.
+
+Kept passage:
+
+[b0630]
+In the next section, we will combine Theorem \ref{katzTaoEveryScaleStickyKakeyaThm} with Proposition \ref{refinedInductionOnScaleProp} to prove Proposition \ref{improvingProp}. Theorem \ref{katzTaoEveryScaleStickyKakeyaThm} is proved by combining Theorem \ref{WZThm52} with the following Nikishin-Stein-Pisier Factorization type result.
+
+
+### O-ref:refinedInductionOnScaleProp@b0682
+
+The kept passage below (block b0682 of `frame:11`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `refinedInductionOnScaleProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0682]
+Our goal in this section is to prove Proposition \ref{improvingProp} by combining Proposition \ref{refinedInductionOnScaleProp} and Theorem \ref{katzTaoEveryScaleStickyKakeyaThm}.
+
+
+### O-ref:refinedInductionOnScaleProp@b0692
+
+The kept passage below (block b0692 of `bigVolumeOrFineDivisions`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `refinedInductionOnScaleProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0692]
+We say an index $i$ is of Type C if $\rho_{i+1}/\rho_i \geq 2^{-N}\delta^{(1-\omega/100)^{N}}$; in this case no further splitting is required. If instead $\rho_{i+1}/\rho_i < 2^{-N}\delta^{(1-\omega/100)^{N}}$, then apply Proposition \ref{refinedInductionOnScaleProp} (refined induction on scales) with $\omega$ and $\sigma$ as above, and $\zeta=\eps$ to each arrangement $(\tubes_{\rho_{i+1}}^{T_{\rho_i}},Y_{\rho_{i+1}}^{T_{\rho_i}})_{\rho_{i+1}/\rho_i}$; we can do this provided $\eps_2$ is chosen sufficiently small depending on $\omega,\sigma,N,$ and $\eps$. If Conclusion (A) holds for at least one $T_{\rho_i}\in\tubes_{\rho_i}$, then we say the index $i$ is of Type A. Otherwise we say that the index $i$ is of Type B.
+
+
+### O-ref:refinedInductionOnScaleProp@b0693
+
+The kept passage below (block b0693 of `bigVolumeOrFineDivisions`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `refinedInductionOnScaleProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0693]
+Suppose there exists at least one index of Type A; call this index $i_0$. Let $\alpha_2 = \alpha_2(\omega,\sigma,\eps)$ be the output of Proposition \ref{refinedInductionOnScaleProp}. Then applying \eqref{averageDensityRhoIRhoIp1} to each index $i\neq i_0$; using Conclusion (A) of Proposition \ref{refinedInductionOnScaleProp} to estimate the contribution from index $i_0$; and using \eqref{productOfShadingEqn} to combine these estimates, we have
+\begin{equation}
+\begin{split}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big| &
+\gtrsim \prod_{\substack{i=1,\ldots,J-1 \\ i \neq i_0}}\Big(\delta^{\eps_1}\big(\frac{\rho_{i+1}}{\rho_i}\big)^{\omega}\big(\frac{\#\tubes_{\rho_{i+1}}}{\#\tubes_{\rho_i}}\big)|T_{\rho_{i+1}}\Big( \big(\frac{\#\tubes_{\rho_{i+1}}}{\#\tubes_{\rho_i}}\big)\big(\frac{|T_{\rho_{i+1}}}{|T_{\rho_i}|}\big)^{1/2} \Big)^{-\sigma}\Big)\cdot \\
+& \qquad \cdot \Big(\delta^{\eps_1}\big(\frac{\rho_{i_0+1}}{\rho_{i_0}}\big)^{\omega-\alpha_2}\big(\frac{\#\tubes_{\rho_{i_0+1}}}{\#\tubes_{\rho_{i_0}}}\big)|T_{\rho_{i_0+1}}\Big( \big(\frac{\#\tubes_{\rho_{i_0+1}}}{\#\tubes_{\rho_{i_0}}}\big)\big(\frac{|T_{\rho_{i_0+1}}}{|T_{\rho_{i_0}}|}\big)^{1/2} \Big)^{-\sigma}\Big)\\
+& \geq \delta^{\eps_1 J}\big(\frac{\rho_{i_0+1}}{\rho_{i_0}}\big)^{-\alpha_2}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}\\
+& \gtrsim \delta^{\eps_1 2^N -\alpha_2 (1-\omega/100)^{N}}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\sigma}
+\end{split}
+\end{equation}
+Thus Conclusion (A) of Lemma \ref{bigVolumeOrFineDivisions} holds, provided we select $\alpha \leq \frac{1}{2}\alpha_2 (1-\omega/100)^{N}$ and $\eps_1<2^{-N-1}\alpha_2 (1-\omega/100)^{N}$.
+
+
+### O-ref:refinedInductionOnScaleProp@b0695
+
+The kept passage below (block b0695 of `bigVolumeOrFineDivisions`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `refinedInductionOnScaleProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0695]
+\noindent {\bf Step 3.}
+Suppose instead that every index is of Type B or Type C. We will show that Conclusion (B) of Lemma \ref{bigVolumeOrFineDivisions} holds. For each index $i$ of Type B, starting with the lowest, we will perform the following procedure. After dyadic pigeonholing, there is a number $s\in \big[ \big(\frac{\rho_{i+1}}{\rho_i}\big)^{1-\frac{\omega}{100}},\ \big(\frac{\rho_{i+1}}{\rho_i}\big)^{\frac{\omega}{100}}\big]$ and a set $\tubes_{\rho_i}'\subset\tubes_{\rho_i}$ with $\#\tubes_{\rho_i}'\gtrapprox_\delta \#\tubes_{\rho_i}$ such that the output ``$\rho$'' from Proposition \ref{refinedInductionOnScaleProp} is between $s$ and $2s$ for each $T_{\rho_i}\in\tubes_{\rho_i}'$. Define $\rho_{i+1/2}=s\rho_i$. Then
+\begin{equation}
+\frac{\rho_{i+1/2}}{\rho_i}\geq s \geq \big(\frac{\rho_{i+1}}{\rho_i}\big)^{1-\frac{\omega}{100}}\geq (2^{-N+1}\delta^{(1-\omega/100)^{N-1}})^{1-\frac{\omega}{100}}\geq 2^{-N}\delta^{(1-\omega/100)^N}.
+\end{equation}
+Similarly, we have
+\begin{equation}
+\frac{\rho_{i+1}}{\rho_{i+1/2}}=\frac{\rho_{i+1}}{\rho_{i}}\frac{\rho_i}{\rho_{i+1/2}}\geq \frac{\rho_{i+1}}{\rho_{i}}\frac{1}{2s}\geq \frac{1}{2}\big(\frac{\rho_{i+1}}{\rho_{i}}\big)^{1-\frac{\omega}{100}}\geq 2^{-N}\delta^{(1-\omega/100)^N}.
+\end{equation}
+This verifies Item (i) from Conclusion (B) of Lemma \ref{bigVolumeOrFineDivisions}.
+
+
+### O-ref:refinedInductionOnScaleProp@b0696
+
+The kept passage below (block b0696 of `bigVolumeOrFineDivisions`) refers to `refinedInductionOnScaleProp`. That label was defined by text this entry removes and is now defined by the new block a8a14c950f56796ab of `new:grains`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `refinedInductionOnScaleProp`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0696]
+Let $\tubes_{\rho_{i+1/2}}$ be the union of the corresponding sets from  Proposition \ref{refinedInductionOnScaleProp}, and let
+\[
+\tubes_{\rho_{i+1}}'=\bigcup_{T_{\rho_{i+1/2}}\in\tubes_{\rho_{i+1/2}}}\tubes_{\rho_{i+1}}[T_{\rho_{i+1/2}}].
+\]
+Then for each $T_{\rho_i}\in\tubes_{\rho_i}'$, we have that $\tubes_{\rho_{i+1/2}}^{T_{\rho_i}}$ factors $(\tubes'_{\rho_{i+1}})^{T_{\rho_i}}$ above and below with respect to the Katz-Tao Convex Wolff Axioms and Frostman Slab Wolff Axioms, both with error $\delta^{-\eps}$.  This verifies Item (iii) from Conclusion (B) of Lemma \ref{bigVolumeOrFineDivisions}.
+
+
+### O-ref:WolffHairbrush@b0757
+
+The kept passage below (block b0757 of `frame:B`) refers to `WolffHairbrush`. That label was defined by text this entry removes and is now defined by the new block a90897b5f44d527f6 of `new:zero`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `WolffHairbrush`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0757]
+\section{Wolff's hairbrush argument and the proof of Proposition \ref{WolffHairbrush}}\label{WolffHairbrushSec}
+
+
+### O-ref:WolffHairbrush@b0758
+
+The kept passage below (block b0758 of `frame:B`) refers to `WolffHairbrush`. That label was defined by text this entry removes and is now defined by the new block a90897b5f44d527f6 of `new:zero`. Does the passage still hold, read with the new text in place of the old?
+
+(Old and new text of `WolffHairbrush`: printed under the first obligation for this label.)
+
+Kept passage:
+
+[b0758]
+The goal of this section is to prove Proposition \ref{WolffHairbrush}. We will restate it here in an expanded form.
+
 
 ## Text the new blocks refer to
 
-The new text refers to nothing outside its own unit.
+`WZThm52` is defined in block b0257 of `WZThm52` (Theorem 6.2), statement:
+
+[b0257]
+\begin{thm}\label{WZThm52}
+For all $\eps>0$, there exists $\eta,\kappa>0$ so that the following holds for all $\delta>0$. Let $\tubes$ be a set of $\delta$-tubes that satisfy the Frostman Convex Wolff Axioms at every scale with error $\delta^{-\eta}$, and let $Y(T)$ be a $\delta^{\eta}$ dense shading. Then
+\begin{equation}\label{conclusionStickySelfSimThm}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big|\geq \kappa\delta^\eps.
+\end{equation}
+\end{thm}
+
+`assignedFactoring` is defined in block aace07ba07745f051 of `new:assigned-factors` (Proposition N1.5), statement:
+
+[aace07ba07745f051]
+\label{assignedFactoring}
+Let $\mathcal U$ be a nonempty finite set of $N$ congruent convex bodies in the unit ball of $\mathbb R^3$, each containing a ball of radius $\delta>0$, and write $v$ for their common volume. Use $K=100^3e^{100\sqrt{\log(N/\delta)}}$. There are a subfamily $\mathcal U'$ and a congruent convex cover $\mathcal W$ with the following properties.
+\begin{enumerate}[i)]
+\item $\#\mathcal U'\ge N/K$.
+\item The cover is $K$-balanced and $K$-almost partitioning, and
+\[
+\label{assignedLoads}
+\#\mathcal U'[W]\ge K^{-1}\CKT(\mathcal U')|W|/v\qquad(W\in\mathcal W).
+\]
+\item The cover factors from above for the Katz--Tao convex test with error $K$.
+\item The cover factors from below for the Frostman convex test with error $K$.
+\end{enumerate}
+ One can choose congruent rectangular factors in a fixed ball and an assignment of each retained whole label to a containing factor. The assigned counts are $K$-balanced and meet the minimum load in (ii); the assigned families have normalized Frostman error at most $K$.
+If a convex body $R$ contains the entering labels, every rectangular factor lies in a fixed John dilation of $R$.
+If $\CFC(\mathcal U)=1$ one may take the unit ball as the only factor, and if $\CKT(\mathcal U)=1$ one may take $\mathcal W=\mathcal U'=\mathcal U$.
+
+`centeredModels` is defined in block a7c730b4158fce7dc of `new:phase-mesh` (Lemma N1.2), statement:
+
+[a7c730b4158fce7dc]
+\label{centeredModels}
+\label{phaseMesh}
+Every radius-$\delta$ tube family in the unit ball has radius-$\delta/1000$ centered models of a constant fraction of its labels, in a cap of aperture $1/1000$ with center norms at most $1/1000$, containing the corresponding tubes contracted by $1/1000$. Both convex errors and the Frostman slab error increase at most by constants. With those center and cap bounds, a family has, for fixed $M\ge1$ and sufficiently small $\delta$, a subpower refinement on the physical mesh $r_i=\delta^{i/M}$ for $0\le i\le M$, with partitioning parent tubes of radius $r_i$, nested separated phase cells, and comparable branching at every level.
+
+`convexGaps` is defined in block a678e10bd92e4cbb4 of `new:convex-gaps` (Lemma N2.1), statement:
+
+[a678e10bd92e4cbb4]
+\label{convexGaps}
+Fix $0<e'<e<1/20$, $J_0=2+\lceil1/(ee')\rceil$, separated losses $\eta_0\ll\cdots\ll\eta_{J_0+1}$ and $u\ll\eta_0$. Use Lemma \ref{phaseMesh} at large fixed $M$ with either initial convex error $\le\delta^{-\eta_0}$. A $\delta^{O(J_0u)}$ refinement has the corresponding every-scale tests at error $\delta^{-e-O(J_0\eta_{J_0})}$, or balanced nested covers at radii $1,\theta,\tau,\delta$ with $d=\tau/\theta\le\delta^e$. In each of these three gaps, each child family in its parent chart has $\CKT$ in the upper-test version, or $\CFC$ in the lower-test version, at most $\delta^{-O(J_0\eta_j)}$ for some step $j\le J_0$. In a retained $\theta$ parent choose any whole $\tau$ subtrees with at least $\delta^u$ of its retained leaves and any inherited mesh ratio $v\in[d^{1-e'},d^{e'}]$. Their occupied $v$ ancestors in the $\theta$ chart have $\CKT>\delta^{-\eta_{j+1}/4}$ in the upper-test version. In the lower-test version some ancestor's retained $\tau$ family has $\CFC>\delta^{-\eta_{j+1}/4}$ in its own chart.
+
+`copyGain` is defined in block a0e1d13269da2e4b9 of `new:copy-gain` (Lemma N1.8), statement:
+
+[a0e1d13269da2e4b9]
+\label{copyGain}
+Let $F$ and $\lambda>0$ denote the convex Frostman error and shade density of a nonempty family of $N$ essentially distinct radius-$\delta$ unit tubes in the unit ball. Write $L=1+\log(2/\delta)$. If $m=\CKT(\tubes)$ and $\ell=\FS(\tubes)$, then $m^{-3/2}\ell N\sqrt{|T|}\gtrsim1$. Fixed contraction and centered extension followed by $O(F)$ rigid copies give a distinct family of comparable radius with $\gtrsim \lambda FN/L$ labels, density $\gtrsim\lambda/L$, convex Frostman error $O(L^2/\lambda)$, and shaded union at most $O(F)$ times the original volume.
+
+`ellipsoidLem` is defined in block b0104 of `ellipsoidLem` (Lemma 4.9), statement:
+
+[b0104]
+\begin{lem}\label{ellipsoidLem}
+Let $U\subset\RR^n$ be a convex set, let $H\subset\RR^n$ be a hyperplane, and let $s>0$, $t\in(0,1]$. Suppose that $|U\cap N_s(H)|= t |U|$. Then $U\subset N_{K_n s/t}(H)$, where $K_n$ depends only on $n$.
+\end{lem}
+
+`inducedShade` is defined in block a91ce64e048ba5745 of `new:induced` (Lemma N1.3), statement:
+
+[a91ce64e048ba5745]
+\label{inducedShade}
+In a fixed ball consider at most $d^{-C_0}$ labelled tubelets, allowing repeats across groups, of radius $d$ and length comparable to $L$, assigned by containment to congruent $a\times b\times L$ boxes with $d\le a\le b\le L$. In each box $W$, the group of $n_W$ assigned tubelets has shade density at least $\lambda\ge d^{C_0}$, and at most $C n_W |K|/|W|$ of its labels lie in any convex $K\subset W$. One can retain a subpower share of incidence with whole groups and subshades of relative average density $\gtrapprox_d\lambda$ in each retained group, and induce box shades within $O(a)$ of the retained fine points, of density $\gtrapprox_d C^{-1}\lambda^2$. If each such subshade union occupies at least a fraction $q$ of its box, each induced shade point sees at least that density up to a constant in an $O(a)$ ball of the original fine union $U$, and $|U|\gtrsim q|\bigcup_WY(W)|$. \label{roundProduct}For three nested partitioning round covers rooted at unit radius, suppose fine shades are individually $\lambda$ dense. At step $i$, suppose each group of children has relative union at least $b_i$ for every shade of density at least $c\lambda$, with $c$ sufficiently small. Then the fine union has volume $\gtrsim\lambda^2\prod_i b_i$.
+
+`katzTaoEveryScaleStickyKakeyaThm` is defined in block b0629 of `katzTaoEveryScaleStickyKakeyaThm` (Theorem 10.2), statement:
+
+[b0629]
+\begin{thm}\label{katzTaoEveryScaleStickyKakeyaThm}
+For all $\eps>0$, there exists $\eta,\kappa>0$ so that the following holds for all $\delta>0$. Let $\tubes$ be a set of $\delta$-tubes that satisfy the Katz-Tao Convex Wolff Axioms at every scale with error $\delta^{-\eta}$, and let $Y(T)$ be a $\delta^{\eta}$ dense shading. Then
+\begin{equation}\label{katzTaoEveryScaleStickyKakeyaIneq}
+\Big|\bigcup_{T\in\tubes}Y(T)\Big|\geq \kappa\delta^\eps(\#\tubes)|T|.
+\end{equation}
+\end{thm}
+
+`movesParallelStructureSec` is defined in block b0401 of `frame:7.4` (Section 7.4), heading:
+
+[b0401]
+\subsection{Moves \#1, \#2, \#3: Parallel structure}\label{movesParallelStructureSec}
+
+`phaseMesh` is defined in block a7c730b4158fce7dc of `new:phase-mesh` (Lemma N1.2), statement:
+
+(printed above)
+
+`prismBound` is defined in block a1f7ee0b85b131028 of `new:prism-bound` (Lemma N2.5), statement:
+
+[a1f7ee0b85b131028]
+\label{prismBound}
+For $s\ge0$ let $A(s)$ mean that for each $\eps>0$, suitable $\eta,\kappa>0$ give volume $\ge\kappa\delta^{s+\eps}$ on nonempty $\delta^\eta$-dense tube families with convex Frostman error $\le\delta^{-\eta}$. Under $A(s)$, a nonempty $\delta^\eta$-dense tube family with arbitrary convex Frostman error $F$ has volume $\gtrsim_\eps\delta^{s+\eps}/F$ for sufficiently small $\eta$. Also a nonempty $a^\eta$-dense essentially distinct family of affine images of round tubes or boxes of John dimensions $a,b,1$ in a fixed ball has shaded volume $\gtrsim a^\eps b^s/F$ at arbitrary convex Frostman error $F$ for suitably small $\eta$.
+
+`profile` is defined in block adcc213bb7d3db275 of `new:profile` (Proposition N2.3), statement:
+
+[adcc213bb7d3db275]
+\label{profile}
+Let $s>0$ satisfy $A(s)$ of Lemma \ref{prismBound} and put $\nu=s/(20(1+s))$. Suppose for every $\theta>0$ some $h',\eta'>0$ give volume $\gtrsim\delta^{s-h'}/F$ for $\delta^{\eta'}$-dense unit tubes when $\max(F,M)\geq\delta^{-\theta}$. Here $F,M$ are the relative and absolute convex errors. Given $\xi>0$, some $h>0$ gives $|\bigcup_TY(T)|\gtrsim\delta^{s-h}$ for $\delta^\eta$-dense centered fine tubes of global convex Frostman error $F_0\le\delta^{-\eta}$ on a sufficiently fine balanced phase mesh, if $\#\tubes_u\,u^2\ge\delta^{-\xi}$ at all its scales $u\in[\delta^{1-\nu/2},\delta^{\nu/2}]$. Take $\eta$ sufficiently small in terms of the fixed gains.
+
+`roundProduct` is defined in block a91ce64e048ba5745 of `new:induced` (Lemma N1.3), statement:
+
+(printed above)
+
+`tubesVsPrismsSubSec` is defined in block b0182 of `frame:5.2` (Section 5.2), heading:
+
+[b0182]
+\subsection{Assertions $\cF$, $\cE$, and $\TcE$ are equivalent}\label{tubesVsPrismsSubSec}
+
+`volumeLowerBoundConclusionA` is defined in block b0407 of `frame:7.4` (Section 7.4), fixed:
+
+[b0407]
+\medskip
+\noindent\fbox{
+    \parbox{\textwidth}{
+    \noindent {\bf Common setup for Moves \#1, \#2, \#3: Conclusion (A).}
+		\begin{equation}\label{volumeLowerBoundConclusionA}
+		\Big| \bigcup_{T\in\tubes}Y(T) \Big| \geq \kappa \delta^{\boldsymbol{\omega}-\alpha}(\#\tubes)|T|\big((\#\tubes)|T|^{1/2}\big)^{-\boldsymbol{\sigma}}.
+		\end{equation}
+    }
+}
+In Inequality \eqref{volumeLowerBoundConclusionA}, $\kappa,\alpha>0$ are the quantities from the {\bf Common setup for Moves \#1, \#2, \#3: Hypotheses} described above.
