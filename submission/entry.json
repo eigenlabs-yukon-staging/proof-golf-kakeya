@@ -1,4 +1,166 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Indexed plates and retained physical grain exits",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:aspect-family",
+        "kind": "proposition",
+        "label": "aLLbProp",
+        "statement": "Fix $\\omega>0$, $0<\\sigma\\le2/3$ and $\\eps>0$. For suitable $\\eta,\\kappa>0$, take nonempty $\\delta^\\eta$-dense $(\\tubes,Y)_\\delta$, and put $m=\\CKT(\\tubes)$, $\\ell=\\FS(\\tubes)$.\n(A) For $\\delta\\le a\\le b\\le1$,\n\\begin{equation}\\label{eq: 5.1}\n\\Big|\\bigcup_T Y(T)\\Big|\\ge\\kappa\\delta^{\\omega+\\eps}(b/a)^\\omega m^{-1}(\\#\\tubes)|T|\n(m^{-3/2}\\ell(\\#\\tubes)|T|^{1/2})^{-\\sigma}.\n\\end{equation}\n\\label{PropALLbPropGen}With $\\delta\\le\\rho\\le a$ and $\\ell'\\ge1/100$, the same bound holds with the additional factor $(\\ell')^{-\\sigma}$. Part (A) is its specialization to $\\rho=\\delta$ and the singleton local slab bound.\n(B) Let $\\delta\\lesssim a\\le b\\lesssim1$. A nonempty family $\\mathcal W$ of essentially distinct boxes of comparable widths $a,b,1$ carries nonempty assigned groups of whole fine labels from $\\tubes$, balanced to within $\\delta^{-\\eta}$, with local and outer relative errors at most $\\delta^{-\\eta}$ and aggregate shade density at least $\\delta^{2\\eta}$. This includes the full groups of a balanced cover with those tests, at most $\\delta^{-\\eta}\\#\\tubes$ containment pairs, and $\\CKT(\\mathcal W[N_b(W)])\\le\\delta^{-\\eta}$ for all $W\\in\\mathcal W$. Then\n\\begin{equation}\\label{PropALLbPropConclusionBEstimate}\n\\Big|\\bigcup_T Y(T)\\Big|\\ge\\kappa\\delta^{\\omega+\\eps}(b/a)^\\omega\n((\\#\\tubes)^{1/2}|T|)^\\sigma.\n\\end{equation}",
+        "proof": [
+          "For the general (A) estimate use $\\cE(\\sigma,0)$ from Theorem \\ref{zeroRate} at loss $\\eps$. The remaining factor $(\\delta b/a)^\\omega(\\ell')^{-\\sigma}$ is bounded. A local slab bound has the required lower floor by its ambient test, and at singleton scale one may use $\\ell'=1$. In (B) every original fine label occurs in a full cover, so the containment-pair bound gives the assigned mean density. Use $A(0)$ from Theorem \\ref{zeroRate} and identity hosts in Lemma \\ref{prismProduct} at tolerance $2\\eta$, giving $\\gtrsim_\\eps\\delta^\\eps$. Now $(\\delta b/a)^\\omega\\lesssim1$ and phase packing bounds $(\\#\\tubes)^{1/2}|T|$."
+        ]
+      },
+      "why": "Supply the stated result."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:cover",
+        "kind": "lemma",
+        "label": "findingBroadScale",
+        "statement": "Every shaded $\\delta$-tube family admits a balanced partitioning cover with relative broadness $O(1)$. \\label{existsTwoScaleGrainsLem} Under the entering hypotheses of Proposition \\ref{grainsDecomposition}, for each loss $\\eps$ and suitably small input tolerance, either (A) its volume conclusion holds with $\\alpha=\\omega/2$, or (C) its two-scale grains conclusion (B) holds at loss $\\eps$ with relative broadness error $\\delta^{-\\eps}$.",
+        "proof": [
+          "The singleton cover partitions because the tubes are distinct and have equal volume. Its width-one lists are broad. Theorem \\ref{zeroRate} excludes tightness at a fixed positive rate, giving the conditional input to Corollary \\ref{grainsDecompFromBroadCor}. Apply (A) of Lemma \\ref{grainVolume} for the second assertion."
+        ]
+      },
+      "why": "Supply the stated result."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:slab",
+        "kind": "lemma",
+        "label": "inflateTubesToSlabsLem",
+        "statement": "Let $\\omega>0$ and $0\\le\\sigma\\le2/3$. For each $\\eps>0$ take $\\eta>0$ sufficiently small. For a nonempty $(\\tubes,Y)_\\delta$ put $m=\\CKT(\\tubes)$, write $\\ell=\\FS(\\tubes)$ and $N=\\#\\tubes$, and suppose each $T$ lies in a prism of dimensions comparable to $\\delta,b,1$ $S(T)$ whose intersection with $U=\\bigcup_TY(T)$ has relative measure at least $\\delta^\\eta$, where $\\delta\\le b\\le1$. Then\n\\begin{equation}\\label{betterBoundPlanks}\n|U|\\gtrsim\\delta^\\eps b^\\omega m^{-1}N|T|\n (m^{-1}\\ell N\\sqrt{|T|})^{-\\sigma}(b/\\delta)^{\\sigma/2}.\n\\end{equation} \\label{corOfInflateTubesToSlabsLem}In the weaker round case the container may be a radius-$b$ tube with the same density.",
+        "proof": [
+          "Shade each indexed plate by $U$. A convex test $Q$ clipped to their containing ball and counting $j$ indices contains their distinct fine tubes, so $j\\lesssim m|Q|/|T|$ and $j\\lesssim\\ell Nu$ by its thinnest John slab of width $u$. A contained plate gives $|Q|\\gtrsim ub$. By comparable plate volumes their relative error is $\\lesssim\\min(m/(N|T|),\\ell/b)$. Since $N\\lesssim\\delta^{-4}$, Lemma \\ref{prismBound} at precision $\\delta$ with $A(0)$ of Theorem \\ref{zeroRate} gives $|U|\\gtrsim\\delta^\\eps\\max(N|T|/m,b/\\ell)$ after decreasing the input tolerance. Interpolate with weights $1-\\sigma,\\sigma$ and use $b\\ge\\sqrt{\\delta b}$ and $b^\\omega\\le1$.",
+          "A round parent lies within $O(b)$ of the fine axis. Averaging comparable plates about that axis captures $\\gtrsim\\delta/b$ of its shaded volume, so a plate has relative density $\\gtrsim\\delta^\\eta$."
+        ]
+      },
+      "why": "Use one plate index per original tube so convex tests count the load without selecting or balancing plate representatives."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "Use disjoint slices for positive-volume tests."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:strip-overlap",
+        "kind": "lemma",
+        "label": "ellipsoidLem",
+        "statement": "For a convex body $U\\subset\\RR^n$ and a strip $N_s(H)$ with $|U\\cap N_s(H)|\\ge t|U|>0$, one has $U\\subset N_{K_ns/t}(H)$, where $K_n$ is dimensional.",
+        "proof": [
+          "Let $A=U\\cap N_s(H)$ and $z\\in U$ have distance $h\\ge10s$ from $H$. For $u\\in[0,1/2]$ spaced by $4s/h$, the sets $(1-u)A+uz\\subset U$ have disjoint height ranges normal to $H$. Each has volume at least $2^{-n}|A|$, so $|U|\\gtrsim_n h|A|/s$. Thus $h\\lesssim_n s/t$, also for $h<10s$."
+        ]
+      },
+      "why": "Use disjoint slices for positive-volume tests."
+    },
+    {
+      "op": "remove",
+      "unit": "factoringConvexSetsProp",
+      "why": "Use the proof."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:factor",
+        "label": "factoringConvexSetsProp",
+        "kind": "proposition",
+        "statement": "Every nonempty round tube family $\\tubes$ in the unit ball has a refinement with a congruent rectangular cover $\\mathcal W$. If $\\CFC(\\tubes)=1$, the ball alone may instead cover $\\tubes$. If $\\CKT(\\tubes)=1$, take $\\mathcal W=\\tubes$ without refinement.",
+        "proof": [
+          "Keep all labels in the two special cases. Otherwise apply Proposition \\ref{assignedFactoring}."
+        ]
+      },
+      "why": "Keep the round-tube cover and its two extremal cases used by the fixed passages."
+    },
+    {
+      "op": "remove",
+      "unit": "new:tangent",
+      "why": "A polynomial angular loss suffices after replacing the original prism equivalence."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:transverse-reference",
+        "kind": "lemma",
+        "label": "OnePrismWithTangentPlanes",
+        "statement": "Let $0<a\\le b\\le c$ with $b\\le100$ and $\\lambda>0$. A reference $a\\times b\\times c$ prism $P_0$ has shade density at least $\\lambda$, and rectangular companions of the same dimensions have shades regular at scales at least $a$ and of density at least $\\lambda$. Every reference shade point belongs to a companion shade, seeing a normal at angle at least $\\theta/2$ to its own if $\\theta>2a/b$. For $a/b\\le\\theta\\le1$,\n\\begin{equation}\\label{nbhdMostlyFull}\n |N_{b\\theta}(P_0)\\cap\\bigcup_PY(P)|\\gtrapprox_a\\lambda^4 |N_{b\\theta}(P_0)|.\n\\end{equation}\n\\label{prismsWithTangentPlanes}For a reference in the family this holds at $\\theta=\\theta_{\\min}$ up to absolute constants.",
+        "proof": [
+          "The finite angular condition puts the reference shade in the companion union. Write $H=1+|\\log a|$ and $h=c_0\\lambda b\\theta/H$ for a small absolute $c_0$. If $h\\lesssim a$, the reference shade suffices. Otherwise choose companions at angles at least $\\theta/2$, then keep one dyadic angular class $\\varphi$ with anchor mass $\\gtrsim\\lambda abc/H$. Set $r=h/\\varphi$. The $3r$ collars of the tangential reference faces cost $O(ra(b+c))$, less than half this mass by the choice of $c_0$. Partition the remainder into cubes of side $r/100$. Each anchor's companion shade in its $r$-ball stays within the reference tangential faces and has normal displacement $O(h)$. By the inward rectangular intervals and regularity it has volume $\\gtrapprox_a\\lambda ar^2$.",
+          "Divide the normal coordinate by $h$ and the two tangential coordinates by $r$ in a cube. The anchors now lie in thickness $t=a/h$. The confined companion portions lie in $O(t)$-thick slabs of bounded extent; each slab's unit normal has an order-one component along one of the two reference tangent axes, by $\\varphi r=h$. Keep one such axis by anchor measure. An anchor mass $L$ gives $\\gtrsim L/t^2$ anchors spaced by $t$ along a parallel line, by Fubini. For anchors $i,j$ along that line, two overlapping slabs have acute normal angle $\\gtrsim |i-j|t$ when $|i-j|$ exceeds a fixed constant. Subtract their signed normal distances at an overlapping point and use the transverse component and bounded diameter. The intersection volume is $O(t/|i-j|)$ by the two normal coordinates, and $O(t)$ for nearby indices. Thus the sum of pair intersections per slab is $O(t(1+|\\log t|))$. Cauchy--Schwarz on the companion portions gives chart union $\\gtrapprox_a\\lambda^2L/t$. Summing the physical cubes with bounded overlap gives volume $\\gtrapprox_a\\lambda^2(h/a)(\\lambda abc/H)\\gtrapprox_a\\lambda^4 b\\theta bc$.",
+          "For the family conclusion at each reference anchor, the triangle inequality supplies a companion normal at angle at least $(\\theta_{\\min}-a/b)/2$ from the reference. Apply the estimate with $\\theta$ comparable to $\\theta_{\\min}$, reduced by a fixed factor and clipped to $[a/b,1]$. The neighborhoods have comparable volumes, and the thicker neighborhood includes the one estimated."
+        ]
+      },
+      "why": "Use one fixed tangential axis and the true rectangular corners to count regular partners at the same neighborhood radius."
+    },
+    {
+      "op": "patch",
+      "unit": "new:prism-bound",
+      "from": "a8321127a987c353d",
+      "to": "a8321127a987c353d",
+      "with": [
+        "Stop if the enclosing width ratio is at least $\\theta/100$, since one shade fills a fraction $\\gtrsim_t\\Delta^{2\\eta}\\theta$ of its $b$-neighborhood. Otherwise stop when at least half the incidence sees a partner at angle at least $\\theta$. Keep those anchors as reference shades and discard the references below the stated density floor. Before this test the enclosing rectangles can be padded to congruent ones and the regularization performed there. Lemma \\ref{OnePrismWithTangentPlanes}, at partner and reference floor $\\Delta^{3\\eta}$ and angle $\\theta$, fills a fraction $\\gtrapprox_\\Delta\\Delta^{12\\eta}\\theta$ of each retained $b$-neighborhood. Its constants allow a fixed contraction in the chart, and $a_j\\gtrsim\\Delta$ absorbs its logarithmic loss."
+      ],
+      "why": "Apply the shared transverse prism estimate on the actual regular rectangular partners in every recursive chart."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    }
+  ]
 }
