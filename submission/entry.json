@@ -1,4 +1,135 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Retire the former branches after the zero-rate theorem",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "abe1699d00ee67661",
+      "to": "abe1699d00ee67661",
+      "with": [
+        "For a fine family let $N=\\#\\tubes$, $D=N\\delta^2$, $M=\\CKT(\\tubes)$, $F=\\CFC(\\tubes)$ and $U=\\bigcup_TY(T)$. For $A(s)$ of Lemma \\ref{prismBound}, call a sequence $\\delta\\to0$ critical if its density is subpower and $\\log(1/(F|U|))/\\log(1/\\delta)\\to s$. The absolute normalization is equivalent to dividing the union by $D$ when the absolute error is subpower, since $M\\sim FD$. Phase packing bounds either population exponent by $2+o(1)$. Retain an individual subpower shade floor and use Lemma \\ref{centeredModels}; restricting by count, fixed chart padding, and carrying the contracted shades preserve the critical property by $A(s)$."
+      ],
+      "why": "Specify the exact input population and absolute and relative errors in the signed critical argument."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "a84071aa871a37011",
+      "to": "a84071aa871a37011",
+      "with": [
+        "A critical sequence with $F\\ge\\delta^{-p}$ on a subsequence for some $p>0$ can be thinned to subpower absolute error by drawing $\\lceil N/M\\rceil$ labels without replacement. Its sampled average shade density is at least half the original mean $\\lambda$ with probability at least $\\lambda/2$. Round John boxes for positive convex tests to polynomially many boxes of comparable volume, using their side lengths $\\gtrsim\\delta$. A rounded test has expected sample count at most $2|Q|/|T|$. Hypergeometric Chernoff bounds yield absolute error $O(\\log(2/\\delta))$ except on probability below $\\lambda/2$. Thus $D'\\sim1/F$, and $F'|U'|\\le\\delta^{-o(1)}F|U|$ by $M'=\\delta^{-o(1)}$. Applying $A(s)$ of Lemma \\ref{prismBound} shows the sample is critical, contrary to the low sign. Hence $F$ is subpower on every critical sequence. If $M$ has a positive exponent then $D\\sim M/F$ does also, contrary to the high sign."
+      ],
+      "why": "Specify the exact input population and absolute and relative errors in the signed critical argument."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "a9a838b9bdcfed60e",
+      "to": "a9a838b9bdcfed60e",
+      "with": [
+        "Thus in (C) the boxes have $b/a\\ge\\delta^{-w/4}$. In the common middle chart balance $N_1$ retained labels among $J_1$ owned factors. A test containing $k$ boxes then contains $\\gtrapprox_\\delta kN_1/J_1$ distinct labels after padding. Compare with the entering relative test, and intersect inner tests with the original factors. The discarded load and shade floors cost $\\delta^{-O(u)-o(1)}$ in the two relative tests and the density. Apply Lemma \\ref{prismProduct} at loss below $sw/16$ to the actual labels, boxes and shades. Its gain $(b/a)^s\\ge\\delta^{-sw/4}$ yields (C) for sufficiently small $u$."
+      ],
+      "why": "Show the normalized box test from its actual owned fine population."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "ac1143528507c8b6e",
+      "to": "ac1143528507c8b6e",
+      "with": [
+        "For $\\cE(\\sigma,0)$ let $N=\\#\\tubes$ and $\\ell=\\FS$. Clip each positive convex test in the unit ball, with John widths comparable to $a,b,1$. If it counts $k$ tubes, phase packing and the thinnest slab give $k\\lesssim\\min((ab/\\delta^2)^2,\\ell Na)$. Thus $m=k\\delta^2/(ab)$ obeys $m^{3/2}\\lesssim mb/\\delta\\lesssim\\ell N\\delta$, also for the supremal test. Apply $A(0)$ and the fixed implications $\\cE\\Rightarrow\\cD$ and $\\cE\\Rightarrow\\TcE$. Monotonicity in the rate proves the equivalence. In the common setup of the moves, applying $\\cD(\\sigma,0)$ at loss $\\omega/2$ gives \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\omega/2$."
+      ],
+      "why": "Conclude the volume branch of the old moves directly from the zero-rate estimate."
+    }
+  ]
 }
