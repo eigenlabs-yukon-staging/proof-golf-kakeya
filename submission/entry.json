@@ -1,4 +1,58 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct rectangular products with the full prism equivalence",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Remove the unused directional reduction."
+    },
+    {
+      "op": "patch",
+      "unit": "EiffF",
+      "to": "b0199",
+      "why": "Use the local assigned chart proof without a global initial common chart.",
+      "from": "b0196",
+      "with": [
+        "Only $\\TcE\\Rightarrow\\cF$ needs proof. Fix the desired loss $\\eps>0$, and choose $\\eta_1>0$ sufficiently small for $\\TcE$ at loss $\\eps/4$. On an $a^\\eta$-dense input with $\\eta$ sufficiently small, apply Lemma \\ref{isolatePrismsBroad} with exponent $\\eta_1/4$. Write $\\mathcal P_1,Y_1,\\mathcal W$ for its output. By (B) each relative slab constant is at most $a^{-\\eta_1/4}$, and by (E) their shaded unions pull back to pairwise disjoint sets. Use $m,\\ell,D$ from \\eqref{defnOfD}."
+      ]
+    },
+    {
+      "op": "remove",
+      "unit": "new:induced",
+      "why": "Keep only the local box projection and the round lift."
+    },
+    {
+      "op": "remove",
+      "unit": "new:prism-product",
+      "why": "The aggregate product now works directly in its rectangular boxes."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:round-lift",
+        "kind": "lemma",
+        "label": "roundProduct",
+        "statement": "In a partitioning tree of at most three nested round covers of unit length, with root of radius one, give each fine tube a shade of density at least $\\lambda$. At level $i$, suppose any shading of the children of a parent, of aggregate density at least $c\\lambda$, has union of volume at least $b_i$ times the parent volume. For a sufficiently small absolute $c>0$ the original fine shaded union has volume $\\gtrsim\\lambda^2\\prod_i b_i$.",
+        "proof": [
+          "Let $U$ be the original fine union and $d$ the fine radius. Each fine tube sees $O(d^{-1})$ cubes of side $d$, so removing points in cubes of $U$-density below a small multiple of $\\lambda$ preserves at least half its shade. The survivors see $U$ at density $\\gtrsim\\lambda$ in comparable balls. In a parent of radius $R$ mark axial length-$R$ cells where the child shade union has density at least $c_1 b_i$. The unmarked cells cannot hold half the child incidence by the local hypothesis for small $c_1$. Each child supplies at most a constant times $R$ of its full volume to a cell, so marked cells form a parent shade of density at least a fixed fraction of the current average. Integrate the child density witnesses over the child union in a marked cell. Reversing the order costs at most one child ball per unit volume, and gives parent-ball density at least the old witness density times $\\gtrsim b_i$. Repeat up to the root, choosing $c$ below the accumulated fixed loss. Integrating root witnesses yields the desired product."
+        ]
+      },
+      "why": "Use the geometric operation only at its live scope."
+    },
+    {
+      "op": "add",
+      "unit": {
+        "id": "new:rectangular-product",
+        "kind": "lemma",
+        "label": "prismProduct",
+        "statement": "Assume $A(s)$ of Lemma \\ref{prismBound} for $s\\ge0$. Given $\\eps>0$ take $\\eta>0$ sufficiently small. Nonempty essentially distinct rectangular boxes of comparable sides $a,b,1$, $\\delta\\lesssim a\\le b\\lesssim1$, in a fixed ball have outer relative error $F_{\\rm out}$. Each box contains a group of essentially distinct fine $\\delta$-tubes of local relative error at most $F_{\\rm in}$. The groups have aggregate shade density at least $\\delta^\\eta$ and partition into round hosts of common radius $\\rho\\lesssim a$ contained in their boxes, with relative host error at most $\\delta^{-\\eta}$. Host counts per box and fine loads per host are balanced to within $\\delta^{-\\eta}$. Then the original fine shaded union has volume $\\gtrsim_\\eps\\delta^\\eps(\\delta b/a)^s/(F_{\\rm in}F_{\\rm out})$. A fine label may occur in different boxes. If $F_{\\rm in}\\le\\delta^{-\\eta}$ one can use each fine tube as its own host.",
+        "proof": [
+          "Let $U$ be the fine union. Choose cubes of side $a$ of a common $U$-density $\\Lambda$ by fine incidence. Polynomial bounds on cubes and tagged multiplicities follow from phase and box packing, so sufficiently low densities carry negligible incidence. Keep boxes above half the resulting mean density, so each kept box has density $\\gtrapprox_\\delta\\delta^{O(\\eta)}$ and the count fraction has the same lower bound. The restricted fine union in any kept box $W$ occupies volume $O(\\Lambda|W|)$. Its John chart contains actual affine round tubes with dimensions comparable to $\\delta/b,\\delta/a,1$. Lemma \\ref{prismBound} at loss $\\eps/16$ gives $\\Lambda\\gtrsim\\delta^{\\eps/4}(\\delta/a)^s/F_{\\rm in}$, using an average shade instead for shortest normalized width at least $\\delta^{\\eps/100}$. When $a\\ge\\delta^{\\eps/100}$ that fine lower bound in one box suffices, since $|W|\\gtrsim a^2$ and $b^s/F_{\\rm out}\\lesssim1$.",
+          "Otherwise mark each host's length-$\\rho$ axial cells that meet its selected fine shades. At most $O(\\rho\\delta^2)$ of one fine shade lies in a cell, so balance gives mean host density $\\gtrapprox_\\delta\\delta^{O(\\eta)}$ in each box. Project to its middle and long coordinates and divide the middle coordinate by $b$. Each projected axis has length comparable to one, by its long component when $b\\ll1$ and its small short component otherwise. Enlarge the projected marks by the image of an $O(a)$ ball, of transverse width comparable to $w=a/b$ across each projected axis. The marked axial intervals project to length comparable to their total length, hence to the individual shade fraction. Thus the resulting shades in covering rectangles of width $w$ and length comparable to one have mean density $\\gtrapprox_\\delta\\delta^{O(\\eta)}$. A planar convex test containing these rectangles, pulled back and crossed with the short interval, counts their host tubes and gives absolute error $O(nw\\delta^{-\\eta})$ for $n$ hosts. Lemma \\ref{cordobaLem} gives union area $\\gtrapprox_\\delta\\delta^{O(\\eta)}$. Reflect excess area across the projection rectangle sides. This decreases scaled distances to centers inside, with bounded multiplicity. Lift the clipped union by whole short fibers. This is a box shade within $O(a)$ of the marks.",
+          "Every induced point sees the original $U$-density $\\gtrsim\\Lambda$ in an $O(a)$ ball, using the original cube of a fine witness for its mark. Reverse the incidence integral to obtain $|U|\\gtrsim\\Lambda$ times the induced box shade union. The outer error costs the reciprocal retained fraction. Lemma \\ref{prismBound} at loss $\\eps/16$ gives induced union volume $\\gtrsim\\delta^{\\eps/4}b^s/F_{\\rm out}$. Choose $\\eta$ below the prism tolerances in both applications."
+        ]
+      },
+      "why": "Use the geometric operation only at its live scope."
+    }
+  ]
 }
