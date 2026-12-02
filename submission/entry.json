@@ -1,4 +1,31 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct slab-cover consequence and joint affine plane bins",
+  "ops": [
+    {
+      "op": "patch",
+      "unit": "new:prism-bound",
+      "from": "a5bc663de6f687494",
+      "to": "ae7765f450fd8dd94",
+      "with": [
+        "Fix the desired loss $\\eps$ and put $\\theta=\\Delta^t$ with small $t$. Pad at step $j$ to congruent $a_j\\times b_j\\times c_j$ prisms with $a_j\\sim a\\theta^{-j}$, $b_j\\sim b$, and $c_j\\sim1$. Discard density below $\\Delta^t$ and regularize by Lemma \\ref{everySetHasARegularShadingLem}. Stop if half the incidence has angular diameter, including the reference, plus $a_j/b_j$ at least $\\theta/100$. On those points retain reference shades of density at least $\\Delta^{2t}$. Lemma \\ref{OnePrismWithTangentPlanes} at angle $\\max(a_j/b_j,\\theta/100)$ fills a fraction $\\gtrapprox_\\Delta\\Delta^{9t}$ of their $b_j$-neighborhoods.",
+        "At each unflagged anchor, the incident thin affine planes admit signed equations $n\\cdot x=h$ whose unit normals and offsets range over $O(\\theta)$, since the chart is bounded and each plane passes within $O(a_j)$ of the anchor. Finitely many sign conventions and shifted grids for $(n,h)$ place the whole list in one bin. Keep one grid and convention by incidence. Each retained point belongs to just one bin. For a representative $(n_0,h_0)$, expand $n_0\\cdot x-h_0$ by $\\theta^{-1}$. The bodies stay bounded because their signed forms are close. On their tangent planes this map is bi-Lipschitz with fixed bounds by $|n_0\\cdot v|\\lesssim\\theta|v|$. The expanded thin width is $O(a_j/\\theta)\\lesssim b$, so the two longer widths remain comparable to $b,1$. Its determinant gives thin width comparable to $a_{j+1}$. Since $a\\gtrsim\\Delta$, the aspect threshold forces a stop within $O(1/t)$ steps. The finite choices lose fixed incidence factors, while the density cutoffs lose $O_t(\\Delta^t)$ of the initial label volume in physical units. Thus a subpower share survives."
+      ],
+      "why": "Use one affine plane coefficient grid for both normals and offsets, with the companion density floor set before each angular stop."
+    },
+    {
+      "op": "patch",
+      "unit": "PropALLbPropGen",
+      "from": "b0240",
+      "to": "b0244",
+      "with": [
+        "Apply $\\cE(\\sigma,0)$ of Theorem \\ref{zeroRate} at loss $\\eps$. The local below-cover slab bound has $\\ell'\\gtrsim1$: in any nonempty rescaled child group the ambient fixed-thickness slab counts the full group. Since $\\delta b/a\\le1$, multiplying the zero-rate bound's right side by $(\\delta b/a)^\\omega(\\ell')^{-\\sigma}$ costs only a constant, giving the stated estimate."
+      ],
+      "why": "Use the original zero-rate tube estimate directly and absorb the stated slab factor."
+    },
+    {
+      "op": "remove",
+      "unit": "frostmanSlabTransitiveUnderCovers",
+      "why": "The direct estimate does not require transitivity of the slab error."
+    }
+  ]
 }
