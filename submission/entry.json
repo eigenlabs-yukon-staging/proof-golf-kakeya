@@ -1,4 +1,105 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "The signed volume proof and its terminal scope",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Replaced by the signed proof."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "a747647e6bb03a11f",
+      "to": "a747647e6bb03a11f",
+      "with": [
+        "For each gap ratio $q_i$, use the volume normalization $C_i=1$ in the relative case and $C_i=n_iq_i^2$ in the absolute case, where $n_i$ is the balanced load. The test and load bounds give $F_iC_i=\\delta^{o(1)}$ locally and $F\\prod_i C_i=\\delta^{o(1)}$ at the root. Let $I_i$ be the infimum of $|U_i|/C_i$ over the local parents and half-incidence restrictions at the subpower density floor. In each parent of radius $R$, mark the height cells of length comparable to $R$ with local union fraction at least a small constant times $I_iC_i$. Unmarked cells cannot carry half the incidence. As each child carries at most $O(R)$ of its model volume per cell, the marked parent shade is subpower dense. From fine to coarse, the normalized $O(R)$ ball average on a mark gives the local factor $I_iC_i$ times the previous witness: the convolution of the averaging kernels at $r\\le R$ and $R$ is dominated by a constant times a kernel at $O(R)$. This yields $F|U|\\gtrsim\\delta^{o(1)}\\prod_i I_i$. Each $I_i$ is at least $\\delta^{o(1)}q_i^s$ by $A(s)$ for positive logarithmic lengths, and by one shade otherwise. Since $\\prod_iq_i=\\delta$, criticality forces matching upper bounds termwise. On a subsequence where the lengths and weighted populations converge, each positive-length gap therefore has critical near-minimizers."
+      ],
+      "why": "For the two tested populations use the balanced gap charges directly in the volume witness."
+    }
+  ]
 }
