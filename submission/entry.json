@@ -1,4 +1,110 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+ "title": "Retire the routes and the translation lemma the signed proof no longer uses",
+ "ops": [
+  {
+   "op": "remove",
+   "unit": "corOfInflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "broadnessUnion",
+   "why": "Replaced by the signed proof."
+  },
+  {
+   "op": "remove",
+   "unit": "coveringTubesBroadCor",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingGoodBroadness",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "EiffF",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingBroadScale",
+   "why": "Not cited by any kept statement or proof. b0397 only introduces the old statement of Lemma 7.18 (\"The precise statement is as follows\"); the parent state already removed that statement and its proof, so the sentence introduces nothing that is used. b0367 is navigation."
+  },
+  {
+   "op": "remove",
+   "unit": "inflateTubesToSlabsLem",
+   "why": "Not cited by any kept statement or proof. Its only remaining mention in a proof-like position is the informal sketch b0369-b0372 (\"In brief, the proof is as follows\") of Lemma 7.14; the parent state already removed Lemma 7.14's statement and all 16 of its proof blocks, so that sketch now precedes no proof. b0248 and b0251 are remarks on its exponent."
+  },
+  {
+   "op": "remove",
+   "unit": "new:cordoba-overlap",
+   "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+  },
+  {
+   "op": "remove",
+   "unit": "new:clipped-slab-stopping",
+   "why": "Not cited by any kept statement or proof. Its only remaining mention in a proof-like position is the informal sketch b0369-b0372 (\"In brief, the proof is as follows\") of Lemma 7.14; the parent state already removed Lemma 7.14's statement and all 16 of its proof blocks, so that sketch now precedes no proof. b0103, b0115 and b0188 are overview remarks."
+  },
+  {
+   "op": "remove",
+   "unit": "isolatePrismsBroad",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "GuthGrainsProp",
+   "why": "No step of the proof of Theorem 1.1 uses this proposition. Its only use in the paper is Corollary grainsDecompFromBroadCor, removed in this same entry, which no kept statement or proof cites. The passages that still mention it (b0392-b0394, b0396, b0704, b0706, b0745) are remarks and overview of the removed grains route."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompFromBroadCor",
+   "why": "Not cited by any kept statement or proof. b0397 only introduces the old statement of Lemma 7.18 (\"The precise statement is as follows\"); the parent state already removed that statement and its proof, so the sentence introduces nothing that is used. b0392 and b0396 are remarks about this corollary."
+  },
+  {
+   "op": "remove",
+   "unit": "new:planes",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompProp",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "PropALLbPropGen",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "aLLbProp",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:translate",
+   "why": "No active proof invokes this translation lemma: the sticky step in the signed proof draws its random shifts directly."
+  },
+  {
+   "op": "remove",
+   "unit": "frostmanSlabTransitiveUnderCovers",
+   "why": "No active proof invokes it; its only user PropALLbPropGen is removed in this entry."
+  },
+  {
+   "op": "remove",
+   "unit": "new:single-scale-translations",
+   "why": "No kept statement or proof cites this two-line restatement of the translation lemma (removed here too); no fixed passage refers to its label."
+  },
+  {
+   "op": "patch",
+   "unit": "improvingProp",
+   "from": "aa943da66991ee3c6",
+   "to": "aa943da66991ee3c6",
+   "with": [
+    "Theorem \\ref{zeroRate} gives $\\cD(\\sigma,0)$. Choose $g(\\sigma,\\omega)=\\min(1,\\omega/2)$ and use monotonicity in the rate."
+   ],
+   "why": "A simpler choice of g: g=min(1,omega/2) with no cap by 4 sigma. Where sigma-g/4<0 in the fixed passages b0033, b0034, the convention of Theorem zeroRate (D(sigma,omega)=D(0,omega) for sigma<0) applies, and D(0,omega) holds for all omega."
+  }
+ ]
 }
