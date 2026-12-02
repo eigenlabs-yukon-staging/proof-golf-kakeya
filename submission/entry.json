@@ -1,4 +1,100 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+ "title": "Retire the routes and the translation lemma the signed proof no longer uses",
+ "ops": [
+  {
+   "op": "remove",
+   "unit": "corOfInflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "broadnessUnion",
+   "why": "Replaced by the signed proof."
+  },
+  {
+   "op": "remove",
+   "unit": "coveringTubesBroadCor",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingGoodBroadness",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "EiffF",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "existsTwoScaleGrainsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingBroadScale",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "inflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:cordoba-overlap",
+   "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+  },
+  {
+   "op": "remove",
+   "unit": "new:clipped-slab-stopping",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "isolatePrismsBroad",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "GuthGrainsProp",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "new:planes",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompProp",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "ellipsoidLem",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "PropALLbPropGen",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "aLLbProp",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:translate",
+   "why": "No active proof invokes this translation lemma: the sticky step in the signed proof draws its random shifts directly."
+  },
+  {
+   "op": "remove",
+   "unit": "frostmanSlabTransitiveUnderCovers",
+   "why": "No active proof invokes it; its only user PropALLbPropGen is removed in this entry."
+  }
+ ]
 }
