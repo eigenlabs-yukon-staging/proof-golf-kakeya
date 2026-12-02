@@ -1,4 +1,105 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+ "title": "Retire the routes and the translation lemma the signed proof no longer uses",
+ "ops": [
+  {
+   "op": "remove",
+   "unit": "corOfInflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "broadnessUnion",
+   "why": "Replaced by the signed proof."
+  },
+  {
+   "op": "remove",
+   "unit": "coveringTubesBroadCor",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingGoodBroadness",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "EiffF",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingBroadScale",
+   "why": "No kept statement or proof cites this lemma. b0397 is the motivating sentence before the old statement of Lemma existsTwoScaleGrainsLem (\"The precise statement is as follows\"). In the parent state that statement is already removed and the label is carried by the signed theorem, which proves its dichotomy unconditionally (conclusion (A) always holds), so the decomposition inference sketched in b0397 is not used by any kept result or by Theorem 1.1. b0367 is navigation for the removed broadness subsection."
+  },
+  {
+   "op": "remove",
+   "unit": "inflateTubesToSlabsLem",
+   "why": "No kept statement or proof cites this lemma. b0369-b0372 are the informal \"In brief, the proof is as follows\" sketch printed between the statement of Lemma bigVolOrFactorFrostmanSlabLem and its proof. In the parent state that lemma's statement and all its proof blocks are already gone (removed in accepted entry 5162d24b); its label is carried by the signed zero-rate theorem, whose own proof never uses prisms, slabWolffFactoring or inflateTubesToSlabsLem. So the sketch describes a proof that is no longer in the document, and no step of Theorem 1.1 (kakeyaSetThm <- maximalFnBdpThm <- maximalFnCor <- cDAndcEAreTrue = signed theorem) rests on it. b0248, b0251 are remarks about its exponent."
+  },
+  {
+   "op": "remove",
+   "unit": "new:cordoba-overlap",
+   "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+  },
+  {
+   "op": "remove",
+   "unit": "new:clipped-slab-stopping",
+   "why": "No active proof invokes this result (which carries the label slabWolffFactoring). b0369-b0372 are the informal \"In brief, the proof is as follows\" sketch printed between the statement of Lemma bigVolOrFactorFrostmanSlabLem and its proof. In the parent state that lemma's statement and all its proof blocks are already gone (removed in accepted entry 5162d24b); its label is carried by the signed zero-rate theorem, whose own proof never uses prisms, slabWolffFactoring or inflateTubesToSlabsLem. So the sketch describes a proof that is no longer in the document, and no step of Theorem 1.1 (kakeyaSetThm <- maximalFnBdpThm <- maximalFnCor <- cDAndcEAreTrue = signed theorem) rests on it. The other passages naming slabWolffFactoring (b0103, b0115, b0188) are overview remarks."
+  },
+  {
+   "op": "remove",
+   "unit": "isolatePrismsBroad",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "GuthGrainsProp",
+   "why": "No step of the proof of Theorem 1.1 uses this proposition. Its only use in the paper is Corollary grainsDecompFromBroadCor, removed in this same entry, which no kept statement or proof cites. The passages that still mention it (b0392-b0394, b0396, b0704, b0706, b0745) are remarks and overview of the removed grains route."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompFromBroadCor",
+   "why": "No kept statement or proof cites this corollary. b0397 is the motivating sentence before the old statement of Lemma existsTwoScaleGrainsLem (\"The precise statement is as follows\"). In the parent state that statement is already removed and the label is carried by the signed theorem, which proves its dichotomy unconditionally (conclusion (A) always holds), so the decomposition inference sketched in b0397 is not used by any kept result or by Theorem 1.1. b0392 and b0396 are remarks about the corollary itself."
+  },
+  {
+   "op": "remove",
+   "unit": "new:planes",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompProp",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "ellipsoidLem",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "PropALLbPropGen",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "aLLbProp",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:translate",
+   "why": "No active proof invokes this translation lemma: the sticky step in the signed proof draws its random shifts directly."
+  },
+  {
+   "op": "remove",
+   "unit": "frostmanSlabTransitiveUnderCovers",
+   "why": "No active proof invokes it; its only user PropALLbPropGen is removed in this entry."
+  },
+  {
+   "op": "remove",
+   "unit": "new:single-scale-translations",
+   "why": "No kept statement or proof cites this two-line restatement of the translation lemma (removed here too); no fixed passage refers to its label."
+  }
+ ]
 }
