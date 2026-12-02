@@ -1,4 +1,106 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+  "title": "Direct fine convex count and the terminal signed proof",
+  "ops": [
+    {
+      "op": "remove",
+      "unit": "corOfInflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "broadnessUnion",
+      "why": "Replaced by the signed proof."
+    },
+    {
+      "op": "remove",
+      "unit": "coveringTubesBroadCor",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingGoodBroadness",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "EiffF",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "existsTwoScaleGrainsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "findingBroadScale",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "inflateTubesToSlabsLem",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "new:cordoba-overlap",
+      "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+    },
+    {
+      "op": "remove",
+      "unit": "new:clipped-slab-stopping",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "isolatePrismsBroad",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "GuthGrainsProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompFromBroadCor",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "new:planes",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "grainsDecompProp",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "ellipsoidLem",
+      "why": "No active proof invokes this historical auxiliary result."
+    },
+    {
+      "op": "remove",
+      "unit": "PropALLbPropGen",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "remove",
+      "unit": "aLLbProp",
+      "why": "Use the current proof."
+    },
+    {
+      "op": "patch",
+      "unit": "new:signed",
+      "from": "afa6528f76513a48f",
+      "to": "a2935df54dc15c5aa",
+      "with": [
+        "In a John test of widths $a,b,1$ near $m=\\CKT(\\tubes)$, endpoint packing gives $m\\lesssim ab/\\delta^2$, and its thin slab gives $mb\\lesssim\\FS(\\tubes)N\\delta^2$. Hence $m^{3/2}\\lesssim\\FS(\\tubes)N\\delta$. Apply $A(0)$ of Lemma \\ref{prismBound} for \\eqref{defnCEEstimate}. The fixed implications give $\\cD$ and $\\TcE$, and rate monotonicity gives equivalence. Under the entering density and tests, $\\cD(\\sigma,0)$ at loss $\\omega/2$ gives \\eqref{volumeLowerBoundConclusionA} with $\\alpha=\\omega/2$.",
+        "At fine request the cover has $\\rho\\le K\\delta$ and absolute error at most $K=\\delta^{-\\eta}$. If $b<\\rho$ the preceding endpoint bound gives $m\\lesssim K^2$. Otherwise the $O(\\rho)$ padding contains the contributing parents and has volume $O((a+\\rho)b)$. Each parent supplies $O((\\rho/\\delta)^4)$ phases by endpoint packing. The parent test thus gives $m\\lesssim K(\\rho/\\delta)^2(1+\\rho/a)\\lesssim K^4$ since $a\\gtrsim\\delta$. Apply $\\cE(0,0)$ in \\eqref{defnCEEstimate} at loss $\\eps/2$ with $4\\eta<\\eps/2$ and $\\eta$ below its density tolerance."
+      ],
+      "why": "Use endpoint packing for small tests and the actual padding widths for wide tests."
+    }
+  ]
 }
