@@ -1,4 +1,105 @@
 {
-  "title": "Baseline: the paper as published, nothing changed",
-  "ops": []
+ "title": "Retire the routes and the translation lemma the signed proof no longer uses",
+ "ops": [
+  {
+   "op": "remove",
+   "unit": "corOfInflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "broadnessUnion",
+   "why": "Replaced by the signed proof."
+  },
+  {
+   "op": "remove",
+   "unit": "coveringTubesBroadCor",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingGoodBroadness",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "EiffF",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "findingBroadScale",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "inflateTubesToSlabsLem",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:cordoba-overlap",
+   "why": "No retained derivation needs the general slab overlap estimate once the transverse lemma counts line-anchored overlaps directly."
+  },
+  {
+   "op": "remove",
+   "unit": "new:clipped-slab-stopping",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "isolatePrismsBroad",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "GuthGrainsProp",
+   "why": "No step of the proof of Theorem 1.1 uses this proposition. Its only use in the paper is Corollary grainsDecompFromBroadCor, removed in this same entry, which no kept statement or proof cites. The passages that still mention it (b0392-b0394, b0396, b0704, b0706, b0745) are remarks and overview of the removed grains route."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompFromBroadCor",
+   "why": "No kept statement or proof cites this corollary; it was only an input of the old grains route (existsTwoScaleGrainsLem, whose label the signed theorem now carries unconditionally). Its referring passages b0392, b0396, b0397 are remarks about it."
+  },
+  {
+   "op": "remove",
+   "unit": "new:planes",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "grainsDecompProp",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "ellipsoidLem",
+   "why": "No active proof invokes this historical auxiliary result."
+  },
+  {
+   "op": "remove",
+   "unit": "PropALLbPropGen",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "aLLbProp",
+   "why": "Use the current proof."
+  },
+  {
+   "op": "remove",
+   "unit": "new:translate",
+   "why": "No active proof invokes this translation lemma: the sticky step in the signed proof draws its random shifts directly."
+  },
+  {
+   "op": "remove",
+   "unit": "frostmanSlabTransitiveUnderCovers",
+   "why": "No active proof invokes it; its only user PropALLbPropGen is removed in this entry."
+  },
+  {
+   "op": "remove",
+   "unit": "new:single-scale-translations",
+   "why": "No kept statement or proof cites this two-line restatement of the translation lemma (removed here too); no fixed passage refers to its label."
+  }
+ ]
 }
